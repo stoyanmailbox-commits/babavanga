@@ -3,6 +3,7 @@ import { ui, type Locale } from "@/lib/i18n";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import { yoy } from "@/lib/stats";
 import { ForecastChart } from "./charts/ForecastChart";
+import { toneText } from "./tone";
 
 export function chartLabels(lang: Locale) {
   return { measured: ui.measured[lang], forecast: ui.forecast[lang], range80: ui.range80[lang], range50: ui.range50[lang] };
@@ -29,7 +30,7 @@ export function KeyFigures({ s, lang }: { s: SeriesWithForecast; lang: Locale })
   const f = s.forecast;
   const end = f?.points.at(-1);
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
       <div>
         <dt className="t-small text-ink-muted">{formatPeriod(last.period, lang)}</dt>
         <dd className="text-2xl font-extrabold tracking-tight">{fmt(last.value, lang, d)}</dd>
@@ -38,20 +39,20 @@ export function KeyFigures({ s, lang }: { s: SeriesWithForecast; lang: Locale })
       {y !== null && (
         <div>
           <dt className="t-small text-ink-muted">{lang === "bg" ? "за една година" : "over one year"}</dt>
-          <dd className="text-2xl font-extrabold tracking-tight">
+          <dd className={`text-2xl font-extrabold tracking-tight ${toneText(y)}`}>
             {s.kind === "rate" ? `${y > 0 ? "+" : y < 0 ? "−" : ""}${fmt(Math.abs(y), lang, 1)} ${lang === "bg" ? "п.п." : "pp"}` : fmtPct(y, lang)}
           </dd>
         </div>
       )}
       {f && end && (
-        <div className="col-span-2 sm:col-span-1">
+        <div className="col-span-2">
           <dt className="t-small flex items-center gap-2 text-coral-text">
             <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
             {ui.forecast[lang]} {formatPeriod(end.period, lang)}
           </dt>
           <dd className="text-2xl font-extrabold tracking-tight">
             {fmt(end.p50, lang, d)}
-            <span className="block text-sm font-semibold text-ink-muted">
+            <span className="ml-2 text-sm font-semibold text-ink-muted">
               {lang === "bg" ? "вероятно" : "likely"} {fmt(end.p10, lang, d)}–{fmt(end.p90, lang, d)}
             </span>
           </dd>

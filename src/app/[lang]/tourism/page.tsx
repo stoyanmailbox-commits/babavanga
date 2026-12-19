@@ -69,7 +69,7 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
                 {bg ? `шанс за рекордно лято ${out.year}` : `chance of a record summer ${out.year}`}
               </span>
             </p>
-            <p className="t-display text-coral-text">{pct(recordChance)}</p>
+            <p className="t-display">{pct(recordChance)}</p>
             <p className="t-h2">{verdict}</p>
             <p className="measure text-lg">
               {dots(

@@ -51,7 +51,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
   const seg = [
     { k: "fall", v: p.fall, label: bg ? `Спад над ${STAGNATION_BAND}%` : `Fall of more than ${STAGNATION_BAND}%`, cls: "bg-ink-muted/40" },
     { k: "stagnate", v: p.stagnate, label: bg ? `Застой (±${STAGNATION_BAND}%)` : `Stagnation (±${STAGNATION_BAND}%)`, cls: "bg-mist" },
-    { k: "rise", v: p.rise, label: bg ? `Ръст над ${STAGNATION_BAND}%` : `Rise of more than ${STAGNATION_BAND}%`, cls: "bg-coral" },
+    { k: "rise", v: p.rise, label: bg ? `Ръст над ${STAGNATION_BAND}%` : `Rise of more than ${STAGNATION_BAND}%`, cls: "bg-good" },
   ];
   return (
     <div className="grid gap-10 border-t border-line py-10 lg:grid-cols-2 lg:gap-14">
@@ -108,7 +108,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
               <li key={d}>
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-bold">{t[lang]}</span>
-                  <span className={`font-extrabold ${v >= 0 ? "text-ink" : "text-ink-muted"}`}>
+                  <span className={`font-extrabold ${v > 0 ? "text-good" : "text-ink-muted"}`}>
                     {v >= 0 ? "+" : "−"}
                     {fmt(Math.abs(v), lang, 1)} {bg ? "п.п." : "pp"}
                   </span>
@@ -116,7 +116,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
                 <div className="relative mt-1.5 h-2.5 rounded-full bg-surface-2">
                   <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
                   <span
-                    className={`absolute inset-y-0 rounded-full ${v >= 0 ? "bg-ink" : "bg-ink-muted/60"}`}
+                    className={`absolute inset-y-0 rounded-full ${v >= 0 ? "bg-good" : "bg-ink-muted/60"}`}
                     style={v >= 0 ? { left: "50%", width: `${w}%` } : { right: "50%", width: `${w}%` }}
                   />
                 </div>

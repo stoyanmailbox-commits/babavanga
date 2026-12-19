@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { toneText } from "@/components/tone";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
 import { getSeries, getModel } from "@/lib/data";
 import { annualMean } from "@/lib/stats";
@@ -67,7 +68,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
                 {ui.forecast[lang]} {bg ? "до" : "to"} {formatPeriod(end.period, lang)}
               </span>
             </p>
-            <p className="t-display text-coral-text">{fmtPct(pct(end.p50), lang, 0)}</p>
+            <p className={`t-display ${toneText(pct(end.p50))}`}>{fmtPct(pct(end.p50), lang, 0)}</p>
             <p className="measure text-lg">
               {bg
                 ? `Ако досегашната тенденция продължи, цените ще са с около ${fmtPct(pct(end.p50), lang, 0)} по-високи, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. Шанс да са по-високи от днес: ${fmt(f.probUp * 100, lang)}%.`

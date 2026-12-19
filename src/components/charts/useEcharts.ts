@@ -76,7 +76,10 @@ export function useEcharts(option: echarts.EChartsCoreOption | null) {
     };
   }, []);
   useEffect(() => {
-    if (option && chart.current) chart.current.setOption(option, { notMerge: true });
+    if (!option || !chart.current) return;
+    // keep tooltips inside the chart so they never hang off a phone screen
+    const tip = (option as { tooltip?: object }).tooltip;
+    chart.current.setOption(tip ? { ...option, tooltip: { confine: true, ...tip } } : option, { notMerge: true });
   }, [option]);
   return ref;
 }

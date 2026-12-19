@@ -17,9 +17,11 @@ export function Sparkline({ obs, forecast, width = 220, height = 56, last = 24 }
   const fan = fc.length
     ? `M${x(i0)} ${y(hist[i0])} ` + fc.map((p, k) => `L${x(i0 + k + 1).toFixed(1)} ${y(p.p90).toFixed(1)}`).join(" ") + " " + [...fc].reverse().map((p, k) => `L${x(i0 + fc.length - k).toFixed(1)} ${y(p.p10).toFixed(1)}`).join(" ") + " Z"
     : "";
+  const median = fc.length ? `M${x(i0).toFixed(1)} ${y(hist[i0]).toFixed(1)} ` + fc.map((p, k) => `L${x(i0 + k + 1).toFixed(1)} ${y(p.p50).toFixed(1)}`).join(" ") : "";
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className="max-w-full overflow-visible" aria-hidden>
       {fan && <path d={fan} fill="var(--coral-fan)" />}
+      {median && <path d={median} fill="none" stroke="var(--coral)" strokeWidth={1.5} strokeDasharray="1.5 3" strokeLinecap="round" strokeLinejoin="round" />}
       <path d={d} fill="none" stroke="var(--ink)" strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round" />
       <circle cx={x(i0)} cy={y(hist[i0])} r={3} fill="var(--ink)" />
       {steps.map((k, j) => (

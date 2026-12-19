@@ -23,7 +23,7 @@
   --coral: #f04e30; /* forecast marks */
   --coral-text: #b93416; /* coral that passes 4.5:1 on paper for text */
   --coral-fan: rgb(240 78 48 / 0.16);
-  --good: #2f7d5b;
+  --good: #2a7653; /* rises; passes 4.5:1 on paper and surface-2 */
   --bad: #b93416;
   --focus: #1f6fb2;
 }
@@ -42,7 +42,7 @@
   --series-4: #e2b467;
   --coral: #ff6b4d;
   --coral-text: #ff8a70;
-  --coral-fan: rgb(255 107 77 / 0.2);
+  --coral-fan: rgb(255 107 77 / 0.28);
   --good: #7fcfa6;
   --bad: #ff8a70;
   --focus: #8cc4ff;

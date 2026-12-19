@@ -61,7 +61,7 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
                 {ui.forecast[lang]} {bg ? "за" : "for"} {end.period}
               </span>
             </p>
-            <p className="t-display text-coral-text">{fmtMillions(end.p50, lang)}</p>
+            <p className="t-display">{fmtMillions(end.p50, lang)}</p>
             <p className="measure text-lg">
               {dots(bg
                 ? `Ако тенденцията продължи, през ${end.period} г. в България ще живеят около ${fmtMillions(end.p50, lang)} души (${fmtPct((end.p50 / last.value - 1) * 100, lang)} спрямо днес), вероятно между ${fmtMillions(end.p10, lang)} и ${fmtMillions(end.p90, lang)}.`

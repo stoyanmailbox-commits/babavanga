@@ -6,6 +6,7 @@ import { topics, type Topic } from "@/lib/topics";
 import { yoy } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import { Sparkline } from "@/components/Sparkline";
+import { toneText } from "@/components/tone";
 
 export default async function Hub({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -88,7 +89,7 @@ function TopicRow({ t, lang }: { t: Topic; lang: Locale }) {
   const f = s?.forecast;
   return (
     <li className="border-t border-line">
-      <Link href={`/${lang}/${t.slug}/`} className="group grid items-center gap-x-8 gap-y-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)_minmax(0,2fr)_auto]">
+      <Link href={`/${lang}/${t.slug}/`} className="group grid items-center gap-x-8 gap-y-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_auto]">
         <div className="space-y-1">
           <p className="text-sm font-semibold text-ink-muted">{t.title[lang]}</p>
           <p className="t-h2 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{t.question[lang]}</p>
@@ -96,19 +97,19 @@ function TopicRow({ t, lang }: { t: Topic; lang: Locale }) {
         </div>
         {s && change !== null && (
           <div>
-            <p className="t-small text-ink-muted">
+            <p className="t-small whitespace-nowrap text-ink-muted">
               {bg ? "за година до" : "year to"} {formatPeriod(s.observations.at(-1)!.period, lang)}
             </p>
-            <p className="text-3xl font-extrabold tracking-tight">{fmtPct(change, lang)}</p>
+            <p className={`text-3xl font-extrabold tracking-tight ${toneText(change)}`}>{fmtPct(change, lang)}</p>
           </div>
         )}
         {f && (
           <div>
-            <p className="t-small flex items-center gap-1.5 text-coral-text">
+            <p className="t-small flex items-center gap-1.5 whitespace-nowrap text-coral-text">
               <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
               {ui.forecast[lang]} {formatPeriod(f.points.at(-1)!.period, lang)}
             </p>
-            <p className="text-3xl font-extrabold tracking-tight text-coral-text">{fmtPct(f.medianChangePct, lang)}</p>
+            <p className={`text-3xl font-extrabold tracking-tight ${toneText(f.medianChangePct)}`}>{fmtPct(f.medianChangePct, lang)}</p>
             <p className="t-small text-ink-muted">
               {bg ? "шанс за ръст" : "chance of a rise"} {fmt(f.probUp * 100, lang)}%
             </p>

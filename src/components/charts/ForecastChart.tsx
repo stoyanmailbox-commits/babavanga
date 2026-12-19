@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Forecast, Obs } from "@/lib/forecast";
 import { numberLocale, type Locale } from "@/lib/i18n";
 import { formatPeriod } from "@/lib/format";
@@ -11,7 +11,7 @@ export type ForecastChartProps = {
   forecast?: Forecast | null;
   unit: string;
   decimals?: number;
-  /** show this many most recent periods by default (user can zoom out) */
+  /** show this many most recent periods by default (a switch shows the full history) */
   window?: number;
   height?: number;
   labels: { measured: string; forecast: string; range80: string; range50: string };
@@ -25,7 +25,8 @@ export type ForecastChartProps = {
  */
 export function ForecastChart({ lang, history, forecast, unit, decimals = 0, window, height = 340, labels, reference }: ForecastChartProps) {
   const pal = usePalette();
-  const option = useMemo(() => {
+  const [full, setFull] = useState(false);
+  const built = useMemo(() => {
     if (!pal) return null;
     const nf = new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
     const fc = forecast?.points ?? [];
@@ -44,7 +45,9 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
     const p50 = pad(fc.map((p) => p.p50));
     const h = fc.length;
     const dotSteps = [...new Set([Math.max(1, Math.round(h / 3)), Math.max(1, Math.round((2 * h) / 3)), h])];
-    const start = window && cats.length > window ? Math.round((1 - window / cats.length) * 100) : 0;
+    const zoomable = !!window && cats.length > window;
+    const startIdx = zoomable ? cats.length - window : 0;
+    const shownFrom = full ? 0 : startIdx;
     const band = (name: string, stack: string, data: (number | null)[], fill: string | null) => ({
       name,
       type: "line",
@@ -58,9 +61,9 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
       z: 1,
     });
 
-    return {
+    const option = {
       animationDuration: 600,
-      grid: { left: 8, right: 16, top: 24, bottom: 56, containLabel: true },
+      grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
       tooltip: {
         trigger: "axis",
         backgroundColor: pal.surface,
@@ -92,23 +95,8 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
         splitLine: { lineStyle: { color: pal.line } },
         axisLabel: { color: pal.inkMuted, formatter: (v: number) => nf.format(v) },
       },
-      dataZoom: [
-        { type: "inside", start, end: 100, zoomOnMouseWheel: "shift", moveOnMouseMove: true },
-        {
-          type: "slider",
-          start,
-          end: 100,
-          height: 22,
-          bottom: 8,
-          borderColor: pal.line,
-          backgroundColor: "transparent",
-          fillerColor: "transparent",
-          dataBackground: { lineStyle: { color: pal.inkMuted }, areaStyle: { color: pal.line } },
-          handleStyle: { color: pal.surface, borderColor: pal.inkMuted },
-          textStyle: { color: pal.inkMuted },
-          labelFormatter: (_: number, v: string) => formatPeriod(v, lang, true),
-        },
-      ],
+      // fixed view window, no drag/zoom gestures: the page must scroll freely on phones
+      dataZoom: [{ type: "inside", startValue: shownFrom, endValue: cats.length - 1, zoomLock: true, zoomOnMouseWheel: false, moveOnMouseMove: false, moveOnMouseWheel: false, preventDefaultMouseMove: false }],
       series: [
         ...(fc.length
           ? [
@@ -165,7 +153,30 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
         },
       ],
     };
-  }, [pal, lang, history, forecast, unit, decimals, window, labels, reference]);
-  const ref = useEcharts(option);
-  return <div ref={ref} style={{ height }} className="w-full" role="img" aria-label={`${labels.measured} / ${labels.forecast}`} />;
+    const range = zoomable ? { recent: cats[startIdx].slice(0, 4), all: cats[0].slice(0, 4) } : null;
+    return { option, range };
+  }, [pal, lang, history, forecast, unit, decimals, window, labels, reference, full]);
+  const ref = useEcharts(built?.option ?? null);
+  const range = built?.range;
+  const since = lang === "bg" ? "от" : "since";
+  return (
+    <div className="w-full">
+      {range && range.recent !== range.all && (
+        <div className="mb-2 flex justify-end gap-1 text-xs font-semibold" role="group" aria-label={lang === "bg" ? "Период на графиката" : "Chart period"}>
+          {([false, true] as const).map((f) => (
+            <button
+              key={String(f)}
+              type="button"
+              aria-pressed={full === f}
+              onClick={() => setFull(f)}
+              className={`rounded-full px-2.5 py-1 transition-colors ${full === f ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink"}`}
+            >
+              {since} {f ? range.all : range.recent}
+            </button>
+          ))}
+        </div>
+      )}
+      <div ref={ref} style={{ height }} className="w-full" role="img" aria-label={`${labels.measured} / ${labels.forecast}`} />
+    </div>
+  );
 }

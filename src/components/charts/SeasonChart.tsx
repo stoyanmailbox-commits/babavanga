@@ -62,7 +62,7 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
             data: [{ yAxis: outlook.record }],
           },
         },
-        { name: labels.range, type: "bar", stack: "s", data: blank(outlook.p90 - outlook.p10), itemStyle: { color: pal.coralFan, borderRadius: 3 } },
+        { name: labels.range, type: "bar", stack: "s", data: blank(outlook.p90 - outlook.p10), itemStyle: { color: pal.coralFan, borderColor: pal.coral, borderWidth: 1, borderType: [3, 3], borderRadius: 3 } },
         { name: labels.forecast, type: "line", data: blank(outlook.p50), symbol: "circle", symbolSize: 12, itemStyle: { color: pal.coral }, z: 5 },
       ],
     };
