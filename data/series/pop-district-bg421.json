@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg421",
+ "title": {
+  "bg": "Население: Пловдив",
+  "en": "Population: Plovdiv"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG421"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 752817
+  },
+  {
+   "period": "1991",
+   "value": 748257
+  },
+  {
+   "period": "1992",
+   "value": 741486
+  },
+  {
+   "period": "1993",
+   "value": 734390
+  },
+  {
+   "period": "1994",
+   "value": 735688
+  },
+  {
+   "period": "1995",
+   "value": 736445
+  },
+  {
+   "period": "2000",
+   "value": 729447
+  },
+  {
+   "period": "2001",
+   "value": 728246
+  },
+  {
+   "period": "2002",
+   "value": 711933
+  },
+  {
+   "period": "2003",
+   "value": 707748
+  },
+  {
+   "period": "2004",
+   "value": 703830
+  },
+  {
+   "period": "2005",
+   "value": 700627
+  },
+  {
+   "period": "2006",
+   "value": 697194
+  },
+  {
+   "period": "2007",
+   "value": 693734
+  },
+  {
+   "period": "2008",
+   "value": 690683
+  },
+  {
+   "period": "2009",
+   "value": 687879
+  },
+  {
+   "period": "2010",
+   "value": 685860
+  },
+  {
+   "period": "2011",
+   "value": 683298
+  },
+  {
+   "period": "2012",
+   "value": 680884
+  },
+  {
+   "period": "2013",
+   "value": 673310
+  },
+  {
+   "period": "2014",
+   "value": 668255
+  },
+  {
+   "period": "2015",
+   "value": 663073
+  },
+  {
+   "period": "2016",
+   "value": 657444
+  },
+  {
+   "period": "2017",
+   "value": 651886
+  },
+  {
+   "period": "2018",
+   "value": 646063
+  },
+  {
+   "period": "2019",
+   "value": 640277
+  },
+  {
+   "period": "2020",
+   "value": 634286
+  },
+  {
+   "period": "2021",
+   "value": 633757
+  },
+  {
+   "period": "2022",
+   "value": 631760
+  },
+  {
+   "period": "2023",
+   "value": 631516
+  },
+  {
+   "period": "2024",
+   "value": 633586
+  },
+  {
+   "period": "2025",
+   "value": 635630
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg423",
+ "title": {
+  "bg": "Население: Пазарджик",
+  "en": "Population: Pazardzhik"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG423"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.419Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 327603
+  },
+  {
+   "period": "1991",
+   "value": 327051
+  },
+  {
+   "period": "1992",
+   "value": 328059
+  },
+  {
+   "period": "1993",
+   "value": 326203
+  },
+  {
+   "period": "1994",
+   "value": 326468
+  },
+  {
+   "period": "1995",
+   "value": 325423
+  },
+  {
+   "period": "2000",
+   "value": 315225
+  },
+  {
+   "period": "2001",
+   "value": 313851
+  },
+  {
+   "period": "2002",
+   "value": 306506
+  },
+  {
+   "period": "2003",
+   "value": 302647
+  },
+  {
+   "period": "2004",
+   "value": 298770
+  },
+  {
+   "period": "2005",
+   "value": 295132
+  },
+  {
+   "period": "2006",
+   "value": 291607
+  },
+  {
+   "period": "2007",
+   "value": 288142
+  },
+  {
+   "period": "2008",
+   "value": 284786
+  },
+  {
+   "period": "2009",
+   "value": 281642
+  },
+  {
+   "period": "2010",
+   "value": 278765
+  },
+  {
+   "period": "2011",
+   "value": 275768
+  },
+  {
+   "period": "2012",
+   "value": 273803
+  },
+  {
+   "period": "2013",
+   "value": 266403
+  },
+  {
+   "period": "2014",
+   "value": 261945
+  },
+  {
+   "period": "2015",
+   "value": 257225
+  },
+  {
+   "period": "2016",
+   "value": 252327
+  },
+  {
+   "period": "2017",
+   "value": 247445
+  },
+  {
+   "period": "2018",
+   "value": 242410
+  },
+  {
+   "period": "2019",
+   "value": 237643
+  },
+  {
+   "period": "2020",
+   "value": 232578
+  },
+  {
+   "period": "2021",
+   "value": 230946
+  },
+  {
+   "period": "2022",
+   "value": 227625
+  },
+  {
+   "period": "2023",
+   "value": 226209
+  },
+  {
+   "period": "2024",
+   "value": 225261
+  },
+  {
+   "period": "2025",
+   "value": 223494
+  }
+ ]
+}

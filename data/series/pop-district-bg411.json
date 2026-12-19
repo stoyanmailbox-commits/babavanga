@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg411",
+ "title": {
+  "bg": "Население: София (столица)",
+  "en": "Population: Sofia (capital)"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG411"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 1208703
+  },
+  {
+   "period": "1991",
+   "value": 1202877
+  },
+  {
+   "period": "1992",
+   "value": 1198799
+  },
+  {
+   "period": "1993",
+   "value": 1189641
+  },
+  {
+   "period": "1994",
+   "value": 1188563
+  },
+  {
+   "period": "1995",
+   "value": 1191743
+  },
+  {
+   "period": "2000",
+   "value": 1211531
+  },
+  {
+   "period": "2001",
+   "value": 1222180
+  },
+  {
+   "period": "2002",
+   "value": 1190675
+  },
+  {
+   "period": "2003",
+   "value": 1207281
+  },
+  {
+   "period": "2004",
+   "value": 1221916
+  },
+  {
+   "period": "2005",
+   "value": 1234271
+  },
+  {
+   "period": "2006",
+   "value": 1245295
+  },
+  {
+   "period": "2007",
+   "value": 1255122
+  },
+  {
+   "period": "2008",
+   "value": 1264405
+  },
+  {
+   "period": "2009",
+   "value": 1273869
+  },
+  {
+   "period": "2010",
+   "value": 1283266
+  },
+  {
+   "period": "2011",
+   "value": 1291795
+  },
+  {
+   "period": "2012",
+   "value": 1296615
+  },
+  {
+   "period": "2013",
+   "value": 1158487
+  },
+  {
+   "period": "2014",
+   "value": 1174055
+  },
+  {
+   "period": "2015",
+   "value": 1189431
+  },
+  {
+   "period": "2016",
+   "value": 1203985
+  },
+  {
+   "period": "2017",
+   "value": 1218764
+  },
+  {
+   "period": "2018",
+   "value": 1232999
+  },
+  {
+   "period": "2019",
+   "value": 1246145
+  },
+  {
+   "period": "2020",
+   "value": 1259085
+  },
+  {
+   "period": "2021",
+   "value": 1271214
+  },
+  {
+   "period": "2022",
+   "value": 1274538
+  },
+  {
+   "period": "2023",
+   "value": 1280334
+  },
+  {
+   "period": "2024",
+   "value": 1286965
+  },
+  {
+   "period": "2025",
+   "value": 1295931
+  }
+ ]
+}

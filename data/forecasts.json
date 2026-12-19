@@ -1201,6 +1201,893 @@
    "mae": 0.083
   }
  },
+ "pop-births": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 46508.522,
+    "p25": 47936.035,
+    "p50": 48998.726,
+    "p75": 50386.486,
+    "p90": 51628.724
+   }
+  ],
+  "probUp": 0.266,
+  "medianChangePct": -2.473,
+  "backtest": {
+   "origins": 12,
+   "mape": 2.144,
+   "coverage80": 0.917,
+   "mae": 1232.351
+  }
+ },
+ "pop-deaths": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.7",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 89545.027,
+    "p25": 91698.69,
+    "p50": 97674.634,
+    "p75": 104385.148,
+    "p90": 115795.437
+   }
+  ],
+  "probUp": 0.474,
+  "medianChangePct": -1.814,
+  "backtest": {
+   "origins": 12,
+   "mape": 8.666,
+   "coverage80": 0.667,
+   "mae": 10361.332
+  }
+ },
+ "pop-district-bg311": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 68441.578,
+    "p25": 69174.388,
+    "p50": 69479.084,
+    "p75": 69782.156,
+    "p90": 69950.682
+   }
+  ],
+  "probUp": 0,
+  "medianChangePct": -1.507,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.785,
+   "coverage80": 1,
+   "mae": 659.179
+  }
+ },
+ "pop-district-bg312": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.2",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 110226.408,
+    "p25": 110846.148,
+    "p50": 111706.361,
+    "p75": 112209.465,
+    "p90": 113209.643
+   }
+  ],
+  "probUp": 0.175,
+  "medianChangePct": -0.914,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.055,
+   "coverage80": 0.917,
+   "mae": 1347.006
+  }
+ },
+ "pop-district-bg313": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.7",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 143139.05,
+    "p25": 144154.804,
+    "p50": 146172.237,
+    "p75": 147586.553,
+    "p90": 148419.011
+   }
+  ],
+  "probUp": 0.513,
+  "medianChangePct": 0.117,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.811,
+   "coverage80": 0.5,
+   "mae": 2941.758
+  }
+ },
+ "pop-district-bg314": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 211295.82,
+    "p25": 212098.981,
+    "p50": 212672.44,
+    "p75": 213432.228,
+    "p90": 214016.572
+   }
+  ],
+  "probUp": 0.034,
+  "medianChangePct": -1.232,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.29,
+   "coverage80": 0.917,
+   "mae": 677.057
+  }
+ },
+ "pop-district-bg315": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 108647.851,
+    "p25": 109326.628,
+    "p50": 109570.784,
+    "p75": 109853.222,
+    "p90": 110300.285
+   }
+  ],
+  "probUp": 0.029,
+  "medianChangePct": -1.13,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.691,
+   "coverage80": 0.917,
+   "mae": 846.345
+  }
+ },
+ "pop-district-bg321": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 195358.786,
+    "p25": 197480.64,
+    "p50": 198495.132,
+    "p75": 199310.622,
+    "p90": 199652.666
+   }
+  ],
+  "probUp": 0.038,
+  "medianChangePct": -0.957,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.784,
+   "coverage80": 1,
+   "mae": 1769.818
+  }
+ },
+ "pop-district-bg322": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 91590.68,
+    "p25": 92273.973,
+    "p50": 92806.795,
+    "p75": 93110.525,
+    "p90": 93397.844
+   }
+  ],
+  "probUp": 0.029,
+  "medianChangePct": -1.077,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.77,
+   "coverage80": 0.917,
+   "mae": 821.169
+  }
+ },
+ "pop-district-bg323": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 180830.328,
+    "p25": 183220.893,
+    "p50": 184151.339,
+    "p75": 184848.341,
+    "p90": 185115.454
+   }
+  ],
+  "probUp": 0.026,
+  "medianChangePct": -1.043,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.635,
+   "coverage80": 1,
+   "mae": 1330.515
+  }
+ },
+ "pop-district-bg324": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 97502.529,
+    "p25": 97953.079,
+    "p50": 98440.931,
+    "p75": 98730.152,
+    "p90": 99904.473
+   }
+  ],
+  "probUp": 0.131,
+  "medianChangePct": -1.024,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.496,
+   "coverage80": 0.833,
+   "mae": 531.478
+  }
+ },
+ "pop-district-bg325": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 91348.755,
+    "p25": 92168.762,
+    "p50": 92734.09,
+    "p75": 93118.071,
+    "p90": 93222.55
+   }
+  ],
+  "probUp": 0.035,
+  "medianChangePct": -0.871,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.7,
+   "coverage80": 1,
+   "mae": 737.781
+  }
+ },
+ "pop-district-bg331": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.25",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 432816.783,
+    "p25": 433542.889,
+    "p50": 437725.458,
+    "p75": 439132.913,
+    "p90": 441826.228
+   }
+  ],
+  "probUp": 0.519,
+  "medianChangePct": 0.047,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.939,
+   "coverage80": 0.75,
+   "mae": 4165.01
+  }
+ },
+ "pop-district-bg332": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.25",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 142213.556,
+    "p25": 142396.691,
+    "p50": 144051.015,
+    "p75": 144589.332,
+    "p90": 145243.69
+   }
+  ],
+  "probUp": 0.122,
+  "medianChangePct": -0.796,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.028,
+   "coverage80": 0.75,
+   "mae": 1674.536
+  }
+ },
+ "pop-district-bg333": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 146157.289,
+    "p25": 146771.816,
+    "p50": 148399.007,
+    "p75": 148954.297,
+    "p90": 149334.856
+   }
+  ],
+  "probUp": 0.131,
+  "medianChangePct": -0.589,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.806,
+   "coverage80": 0.917,
+   "mae": 1277.316
+  }
+ },
+ "pop-district-bg334": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 92021.923,
+    "p25": 93206.339,
+    "p50": 93934.91,
+    "p75": 94284.293,
+    "p90": 94561.483
+   }
+  ],
+  "probUp": 0.026,
+  "medianChangePct": -0.845,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.861,
+   "coverage80": 0.917,
+   "mae": 906.865
+  }
+ },
+ "pop-district-bg341": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.2",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 385728.221,
+    "p25": 386744.537,
+    "p50": 390634.902,
+    "p75": 392233.299,
+    "p90": 396052.351
+   }
+  ],
+  "probUp": 0.679,
+  "medianChangePct": 0.441,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.963,
+   "coverage80": 0.75,
+   "mae": 3752.206
+  }
+ },
+ "pop-district-bg342": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 166713.843,
+    "p25": 167683.3,
+    "p50": 168516.297,
+    "p75": 168939.011,
+    "p90": 169327.344
+   }
+  ],
+  "probUp": 0.105,
+  "medianChangePct": -0.462,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.547,
+   "coverage80": 1,
+   "mae": 990.048
+  }
+ },
+ "pop-district-bg343": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.8",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 103483.517,
+    "p25": 103989.472,
+    "p50": 104968.614,
+    "p75": 105384.924,
+    "p90": 105702.399
+   }
+  ],
+  "probUp": 0.233,
+  "medianChangePct": -0.437,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.935,
+   "coverage80": 0.833,
+   "mae": 1091.224
+  }
+ },
+ "pop-district-bg344": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 284392.62,
+    "p25": 286226.046,
+    "p50": 287209.462,
+    "p75": 287628.702,
+    "p90": 288467.572
+   }
+  ],
+  "probUp": 0.097,
+  "medianChangePct": -0.529,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.424,
+   "coverage80": 1,
+   "mae": 1312.108
+  }
+ },
+ "pop-district-bg411": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.25",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 1291918.224,
+    "p25": 1300529.09,
+    "p50": 1308277.131,
+    "p75": 1313773.305,
+    "p90": 1316713.65
+   }
+  ],
+  "probUp": 0.815,
+  "medianChangePct": 0.953,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.506,
+   "coverage80": 1,
+   "mae": 6317.558
+  }
+ },
+ "pop-district-bg412": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.8",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 201674.369,
+    "p25": 203838.137,
+    "p50": 220733.27,
+    "p75": 221600.807,
+    "p90": 222919.881
+   }
+  ],
+  "probUp": 0.064,
+  "medianChangePct": -1.766,
+  "backtest": {
+   "origins": 12,
+   "mape": 4.291,
+   "coverage80": 0.75,
+   "mae": 12359.594
+  }
+ },
+ "pop-district-bg413": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 282864.134,
+    "p25": 284384.394,
+    "p50": 285163.381,
+    "p75": 285409.19,
+    "p90": 285763.391
+   }
+  ],
+  "probUp": 0.029,
+  "medianChangePct": -0.408,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.417,
+   "coverage80": 0.75,
+   "mae": 1256.898
+  }
+ },
+ "pop-district-bg414": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 108171.474,
+    "p25": 108671.035,
+    "p50": 109035.395,
+    "p75": 109323.273,
+    "p90": 109801.396
+   }
+  ],
+  "probUp": 0.088,
+  "medianChangePct": -0.774,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.888,
+   "coverage80": 0.833,
+   "mae": 1049.032
+  }
+ },
+ "pop-district-bg415": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 103989.453,
+    "p25": 104300.045,
+    "p50": 104857.282,
+    "p75": 105100.009,
+    "p90": 105481.681
+   }
+  ],
+  "probUp": 0.067,
+  "medianChangePct": -1.2,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.719,
+   "coverage80": 0.75,
+   "mae": 843.757
+  }
+ },
+ "pop-district-bg421": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.25",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 629409.224,
+    "p25": 633497.055,
+    "p50": 635294.339,
+    "p75": 637051.759,
+    "p90": 639490.906
+   }
+  ],
+  "probUp": 0.421,
+  "medianChangePct": -0.053,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.491,
+   "coverage80": 0.75,
+   "mae": 3167.356
+  }
+ },
+ "pop-district-bg422": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 203963.808,
+    "p25": 204851.866,
+    "p50": 206187.187,
+    "p75": 206555.05,
+    "p90": 208181.661
+   }
+  ],
+  "probUp": 0.205,
+  "medianChangePct": -0.564,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.646,
+   "coverage80": 0.75,
+   "mae": 1418.241
+  }
+ },
+ "pop-district-bg423": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 218781.582,
+    "p25": 221123.191,
+    "p50": 221887.558,
+    "p75": 222045.313,
+    "p90": 223129.215
+   }
+  ],
+  "probUp": 0.059,
+  "medianChangePct": -0.719,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.675,
+   "coverage80": 0.75,
+   "mae": 1638.972
+  }
+ },
+ "pop-district-bg424": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 87943.594,
+    "p25": 88807.544,
+    "p50": 89378.576,
+    "p75": 89567.731,
+    "p90": 89868.4
+   }
+  ],
+  "probUp": 0.03,
+  "medianChangePct": -1.276,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.836,
+   "coverage80": 1,
+   "mae": 880.618
+  }
+ },
+ "pop-district-bg425": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 146439.802,
+    "p25": 148572.98,
+    "p50": 150201.773,
+    "p75": 152048.116,
+    "p90": 154376.82
+   }
+  ],
+  "probUp": 0.586,
+  "medianChangePct": 0.484,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.803,
+   "coverage80": 0.917,
+   "mae": 2584.658
+  }
+ },
+ "pop-fertility": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 1.627,
+    "p25": 1.666,
+    "p50": 1.724,
+    "p75": 1.75,
+    "p90": 1.805
+   }
+  ],
+  "probUp": 0.536,
+  "medianChangePct": 0.239,
+  "backtest": {
+   "origins": 12,
+   "mape": 2.224,
+   "coverage80": 0.917,
+   "mae": 0.038
+  }
+ },
+ "pop-life-expectancy": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.7",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 74.014,
+    "p25": 75.175,
+    "p50": 75.893,
+    "p75": 76.492,
+    "p90": 77.004
+   }
+  ],
+  "probUp": 0.516,
+  "medianChangePct": 0.122,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.29,
+   "coverage80": 0.667,
+   "mae": 0.952
+  }
+ },
+ "pop-median-age": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 47.368,
+    "p25": 47.429,
+    "p50": 47.499,
+    "p75": 47.564,
+    "p90": 47.672
+   }
+  ],
+  "probUp": 0.985,
+  "medianChangePct": 0.421,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.277,
+   "coverage80": 0.75,
+   "mae": 0.126
+  }
+ },
+ "pop-migration": {
+  "method": "ensemble(damped-Holt, drift), band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": -5550.845,
+    "p25": 10638.544,
+    "p50": 30374.327,
+    "p75": 43126.163,
+    "p90": 64025.668
+   }
+  ],
+  "probUp": 0.363,
+  "medianChangePct": -13.426,
+  "backtest": {
+   "origins": 12,
+   "mape": 51.781,
+   "coverage80": 0.833,
+   "mae": 19964.569
+  }
+ },
+ "pop-natural": {
+  "method": "ensemble(damped-Holt, drift), band scale 2.7",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": -69613.389,
+    "p25": -59859.471,
+    "p50": -51847.74,
+    "p75": -40330.769,
+    "p90": -27283.589
+   }
+  ],
+  "probUp": 0.419,
+  "medianChangePct": -5.3,
+  "backtest": {
+   "origins": 12,
+   "mape": 16.902,
+   "coverage80": 0.75,
+   "mae": 9529.683
+  }
+ },
+ "pop-projection": null,
+ "pop-share-65": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 23.866,
+    "p25": 24.094,
+    "p50": 24.245,
+    "p75": 24.37,
+    "p90": 24.673
+   }
+  ],
+  "probUp": 0.849,
+  "medianChangePct": 1.021,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.623,
+   "coverage80": 0.917,
+   "mae": 0.136
+  }
+ },
+ "pop-total": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 10,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 6382169.998,
+    "p25": 6398074.375,
+    "p50": 6412936.051,
+    "p75": 6423082.452,
+    "p90": 6436430.935
+   },
+   {
+    "period": "2027",
+    "p10": 6322715.684,
+    "p25": 6366790.492,
+    "p50": 6389239.977,
+    "p75": 6409857.152,
+    "p90": 6430258.245
+   },
+   {
+    "period": "2028",
+    "p10": 6226136.335,
+    "p25": 6329613.644,
+    "p50": 6365064.784,
+    "p75": 6397989.115,
+    "p90": 6424644.661
+   },
+   {
+    "period": "2029",
+    "p10": 6155480.388,
+    "p25": 6292600.367,
+    "p50": 6342348.201,
+    "p75": 6384261.576,
+    "p90": 6423813.408
+   },
+   {
+    "period": "2030",
+    "p10": 6085245.802,
+    "p25": 6254723.209,
+    "p50": 6322415.258,
+    "p75": 6375686.517,
+    "p90": 6424224.296
+   },
+   {
+    "period": "2031",
+    "p10": 6018633.419,
+    "p25": 6213703.155,
+    "p50": 6304325.452,
+    "p75": 6366411.623,
+    "p90": 6427516.338
+   },
+   {
+    "period": "2032",
+    "p10": 5953871.821,
+    "p25": 6166596.457,
+    "p50": 6279913.483,
+    "p75": 6360781.701,
+    "p90": 6435800.566
+   },
+   {
+    "period": "2033",
+    "p10": 5889423.922,
+    "p25": 6119981.697,
+    "p50": 6256331.574,
+    "p75": 6354809.754,
+    "p90": 6438418.346
+   },
+   {
+    "period": "2034",
+    "p10": 5828103.837,
+    "p25": 6073071.182,
+    "p50": 6237990.985,
+    "p75": 6351826.478,
+    "p90": 6447791.493
+   },
+   {
+    "period": "2035",
+    "p10": 5769701.157,
+    "p25": 6028890.736,
+    "p50": 6214901.188,
+    "p75": 6346664.076,
+    "p90": 6454584.785
+   }
+  ],
+  "probUp": 0.117,
+  "medianChangePct": -3.456,
+  "backtest": {
+   "origins": 12,
+   "mape": 4.93,
+   "coverage80": 0.75,
+   "mae": 326834.335
+  }
+ },
  "rent-index": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1",
   "horizon": 12,

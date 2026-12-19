@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg342",
+ "title": {
+  "bg": "Население: Сливен",
+  "en": "Population: Sliven"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG342"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 237239
+  },
+  {
+   "period": "1991",
+   "value": 235341
+  },
+  {
+   "period": "1992",
+   "value": 235824
+  },
+  {
+   "period": "1993",
+   "value": 234688
+  },
+  {
+   "period": "1994",
+   "value": 234541
+  },
+  {
+   "period": "1995",
+   "value": 234875
+  },
+  {
+   "period": "2000",
+   "value": 229690
+  },
+  {
+   "period": "2001",
+   "value": 228611
+  },
+  {
+   "period": "2002",
+   "value": 216041
+  },
+  {
+   "period": "2003",
+   "value": 213572
+  },
+  {
+   "period": "2004",
+   "value": 211253
+  },
+  {
+   "period": "2005",
+   "value": 209284
+  },
+  {
+   "period": "2006",
+   "value": 207210
+  },
+  {
+   "period": "2007",
+   "value": 205246
+  },
+  {
+   "period": "2008",
+   "value": 203437
+  },
+  {
+   "period": "2009",
+   "value": 201521
+  },
+  {
+   "period": "2010",
+   "value": 199784
+  },
+  {
+   "period": "2011",
+   "value": 197640
+  },
+  {
+   "period": "2012",
+   "value": 196712
+  },
+  {
+   "period": "2013",
+   "value": 193248
+  },
+  {
+   "period": "2014",
+   "value": 190794
+  },
+  {
+   "period": "2015",
+   "value": 188331
+  },
+  {
+   "period": "2016",
+   "value": 185667
+  },
+  {
+   "period": "2017",
+   "value": 183046
+  },
+  {
+   "period": "2018",
+   "value": 180421
+  },
+  {
+   "period": "2019",
+   "value": 177604
+  },
+  {
+   "period": "2020",
+   "value": 174813
+  },
+  {
+   "period": "2021",
+   "value": 173110
+  },
+  {
+   "period": "2022",
+   "value": 171495
+  },
+  {
+   "period": "2023",
+   "value": 170583
+  },
+  {
+   "period": "2024",
+   "value": 170051
+  },
+  {
+   "period": "2025",
+   "value": 169299
+  }
+ ]
+}

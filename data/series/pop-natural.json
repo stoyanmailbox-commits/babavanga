@@ -1,0 +1,294 @@
+{
+ "id": "pop-natural",
+ "title": {
+  "bg": "Естествен прираст",
+  "en": "Natural change"
+ },
+ "unit": {
+  "bg": "души за година",
+  "en": "people a year"
+ },
+ "decimals": 0,
+ "group": "population",
+ "notes": {
+  "bg": "Родени минус починали.",
+  "en": "Births minus deaths."
+ },
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table",
+  "dataset": "demo_gind"
+ },
+ "fetchedAt": "2026-12-19T22:00:27.620Z",
+ "sourceUpdated": "2026-11-26T11:00:00+0100",
+ "observations": [
+  {
+   "period": "1960",
+   "value": 76417
+  },
+  {
+   "period": "1961",
+   "value": 75299
+  },
+  {
+   "period": "1962",
+   "value": 64508
+  },
+  {
+   "period": "1963",
+   "value": 66086
+  },
+  {
+   "period": "1964",
+   "value": 66479
+  },
+  {
+   "period": "1965",
+   "value": 58821
+  },
+  {
+   "period": "1966",
+   "value": 54673
+  },
+  {
+   "period": "1967",
+   "value": 49886
+  },
+  {
+   "period": "1968",
+   "value": 69284
+  },
+  {
+   "period": "1969",
+   "value": 62877
+  },
+  {
+   "period": "1970",
+   "value": 61650
+  },
+  {
+   "period": "1971",
+   "value": 52617
+  },
+  {
+   "period": "1972",
+   "value": 47142
+  },
+  {
+   "period": "1973",
+   "value": 58243
+  },
+  {
+   "period": "1974",
+   "value": 63957
+  },
+  {
+   "period": "1975",
+   "value": 54694
+  },
+  {
+   "period": "1976",
+   "value": 56581
+  },
+  {
+   "period": "1977",
+   "value": 47340
+  },
+  {
+   "period": "1978",
+   "value": 43997
+  },
+  {
+   "period": "1979",
+   "value": 40955
+  },
+  {
+   "period": "1980",
+   "value": 30240
+  },
+  {
+   "period": "1981",
+   "value": 28931
+  },
+  {
+   "period": "1982",
+   "value": 23873
+  },
+  {
+   "period": "1983",
+   "value": 20811
+  },
+  {
+   "period": "1984",
+   "value": 20884
+  },
+  {
+   "period": "1985",
+   "value": 11470
+  },
+  {
+   "period": "1986",
+   "value": 16039
+  },
+  {
+   "period": "1987",
+   "value": 9459
+  },
+  {
+   "period": "1988",
+   "value": 10055
+  },
+  {
+   "period": "1989",
+   "value": 5387
+  },
+  {
+   "period": "1990",
+   "value": -3428
+  },
+  {
+   "period": "1991",
+   "value": -14513
+  },
+  {
+   "period": "1992",
+   "value": -18864
+  },
+  {
+   "period": "1993",
+   "value": -25140
+  },
+  {
+   "period": "1994",
+   "value": -32385
+  },
+  {
+   "period": "1995",
+   "value": -42703
+  },
+  {
+   "period": "1996",
+   "value": -44868
+  },
+  {
+   "period": "1997",
+   "value": -57736
+  },
+  {
+   "period": "1998",
+   "value": -52829
+  },
+  {
+   "period": "1999",
+   "value": -39496
+  },
+  {
+   "period": "2000",
+   "value": -41408
+  },
+  {
+   "period": "2001",
+   "value": -44188
+  },
+  {
+   "period": "2002",
+   "value": -46118
+  },
+  {
+   "period": "2003",
+   "value": -44568
+  },
+  {
+   "period": "2004",
+   "value": -40224
+  },
+  {
+   "period": "2005",
+   "value": -42299
+  },
+  {
+   "period": "2006",
+   "value": -39460
+  },
+  {
+   "period": "2007",
+   "value": -37655
+  },
+  {
+   "period": "2008",
+   "value": -32811
+  },
+  {
+   "period": "2009",
+   "value": -27112
+  },
+  {
+   "period": "2010",
+   "value": -34652
+  },
+  {
+   "period": "2011",
+   "value": -37412
+  },
+  {
+   "period": "2012",
+   "value": -40160
+  },
+  {
+   "period": "2013",
+   "value": -37767
+  },
+  {
+   "period": "2014",
+   "value": -41367
+  },
+  {
+   "period": "2015",
+   "value": -44167
+  },
+  {
+   "period": "2016",
+   "value": -42596
+  },
+  {
+   "period": "2017",
+   "value": -45836
+  },
+  {
+   "period": "2018",
+   "value": -46329
+  },
+  {
+   "period": "2019",
+   "value": -46545
+  },
+  {
+   "period": "2020",
+   "value": -65649
+  },
+  {
+   "period": "2021",
+   "value": -90317
+  },
+  {
+   "period": "2022",
+   "value": -62218
+  },
+  {
+   "period": "2023",
+   "value": -43809
+  },
+  {
+   "period": "2024",
+   "value": -47308
+  },
+  {
+   "period": "2025",
+   "value": -49238
+  }
+ ]
+}

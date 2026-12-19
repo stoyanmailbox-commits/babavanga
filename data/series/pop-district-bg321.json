@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg321",
+ "title": {
+  "bg": "Население: Велико Търново",
+  "en": "Population: Veliko Tarnovo"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG321"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 324861
+  },
+  {
+   "period": "1991",
+   "value": 321068
+  },
+  {
+   "period": "1992",
+   "value": 321758
+  },
+  {
+   "period": "1993",
+   "value": 318096
+  },
+  {
+   "period": "1994",
+   "value": 317714
+  },
+  {
+   "period": "1995",
+   "value": 316942
+  },
+  {
+   "period": "2000",
+   "value": 301284
+  },
+  {
+   "period": "2001",
+   "value": 298738
+  },
+  {
+   "period": "2002",
+   "value": 289505
+  },
+  {
+   "period": "2003",
+   "value": 285576
+  },
+  {
+   "period": "2004",
+   "value": 281698
+  },
+  {
+   "period": "2005",
+   "value": 277770
+  },
+  {
+   "period": "2006",
+   "value": 273859
+  },
+  {
+   "period": "2007",
+   "value": 270078
+  },
+  {
+   "period": "2008",
+   "value": 266888
+  },
+  {
+   "period": "2009",
+   "value": 263821
+  },
+  {
+   "period": "2010",
+   "value": 261441
+  },
+  {
+   "period": "2011",
+   "value": 258838
+  },
+  {
+   "period": "2012",
+   "value": 256279
+  },
+  {
+   "period": "2013",
+   "value": 248709
+  },
+  {
+   "period": "2014",
+   "value": 243673
+  },
+  {
+   "period": "2015",
+   "value": 238456
+  },
+  {
+   "period": "2016",
+   "value": 233193
+  },
+  {
+   "period": "2017",
+   "value": 228077
+  },
+  {
+   "period": "2018",
+   "value": 222746
+  },
+  {
+   "period": "2019",
+   "value": 217496
+  },
+  {
+   "period": "2020",
+   "value": 212069
+  },
+  {
+   "period": "2021",
+   "value": 209158
+  },
+  {
+   "period": "2022",
+   "value": 206395
+  },
+  {
+   "period": "2023",
+   "value": 204033
+  },
+  {
+   "period": "2024",
+   "value": 202232
+  },
+  {
+   "period": "2025",
+   "value": 200413
+  }
+ ]
+}

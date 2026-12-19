@@ -15,7 +15,7 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const bg = lang === "bg";
-  const series = allSeries().sort((a, b) => (a.group ?? "").localeCompare(b.group ?? "") || a.id.localeCompare(b.id));
+  const series = allSeries().filter((s) => !s.unlisted).sort((a, b) => (a.group ?? "").localeCompare(b.group ?? "") || a.id.localeCompare(b.id));
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-5 pt-10 sm:px-8 lg:pt-14">
       <header className="space-y-4">

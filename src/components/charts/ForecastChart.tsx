@@ -15,23 +15,28 @@ export type ForecastChartProps = {
   window?: number;
   height?: number;
   labels: { measured: string; forecast: string; range80: string; range50: string };
+  /** another line drawn for comparison, e.g. an official projection (dashed mist) */
+  reference?: { name: string; obs: Obs[]; until?: string };
 };
 
 /**
  * Measured data as an ink line; the forecast as a coral fan (80% and 50% bands)
  * with a dotted coral median: the logo's "line becomes dots" grammar.
  */
-export function ForecastChart({ lang, history, forecast, unit, decimals = 0, window, height = 340, labels }: ForecastChartProps) {
+export function ForecastChart({ lang, history, forecast, unit, decimals = 0, window, height = 340, labels, reference }: ForecastChartProps) {
   const pal = usePalette();
   const option = useMemo(() => {
     if (!pal) return null;
     const nf = new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
     const fc = forecast?.points ?? [];
-    const cats = [...history.map((o) => o.period), ...fc.map((p) => p.period)];
+    const ref = reference ? reference.obs.filter((o) => o.period >= history[0].period && (!reference.until || o.period <= reference.until)) : [];
+    const cats = [...new Set([...history.map((o) => o.period), ...fc.map((p) => p.period), ...ref.map((o) => o.period)])].sort();
+    const refMap = new Map(ref.map((o) => [o.period, o.value]));
     const lastIdx = history.length - 1;
     const last = history[lastIdx];
-    const pad = (arr: (number | null)[]) => [...Array(lastIdx).fill(null), last.value, ...arr];
-    const hist = [...history.map((o) => o.value), ...fc.map(() => null)];
+    const tail = cats.length - history.length - fc.length; // reference-only periods after the forecast
+    const pad = (arr: (number | null)[]) => [...Array(lastIdx).fill(null), last.value, ...arr, ...Array(Math.max(0, tail)).fill(null)];
+    const hist = [...history.map((o) => o.value), ...Array(cats.length - history.length).fill(null)];
     const p10 = pad(fc.map((p) => p.p10));
     const p90d = pad(fc.map((p) => p.p90 - p.p10)).map((v, i) => (i === lastIdx ? 0 : v));
     const p25 = pad(fc.map((p) => p.p25));
@@ -65,9 +70,12 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
         formatter: (ps: { dataIndex: number }[]) => {
           const i = ps[0].dataIndex;
           const head = `<b>${formatPeriod(cats[i], lang)}</b>`;
-          if (i <= lastIdx) return `${head}<br/>${labels.measured}: <b>${nf.format(history[i].value)}</b> ${unit}`;
+          const r = refMap.get(cats[i]);
+          const refLine = r !== undefined && reference ? `<br/><span style="color:${pal.s2}">–</span> ${reference.name}: ${nf.format(r)}` : "";
+          if (i <= lastIdx) return `${head}<br/>${labels.measured}: <b>${nf.format(history[i].value)}</b> ${unit}${refLine}`;
           const p = fc[i - lastIdx - 1];
-          return `${head}<br/><span style="color:${pal.coral}">●</span> ${labels.forecast}: <b>${nf.format(p.p50)}</b> ${unit}<br/>${labels.range50}: ${nf.format(p.p25)}–${nf.format(p.p75)}<br/>${labels.range80}: ${nf.format(p.p10)}–${nf.format(p.p90)}`;
+          if (!p) return `${head}${refLine}`;
+          return `${head}${refLine}<br/><span style="color:${pal.coral}">●</span> ${labels.forecast}: <b>${nf.format(p.p50)}</b> ${unit}<br/>${labels.range50}: ${nf.format(p.p25)}–${nf.format(p.p75)}<br/>${labels.range80}: ${nf.format(p.p10)}–${nf.format(p.p90)}`;
         },
       },
       xAxis: {
@@ -123,6 +131,18 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
               },
             ]
           : []),
+        ...(reference
+          ? [
+              {
+                name: reference.name,
+                type: "line",
+                data: cats.map((c) => refMap.get(c) ?? null),
+                symbol: "none",
+                lineStyle: { color: pal.s2, width: 2, type: "dashed" },
+                z: 2,
+              },
+            ]
+          : []),
         {
           name: labels.measured,
           type: "line",
@@ -145,7 +165,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
         },
       ],
     };
-  }, [pal, lang, history, forecast, unit, decimals, window, labels]);
+  }, [pal, lang, history, forecast, unit, decimals, window, labels, reference]);
   const ref = useEcharts(option);
   return <div ref={ref} style={{ height }} className="w-full" role="img" aria-label={`${labels.measured} / ${labels.forecast}`} />;
 }

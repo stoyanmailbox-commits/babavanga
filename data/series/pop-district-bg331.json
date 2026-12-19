@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg331",
+ "title": {
+  "bg": "Население: Варна",
+  "en": "Population: Varna"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG331"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 463483
+  },
+  {
+   "period": "1991",
+   "value": 462816
+  },
+  {
+   "period": "1992",
+   "value": 462448
+  },
+  {
+   "period": "1993",
+   "value": 463054
+  },
+  {
+   "period": "1994",
+   "value": 460476
+  },
+  {
+   "period": "1995",
+   "value": 456036
+  },
+  {
+   "period": "2000",
+   "value": 440563
+  },
+  {
+   "period": "2001",
+   "value": 435524
+  },
+  {
+   "period": "2002",
+   "value": 463883
+  },
+  {
+   "period": "2003",
+   "value": 465035
+  },
+  {
+   "period": "2004",
+   "value": 466366
+  },
+  {
+   "period": "2005",
+   "value": 467632
+  },
+  {
+   "period": "2006",
+   "value": 468834
+  },
+  {
+   "period": "2007",
+   "value": 470123
+  },
+  {
+   "period": "2008",
+   "value": 471315
+  },
+  {
+   "period": "2009",
+   "value": 472503
+  },
+  {
+   "period": "2010",
+   "value": 474004
+  },
+  {
+   "period": "2011",
+   "value": 474776
+  },
+  {
+   "period": "2012",
+   "value": 474344
+  },
+  {
+   "period": "2013",
+   "value": 466001
+  },
+  {
+   "period": "2014",
+   "value": 461376
+  },
+  {
+   "period": "2015",
+   "value": 456668
+  },
+  {
+   "period": "2016",
+   "value": 451734
+  },
+  {
+   "period": "2017",
+   "value": 446673
+  },
+  {
+   "period": "2018",
+   "value": 441668
+  },
+  {
+   "period": "2019",
+   "value": 436237
+  },
+  {
+   "period": "2020",
+   "value": 430798
+  },
+  {
+   "period": "2021",
+   "value": 430784
+  },
+  {
+   "period": "2022",
+   "value": 431203
+  },
+  {
+   "period": "2023",
+   "value": 430847
+  },
+  {
+   "period": "2024",
+   "value": 434191
+  },
+  {
+   "period": "2025",
+   "value": 437521
+  }
+ ]
+}

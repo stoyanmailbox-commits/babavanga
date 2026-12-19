@@ -38,7 +38,10 @@ async function main() {
   for (const s of listSeries()) {
     const n = s.observations.length;
     const minLen = s.freq === "M" ? 36 : s.freq === "Q" ? 16 : 10;
-    out[s.id] = n >= minLen ? forecast(s.observations, s.freq) : null;
+    const years = s.forecastYears ?? 1;
+    // need enough history for the horizon plus a backtest
+    const ok = !s.projection && n >= Math.max(minLen, years * 3 + 10);
+    out[s.id] = ok ? forecast(s.observations, s.freq, { horizonYears: years }) : null;
   }
 
   // Driver model for house prices: blend with the trend model, weighted by backtest accuracy.

@@ -1,0 +1,344 @@
+{
+ "id": "pop-projection",
+ "title": {
+  "bg": "Официална прогноза на Евростат (EUROPOP2023)",
+  "en": "Eurostat official projection (EUROPOP2023)"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "population",
+ "projection": true,
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_23np/default/table",
+  "dataset": "proj_23np"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.548Z",
+ "sourceUpdated": "2026-05-12T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2022",
+   "value": 6838937
+  },
+  {
+   "period": "2023",
+   "value": 6941042
+  },
+  {
+   "period": "2024",
+   "value": 6918672
+  },
+  {
+   "period": "2025",
+   "value": 6860349
+  },
+  {
+   "period": "2026",
+   "value": 6802438
+  },
+  {
+   "period": "2027",
+   "value": 6744339
+  },
+  {
+   "period": "2028",
+   "value": 6685753
+  },
+  {
+   "period": "2029",
+   "value": 6629192
+  },
+  {
+   "period": "2030",
+   "value": 6574153
+  },
+  {
+   "period": "2031",
+   "value": 6520799
+  },
+  {
+   "period": "2032",
+   "value": 6469093
+  },
+  {
+   "period": "2033",
+   "value": 6419371
+  },
+  {
+   "period": "2034",
+   "value": 6372608
+  },
+  {
+   "period": "2035",
+   "value": 6333689
+  },
+  {
+   "period": "2036",
+   "value": 6295791
+  },
+  {
+   "period": "2037",
+   "value": 6258695
+  },
+  {
+   "period": "2038",
+   "value": 6222478
+  },
+  {
+   "period": "2039",
+   "value": 6188057
+  },
+  {
+   "period": "2040",
+   "value": 6155181
+  },
+  {
+   "period": "2041",
+   "value": 6123000
+  },
+  {
+   "period": "2042",
+   "value": 6091727
+  },
+  {
+   "period": "2043",
+   "value": 6061097
+  },
+  {
+   "period": "2044",
+   "value": 6030905
+  },
+  {
+   "period": "2045",
+   "value": 6001378
+  },
+  {
+   "period": "2046",
+   "value": 5971941
+  },
+  {
+   "period": "2047",
+   "value": 5942884
+  },
+  {
+   "period": "2048",
+   "value": 5914113
+  },
+  {
+   "period": "2049",
+   "value": 5885720
+  },
+  {
+   "period": "2050",
+   "value": 5857619
+  },
+  {
+   "period": "2051",
+   "value": 5829653
+  },
+  {
+   "period": "2052",
+   "value": 5802057
+  },
+  {
+   "period": "2053",
+   "value": 5774417
+  },
+  {
+   "period": "2054",
+   "value": 5747135
+  },
+  {
+   "period": "2055",
+   "value": 5719739
+  },
+  {
+   "period": "2056",
+   "value": 5692072
+  },
+  {
+   "period": "2057",
+   "value": 5663896
+  },
+  {
+   "period": "2058",
+   "value": 5635318
+  },
+  {
+   "period": "2059",
+   "value": 5606566
+  },
+  {
+   "period": "2060",
+   "value": 5577599
+  },
+  {
+   "period": "2061",
+   "value": 5548327
+  },
+  {
+   "period": "2062",
+   "value": 5519364
+  },
+  {
+   "period": "2063",
+   "value": 5490261
+  },
+  {
+   "period": "2064",
+   "value": 5461787
+  },
+  {
+   "period": "2065",
+   "value": 5434519
+  },
+  {
+   "period": "2066",
+   "value": 5407825
+  },
+  {
+   "period": "2067",
+   "value": 5381520
+  },
+  {
+   "period": "2068",
+   "value": 5355969
+  },
+  {
+   "period": "2069",
+   "value": 5331321
+  },
+  {
+   "period": "2070",
+   "value": 5307774
+  },
+  {
+   "period": "2071",
+   "value": 5285325
+  },
+  {
+   "period": "2072",
+   "value": 5263974
+  },
+  {
+   "period": "2073",
+   "value": 5243725
+  },
+  {
+   "period": "2074",
+   "value": 5224730
+  },
+  {
+   "period": "2075",
+   "value": 5207097
+  },
+  {
+   "period": "2076",
+   "value": 5190244
+  },
+  {
+   "period": "2077",
+   "value": 5174411
+  },
+  {
+   "period": "2078",
+   "value": 5159594
+  },
+  {
+   "period": "2079",
+   "value": 5145717
+  },
+  {
+   "period": "2080",
+   "value": 5133224
+  },
+  {
+   "period": "2081",
+   "value": 5121743
+  },
+  {
+   "period": "2082",
+   "value": 5111421
+  },
+  {
+   "period": "2083",
+   "value": 5102175
+  },
+  {
+   "period": "2084",
+   "value": 5093994
+  },
+  {
+   "period": "2085",
+   "value": 5086931
+  },
+  {
+   "period": "2086",
+   "value": 5080875
+  },
+  {
+   "period": "2087",
+   "value": 5075940
+  },
+  {
+   "period": "2088",
+   "value": 5072047
+  },
+  {
+   "period": "2089",
+   "value": 5069015
+  },
+  {
+   "period": "2090",
+   "value": 5066952
+  },
+  {
+   "period": "2091",
+   "value": 5065672
+  },
+  {
+   "period": "2092",
+   "value": 5065080
+  },
+  {
+   "period": "2093",
+   "value": 5065033
+  },
+  {
+   "period": "2094",
+   "value": 5065457
+  },
+  {
+   "period": "2095",
+   "value": 5066236
+  },
+  {
+   "period": "2096",
+   "value": 5067262
+  },
+  {
+   "period": "2097",
+   "value": 5068408
+  },
+  {
+   "period": "2098",
+   "value": 5069652
+  },
+  {
+   "period": "2099",
+   "value": 5070900
+  },
+  {
+   "period": "2100",
+   "value": 5072147
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg343",
+ "title": {
+  "bg": "Население: Ямбол",
+  "en": "Population: Yambol"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG343"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 180389
+  },
+  {
+   "period": "1991",
+   "value": 178099
+  },
+  {
+   "period": "1992",
+   "value": 178040
+  },
+  {
+   "period": "1993",
+   "value": 176601
+  },
+  {
+   "period": "1994",
+   "value": 175284
+  },
+  {
+   "period": "1995",
+   "value": 174534
+  },
+  {
+   "period": "2000",
+   "value": 167649
+  },
+  {
+   "period": "2001",
+   "value": 166415
+  },
+  {
+   "period": "2002",
+   "value": 152954
+  },
+  {
+   "period": "2003",
+   "value": 150196
+  },
+  {
+   "period": "2004",
+   "value": 147490
+  },
+  {
+   "period": "2005",
+   "value": 145058
+  },
+  {
+   "period": "2006",
+   "value": 142626
+  },
+  {
+   "period": "2007",
+   "value": 140244
+  },
+  {
+   "period": "2008",
+   "value": 137955
+  },
+  {
+   "period": "2009",
+   "value": 135833
+  },
+  {
+   "period": "2010",
+   "value": 133775
+  },
+  {
+   "period": "2011",
+   "value": 131552
+  },
+  {
+   "period": "2012",
+   "value": 130056
+  },
+  {
+   "period": "2013",
+   "value": 127397
+  },
+  {
+   "period": "2014",
+   "value": 125219
+  },
+  {
+   "period": "2015",
+   "value": 123034
+  },
+  {
+   "period": "2016",
+   "value": 120553
+  },
+  {
+   "period": "2017",
+   "value": 118294
+  },
+  {
+   "period": "2018",
+   "value": 115924
+  },
+  {
+   "period": "2019",
+   "value": 113505
+  },
+  {
+   "period": "2020",
+   "value": 111205
+  },
+  {
+   "period": "2021",
+   "value": 110264
+  },
+  {
+   "period": "2022",
+   "value": 108654
+  },
+  {
+   "period": "2023",
+   "value": 107379
+  },
+  {
+   "period": "2024",
+   "value": 106320
+  },
+  {
+   "period": "2025",
+   "value": 105429
+  }
+ ]
+}

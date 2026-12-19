@@ -19,3 +19,6 @@ export const fmt = (v: number, lang: Locale, decimals = 0) =>
 
 export const fmtPct = (v: number, lang: Locale, decimals = 1) =>
   `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), lang, decimals)}%`;
+
+/** 6437360 → "6,44 млн." / "6.44 million" */
+export const fmtMillions = (v: number, lang: Locale, decimals = 2) => `${fmt(v / 1e6, lang, decimals)} ${lang === "bg" ? "млн." : "million"}`;

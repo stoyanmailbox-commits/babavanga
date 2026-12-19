@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg422",
+ "title": {
+  "bg": "Население: Хасково",
+  "en": "Population: Haskovo"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG422"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.419Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 312484
+  },
+  {
+   "period": "1991",
+   "value": 305104
+  },
+  {
+   "period": "1992",
+   "value": 300986
+  },
+  {
+   "period": "1993",
+   "value": 295243
+  },
+  {
+   "period": "1994",
+   "value": 293645
+  },
+  {
+   "period": "1995",
+   "value": 291801
+  },
+  {
+   "period": "2000",
+   "value": 291770
+  },
+  {
+   "period": "2001",
+   "value": 289829
+  },
+  {
+   "period": "2002",
+   "value": 273252
+  },
+  {
+   "period": "2003",
+   "value": 269289
+  },
+  {
+   "period": "2004",
+   "value": 266122
+  },
+  {
+   "period": "2005",
+   "value": 262903
+  },
+  {
+   "period": "2006",
+   "value": 259764
+  },
+  {
+   "period": "2007",
+   "value": 256852
+  },
+  {
+   "period": "2008",
+   "value": 254012
+  },
+  {
+   "period": "2009",
+   "value": 251319
+  },
+  {
+   "period": "2010",
+   "value": 248944
+  },
+  {
+   "period": "2011",
+   "value": 246534
+  },
+  {
+   "period": "2012",
+   "value": 243955
+  },
+  {
+   "period": "2013",
+   "value": 240416
+  },
+  {
+   "period": "2014",
+   "value": 236940
+  },
+  {
+   "period": "2015",
+   "value": 233212
+  },
+  {
+   "period": "2016",
+   "value": 229411
+  },
+  {
+   "period": "2017",
+   "value": 225667
+  },
+  {
+   "period": "2018",
+   "value": 221777
+  },
+  {
+   "period": "2019",
+   "value": 217969
+  },
+  {
+   "period": "2020",
+   "value": 213980
+  },
+  {
+   "period": "2021",
+   "value": 212175
+  },
+  {
+   "period": "2022",
+   "value": 210364
+  },
+  {
+   "period": "2023",
+   "value": 207439
+  },
+  {
+   "period": "2024",
+   "value": 207114
+  },
+  {
+   "period": "2025",
+   "value": 207356
+  }
+ ]
+}

@@ -28,6 +28,30 @@
     "hash": "ca6a7bd63b267400",
     "checkedAt": "2026-12-19T21:48:53.586Z"
   },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?geo=BG&indic_de=TOTFERRT&lang=EN": {
+    "hash": "26c5b008c3ba7640",
+    "checkedAt": "2026-12-19T22:00:27.745Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=BG&indic_de=LBIRTH&indic_de=DEATH&indic_de=NATGROW&indic_de=CNMIGRAT&lang=EN": {
+    "hash": "72ed079c28d495dc",
+    "checkedAt": "2026-12-19T22:00:27.605Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?geo=BG&age=Y_LT1&sex=T&unit=YR&lang=EN": {
+    "hash": "e5506db84ef597f7",
+    "checkedAt": "2026-12-19T22:00:27.873Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=BG&age=TOTAL&sex=T&unit=NR&lang=EN": {
+    "hash": "3eb36a663b4db57b",
+    "checkedAt": "2026-12-19T22:00:27.239Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?geo=BG&indic_de=MEDAGEPOP&indic_de=PC_Y65_MAX&lang=EN": {
+    "hash": "396963b33b59c9f8",
+    "checkedAt": "2026-12-19T22:00:28.250Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_pjanaggr3?geo=BG311&geo=BG312&geo=BG313&geo=BG314&geo=BG315&geo=BG321&geo=BG322&geo=BG323&geo=BG324&geo=BG325&geo=BG331&geo=BG332&geo=BG333&geo=BG334&geo=BG341&geo=BG342&geo=BG343&geo=BG344&geo=BG411&geo=BG412&geo=BG413&geo=BG414&geo=BG415&geo=BG421&geo=BG422&geo=BG423&geo=BG424&geo=BG425&age=TOTAL&sex=T&unit=NR&lang=EN": {
+    "hash": "be6396875f0f7064",
+    "checkedAt": "2026-12-19T22:00:28.387Z"
+  },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?geo=BG&unit=I20&s_adj=NSA&lcstruct=D1_D4_MD5&nace_r2=B-S&lang=EN": {
     "hash": "eaae84e9c96dd09e",
     "checkedAt": "2026-12-19T21:48:53.003Z"
@@ -67,6 +91,10 @@
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&unit=I15_Q&purchase=TOTAL&purchase=DW_NEW&purchase=DW_EXST&lang=EN": {
     "hash": "6b15ae013c2a6311",
     "checkedAt": "2026-12-19T21:48:51.433Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/proj_23np?geo=BG&age=TOTAL&sex=T&projection=BSL&unit=PER&lang=EN": {
+    "hash": "f77cd159312d31bf",
+    "checkedAt": "2026-12-19T22:00:28.547Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&lang=EN": {
     "hash": "d785bf44070addc3",

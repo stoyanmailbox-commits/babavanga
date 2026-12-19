@@ -20,6 +20,12 @@ export type Series = {
   notes?: L10n;
   /** "rate": the value is itself a percentage → changes shown in percentage points */
   kind?: "level" | "rate";
+  /** forecast horizon in years (default 1) */
+  forecastYears?: number;
+  /** official projection, not measured data: never forecast, never in the accuracy table */
+  projection?: boolean;
+  /** hide from site-wide lists (accuracy table, data inventory), e.g. one of 28 district series */
+  unlisted?: boolean;
 };
 
 export type SeriesWithForecast = Series & { forecast: Forecast | null };
