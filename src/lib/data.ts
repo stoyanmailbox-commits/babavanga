@@ -4,12 +4,25 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Forecast } from "./forecast";
 import type { Series, SeriesWithForecast } from "./series";
+import type { DriverForecast } from "./drivers";
+
+export type Model = Omit<DriverForecast, "samples"> & {
+  weightDriver: number;
+  trendBacktest: Forecast["backtest"];
+  /** probabilities of the final (blended) forecast */
+  blendProbs: DriverForecast["probs"];
+  trendChangePct: number;
+  blendRealPct: { p10: number; p50: number; p90: number };
+};
 
 const root = process.cwd();
 let cache: Map<string, SeriesWithForecast> | null = null;
 
+// cache only in production builds; in dev, re-read so `npm run ingest` shows up on reload
+const useCache = process.env.NODE_ENV === "production";
+
 function loadAll() {
-  if (cache) return cache;
+  if (cache && useCache) return cache;
   cache = new Map();
   const dir = path.join(root, "data", "series");
   const fcFile = path.join(root, "data", "forecasts.json");
@@ -28,4 +41,13 @@ export const allSeries = () => [...loadAll().values()];
 export function lastUpdated(): string | null {
   const ts = allSeries().map((s) => s.fetchedAt).sort();
   return ts.at(-1) ?? null;
+}
+
+let models: Record<string, Model> | null = null;
+export function getModel(id: string): Model | null {
+  if (!models || !useCache) {
+    const f = path.join(root, "data", "models.json");
+    models = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
+  }
+  return models![id] ?? null;
 }

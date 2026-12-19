@@ -18,6 +18,8 @@ export type Series = {
   group?: string;
   dims?: Record<string, string>;
   notes?: L10n;
+  /** "rate": the value is itself a percentage → changes shown in percentage points */
+  kind?: "level" | "rate";
 };
 
 export type SeriesWithForecast = Series & { forecast: Forecast | null };

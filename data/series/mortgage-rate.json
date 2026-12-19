@@ -8,6 +8,7 @@
   "bg": "% годишно",
   "en": "% a year"
  },
+ "kind": "rate",
  "freq": "M",
  "decimals": 2,
  "group": "mortgage",
@@ -23,7 +24,7 @@
   "bg": "До 2025 г. средно претеглена лихва по кредитите в лева и в евро.",
   "en": "Until 2025, volume-weighted across lev and euro loans."
  },
- "fetchedAt": "2026-12-19T21:35:11.407Z",
+ "fetchedAt": "2026-12-19T21:48:53.592Z",
  "observations": [
   {
    "period": "2007-01",

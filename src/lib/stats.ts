@@ -8,7 +8,7 @@ export function yoy(s: SeriesWithForecast): number | null {
   const k = periodsPerYear(s.freq);
   if (o.length <= k) return null;
   const a = o[o.length - 1].value, b = o[o.length - 1 - k].value;
-  return ((a - b) / Math.abs(b)) * 100;
+  return s.kind === "rate" ? a - b : ((a - b) / Math.abs(b)) * 100;
 }
 
 /** Rebase a series to 100 at the given period (or the first one at/after it). */

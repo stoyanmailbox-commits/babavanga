@@ -99,3 +99,19 @@ curl "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.
    - `prc_hicp_midx` is frozen at 2025-12. Use `prc_hicp_minr` with the `coicop18` dimension.
    - Eurostat `sts_cobp_q` has no absolute counts for BG, only indices.
    - JSON-stat values are a sparse dict indexed by row-major position across `size`. Decode them with the dimension index maps, not by position.
+
+---
+
+## Update 2026-12-19: NSI city-level prices
+
+- **The old "average market prices of dwellings per m²" survey was discontinued.** NSI metadata (archived page `nsi.bg/en/content/3149/market-prices-dwellings`) says it ran 1993–2014 and was replaced by the house price index. NSI's own table points readers to **"House price indices (HPI), by regions"** for current data. Older years remain in INFOSTAT.
+- **The current city/regional source** is the HPI by statistical regions and for the largest cities, in INFOSTAT and the quarterly "Housing price statistics" release (`nsi.bg/en/announcement/housing-price-statistics-*`, roughly 80–85 days after quarter end).
+- **Access status (19 Dec 2026, ~22:00 UTC):**
+  - `www.nsi.bg` and `infostat.nsi.bg` returned Cloudflare **Error 1027**, meaning "the owner has reached their plan limits". The whole site was down for everyone, not just for us.
+  - `data.egov.bg` returned 403 to both the browser and curl.
+  - The new NSI site renders announcements client-side, so archived copies don't contain the tables.
+- **Plan:**
+  1. Retry once NSI's quota resets (likely 00:00 UTC).
+  2. Locate the INFOSTAT export or the release XLS for the regional and city HPI.
+  3. Add an `nsi` adapter that keeps the last good data when NSI is unreachable.
+  4. Fall back to a committed CSV in `data/manual/` if automated access keeps failing.

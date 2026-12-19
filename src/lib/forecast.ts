@@ -34,7 +34,9 @@ export type Forecast = {
   probUp: number;
   /** median % change from latest observation to end of horizon */
   medianChangePct: number;
-  backtest: { origins: number; mape: number; coverage80: number } | null;
+  backtest: { origins: number; mape: number; coverage80: number; mae?: number } | null;
+  /** simulated value paths (only with keepPaths; never written to disk) */
+  samples?: number[][];
 };
 
 export const periodsPerYear = (f: Freq) => (f === "M" ? 12 : f === "Q" ? 4 : 1);
@@ -53,7 +55,7 @@ export function nextPeriod(p: string, f: Freq, steps = 1): string {
 }
 
 /** Deterministic PRNG (mulberry32) so builds are reproducible. */
-function rng(seed: number) {
+export function rng(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -64,8 +66,8 @@ function rng(seed: number) {
   };
 }
 
-const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-function quantile(sorted: number[], q: number) {
+export const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+export function quantile(sorted: number[], q: number) {
   const pos = (sorted.length - 1) * q;
   const lo = Math.floor(pos), hi = Math.ceil(pos);
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
@@ -99,11 +101,13 @@ export function seasonalFactors(y: number[], s: number): number[] | null {
 type Holt = { level: number; trend: number; phi: number; alpha: number; beta: number; resid: number[]; sse: number };
 
 /** Damped-trend Holt on (log) data; parameters by coarse grid search on SSE. */
-export function fitHolt(y: number[]): Holt {
+export function fitHolt(y: number[], perYear = 4): Holt {
+  // damping grid defined per quarter, converted to the series' own period length
+  const phis = [0.85, 0.92, 0.96, 0.99].map((q) => Math.pow(q, 4 / perYear));
   let best: Holt | null = null;
   for (const alpha of [0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 0.95])
     for (const beta of [0.01, 0.05, 0.1, 0.2, 0.35])
-      for (const phi of [0.85, 0.92, 0.96, 0.99]) {
+      for (const phi of phis) {
         let level = y[0], trend = y.length > 1 ? y[1] - y[0] : 0, sse = 0;
         const resid: number[] = [];
         for (let i = 1; i < y.length; i++) {
@@ -140,7 +144,7 @@ type Core = { median: number[]; paths: number[][] };
 
 /** Core forecast on an already-transformed (log, deseasonalised) array. */
 function core(y: number[], h: number, sims: number, seed: number, scale = 1, s = 4): Core {
-  const m = fitHolt(y);
+  const m = fitHolt(y, s);
   const hp = holtPath(m, h);
   const dp = driftPath(y, h, s);
   const median = hp.map((v, i) => (v + dp[i]) / 2);
@@ -172,7 +176,7 @@ function core(y: number[], h: number, sims: number, seed: number, scale = 1, s =
 export function forecast(
   obs: Obs[],
   freq: Freq,
-  opts: { horizonYears?: number; sims?: number; seed?: number; backtest?: boolean; scale?: number } = {},
+  opts: { horizonYears?: number; sims?: number; seed?: number; backtest?: boolean; scale?: number; keepPaths?: boolean } = {},
 ): Forecast {
   // Calibrate band width: widen residuals until the historical 80% band actually
   // contained ~80% of outcomes in the backtest (one-step residuals understate
@@ -235,6 +239,7 @@ export function forecast(
     probUp,
     medianChangePct,
     backtest: opts.backtest === false ? null : backtest(obs, freq, h, opts.scale ?? 1),
+    ...(opts.keepPaths ? { samples: paths.map((path) => path.map((v, k) => reseason(v, k))) } : {}),
   };
 }
 
@@ -245,13 +250,14 @@ export function backtest(obs: Obs[], freq: Freq, h: number, scale = 1) {
   const origins: number[] = [];
   for (let end = obs.length - h; end >= minTrain && origins.length < 12; end -= Math.max(1, Math.floor(s / 2))) origins.push(end);
   if (origins.length < 3) return null;
-  let ape = 0, inside = 0;
+  let ape = 0, ae = 0, inside = 0;
   for (const end of origins) {
     const f = forecast(obs.slice(0, end), freq, { sims: 400, backtest: false, horizonYears: h / s, scale });
     const actual = obs[end + h - 1].value;
     const pt = f.points[h - 1];
     ape += Math.abs((pt.p50 - actual) / actual);
+    ae += Math.abs(pt.p50 - actual);
     if (actual >= pt.p10 && actual <= pt.p90) inside++;
   }
-  return { origins: origins.length, mape: (ape / origins.length) * 100, coverage80: inside / origins.length };
+  return { origins: origins.length, mape: (ape / origins.length) * 100, coverage80: inside / origins.length, mae: ae / origins.length };
 }

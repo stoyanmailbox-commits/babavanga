@@ -2,47 +2,75 @@
   "https://data-api.ecb.europa.eu/service/data/BSI/M.BG.N.A.A22.A.1.U2.2250.Z01.E?format=csvdata": {
     "lastModified": "Thu, 26 Nov 2026 09:00:00 GMT",
     "hash": "1a7d3e94ccd44cae",
-    "checkedAt": "2026-12-19T21:35:11.399Z"
+    "checkedAt": "2026-12-19T21:48:53.586Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.B.A.2250.BGN.N?format=csvdata": {
-    "etag": "\"myra-afd3fdb\"",
+    "etag": "\"myra-afd61e9\"",
     "lastModified": "Wed, 4 Feb 2026 14:00:00 GMT",
     "hash": "4cb1e20a488470bb",
-    "checkedAt": "2026-12-19T21:35:11.312Z"
+    "checkedAt": "2026-12-19T21:48:53.574Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.B.A.2250.EUR.N?format=csvdata": {
-    "etag": "\"myra-6fd2d5f0\"",
+    "etag": "\"myra-6fd2f7fe\"",
     "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
     "hash": "d82a0b17c30da2c0",
-    "checkedAt": "2026-12-19T21:35:11.403Z"
+    "checkedAt": "2026-12-19T21:48:53.580Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.BGN.N?format=csvdata": {
-    "etag": "\"myra-f994adeb\"",
+    "etag": "\"myra-f994cff9\"",
     "lastModified": "Wed, 4 Feb 2026 14:00:00 GMT",
     "hash": "5e46405ce9c2e3d0",
-    "checkedAt": "2026-12-19T21:35:11.246Z"
+    "checkedAt": "2026-12-19T21:48:53.591Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.N?format=csvdata": {
-    "etag": "\"myra-5e6a4400\"",
+    "etag": "\"myra-5e6a660e\"",
     "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
     "hash": "ca6a7bd63b267400",
-    "checkedAt": "2026-12-19T21:35:11.403Z"
+    "checkedAt": "2026-12-19T21:48:53.586Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_r2_q?geo=BG&unit=I20&s_adj=NSA&lcstruct=D1_D4_MD5&nace_r2=B-S&lang=EN": {
+    "hash": "eaae84e9c96dd09e",
+    "checkedAt": "2026-12-19T21:48:53.003Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?geo=BG&unit=EUR&lang=EN": {
     "hash": "1b68d3e03384d831",
-    "checkedAt": "2026-12-19T21:31:42.296Z"
+    "checkedAt": "2026-12-19T21:48:52.054Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?geo=BG&unit=CLV_PCH_SM&s_adj=NSA&na_item=B1GQ&lang=EN": {
+    "hash": "c871e621cd0c8cd6",
+    "checkedAt": "2026-12-19T21:48:53.310Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=CP01&unit=I25&lang=EN": {
+    "hash": "5024d0bb818354b3",
+    "checkedAt": "2026-12-19T21:48:52.363Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=CP041&unit=I25&lang=EN": {
     "hash": "772ac72988de9d8f",
-    "checkedAt": "2026-12-19T21:31:42.136Z"
+    "checkedAt": "2026-12-19T21:48:51.893Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=CP045&unit=I25&lang=EN": {
+    "hash": "e681d783ef2fd32b",
+    "checkedAt": "2026-12-19T21:48:52.857Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=NRG&unit=I25&lang=EN": {
+    "hash": "d2a97029fa14b3cf",
+    "checkedAt": "2026-12-19T21:48:52.511Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=SERV&unit=I25&lang=EN": {
+    "hash": "d8432fa21aad5e15",
+    "checkedAt": "2026-12-19T21:48:52.693Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=TOTAL&unit=I25&lang=EN": {
+    "hash": "9724c8b92636b3f4",
+    "checkedAt": "2026-12-19T21:48:52.203Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&unit=I15_Q&purchase=TOTAL&purchase=DW_NEW&purchase=DW_EXST&lang=EN": {
     "hash": "6b15ae013c2a6311",
-    "checkedAt": "2026-12-19T21:32:12.584Z"
+    "checkedAt": "2026-12-19T21:48:51.433Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&lang=EN": {
     "hash": "d785bf44070addc3",
-    "checkedAt": "2026-12-19T21:31:41.952Z"
+    "checkedAt": "2026-12-19T21:48:51.737Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&lang=EN": {
     "hash": "39461b9d04f9df24",
@@ -50,6 +78,10 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_copi_q?geo=BG&indic_bt=COST&unit=I21&s_adj=NSA&lang=EN": {
     "hash": "20fcf41e6f9ef2e5",
-    "checkedAt": "2026-12-19T21:31:41.434Z"
+    "checkedAt": "2026-12-19T21:48:51.573Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=BG&unit=PC_ACT&s_adj=SA&age=TOTAL&sex=T&lang=EN": {
+    "hash": "bf2bc9835e5603cb",
+    "checkedAt": "2026-12-19T21:48:53.147Z"
   }
 }

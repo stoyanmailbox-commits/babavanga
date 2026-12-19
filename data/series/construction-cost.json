@@ -13,13 +13,13 @@
  "group": "construction",
  "source": {
   "name": {
-   "bg": "Евростат",
-   "en": "Eurostat"
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
   },
   "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_copi_q/default/table",
   "dataset": "sts_copi_q"
  },
- "fetchedAt": "2026-12-19T21:30:50.850Z",
+ "fetchedAt": "2026-12-19T21:48:51.589Z",
  "sourceUpdated": "2026-12-18T11:00:00+0100",
  "observations": [
   {

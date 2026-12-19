@@ -3,9 +3,17 @@ import { asset } from "@/lib/asset";
 import { ui, type Locale } from "@/lib/i18n";
 import { ThemeToggle } from "./ThemeToggle";
 import { LangSwitch } from "./LangSwitch";
+import { SiteNav } from "./SiteNav";
+import { liveTopics } from "@/lib/topics";
 
 export function SiteHeader({ lang }: { lang: Locale }) {
+  const items = [
+    { href: `/${lang}/`, label: lang === "bg" ? "Всички теми" : "All topics" },
+    ...liveTopics().map((t) => ({ href: `/${lang}/${t.slug}/`, label: t.title[lang] })),
+    { href: `/${lang}/methodology/`, label: lang === "bg" ? "Методология" : "Methodology" },
+  ];
   return (
+    <>
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
       <Link href={`/${lang}/`} className="shrink-0" aria-label="babavanga">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -18,5 +26,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
         <ThemeToggle labels={{ light: ui.themeLight[lang], dark: ui.themeDark[lang] }} />
       </nav>
     </header>
+    <SiteNav items={items} />
+    </>
   );
 }

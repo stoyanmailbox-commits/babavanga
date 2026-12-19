@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/lib/i18n";
+import { allSeries } from "@/lib/data";
+import { formatPeriod } from "@/lib/format";
+import { Accuracy } from "@/components/Accuracy";
+import { Disclaimer } from "@/components/Disclaimer";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/methodology">): Promise<Metadata> {
+  const { lang } = await params;
+  return { title: lang === "en" ? "Methodology" : "Методология" };
+}
+
+export default async function Methodology({ params }: PageProps<"/[lang]/methodology">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const bg = lang === "bg";
+  const series = allSeries().sort((a, b) => (a.group ?? "").localeCompare(b.group ?? "") || a.id.localeCompare(b.id));
+  return (
+    <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-5 pt-10 sm:px-8 lg:pt-14">
+      <header className="space-y-4">
+        <h1 className="t-h1">{bg ? "Как работят прогнозите" : "How the forecasts work"}</h1>
+        <P>
+          {bg
+            ? "Всяка прогноза тук е изчислима и проверима: кодът и данните са публични. Няма ясновидство, само статистика, честно описана."
+            : "Every forecast here can be recomputed and checked: the code and data are public. No clairvoyance, just statistics, described honestly."}
+        </P>
+      </header>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "1. Трендов модел (за всеки показател)" : "1. Trend model (every series)"}</h2>
+        <P>
+          {bg
+            ? "Два прости модела върху логаритъма на стойностите, след премахване на сезонността: експоненциално изглаждане със затихващ тренд и случайно блуждаене с дрейф от последните три години. Средната им стойност е точковата прогноза. Несигурността идва от 2000 симулирани пътя с исторически грешки, като ширината на лентите е калибрирана така, че в миналото 80% лентата да е съдържала поне 75% от реалните стойности."
+            : "Two simple models on the logarithm of the values, after removing seasonality: exponential smoothing with a damped trend, and a random walk with drift from the last three years. Their average is the point forecast. Uncertainty comes from 2,000 simulated paths using past errors, with band width calibrated so that in the past the 80% band held at least 75% of actual outcomes."}
+        </P>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "2. Модел с фактори (цени на жилищата)" : "2. Driver model (house prices)"}</h2>
+        <P>
+          {bg
+            ? "Тримесечното изменение на реалните цени (след инфлацията) се обяснява с шест фактора от предходното тримесечие: инерция на цените, годишно изменение на новите ипотечни кредити (реално), изменение на лихвата, изменение на разрешенията за строеж, реален ръст на разходите за труд и разрив в достъпността (цени спрямо заплати, сравнено с дългосрочната им връзка). Коефициентите са от ridge регресия, а силата на регуляризацията е избрана по историческата грешка. Бъдещите стойности на факторите и инфлацията идват от трендовия модел и се симулират заедно с грешките на модела."
+            : "The quarterly change in real prices (after inflation) is explained by six drivers from the previous quarter: price momentum, year-on-year change in new mortgage lending (real), change in the interest rate, change in building permits, real growth in labour costs, and an affordability gap (prices relative to wages, compared with their long-run relation). Coefficients come from ridge regression, with the regularisation strength chosen by historical error. Future driver values and inflation come from the trend model and are simulated together with the model's errors."}
+        </P>
+        <P>
+          {bg
+            ? "Застой означава годишно изменение в рамките на ±2%. Двата модела се смесват по симулирани пътища, като всеки получава тежест обратно пропорционална на средната си грешка в миналото."
+            : "Stagnation means a yearly change within ±2%. The two models are mixed by simulated paths, each weighted in inverse proportion to its average past error."}
+        </P>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "Колко точни са били" : "How accurate they have been"}</h2>
+        <P>
+          {bg
+            ? "Проверка назад във времето: правим прогноза само с данните, известни тогава, и я сравняваме с това, което после се случи."
+            : "Backtesting: forecast using only the data known at the time, then compare with what actually happened."}
+        </P>
+        <Accuracy lang={lang} series={allSeries()} />
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "Данни" : "Data"}</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead className="text-ink-muted">
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-semibold">{bg ? "Показател" : "Series"}</th>
+                <th className="py-2 pr-4 font-semibold">{bg ? "Източник" : "Source"}</th>
+                <th className="py-2 pr-4 font-semibold">{bg ? "От" : "From"}</th>
+                <th className="py-2 font-semibold">{bg ? "Последно" : "Latest"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {series.map((s) => (
+                <tr key={s.id} className="border-b border-line">
+                  <td className="py-2.5 pr-4">{s.title[lang]}</td>
+                  <td className="py-2.5 pr-4">
+                    <a href={s.source.url} className="underline decoration-line underline-offset-2" target="_blank" rel="noreferrer">
+                      {s.source.name[lang]}
+                    </a>
+                  </td>
+                  <td className="py-2.5 pr-4">{formatPeriod(s.observations[0].period, lang)}</td>
+                  <td className="py-2.5">{formatPeriod(s.observations.at(-1)!.period, lang)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="disclaimer" className="space-y-4">
+        <h2 className="t-h2">{bg ? "Важно" : "Important"}</h2>
+        <Disclaimer lang={lang} />
+      </section>
+    </main>
+  );
+}
+
+function P({ children }: { children: React.ReactNode }) {
+  return <p className="measure text-ink-muted">{children}</p>;
+}

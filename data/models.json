@@ -1,0 +1,287 @@
+{
+ "hpi-total": {
+  "method": "ridge driver model on real prices (λ=80, band scale 2) + CPI forecast",
+  "points": [
+   {
+    "period": "2026-Q3",
+    "p10": 277.77,
+    "p25": 282.528,
+    "p50": 286.992,
+    "p75": 295.547,
+    "p90": 304.983
+   },
+   {
+    "period": "2026-Q4",
+    "p10": 270.338,
+    "p25": 279.087,
+    "p50": 290.177,
+    "p75": 301.944,
+    "p90": 314.435
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 264.926,
+    "p25": 277.238,
+    "p50": 290.525,
+    "p75": 305.714,
+    "p90": 320.208
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 258.979,
+    "p25": 273.251,
+    "p50": 290.539,
+    "p75": 307.358,
+    "p90": 324.891
+   }
+  ],
+  "realChangePct": {
+   "p10": -11.67,
+   "p50": -1.163,
+   "p90": 10.501
+  },
+  "probs": {
+   "fall": 0.333,
+   "stagnate": 0.166,
+   "rise": 0.501,
+   "beatsInflation": 0.443
+  },
+  "contributions": {
+   "momentum": -0.041,
+   "credit": -0.023,
+   "rates": -0.378,
+   "permits": -1.575,
+   "wages": -0.628,
+   "gap": -0.503
+  },
+  "coefficients": {
+   "momentum": 0.006,
+   "credit": 0,
+   "rates": -0.002,
+   "permits": 0.004,
+   "wages": 0.002,
+   "gap": -0.002
+  },
+  "inflationPct": 2.997,
+  "fitR2": 0.413,
+  "sample": {
+   "from": "2008-Q2",
+   "to": "2026-Q2",
+   "n": 72
+  },
+  "backtest": {
+   "origins": 12,
+   "mape": 8.045,
+   "coverage80": 0.75
+  },
+  "weightDriver": 0.332,
+  "trendBacktest": {
+   "origins": 12,
+   "mape": 4.004,
+   "coverage80": 0.833,
+   "mae": 8.129
+  },
+  "blendProbs": {
+   "fall": 0.117,
+   "stagnate": 0.066,
+   "rise": 0.818,
+   "beatsInflation": 0.797
+  },
+  "trendChangePct": 11.954,
+  "blendRealPct": {
+   "p10": -5.862,
+   "p50": 6.791,
+   "p90": 15.304
+  }
+ },
+ "hpi-new": {
+  "method": "ridge driver model on real prices (λ=80, band scale 1.5) + CPI forecast",
+  "points": [
+   {
+    "period": "2026-Q3",
+    "p10": 247.196,
+    "p25": 252.653,
+    "p50": 259.013,
+    "p75": 265.625,
+    "p90": 267.587
+   },
+   {
+    "period": "2026-Q4",
+    "p10": 243.169,
+    "p25": 251.509,
+    "p50": 260.232,
+    "p75": 269.648,
+    "p90": 277.179
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 239.285,
+    "p25": 249.505,
+    "p50": 260.486,
+    "p75": 272.202,
+    "p90": 282.295
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 235.394,
+    "p25": 247.104,
+    "p50": 260.885,
+    "p75": 273.968,
+    "p90": 285.542
+   }
+  ],
+  "realChangePct": {
+   "p10": -10.448,
+   "p50": -1.069,
+   "p90": 8.312
+  },
+  "probs": {
+   "fall": 0.302,
+   "stagnate": 0.19,
+   "rise": 0.508,
+   "beatsInflation": 0.453
+  },
+  "contributions": {
+   "momentum": -0.026,
+   "credit": -0.086,
+   "rates": -0.529,
+   "permits": -1.844,
+   "wages": -0.454,
+   "gap": 0.064
+  },
+  "coefficients": {
+   "momentum": 0.002,
+   "credit": 0.002,
+   "rates": -0.003,
+   "permits": 0.004,
+   "wages": 0.001,
+   "gap": -0.003
+  },
+  "inflationPct": 2.997,
+  "fitR2": 0.221,
+  "sample": {
+   "from": "2008-Q2",
+   "to": "2026-Q2",
+   "n": 72
+  },
+  "backtest": {
+   "origins": 12,
+   "mape": 6.019,
+   "coverage80": 0.75
+  },
+  "weightDriver": 0.426,
+  "trendBacktest": {
+   "origins": 12,
+   "mape": 4.465,
+   "coverage80": 0.917,
+   "mae": 8.141
+  },
+  "blendProbs": {
+   "fall": 0.131,
+   "stagnate": 0.122,
+   "rise": 0.748,
+   "beatsInflation": 0.71
+  },
+  "trendChangePct": 10.686,
+  "blendRealPct": {
+   "p10": -6.317,
+   "p50": 4.299,
+   "p90": 13.917
+  }
+ },
+ "hpi-existing": {
+  "method": "ridge driver model on real prices (λ=2, band scale 2) + CPI forecast",
+  "points": [
+   {
+    "period": "2026-Q3",
+    "p10": 295.201,
+    "p25": 300.142,
+    "p50": 307.056,
+    "p75": 316.358,
+    "p90": 325.369
+   },
+   {
+    "period": "2026-Q4",
+    "p10": 285.389,
+    "p25": 294.664,
+    "p50": 307.738,
+    "p75": 323.214,
+    "p90": 336.542
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 275.565,
+    "p25": 288.879,
+    "p50": 306.912,
+    "p75": 326.257,
+    "p90": 345.589
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 265.088,
+    "p25": 281.568,
+    "p50": 302.064,
+    "p75": 325.656,
+    "p90": 347.376
+   }
+  ],
+  "realChangePct": {
+   "p10": -15.536,
+   "p50": -3.892,
+   "p90": 10.61
+  },
+  "probs": {
+   "fall": 0.453,
+   "stagnate": 0.155,
+   "rise": 0.392,
+   "beatsInflation": 0.36
+  },
+  "contributions": {
+   "momentum": -0.756,
+   "credit": 0.129,
+   "rates": -0.117,
+   "permits": -1.875,
+   "wages": -1.54,
+   "gap": -1.701
+  },
+  "coefficients": {
+   "momentum": 0.014,
+   "credit": -0.002,
+   "rates": -0.001,
+   "permits": 0.004,
+   "wages": 0.004,
+   "gap": -0.004
+  },
+  "inflationPct": 2.997,
+  "fitR2": 0.51,
+  "sample": {
+   "from": "2008-Q2",
+   "to": "2026-Q2",
+   "n": 72
+  },
+  "backtest": {
+   "origins": 12,
+   "mape": 9.132,
+   "coverage80": 0.833
+  },
+  "weightDriver": 0.338,
+  "trendBacktest": {
+   "origins": 12,
+   "mape": 4.662,
+   "coverage80": 0.833,
+   "mae": 10.009
+  },
+  "blendProbs": {
+   "fall": 0.164,
+   "stagnate": 0.06,
+   "rise": 0.777,
+   "beatsInflation": 0.759
+  },
+  "trendChangePct": 12.304,
+  "blendRealPct": {
+   "p10": -9.851,
+   "p50": 7.052,
+   "p90": 16.98
+  }
+ }
+}

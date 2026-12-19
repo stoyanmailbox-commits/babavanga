@@ -81,6 +81,7 @@ export async function run(): Promise<string[]> {
       id: "mortgage-rate",
       title: { bg: "Лихва по нови жилищни кредити", en: "Interest rate on new housing loans" },
       unit: { bg: "% годишно", en: "% a year" },
+      kind: "rate",
       freq: "M",
       decimals: 2,
       group: "mortgage",

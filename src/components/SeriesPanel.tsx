@@ -38,7 +38,9 @@ export function KeyFigures({ s, lang }: { s: SeriesWithForecast; lang: Locale })
       {y !== null && (
         <div>
           <dt className="t-small text-ink-muted">{lang === "bg" ? "за една година" : "over one year"}</dt>
-          <dd className="text-2xl font-extrabold tracking-tight">{fmtPct(y, lang)}</dd>
+          <dd className="text-2xl font-extrabold tracking-tight">
+            {s.kind === "rate" ? `${y > 0 ? "+" : y < 0 ? "−" : ""}${fmt(Math.abs(y), lang, 1)} ${lang === "bg" ? "п.п." : "pp"}` : fmtPct(y, lang)}
+          </dd>
         </div>
       )}
       {f && end && (

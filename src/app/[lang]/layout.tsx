@@ -5,6 +5,7 @@ import "../globals.css";
 import { isLocale, locales, ui } from "@/lib/i18n";
 import { ThemeScript } from "@/components/ThemeScript";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const noto = Noto_Sans({
   variable: "--font-noto",
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const l = isLocale(lang) ? lang : "bg";
   return {
-    title: { default: l === "bg" ? "babavanga — жилища и ипотеки в числа" : "babavanga — Bulgarian housing in numbers", template: "%s · babavanga" },
+    title: { default: l === "bg" ? "babavanga — България в числа и какво следва" : "babavanga — Bulgaria in numbers, and what comes next", template: "%s · babavanga" },
     description: ui.tagline[l],
     metadataBase: new URL("https://stoyanmailbox-commits.github.io/babavanga/"),
     openGraph: { images: ["og-image.png"], locale: l === "bg" ? "bg_BG" : "en_GB" },
@@ -48,6 +49,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
       <body className="flex min-h-dvh flex-col bg-bg text-ink">
         <SiteHeader lang={lang} />
         {children}
+        <SiteFooter lang={lang} />
       </body>
     </html>
   );

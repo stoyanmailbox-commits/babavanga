@@ -8,18 +8,18 @@
   "bg": "млн. €",
   "en": "€ million"
  },
+ "freq": "M",
  "decimals": 0,
  "group": "mortgage",
- "freq": "M",
  "source": {
   "name": {
    "bg": "БНБ (чрез ЕЦБ)",
    "en": "BNB (via ECB)"
   },
-  "url": "https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.BG.N.A.A22.A.1.U2.2250.Z01.E",
+  "url": "https://data.ecb.europa.eu/data/datasets/BSI",
   "dataset": "BSI.M.BG.N.A.A22.A.1.U2.2250.Z01.E"
  },
- "fetchedAt": "2026-12-19T21:31:27.818Z",
+ "fetchedAt": "2026-12-19T21:48:53.592Z",
  "observations": [
   {
    "period": "2014-01",
