@@ -18,6 +18,9 @@ concurrency:
 
 jobs:
   build:
+    # Off until GitHub Pages is switched on for the repo (Settings → Pages → Source: GitHub Actions)
+    # and the repo variable PAGES_ENABLED is set to "true". Manual runs always build.
+    if: vars.PAGES_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

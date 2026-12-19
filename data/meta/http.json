@@ -2,19 +2,31 @@
   "https://data-api.ecb.europa.eu/service/data/BSI/M.BG.N.A.A22.A.1.U2.2250.Z01.E?format=csvdata": {
     "lastModified": "Thu, 26 Nov 2026 09:00:00 GMT",
     "hash": "1a7d3e94ccd44cae",
-    "checkedAt": "2026-12-19T21:31:51.158Z"
+    "checkedAt": "2026-12-19T21:35:11.399Z"
+  },
+  "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.B.A.2250.BGN.N?format=csvdata": {
+    "etag": "\"myra-afd3fdb\"",
+    "lastModified": "Wed, 4 Feb 2026 14:00:00 GMT",
+    "hash": "4cb1e20a488470bb",
+    "checkedAt": "2026-12-19T21:35:11.312Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.B.A.2250.EUR.N?format=csvdata": {
-    "etag": "\"myra-6fd26b7b\"",
+    "etag": "\"myra-6fd2d5f0\"",
     "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
     "hash": "d82a0b17c30da2c0",
-    "checkedAt": "2026-12-19T21:31:46.413Z"
+    "checkedAt": "2026-12-19T21:35:11.403Z"
+  },
+  "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.BGN.N?format=csvdata": {
+    "etag": "\"myra-f994adeb\"",
+    "lastModified": "Wed, 4 Feb 2026 14:00:00 GMT",
+    "hash": "5e46405ce9c2e3d0",
+    "checkedAt": "2026-12-19T21:35:11.246Z"
   },
   "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.N?format=csvdata": {
-    "etag": "\"myra-5e69d98e\"",
+    "etag": "\"myra-5e6a4400\"",
     "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
     "hash": "ca6a7bd63b267400",
-    "checkedAt": "2026-12-19T21:31:49.528Z"
+    "checkedAt": "2026-12-19T21:35:11.403Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?geo=BG&unit=EUR&lang=EN": {
     "hash": "1b68d3e03384d831",

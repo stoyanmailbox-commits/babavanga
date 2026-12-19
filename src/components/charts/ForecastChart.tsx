@@ -37,6 +37,8 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
     const p25 = pad(fc.map((p) => p.p25));
     const p75d = pad(fc.map((p) => p.p75 - p.p25)).map((v, i) => (i === lastIdx ? 0 : v));
     const p50 = pad(fc.map((p) => p.p50));
+    const h = fc.length;
+    const dotSteps = [...new Set([Math.max(1, Math.round(h / 3)), Math.max(1, Math.round((2 * h) / 3)), h])];
     const start = window && cats.length > window ? Math.round((1 - window / cats.length) * 100) : 0;
     const band = (name: string, stack: string, data: (number | null)[], fill: string | null) => ({
       name,
@@ -92,7 +94,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
           bottom: 8,
           borderColor: pal.line,
           backgroundColor: "transparent",
-          fillerColor: pal.coralFan.replace(/[\d.]+\)$/, "0.08)"),
+          fillerColor: "transparent",
           dataBackground: { lineStyle: { color: pal.inkMuted }, areaStyle: { color: pal.line } },
           handleStyle: { color: pal.surface, borderColor: pal.inkMuted },
           textStyle: { color: pal.inkMuted },
@@ -110,8 +112,11 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
                 name: labels.forecast,
                 type: "line",
                 data: p50,
-                symbol: (_: unknown, params: { dataIndex: number }) => (params.dataIndex > lastIdx ? "circle" : "none"),
-                symbolSize: (_: unknown, params: { dataIndex: number }) => 5 + (params.dataIndex - lastIdx) * 1.5,
+                // three growing dots, like the logo: at 1/3, 2/3 and the end of the horizon
+                symbol: (_: unknown, params: { dataIndex: number }) => (dotSteps.includes(params.dataIndex - lastIdx) ? "circle" : "none"),
+                symbolSize: (_: unknown, params: { dataIndex: number }) => 6 + dotSteps.indexOf(params.dataIndex - lastIdx) * 3,
+                showSymbol: true,
+                showAllSymbol: true,
                 itemStyle: { color: pal.coral },
                 lineStyle: { color: pal.coral, width: 2, type: [2, 5] },
                 z: 3,

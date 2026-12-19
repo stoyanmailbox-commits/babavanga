@@ -198,7 +198,7 @@ export function forecast(
   const sf = positive ? seasonalFactors(values, s) : null;
   const startIdx = obs.length; // seasonal index of the first forecast step
   const des = values.map((v, i) => fwd(sf ? v / sf[i % s] : v));
-  const { median, paths } = core(des, h, sims, seed, opts.scale ?? 1, s);
+  const { paths } = core(des, h, sims, seed, opts.scale ?? 1, s);
 
   const reseason = (v: number, k: number) => {
     const x = inv(v);

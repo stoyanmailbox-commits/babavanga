@@ -9,9 +9,9 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
       <Link href={`/${lang}/`} className="shrink-0" aria-label="babavanga">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/brand/logo-horizontal-light-transparent.svg")} alt="babavanga" className="h-9 w-auto dark:hidden sm:h-11" />
+        <img src={asset("/brand/logo-horizontal-light-transparent.svg")} alt="babavanga" className="h-12 w-auto dark:hidden sm:h-16" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/brand/logo-horizontal-dark-transparent.svg")} alt="babavanga" className="hidden h-9 w-auto dark:block sm:h-11" />
+        <img src={asset("/brand/logo-horizontal-dark-transparent.svg")} alt="babavanga" className="hidden h-12 w-auto dark:block sm:h-16" />
       </Link>
       <nav className="flex items-center gap-2">
         <LangSwitch lang={lang} label={ui.switchLang[lang]} />

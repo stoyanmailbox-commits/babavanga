@@ -30,12 +30,12 @@ async function hash(buf: ArrayBuffer) {
   return Buffer.from(d).toString("hex").slice(0, 16);
 }
 
-export async function fetchIfChanged(url: string, init: RequestInit = {}): Promise<Buffer | null> {
+export async function fetchIfChanged(url: string, init: RequestInit = {}, force = FORCE): Promise<Buffer | null> {
   const m = load();
   const prev = m[url];
   const headers: Record<string, string> = { "user-agent": UA, ...(init.headers as Record<string, string>) };
-  if (!FORCE && prev?.etag) headers["if-none-match"] = prev.etag;
-  if (!FORCE && prev?.lastModified) headers["if-modified-since"] = prev.lastModified;
+  if (!force && prev?.etag) headers["if-none-match"] = prev.etag;
+  if (!force && prev?.lastModified) headers["if-modified-since"] = prev.lastModified;
   let res: Response | null = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -55,7 +55,7 @@ export async function fetchIfChanged(url: string, init: RequestInit = {}): Promi
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const buf = await res.arrayBuffer();
   const h = await hash(buf);
-  const unchanged = !FORCE && prev?.hash === h;
+  const unchanged = !force && prev?.hash === h;
   m[url] = {
     etag: res.headers.get("etag") ?? undefined,
     lastModified: res.headers.get("last-modified") ?? undefined,
