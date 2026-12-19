@@ -31,8 +31,17 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
         <h2 className="t-h2">{bg ? "1. Трендов модел (за всеки показател)" : "1. Trend model (every series)"}</h2>
         <P>
           {bg
-            ? "Два прости модела върху логаритъма на стойностите, след премахване на сезонността: експоненциално изглаждане със затихващ тренд и случайно блуждаене с дрейф от последните три години. Средната им стойност е точковата прогноза. Несигурността идва от 2000 симулирани пътя с исторически грешки, като ширината на лентите е калибрирана така, че в миналото 80% лентата да е съдържала поне 75% от реалните стойности."
-            : "Two simple models on the logarithm of the values, after removing seasonality: exponential smoothing with a damped trend, and a random walk with drift from the last three years. Their average is the point forecast. Uncertainty comes from 2,000 simulated paths using past errors, with band width calibrated so that in the past the 80% band held at least 75% of actual outcomes."}
+            ? "Два прости модела върху логаритъма на стойностите, след премахване на сезонността (сезонният профил може да се променя с годините, затова за прогнозата се ползва този от последните години): експоненциално изглаждане със затихващ тренд и случайно блуждаене с дрейф от последните три години. Средната им стойност е точковата прогноза. Несигурността идва от 2000 симулирани пътя с исторически грешки, като ширината на лентите е калибрирана така, че в миналото 80% лентата да е съдържала поне 75% от реалните стойности."
+            : "Two simple models on the logarithm of the values, after removing seasonality (the seasonal profile may change over the years, so the forecast uses the profile of recent years): exponential smoothing with a damped trend, and a random walk with drift from the last three years. Their average is the point forecast. Uncertainty comes from 2,000 simulated paths using past errors, with band width calibrated so that in the past the 80% band held at least 75% of actual outcomes."}
+        </P>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "Подготовка на данните за модела" : "Preparing data for the model"}</h2>
+        <P>
+          {bg
+            ? "Графиките винаги показват данните точно както са публикувани. Само за изчисляване на прогнозата: кратки липси (до 6 месеца) се попълват от същия период година по-рано, коригиран с изменението на съседните месеци; еднократни шокове като COVID-19 (март 2020 – декември 2021 г. при туризма) се заменят с плавен преход между годината преди и годината след тях; а стойност, която е над 3 пъти различна и от същия период година преди, и година след това, се приема за вероятна грешка в източника и не се използва. Всяко такова действие е записано в описанието на метода и отбелязано на страницата."
+            : "Charts always show the data exactly as published. For computing forecasts only: short gaps (up to 6 months) are filled from the same period a year earlier, adjusted by the change in neighbouring months; one-off shocks such as COVID-19 (March 2020 to December 2021 for tourism) are replaced by a smooth bridge between the year before and the year after; and a value more than 3 times off both the same period a year before and a year after is treated as a likely source error and not used. Each such step is recorded in the method description and flagged on the page."}
         </P>
       </section>
 

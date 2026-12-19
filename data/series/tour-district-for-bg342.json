@@ -1,0 +1,54 @@
+{
+ "id": "tour-district-for-bg342",
+ "title": {
+  "bg": "Нощувки на чужденци: Сливен",
+  "en": "Foreign nights: Sliven"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district-for",
+ "dims": {
+  "nuts3": "BG342"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-19T22:09:45.637Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 7038
+  },
+  {
+   "period": "2021",
+   "value": 12089
+  },
+  {
+   "period": "2022",
+   "value": 22410
+  },
+  {
+   "period": "2023",
+   "value": 23968
+  },
+  {
+   "period": "2024",
+   "value": 25794
+  },
+  {
+   "period": "2025",
+   "value": 21525
+  }
+ ]
+}

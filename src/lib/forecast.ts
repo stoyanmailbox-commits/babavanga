@@ -35,6 +35,8 @@ export type Forecast = {
   /** median % change from latest observation to end of horizon */
   medianChangePct: number;
   backtest: { origins: number; mape: number; coverage80: number; mae?: number } | null;
+  /** periods left out of the model as likely source errors (still shown as published) */
+  ignored?: string[];
   /** simulated value paths (only with keepPaths; never written to disk) */
   samples?: number[][];
 };
@@ -74,28 +76,60 @@ export function quantile(sorted: number[], q: number) {
 }
 
 /** Multiplicative seasonal factors via centred moving average; null if weak. */
+/** Ratio of each value to its centred moving average (null near the edges). */
+function seasonalRatios(y: number[], s: number): (number | null)[] {
+  const h = Math.ceil(s / 2);
+  return y.map((v, i) => {
+    if (i < h || i >= y.length - h) return null;
+    let sum: number;
+    if (s % 2 === 0) {
+      sum = 0.5 * y[i - s / 2] + 0.5 * y[i + s / 2];
+      for (let j = i - s / 2 + 1; j < i + s / 2; j++) sum += y[j];
+    } else {
+      sum = 0;
+      for (let j = i - (s - 1) / 2; j <= i + (s - 1) / 2; j++) sum += y[j];
+    }
+    return v / (sum / s);
+  });
+}
+
+/** Normalised seasonal factors from the ratios within [from, to). */
+function factorsIn(r: (number | null)[], s: number, from: number, to: number): number[] {
+  const acc: number[][] = Array.from({ length: s }, () => []);
+  for (let i = Math.max(0, from); i < Math.min(r.length, to); i++) if (r[i] !== null) acc[i % s].push(r[i]!);
+  const raw = acc.map((x) => (x.length ? mean(x) : 1));
+  const norm = mean(raw);
+  return raw.map((v) => v / norm);
+}
+
+/** Seasonal pattern averaged over the whole history (kept for tests and comparison). */
 export function seasonalFactors(y: number[], s: number): number[] | null {
   if (s <= 1 || y.length < s * 3) return null;
-  const ratios: number[][] = Array.from({ length: s }, () => []);
-  for (let i = Math.ceil(s / 2); i < y.length - Math.ceil(s / 2); i++) {
-    let ma: number;
-    if (s % 2 === 0) {
-      let sum = 0.5 * y[i - s / 2] + 0.5 * y[i + s / 2];
-      for (let j = i - s / 2 + 1; j < i + s / 2; j++) sum += y[j];
-      ma = sum / s;
-    } else {
-      let sum = 0;
-      for (let j = i - (s - 1) / 2; j <= i + (s - 1) / 2; j++) sum += y[j];
-      ma = sum / s;
-    }
-    ratios[i % s].push(y[i] / ma);
-  }
-  const raw = ratios.map((r) => (r.length ? mean(r) : 1));
-  const norm = mean(raw);
-  const f = raw.map((v) => v / norm);
+  const f = factorsIn(seasonalRatios(y, s), s, 0, y.length);
   // only keep seasonality if it moves things by more than ~2%
-  const amp = Math.max(...f) - Math.min(...f);
-  return amp > 0.04 ? f : null;
+  return Math.max(...f) - Math.min(...f) > 0.04 ? f : null;
+}
+
+/**
+ * Seasonal pattern that is allowed to drift over time (seasons change: winter
+ * tourism grew, heating use shifted...). Each period is deseasonalised with the
+ * pattern of the surrounding `years` years; the future uses the pattern of the
+ * most recent `years` years.
+ */
+export function seasonalPattern(y: number[], s: number, years = 4): { hist: number[]; future: number[] } | null {
+  if (s <= 1 || y.length < s * 3) return null;
+  const r = seasonalRatios(y, s);
+  const w = years * s;
+  const future = factorsIn(r, s, y.length - 2 * w, y.length);
+  if (Math.max(...future) - Math.min(...future) <= 0.04) return null;
+  const cache = new Map<number, number[]>();
+  const hist = y.map((_, i) => {
+    // window of ±years around i, shifted inward at the edges, cached per start
+    const from = Math.max(0, Math.min(i - w, y.length - 2 * w));
+    if (!cache.has(from)) cache.set(from, factorsIn(r, s, from, from + 2 * w));
+    return cache.get(from)![i % s];
+  });
+  return { hist, future };
 }
 
 type Holt = { level: number; trend: number; phi: number; alpha: number; beta: number; resid: number[]; sse: number };
@@ -199,14 +233,14 @@ export function forecast(
   const fwd = (v: number) => (positive ? Math.log(v) : v);
   const inv = (v: number) => (positive ? Math.exp(v) : v);
 
-  const sf = positive ? seasonalFactors(values, s) : null;
+  const sf = positive ? seasonalPattern(values, s) : null;
   const startIdx = obs.length; // seasonal index of the first forecast step
-  const des = values.map((v, i) => fwd(sf ? v / sf[i % s] : v));
+  const des = values.map((v, i) => fwd(sf ? v / sf.hist[i] : v));
   const { paths } = core(des, h, sims, seed, opts.scale ?? 1, s);
 
   const reseason = (v: number, k: number) => {
     const x = inv(v);
-    return sf ? x * sf[(startIdx + k) % s] : x;
+    return sf ? x * sf.future[(startIdx + k) % s] : x;
   };
 
   let p = obs[obs.length - 1].period;
@@ -260,4 +294,114 @@ export function backtest(obs: Obs[], freq: Freq, h: number, scale = 1) {
     if (actual >= pt.p10 && actual <= pt.p90) inside++;
   }
   return { origins: origins.length, mape: (ape / origins.length) * 100, coverage80: inside / origins.length, mae: ae / origins.length };
+}
+
+/**
+ * Make a series contiguous for modelling. A missing period is filled from the
+ * same period a year earlier, scaled by the average year-on-year change of the
+ * nearest observed periods on either side (keeps the seasonal shape). Where a
+ * gap cannot be filled (e.g. a whole missing year), the series is cut and only
+ * the stretch after the last such gap is returned. Never used for display.
+ */
+export function fillGaps(obs: Obs[], f: Freq, maxGap = 6): { obs: Obs[]; filled: number } {
+  if (obs.length < 2 || f === "A") return { obs, filled: 0 };
+  const per = periodsPerYear(f);
+  const have = new Map(obs.map((o) => [o.period, o.value]));
+  const periods: string[] = [];
+  for (let p = obs[0].period; p <= obs.at(-1)!.period; p = nextPeriod(p, f)) periods.push(p);
+  const yoy = (i: number) => {
+    const a = have.get(periods[i]);
+    const b = i >= per ? have.get(periods[i - per]) : undefined;
+    return a && b && a > 0 && b > 0 ? Math.log(a / b) : null;
+  };
+  const vals: (number | null)[] = periods.map((p) => have.get(p) ?? null);
+  let start = 0;
+  let filled = 0;
+  for (let i = 0; i < periods.length; i++) {
+    if (vals[i] !== null) continue;
+    let j = i;
+    while (j < periods.length && vals[j] === null) j++;
+    const len = j - i;
+    let ok = len <= maxGap && i - per >= start;
+    let before: number | null = null;
+    let after: number | null = null;
+    for (let k = i - 1; k >= start && before === null; k--) before = yoy(k);
+    for (let k = j; k < periods.length && after === null; k++) after = yoy(k);
+    if (before === null || after === null) ok = false;
+    if (!ok) {
+      start = j;
+      i = j - 1;
+      continue;
+    }
+    const r = Math.exp((before! + after!) / 2);
+    for (let k = i; k < j; k++) {
+      const prev = vals[k - per];
+      if (prev === null) {
+        ok = false;
+        break;
+      }
+      vals[k] = prev * r;
+      filled++;
+    }
+    if (!ok) {
+      start = j;
+      i = j - 1;
+    }
+  }
+  return { obs: periods.slice(start).map((p, k) => ({ period: p, value: vals[start + k]! })), filled };
+}
+
+/**
+ * Replace a one-off shock window with a counterfactual for modelling: each
+ * period is the same period of the year before the shock, moved geometrically
+ * towards the same period of the year after it. Keeps the seasonal shape and the
+ * underlying growth, but stops a pandemic-sized collapse from being resampled as
+ * an ordinary yearly risk. Never used for display.
+ */
+export function bridgeShock(obs: Obs[], f: Freq, from: string, to: string): { obs: Obs[]; bridged: number } {
+  const per = periodsPerYear(f);
+  const idx = new Map(obs.map((o, i) => [o.period, i]));
+  const i0 = idx.get(from), i1 = idx.get(to);
+  if (i0 === undefined || i1 === undefined) return { obs, bridged: 0 };
+  const out = obs.map((o) => ({ ...o }));
+  let bridged = 0;
+  for (let i = i0; i <= i1; i++) {
+    // same season before the shock and after it
+    let a = i - per;
+    while (a >= i0) a -= per;
+    let b = i + per;
+    while (b <= i1) b += per;
+    if (a < 0 || b >= obs.length) return { obs, bridged: 0 };
+    const va = obs[a].value, vb = obs[b].value;
+    if (!(va > 0 && vb > 0)) return { obs, bridged: 0 };
+    const t = (i - a) / (b - a);
+    out[i].value = va * Math.pow(vb / va, t);
+    bridged++;
+  }
+  return { obs: out, bridged };
+}
+
+/**
+ * Find one-off spikes that look like source errors (e.g. a misplaced digit):
+ * a value more than `factor` times off both the same period a year before and
+ * a year after, while those two agree with each other. Returns the series
+ * without them (to be gap-filled) and the periods dropped. Never used for display.
+ */
+export function dropSpikes(obs: Obs[], f: Freq, factor = 3, skip?: { from: string; to: string }): { obs: Obs[]; dropped: string[] } {
+  if (f === "A") return { obs, dropped: [] };
+  const per = periodsPerYear(f);
+  const val = new Map(obs.map((o) => [o.period, o.value]));
+  const lim = Math.log(factor);
+  const dropped = obs
+    .filter((o) => {
+      if (skip && o.period >= skip.from && o.period <= skip.to) return false;
+      const a = val.get(nextPeriod(o.period, f, -per));
+      const b = val.get(nextPeriod(o.period, f, per));
+      if (!(a && b && a > 0 && b > 0 && o.value > 0)) return false;
+      const la = Math.log(o.value / a), lb = Math.log(o.value / b);
+      return Math.sign(la) === Math.sign(lb) && Math.abs(la) > lim && Math.abs(lb) > lim && Math.abs(Math.log(a / b)) < lim / 2;
+    })
+    .map((o) => o.period);
+  const drop = new Set(dropped);
+  return { obs: obs.filter((o) => !drop.has(o.period)), dropped };
 }

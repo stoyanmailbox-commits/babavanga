@@ -51,3 +51,28 @@ export function getModel(id: string): Model | null {
   }
   return models![id] ?? null;
 }
+
+/** Next season's total (e.g. summer nights), summed over simulated forecast paths. */
+export type SeasonOutlook = {
+  year: number;
+  months: number[];
+  p10: number;
+  p50: number;
+  p90: number;
+  last: number;
+  lastYear: number;
+  record: number;
+  recordYear: number;
+  probRecord: number;
+  probAboveLast: number;
+  history: { year: number; total: number }[];
+};
+
+let insights: Record<string, SeasonOutlook> | null = null;
+export function getSeasonOutlook(id: string): SeasonOutlook | null {
+  if (!insights || !useCache) {
+    const f = path.join(root, "data", "insights.json");
+    insights = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
+  }
+  return insights![id] ?? null;
+}

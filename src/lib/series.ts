@@ -26,6 +26,8 @@ export type Series = {
   projection?: boolean;
   /** hide from site-wide lists (accuracy table, data inventory), e.g. one of 28 district series */
   unlisted?: boolean;
+  /** one-off shock (e.g. COVID-19) bridged over for modelling only; inclusive periods */
+  shock?: { from: string; to: string; label: L10n };
 };
 
 export type SeriesWithForecast = Series & { forecast: Forecast | null };

@@ -80,6 +80,13 @@ export function SeriesPanel({
         <h3 className="t-h2">{s.title[lang]}</h3>
         {intro && <div className="measure text-ink-muted">{intro}</div>}
         {s.notes && <p className="t-small measure text-ink-muted">{s.notes[lang]}</p>}
+        {s.forecast?.ignored?.length ? (
+          <p className="t-small measure text-ink-muted">
+            {lang === "bg"
+              ? `Стойността за ${s.forecast.ignored.map((p) => formatPeriod(p, lang)).join(", ")} се различава многократно от същия период година преди и след това и изглежда грешка в източника. Показана е както е публикувана, но не се използва в прогнозата.`
+              : `The value for ${s.forecast.ignored.map((p) => formatPeriod(p, lang)).join(", ")} is several times off the same period a year before and after, and looks like a source error. It is shown as published but not used in the forecast.`}
+          </p>
+        ) : null}
         <KeyFigures s={s} lang={lang} />
         <SourceLine s={s} lang={lang} />
       </div>

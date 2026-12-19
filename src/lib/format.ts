@@ -17,8 +17,11 @@ export function formatPeriod(p: string, lang: Locale, short = false): string {
 export const fmt = (v: number, lang: Locale, decimals = 0) =>
   new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(v);
 
-export const fmtPct = (v: number, lang: Locale, decimals = 1) =>
-  `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), lang, decimals)}%`;
+export const fmtPct = (v: number, lang: Locale, decimals = 1) => {
+  // sign of the rounded value, so −0.04 shows as "0,0%" not "−0,0%"
+  const r = Math.round(v * 10 ** decimals) / 10 ** decimals;
+  return `${r > 0 ? "+" : r < 0 ? "−" : ""}${fmt(Math.abs(r), lang, decimals)}%`;
+};
 
 /** 6437360 → "6,44 млн." / "6.44 million" */
 export const fmtMillions = (v: number, lang: Locale, decimals = 2) => `${fmt(v / 1e6, lang, decimals)} ${lang === "bg" ? "млн." : "million"}`;

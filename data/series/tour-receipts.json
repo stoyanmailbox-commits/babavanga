@@ -1,0 +1,102 @@
+{
+ "id": "tour-receipts",
+ "shock": {
+  "from": "2020",
+  "to": "2021",
+  "label": {
+   "bg": "COVID-19",
+   "en": "COVID-19"
+  }
+ },
+ "title": {
+  "bg": "Приходи от чуждестранни пътувания",
+  "en": "Earnings from foreign visitors"
+ },
+ "unit": {
+  "bg": "млн. €",
+  "en": "€ million"
+ },
+ "decimals": 0,
+ "group": "tourism",
+ "notes": {
+  "bg": "Колко са похарчили чужденците в България (платежен баланс, „Пътувания“).",
+  "en": "What foreign visitors spent in Bulgaria (balance of payments, travel)."
+ },
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / БНБ",
+   "en": "Eurostat / BNB"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/bop_its6_det/default/table",
+  "dataset": "bop_its6_det"
+ },
+ "fetchedAt": "2026-12-19T22:15:44.531Z",
+ "sourceUpdated": "2026-12-18T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2010",
+   "value": 2573.9
+  },
+  {
+   "period": "2011",
+   "value": 2668.8
+  },
+  {
+   "period": "2012",
+   "value": 2738.9
+  },
+  {
+   "period": "2013",
+   "value": 2890.8
+  },
+  {
+   "period": "2014",
+   "value": 2926.6
+  },
+  {
+   "period": "2015",
+   "value": 2815.4
+  },
+  {
+   "period": "2016",
+   "value": 3259.6
+  },
+  {
+   "period": "2017",
+   "value": 3564.1
+  },
+  {
+   "period": "2018",
+   "value": 3799.6
+  },
+  {
+   "period": "2019",
+   "value": 3819.4
+  },
+  {
+   "period": "2020",
+   "value": 1471.1
+  },
+  {
+   "period": "2021",
+   "value": 2159.7
+  },
+  {
+   "period": "2022",
+   "value": 3333
+  },
+  {
+   "period": "2023",
+   "value": 3855.4
+  },
+  {
+   "period": "2024",
+   "value": 3985.7
+  },
+  {
+   "period": "2025",
+   "value": 4256.1
+  }
+ ]
+}

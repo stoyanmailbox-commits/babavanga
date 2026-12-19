@@ -20,39 +20,39 @@
    },
    {
     "period": "2027-Q1",
-    "p10": 264.926,
-    "p25": 277.238,
-    "p50": 290.525,
-    "p75": 305.714,
-    "p90": 320.208
+    "p10": 265.082,
+    "p25": 277.422,
+    "p50": 290.801,
+    "p75": 305.854,
+    "p90": 320.405
    },
    {
     "period": "2027-Q2",
-    "p10": 258.979,
-    "p25": 273.251,
-    "p50": 290.539,
-    "p75": 307.358,
-    "p90": 324.891
+    "p10": 259.795,
+    "p25": 274.226,
+    "p50": 291.54,
+    "p75": 308.379,
+    "p90": 325.899
    }
   ],
   "realChangePct": {
-   "p10": -11.67,
-   "p50": -1.163,
-   "p90": 10.501
+   "p10": -11.354,
+   "p50": -0.825,
+   "p90": 10.842
   },
   "probs": {
-   "fall": 0.333,
-   "stagnate": 0.166,
-   "rise": 0.501,
-   "beatsInflation": 0.443
+   "fall": 0.32,
+   "stagnate": 0.164,
+   "rise": 0.517,
+   "beatsInflation": 0.459
   },
   "contributions": {
-   "momentum": -0.041,
+   "momentum": -0.024,
    "credit": -0.023,
    "rates": -0.378,
-   "permits": -1.575,
-   "wages": -0.628,
-   "gap": -0.503
+   "permits": -1.394,
+   "wages": -0.523,
+   "gap": -0.471
   },
   "coefficients": {
    "momentum": 0.006,
@@ -71,10 +71,10 @@
   },
   "backtest": {
    "origins": 12,
-   "mape": 8.045,
+   "mape": 8.031,
    "coverage80": 0.75
   },
-  "weightDriver": 0.332,
+  "weightDriver": 0.333,
   "trendBacktest": {
    "origins": 12,
    "mape": 4.004,
@@ -82,16 +82,16 @@
    "mae": 8.129
   },
   "blendProbs": {
-   "fall": 0.117,
-   "stagnate": 0.066,
-   "rise": 0.818,
-   "beatsInflation": 0.797
+   "fall": 0.114,
+   "stagnate": 0.062,
+   "rise": 0.825,
+   "beatsInflation": 0.804
   },
   "trendChangePct": 11.954,
   "blendRealPct": {
-   "p10": -5.862,
-   "p50": 6.791,
-   "p90": 15.304
+   "p10": -5.631,
+   "p50": 6.82,
+   "p90": 15.315
   }
  },
  "hpi-new": {
@@ -115,39 +115,39 @@
    },
    {
     "period": "2027-Q1",
-    "p10": 239.285,
-    "p25": 249.505,
-    "p50": 260.486,
-    "p75": 272.202,
-    "p90": 282.295
+    "p10": 239.53,
+    "p25": 249.714,
+    "p50": 260.684,
+    "p75": 272.406,
+    "p90": 282.635
    },
    {
     "period": "2027-Q2",
-    "p10": 235.394,
-    "p25": 247.104,
-    "p50": 260.885,
-    "p75": 273.968,
-    "p90": 285.542
+    "p10": 236.266,
+    "p25": 247.942,
+    "p50": 261.729,
+    "p75": 274.906,
+    "p90": 286.448
    }
   ],
   "realChangePct": {
-   "p10": -10.448,
-   "p50": -1.069,
-   "p90": 8.312
+   "p10": -10.139,
+   "p50": -0.706,
+   "p90": 8.702
   },
   "probs": {
-   "fall": 0.302,
-   "stagnate": 0.19,
-   "rise": 0.508,
-   "beatsInflation": 0.453
+   "fall": 0.287,
+   "stagnate": 0.187,
+   "rise": 0.526,
+   "beatsInflation": 0.468
   },
   "contributions": {
-   "momentum": -0.026,
+   "momentum": -0.021,
    "credit": -0.086,
    "rates": -0.529,
-   "permits": -1.844,
-   "wages": -0.454,
-   "gap": 0.064
+   "permits": -1.631,
+   "wages": -0.378,
+   "gap": 0.125
   },
   "coefficients": {
    "momentum": 0.002,
@@ -166,10 +166,10 @@
   },
   "backtest": {
    "origins": 12,
-   "mape": 6.019,
-   "coverage80": 0.75
+   "mape": 5.987,
+   "coverage80": 0.833
   },
-  "weightDriver": 0.426,
+  "weightDriver": 0.427,
   "trendBacktest": {
    "origins": 12,
    "mape": 4.465,
@@ -177,83 +177,83 @@
    "mae": 8.141
   },
   "blendProbs": {
-   "fall": 0.131,
-   "stagnate": 0.122,
-   "rise": 0.748,
-   "beatsInflation": 0.71
+   "fall": 0.125,
+   "stagnate": 0.118,
+   "rise": 0.758,
+   "beatsInflation": 0.717
   },
   "trendChangePct": 10.686,
   "blendRealPct": {
-   "p10": -6.317,
-   "p50": 4.299,
-   "p90": 13.917
+   "p10": -6.03,
+   "p50": 4.381,
+   "p90": 13.948
   }
  },
  "hpi-existing": {
-  "method": "ridge driver model on real prices (λ=2, band scale 2) + CPI forecast",
+  "method": "ridge driver model on real prices (λ=80, band scale 2) + CPI forecast",
   "points": [
    {
     "period": "2026-Q3",
-    "p10": 295.201,
-    "p25": 300.142,
-    "p50": 307.056,
-    "p75": 316.358,
-    "p90": 325.369
+    "p10": 296.302,
+    "p25": 301.462,
+    "p50": 307.065,
+    "p75": 314.52,
+    "p90": 326.314
    },
    {
     "period": "2026-Q4",
-    "p10": 285.389,
-    "p25": 294.664,
-    "p50": 307.738,
-    "p75": 323.214,
-    "p90": 336.542
+    "p10": 287.46,
+    "p25": 297.667,
+    "p50": 309.08,
+    "p75": 323.215,
+    "p90": 336.394
    },
    {
     "period": "2027-Q1",
-    "p10": 275.565,
-    "p25": 288.879,
-    "p50": 306.912,
-    "p75": 326.257,
-    "p90": 345.589
+    "p10": 282.246,
+    "p25": 294.692,
+    "p50": 310.739,
+    "p75": 327.66,
+    "p90": 343.315
    },
    {
     "period": "2027-Q2",
-    "p10": 265.088,
-    "p25": 281.568,
-    "p50": 302.064,
-    "p75": 325.656,
-    "p90": 347.376
+    "p10": 276.574,
+    "p25": 292.286,
+    "p50": 311.128,
+    "p75": 330.782,
+    "p90": 350.346
    }
   ],
   "realChangePct": {
-   "p10": -15.536,
-   "p50": -3.892,
-   "p90": 10.61
+   "p10": -11.727,
+   "p50": -0.915,
+   "p90": 11.422
   },
   "probs": {
-   "fall": 0.453,
-   "stagnate": 0.155,
-   "rise": 0.392,
-   "beatsInflation": 0.36
+   "fall": 0.328,
+   "stagnate": 0.165,
+   "rise": 0.507,
+   "beatsInflation": 0.462
   },
   "contributions": {
-   "momentum": -0.756,
-   "credit": 0.129,
-   "rates": -0.117,
-   "permits": -1.875,
-   "wages": -1.54,
-   "gap": -1.701
+   "momentum": -0.082,
+   "credit": -0.01,
+   "rates": -0.392,
+   "permits": -1.32,
+   "wages": -0.693,
+   "gap": -0.632
   },
   "coefficients": {
-   "momentum": 0.014,
-   "credit": -0.002,
-   "rates": -0.001,
-   "permits": 0.004,
-   "wages": 0.004,
-   "gap": -0.004
+   "momentum": 0.007,
+   "credit": 0,
+   "rates": -0.002,
+   "permits": 0.003,
+   "wages": 0.002,
+   "gap": -0.002
   },
   "inflationPct": 2.997,
-  "fitR2": 0.51,
+  "fitR2": 0.404,
   "sample": {
    "from": "2008-Q2",
    "to": "2026-Q2",
@@ -261,10 +261,10 @@
   },
   "backtest": {
    "origins": 12,
-   "mape": 9.132,
-   "coverage80": 0.833
+   "mape": 8.931,
+   "coverage80": 0.75
   },
-  "weightDriver": 0.338,
+  "weightDriver": 0.343,
   "trendBacktest": {
    "origins": 12,
    "mape": 4.662,
@@ -272,16 +272,16 @@
    "mae": 10.009
   },
   "blendProbs": {
-   "fall": 0.164,
-   "stagnate": 0.06,
-   "rise": 0.777,
-   "beatsInflation": 0.759
+   "fall": 0.125,
+   "stagnate": 0.058,
+   "rise": 0.818,
+   "beatsInflation": 0.8
   },
   "trendChangePct": 12.304,
   "blendRealPct": {
-   "p10": -9.851,
-   "p50": 7.052,
-   "p90": 16.98
+   "p10": -6.42,
+   "p50": 7.201,
+   "p90": 17.094
   }
  }
 }

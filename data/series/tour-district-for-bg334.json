@@ -1,0 +1,54 @@
+{
+ "id": "tour-district-for-bg334",
+ "title": {
+  "bg": "Нощувки на чужденци: Търговище",
+  "en": "Foreign nights: Targovishte"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district-for",
+ "dims": {
+  "nuts3": "BG334"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-19T22:09:45.636Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 10102
+  },
+  {
+   "period": "2021",
+   "value": 5289
+  },
+  {
+   "period": "2022",
+   "value": 8646
+  },
+  {
+   "period": "2023",
+   "value": 6925
+  },
+  {
+   "period": "2024",
+   "value": 6683
+  },
+  {
+   "period": "2025",
+   "value": 7777
+  }
+ ]
+}

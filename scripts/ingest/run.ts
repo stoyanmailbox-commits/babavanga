@@ -8,13 +8,26 @@ import fs from "node:fs";
 import path from "node:path";
 import { saveHttpMeta } from "../lib/http";
 import { listSeries } from "../lib/store";
-import { forecast, type Forecast } from "../../src/lib/forecast";
+import { bridgeShock, dropSpikes, fillGaps, forecast, type Forecast } from "../../src/lib/forecast";
 import { blend, driverForecast } from "../../src/lib/drivers";
-import type { Model } from "../../src/lib/data";
+import type { Model, SeasonOutlook } from "../../src/lib/data";
 import { readSeries } from "../lib/store";
 import { sources } from "./sources";
+import type { Series } from "../../src/lib/series";
 
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+
+/**
+ * The series a model sees: likely source errors dropped, short gaps filled,
+ * one-off shocks bridged. Display always uses the data as published.
+ */
+function modelSeries(s: Series) {
+  // ratios only mean something for levels; rates (%, pp) can sit near zero
+  const spikes = s.kind === "rate" ? { obs: s.observations, dropped: [] as string[] } : dropSpikes(s.observations, s.freq, 3, s.shock);
+  const gapFree = fillGaps(spikes.obs, s.freq);
+  const shock = s.shock ? bridgeShock(gapFree.obs, s.freq, s.shock.from, s.shock.to) : { obs: gapFree.obs, bridged: 0 };
+  return { series: shock.obs, filled: gapFree.filled - spikes.dropped.length, bridged: shock.bridged, dropped: spikes.dropped };
+}
 
 async function main() {
   const changed: string[] = [];
@@ -33,15 +46,71 @@ async function main() {
   }
   saveHttpMeta();
 
+  // Seasonal totals to summarise from forecast paths (e.g. the summer tourist season).
+  const SEASONS: Record<string, { months: number[] }> = {
+    "tour-nights": { months: [6, 7, 8, 9] },
+    "tour-nights-foreign": { months: [6, 7, 8, 9] },
+  };
+
   // Forecasts: recompute for every series (cheap, deterministic) so method changes apply everywhere.
   const out: Record<string, Forecast | null> = {};
   for (const s of listSeries()) {
-    const n = s.observations.length;
+    // models need an unbroken series: fill short gaps (never stored or shown)
+    const { series, filled, bridged, dropped } = modelSeries(s);
+    if (dropped.length) console.warn(`  ${s.id}: ignoring likely source error(s) for modelling: ${dropped.join(", ")}`);
+    const n = series.length;
     const minLen = s.freq === "M" ? 36 : s.freq === "Q" ? 16 : 10;
     const years = s.forecastYears ?? 1;
     // need enough history for the horizon plus a backtest
-    const ok = !s.projection && n >= Math.max(minLen, years * 3 + 10);
-    out[s.id] = ok ? forecast(s.observations, s.freq, { horizonYears: years }) : null;
+    const ok = !s.projection && n >= Math.max(minLen, years * 3 + 10) && series.at(-1)!.period === s.observations.at(-1)!.period;
+    const fc = ok ? forecast(series, s.freq, { horizonYears: years, keepPaths: SEASONS[s.id] !== undefined }) : null;
+    if (fc && filled) fc.method += `; ${filled} missing period(s) estimated for modelling`;
+    if (fc && dropped.length) {
+      fc.method += `; ${dropped.join(", ")} ignored as likely source error`;
+      fc.ignored = dropped;
+    }
+    if (fc && bridged) fc.method += `; ${s.shock!.from}–${s.shock!.to} shock bridged for modelling`;
+    out[s.id] = fc;
+  }
+
+  // Season outlook: next season's total, from the same simulated paths as the monthly forecast.
+  const insights: Record<string, SeasonOutlook> = {};
+  for (const [id, { months }] of Object.entries(SEASONS)) {
+    const fc = out[id];
+    const raw = readSeries(id);
+    if (!fc?.samples || !raw) continue;
+    const { series: hist } = modelSeries(raw);
+    const val = new Map(hist.map((o) => [o.period, o.value]));
+    const mm = (y: number) => months.map((m) => `${y}-${String(m).padStart(2, "0")}`);
+    const lastObs = hist.at(-1)!.period;
+    const lastFc = fc.points.at(-1)!.period;
+    // complete observed seasons (all months published and plausible, not estimated)
+    const bad = new Set(modelSeries(raw).dropped);
+    const pub = new Set(raw.observations.map((o) => o.period).filter((p) => !bad.has(p)));
+    const years = [...new Set(hist.map((o) => Number(o.period.slice(0, 4))))];
+    const totals = years.filter((y) => mm(y).every((p) => pub.has(p))).map((y) => ({ year: y, total: mm(y).reduce((a, p) => a + val.get(p)!, 0) }));
+    const target = years.at(-1)! + (mm(years.at(-1)!).every((p) => p <= lastObs) ? 1 : 0);
+    const tp = mm(target);
+    if (!tp.every((p) => p <= lastFc) || !totals.length) continue;
+    const idx = new Map(fc.points.map((pt, k) => [pt.period, k]));
+    const sums = fc.samples.map((path) => tp.reduce((a, p) => a + (val.get(p) ?? path[idx.get(p)!]), 0)).sort((a, b) => a - b);
+    const q = (x: number) => sums[Math.min(sums.length - 1, Math.floor(x * sums.length))];
+    const rec = totals.reduce((a, b) => (b.total > a.total ? b : a));
+    const prev = totals.find((t) => t.year === target - 1) ?? totals.at(-1)!;
+    insights[id] = {
+      year: target,
+      months,
+      p10: q(0.1),
+      p50: q(0.5),
+      p90: q(0.9),
+      last: prev.total,
+      lastYear: prev.year,
+      record: rec.total,
+      recordYear: rec.year,
+      probRecord: sums.filter((v) => v > rec.total).length / sums.length,
+      probAboveLast: sums.filter((v) => v > prev.total).length / sums.length,
+      history: totals,
+    };
   }
 
   // Driver model for house prices: blend with the trend model, weighted by backtest accuracy.
@@ -90,6 +159,7 @@ async function main() {
   for (const f of Object.values(out)) if (f) delete f.samples;
   write("forecasts.json", out);
   write("models.json", models);
+  write("insights.json", insights);
 
   console.log(`\n${changed.length} series changed; ${failures.length} source(s) failed${failures.length ? ": " + failures.join(", ") : ""}.`);
   // A single flaky source should not block others, but fail the job if everything failed.

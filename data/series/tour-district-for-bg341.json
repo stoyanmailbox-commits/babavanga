@@ -1,0 +1,54 @@
+{
+ "id": "tour-district-for-bg341",
+ "title": {
+  "bg": "Нощувки на чужденци: Бургас",
+  "en": "Foreign nights: Burgas"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district-for",
+ "dims": {
+  "nuts3": "BG341"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-19T22:09:45.637Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 1473525
+  },
+  {
+   "period": "2021",
+   "value": 3499240
+  },
+  {
+   "period": "2022",
+   "value": 6047000
+  },
+  {
+   "period": "2023",
+   "value": 6523116
+  },
+  {
+   "period": "2024",
+   "value": 6809740
+  },
+  {
+   "period": "2025",
+   "value": 7102596
+  }
+ ]
+}

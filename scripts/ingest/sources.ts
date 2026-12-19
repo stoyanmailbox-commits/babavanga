@@ -3,6 +3,7 @@ import * as eurostatHpi from "./adapters/eurostat-hpi";
 import * as eurostat from "./adapters/eurostat";
 import * as ecb from "./adapters/ecb";
 import * as population from "./adapters/population";
+import * as tourism from "./adapters/tourism";
 
 export type Source = { id: string; run: () => Promise<string[]> };
 
@@ -11,4 +12,5 @@ export const sources: Source[] = [
   { id: "eurostat", run: eurostat.run },
   { id: "ecb", run: ecb.run },
   { id: "population", run: population.run },
+  { id: "tourism", run: tourism.run },
 ];

@@ -5,10 +5,24 @@ import { fmt, fmtPct } from "@/lib/format";
 
 export type District = { code: string; name: string; values: Record<string, number>; forecast?: number; forecastPeriod?: string };
 
-type Sort = "change" | "size" | "name";
+type Sort = "change" | "size" | "name" | "share";
 
 /** All 28 districts: population now and change since a chosen year, sortable. */
-export function DistrictExplorer({ lang, districts, years, defaultBase }: { lang: Locale; districts: District[]; years: string[]; defaultBase: string }) {
+/** Summary sentence; placeholders {base} {latest} {pct} {n} {m}. */
+const DEFAULT_SUMMARY = {
+  bg: "От {base} до {latest} населението на страната се е променило с {pct}. Намалява в {n} от {m} области.",
+  en: "From {base} to {latest} the country's population changed by {pct}. It shrank in {n} of {m} districts.",
+};
+
+export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share }: {
+  lang: Locale;
+  districts: District[];
+  years: string[];
+  defaultBase: string;
+  summary?: { bg: string; en: string };
+  /** optional second figure per district, e.g. share of foreign visitors (%) in the latest year */
+  share?: { label: string; values: Record<string, number> };
+}) {
   const bg = lang === "bg";
   const [base, setBase] = useState(defaultBase);
   const [sort, setSort] = useState<Sort>("change");
@@ -17,8 +31,11 @@ export function DistrictExplorer({ lang, districts, years, defaultBase }: { lang
     const r = districts
       .filter((d) => d.values[base] && d.values[latest])
       .map((d) => ({ ...d, now: d.values[latest], change: (d.values[latest] / d.values[base] - 1) * 100 }));
-    return r.sort((a, b) => (sort === "change" ? b.change - a.change : sort === "size" ? b.now - a.now : a.name.localeCompare(b.name, lang)));
-  }, [districts, base, latest, sort, lang]);
+    const sh = (x: District) => share?.values[x.code] ?? -1;
+    return r.sort((a, b) =>
+      sort === "change" ? b.change - a.change : sort === "size" ? b.now - a.now : sort === "share" ? sh(b) - sh(a) : a.name.localeCompare(b.name, lang),
+    );
+  }, [districts, base, latest, sort, lang, share]);
   const maxAbs = Math.max(...rows.map((r) => Math.abs(r.change)), 1);
   const nationalBase = rows.reduce((s, r) => s + r.values[base], 0);
   const nationalNow = rows.reduce((s, r) => s + r.now, 0);
@@ -49,19 +66,38 @@ export function DistrictExplorer({ lang, districts, years, defaultBase }: { lang
         <div className="flex gap-2" role="group" aria-label={bg ? "Подреди" : "Sort"}>
           {sortBtn("change", bg ? "По промяна" : "By change")}
           {sortBtn("size", bg ? "По големина" : "By size")}
+          {share && sortBtn("share", share.label)}
           {sortBtn("name", bg ? "По име" : "By name")}
         </div>
       </div>
       <p className="measure text-ink-muted" aria-live="polite">
-        {bg
-          ? `От ${base} до ${latest} населението на страната се е променило с ${fmtPct((nationalNow / nationalBase - 1) * 100, lang)}. Намалява в ${shrinking} от ${rows.length} области.`
-          : `From ${base} to ${latest} the country's population changed by ${fmtPct((nationalNow / nationalBase - 1) * 100, lang)}. It shrank in ${shrinking} of ${rows.length} districts.`}
+        {summary[lang]
+          .replace("{base}", base)
+          .replace("{latest}", latest)
+          .replace("{pct}", fmtPct((nationalNow / nationalBase - 1) * 100, lang))
+          .replace("{n}", String(shrinking))
+          .replace("{m}", String(rows.length))}
       </p>
       <ol className="divide-y divide-line border-y border-line">
         {rows.map((r) => (
-          <li key={r.code} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 sm:grid-cols-[minmax(0,12rem)_6rem_minmax(0,1fr)_5rem]">
-            <span className="truncate font-semibold">{r.name}</span>
+          <li
+            key={r.code}
+            className={`grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 ${share ? "sm:grid-cols-[minmax(0,12rem)_6rem_4rem_minmax(0,1fr)_5rem]" : "sm:grid-cols-[minmax(0,12rem)_6rem_minmax(0,1fr)_5rem]"}`}
+          >
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{r.name}</span>
+              {share && share.values[r.code] !== undefined && (
+                <span className="block text-xs text-ink-muted sm:hidden">
+                  {share.label}: {fmt(share.values[r.code], lang, 0)}%
+                </span>
+              )}
+            </span>
             <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block">{fmt(r.now, lang)}</span>
+            {share && (
+              <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block" title={share.label}>
+                {share.values[r.code] !== undefined ? `${fmt(share.values[r.code], lang, 0)}%` : "–"}
+              </span>
+            )}
             <span className="relative h-3 rounded-full bg-surface-2" aria-hidden>
               <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
               <span
