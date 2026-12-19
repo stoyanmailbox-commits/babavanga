@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><g transform="translate(0,0) scale(1)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shoulder sweep -->
+    <path d="M330 612 C470 548 640 528 782 540" stroke="#14263C" stroke-width="26"/>
+    <!-- main line: chart, up over scarf arch, down to knot, out as chart -->
+    <path d="M70 600 L210 512 L322 556 C400 440 450 240 580 150 C620 122 660 110 700 108" stroke="#14263C" stroke-width="30"/>
+    <path d="M700 108 C810 104 890 180 902 300 C906 340 898 382 880 420" stroke="#A9C3D4" stroke-width="30"/>
+    <path d="M880 420 C856 478 824 518 782 540 C856 586 930 586 1002 512" stroke="#14263C" stroke-width="30"/>
+    <!-- inner fold -->
+    <path d="M596 300 C640 420 712 500 782 540" stroke="#14263C" stroke-width="26"/>
+    <!-- knot loops -->
+    <path d="M782 540 C736 586 724 646 744 700 C792 672 806 606 782 540 Z" stroke="#14263C" stroke-width="24" fill="none"/>
+    <path d="M782 540 C828 582 846 640 830 694 C784 668 766 604 782 540 Z" stroke="#14263C" stroke-width="24" fill="none"/>
+    <circle cx="782" cy="540" r="30" fill="#14263C" stroke="none"/>
+    <!-- chart data points -->
+    <circle cx="210" cy="512" r="30" fill="#14263C" stroke="none"/>
+    <circle cx="322" cy="556" r="30" fill="#14263C" stroke="none"/>
+    <!-- forecast dots -->
+    <circle cx="1052" cy="462" r="17" fill="#F04E30" stroke="none"/>
+    <circle cx="1096" cy="420" r="23" fill="#F04E30" stroke="none"/>
+    <circle cx="1146" cy="372" r="29" fill="#F04E30" stroke="none"/>
+    </g></svg>

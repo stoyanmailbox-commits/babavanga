@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+/*
+  babavanga design tokens
+  Brand rule (from the logo pack): ink line = measured data, coral = forecast.
+  Coral never marks measured data, and is not used for decoration.
+*/
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f6f1e7; /* paper */
+  --surface: #fffcf5;
+  --surface-2: #efe8da;
+  --ink: #14263c; /* text + measured data */
+  --ink-muted: #556477;
+  --line: rgb(20 38 60 / 0.14);
+  --mist: #a9c3d4; /* brand secondary */
+  --series-2: #4f7f9c; /* mist, deepened for charts on paper */
+  --series-3: #7a9a6c;
+  --series-4: #b8873a;
+  --coral: #f04e30; /* forecast marks */
+  --coral-text: #b93416; /* coral that passes 4.5:1 on paper for text */
+  --coral-fan: rgb(240 78 48 / 0.16);
+  --good: #2f7d5b;
+  --bad: #b93416;
+  --focus: #1f6fb2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1b2c;
+  --surface: #14263c; /* brand ink becomes the raised surface */
+  --surface-2: #1b3150;
+  --ink: #fff7e8; /* cream */
+  --ink-muted: #a8b6c6;
+  --line: rgb(255 247 232 / 0.13);
+  --mist: #a9c3d4;
+  --series-2: #a9c3d4;
+  --series-3: #a8c79a;
+  --series-4: #e2b467;
+  --coral: #ff6b4d;
+  --coral-text: #ff8a70;
+  --coral-fan: rgb(255 107 77 / 0.2);
+  --good: #7fcfa6;
+  --bad: #ff8a70;
+  --focus: #8cc4ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-mist: var(--mist);
+  --color-coral: var(--coral);
+  --color-coral-text: var(--coral-text);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-noto), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--mist);
+  color: #14263c;
+}
+
+/* Type scale (modular, 1.25) */
+.t-display {
+  font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.75rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.t-h1 {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.t-h2 {
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.8rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.t-figure {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.t-small {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* The forecast marker: three coral dots, echoing the logo. */
+.forecast-dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.forecast-dots i {
+  display: block;
+  border-radius: 999px;
+  background: var(--coral);
+}
+.forecast-dots i:nth-child(1) { width: 5px; height: 5px; }
+.forecast-dots i:nth-child(2) { width: 7px; height: 7px; margin-bottom: 2px; }
+.forecast-dots i:nth-child(3) { width: 9px; height: 9px; margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

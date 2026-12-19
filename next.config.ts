@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
+// Static export: the whole site is prebuilt HTML/JSON, so it can be hosted for free
+// (GitHub Pages now; Vercel / Cloudflare Pages later without changes).
+// BASE_PATH is set by the GitHub Pages workflow ("/babavanga"); empty locally.
+const basePath = process.env.BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
