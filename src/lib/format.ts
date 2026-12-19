@@ -1,0 +1,21 @@
+import { numberLocale, type Locale } from "./i18n";
+
+const MONTHS = {
+  bg: ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+
+/** "2025-Q3" → "Q3 2025" / "3 тр. 2025"; "2025-11" → "Nov 2025" / "ное 2025". */
+export function formatPeriod(p: string, lang: Locale, short = false): string {
+  const q = p.match(/^(\d{4})-Q([1-4])$/);
+  if (q) return lang === "bg" ? `${q[2]} тр.${short ? "'" + q[1].slice(2) : " " + q[1]}` : `Q${q[2]}${short ? " '" + q[1].slice(2) : " " + q[1]}`;
+  const m = p.match(/^(\d{4})-(\d{2})$/);
+  if (m) return `${MONTHS[lang][Number(m[2]) - 1]} ${short ? "'" + m[1].slice(2) : m[1]}`;
+  return p;
+}
+
+export const fmt = (v: number, lang: Locale, decimals = 0) =>
+  new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(v);
+
+export const fmtPct = (v: number, lang: Locale, decimals = 1) =>
+  `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), lang, decimals)}%`;

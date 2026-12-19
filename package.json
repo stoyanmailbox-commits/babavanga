@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx scripts/ingest/run.ts",
+    "brand:icons": "node scripts/brand/build-icons.mjs"
   },
   "dependencies": {
     "echarts": "^6.1.0",

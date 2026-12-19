@@ -1,0 +1,43 @@
+{
+  "https://data-api.ecb.europa.eu/service/data/BSI/M.BG.N.A.A22.A.1.U2.2250.Z01.E?format=csvdata": {
+    "lastModified": "Thu, 26 Nov 2026 09:00:00 GMT",
+    "hash": "1a7d3e94ccd44cae",
+    "checkedAt": "2026-12-19T21:31:51.158Z"
+  },
+  "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.B.A.2250.EUR.N?format=csvdata": {
+    "etag": "\"myra-6fd26b7b\"",
+    "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
+    "hash": "d82a0b17c30da2c0",
+    "checkedAt": "2026-12-19T21:31:46.413Z"
+  },
+  "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.N?format=csvdata": {
+    "etag": "\"myra-5e69d98e\"",
+    "lastModified": "Wed, 2 Dec 2026 09:00:00 GMT",
+    "hash": "ca6a7bd63b267400",
+    "checkedAt": "2026-12-19T21:31:49.528Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?geo=BG&unit=EUR&lang=EN": {
+    "hash": "1b68d3e03384d831",
+    "checkedAt": "2026-12-19T21:31:42.296Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=CP041&unit=I25&lang=EN": {
+    "hash": "772ac72988de9d8f",
+    "checkedAt": "2026-12-19T21:31:42.136Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&unit=I15_Q&purchase=TOTAL&purchase=DW_NEW&purchase=DW_EXST&lang=EN": {
+    "hash": "6b15ae013c2a6311",
+    "checkedAt": "2026-12-19T21:32:12.584Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&lang=EN": {
+    "hash": "d785bf44070addc3",
+    "checkedAt": "2026-12-19T21:31:41.952Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&lang=EN": {
+    "hash": "39461b9d04f9df24",
+    "checkedAt": "2026-12-19T21:30:51.224Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_copi_q?geo=BG&indic_bt=COST&unit=I21&s_adj=NSA&lang=EN": {
+    "hash": "20fcf41e6f9ef2e5",
+    "checkedAt": "2026-12-19T21:31:41.434Z"
+  }
+}

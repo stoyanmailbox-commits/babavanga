@@ -1,0 +1,101 @@
+# Bulgarian housing / mortgage data sources: probe report (checked 2026-12-19)
+
+Downloads are in `/private/tmp/claude-501/s/954754283973/scratchpad/nsi-probe/`. That directory was **not empty** when I started: it already held ecb_*/es_*/js_* files from an earlier probe. I added files to it and executed none of them.
+
+## Key finding: NSI could not be reached from this machine
+- Every NSI host (`www.nsi.bg`, `nsi.bg`, `infostat.nsi.bg`) returned **HTTP 429** with `error code: 1027`, which is a Cloudflare rate limit. This held with a browser User-Agent, after a 45-second wait, and through WebFetch. The egress IP is in Bulgaria.
+- `data.egov.bg` (the national open-data portal) returned **403 Forbidden** to both the web UI and the API.
+- So **no NSI endpoint is VERIFIED**. The NSI details below come from web search results and are marked UNVERIFIED.
+- **Expect GitHub Actions runners to hit the same Cloudflare blocking.** Build the pipeline on Eurostat + ECB and treat NSI as optional or manually refreshed.
+
+## 1. Datasets
+
+Eurostat base URL: `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}?{filters}&format=JSON&lang=EN`
+- Returns JSON-stat 2.0, has no key and no auth, and includes an `updated` field.
+- Useful filters: `lastTimePeriod=N`, `sinceTimePeriod=`, and repeated dimension params.
+
+ECB base URL: `https://data-api.ecb.europa.eu/service/data/{flow}/{key}?format=csvdata` (or `format=jsondata`)
+- Also no key.
+- Accepts `lastNObservations=N`.
+- Returns `Last-Modified` and `ETag` headers.
+- Since Bulgaria joined the euro (2026-01), BNB data is published in ECB datasets.
+
+| # | Dataset | Working call | Format / granularity | History | Latest | Status | Sample (last 3) |
+|---|---|---|---|---|---|---|---|
+| 1 | **HPI total / new / existing dwellings** (Eurostat) | `prc_hpi_q?geo=BG&unit=I15_Q&purchase=TOTAL&purchase=DW_NEW&purchase=DW_EXST` (other units: `RCH_Q`, `RCH_A`) | JSON-stat, quarterly, national | 2005-Q1 | 2026-Q2 (updated 2026-10-01) | **VERIFIED** | TOTAL 256.71 / 272.63 / 284.80; DW_NEW 233.51 / 244.14 / 255.47; DW_EXST 271.83 / 291.71 / 304.39 (2025Q4–2026Q2, 2015=100) |
+| 1b | HPI annual | `prc_hpi_a?geo=BG&unit=I15_A_AVG&purchase=TOTAL` | JSON-stat, annual | 2005 | 2025 | **VERIFIED** | 2024 217.47, 2025 249.23 |
+| 1c | HPI (NSI's own release, includes Q3 2026) | NSI press release "Housing price statistics", e.g. `https://www.nsi.bg/en/announcement/housing-price-statistics-9055`; PDF `https://www.nsi.bg/en/file/36370/housing_price_statistics-q1-2026-en.pdf` | PDF/XLS, quarterly | 2005 | Q2 2026; Q3 reportedly due 2026-12-23 | UNVERIFIED (429) | Q1 2026: +6.2% q/q, +14.8% y/y (from search results) |
+| 2 | **Average market price of dwellings, per m², by district centre** | NSI: `https://www.nsi.bg/en/content/3149/market-prices-dwellings` and the Housing Fund section of `https://www.nsi.bg/en/statistical-data/90/304`; INFOSTAT `https://infostat.nsi.bg` (xlsx/csv export) | XLS/CSV, quarterly + annual, 28 district centres + national, existing dwellings only | 1993 (metadata says the survey ran 1993–2014; continuity needs checking) | unknown (one third party cites Q2 2026 ≈ €2,538/m²) | **UNVERIFIED** | — |
+| 3a | **Building permits / construction started (absolute counts)** | NSI quarterly release "Building permits issued and construction started", e.g. `https://www.nsi.bg/en/file/37070/building_permits_issued_and_construction_started_2q2026.pdf` | PDF + XLS tables, quarterly, by district | ~2000s | Q3 2026 | UNVERIFIED | Q1 2026: 13,567 dwellings; Q2: 11,499; Q3: 8,624 (from search results) |
+| 3b | Building permits **index** (Eurostat) | `sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW` (also `BPRM_SQM`, by `cpa2_1`, e.g. `CPA_F41001` residential) | JSON-stat, quarterly; **index only, no absolute `NR` values for BG** (the `unit=NR` query returned empty) | 1992-Q1 | 2026-Q3 (updated 2026-12-18) | **VERIFIED** | index values present for 2026-Q1..Q3 (e.g. 135.7 / 115.0 / 86.2 for one CPA cut) |
+| 4 | **Dwellings completed** (newly built) | NSI "Short-term statistics of residential buildings", e.g. `https://www.nsi.bg/en/file/37286/short_term_statistics_of_residential_buildings.pdf`; annual detail in Housing Fund | PDF/XLS, quarterly + annual | — | Q3 2026 likely | **UNVERIFIED** | — |
+| 5 | **Housing stock** (dwellings, buildings) | NSI Housing Fund, annual as of 31 Dec (Housing Fund section, INFOSTAT) | XLS/CSV, annual, by district/municipality | — | 2025 likely | **UNVERIFIED** | — |
+| 6 | **Construction cost index, new residential buildings** | Eurostat `sts_copi_q?geo=BG&indic_bt=COST&unit=I21&s_adj=NSA` (also `I15`, `PCH_PRE`, `PCH_SM`) | JSON-stat, quarterly | 1953-Q4 (dataset; BG start probably later) | 2026-Q3 (updated 2026-12-18) | **VERIFIED** | I21: 223.3 / 230.8 / 231.1 (2026Q1–Q3); y/y % 13.9 / 9.6 / 10.2 |
+| 7 | **Rent component of HICP** (actual rentals, CP041) | Eurostat `prc_hicp_minr?geo=BG&coicop18=CP041&unit=I25` (also `I15`, `RCH_A`, `RCH_M`). **Note:** the old `prc_hicp_midx` stops at 2025-12 because Eurostat switched to ECOICOP v2 (`coicop18`) | JSON-stat, monthly | 1996-01 | 2026-11 (updated 2026-12-17) | **VERIFIED** | I25: 110.33 ×3 (Sep–Nov 2026); I15 163.89; y/y 7.6 / 6.7 / 6.6 % |
+| 8a | **Average wage, annual** (Eurostat) | `nama_10_fte?geo=BG&unit=EUR` (average full-time adjusted salary per employee) | JSON-stat, annual | 1995 | 2025 (updated 2026-11-06) | **VERIFIED** | 2023 €13,503; 2024 €15,387; 2025 €16,201 (NAC = EUR now, history converted) |
+| 8b | Net earnings (tax-wedge model) | `earn_nt_net?geo=BG` | annual | — | 2025 | VERIFIED (not ideal) | — |
+| 8c | **Average monthly/quarterly wage** (NSI) | NSI "Employees and average wages" quarterly release + INFOSTAT; by district | quarterly | 2000s | Q3 2026 likely | **UNVERIFIED** | — |
+| 9 | **New housing loans volume** (BNB via ECB MIR) | `MIR/M.BG.B.A2C.A.B.A.2250.EUR.N` | CSV/JSON, monthly, EUR mn new business | 2007-01 | 2026-10 (Last-Modified 2026-12-02) | **VERIFIED** | Aug 622.71, Sep 644.00, Oct 675.32 |
+| 10 | **Outstanding housing loans** (BNB via ECB BSI) | `BSI/M.BG.N.A.A22.A.1.U2.2250.Z01.E` (`.4.` = annual growth rate) | CSV/JSON, monthly, EUR mn stocks | 2014-01 in this series | 2026-10 (Last-Modified 2026-11-26) | **VERIFIED** | Aug 19,361.1; Sep 19,678.8; Oct 20,034.4 |
+| 11 | **Avg interest rate on new housing loans** (ECB MIR) | `MIR/M.BG.B.A2C.A.R.A.2250.EUR.N` (an `AM` variant starts only in 2026-01) | CSV/JSON, monthly, % p.a. | 2007-01 | 2026-10 | **VERIFIED** | 2.42 / 2.41 / 2.43 % |
+| 11b | Same data, BNB native | `https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ir_all_tables_bg.xlsx` (sheets LOAN_NBF_HH, LOAN_NBO_HH, APRC, LOAN_OA_HH…; rows labelled "Жилищни кредити") | XLSX, monthly | 2000s | Last-Modified 2026-11-26 | **VERIFIED** (downloaded, 1.5 MB; has ETag + Last-Modified) | Values not parsed (no openpyxl); prefer ECB |
+| 12 | Housing cost overburden (bonus) | Eurostat `ilc_lvho07a?geo=BG` | annual | 2003 | 2025 | VERIFIED | — |
+
+Example full call:
+```
+curl "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&unit=I15_Q&purchase=TOTAL&lastTimePeriod=3&format=JSON&lang=EN"
+curl "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.N?format=csvdata&lastNObservations=3"
+```
+
+## 2. Does NSI have an open data API?
+- **No public REST API was found.** The sources below come from search results; none could be tested.
+  - **INFOSTAT** (`https://infostat.nsi.bg`) has free standard tables with manual xlsx/csv/pdf export. It is a JSF web app, so it is not script-friendly.
+  - NSI has a page titled "Dissemination DataBase – SDMX 2.1 Referent Infrastructure". I could not confirm its endpoints.
+  - NSI datasets are also mirrored on `data.egov.bg`, which has a JSON API (`POST /api/searchDataset`, `/api/getResourceData`). It returned 403 here.
+- **Tested example call:** not possible, since every NSI host returned 429 and data.egov.bg returned 403.
+- **Practical substitute:** most of the NSI series Bulgaria reports to Eurostat are in Eurostat's API (items 1, 3b, 6, 7, 8a), usually 0–10 days after the NSI release.
+- **NSI-only series** are average €/m² by city, absolute permits/completions, housing stock and quarterly wages. For these, either scrape the NSI release XLS manually and commit it to the repo as a CSV, or retry from a non-blocked IP.
+
+## 3. Release calendars
+- **NSI:** monthly calendar pages, e.g. `https://nsi.bg/en/node/22302` (May 2026) and `https://nsi.bg/en/announcements`.
+  - Housing price statistics (HPI + average prices): about 80–85 days after quarter end, e.g. Q3 2026 reportedly 2026-12-23.
+  - Building permits / construction started: about 35 days after quarter end (Q1 2026 on 4 May; Q4 2025 on 3 Feb).
+  - Residential buildings completed: about 45 days after quarter end.
+  - Wages: about 45 days after quarter end.
+  - CPI/HICP: mid-month.
+- **Eurostat:**
+  - Release calendar: `https://ec.europa.eu/eurostat/news/release-calendar`.
+  - The machine-readable "last update" per dataset is in the TOC: `https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en` (verified, tab-separated: last data update, data start, data end).
+  - Typical timing: HPI about 92 days after the quarter (Q2 came on 2026-10-01; releases fall in early Jan/Apr/Jul/Oct); HICP about the 17th of each month; sts_cobp/copi updated continuously (2026-12-18).
+- **BNB:**
+  - Calendar: `https://www.bnb.bg/AboutUs/PressOffice/POCalendar/index.htm?searchBy=1&r=Statistics`, which lists e.g. "Лихвена статистика – Ноември 2026" on 30.12.2026 14:00.
+  - Interest-rate statistics and deposits/loans come out around the last working day of the following month. ECB's copy updates within about 1–3 days (MIR Oct data on 2026-12-02; BSI on 2026-11-26).
+  - ECB calendar: `https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html`.
+
+## 4. Licensing / reuse
+- **Eurostat:** free reuse with attribution under the Commission reuse policy (Decision 2011/833/EU, equivalent to CC BY 4.0). Cite "Source: Eurostat (dataset code)".
+- **ECB / BNB:** ECB statistics may be reused free of charge with the source cited ("Source: ECB/BNB"). BNB terms are at `https://www.bnb.bg/AboutUs/PressOffice/PORightsUsing/index.htm`; the page loaded but I did not extract the text, and BNB requires citing the source.
+- **NSI:** "License to use statistical information produced and disseminated by NSI" v2.0:
+  - `https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485`
+  - PDF: `https://www.nsi.bg/sites/default/files/files/pages/LicenceNSI_2.0_en.pdf`
+  - It gives free reuse under Bulgaria's public-sector-information reuse regulation, with the source cited. I could not open it to confirm (429).
+
+## 5. Recommended ingestion approach (static site + scheduled GitHub Actions)
+1. **Primary sources (keyless, stable, verified):**
+   - Eurostat JSON-stat: `prc_hpi_q`, `prc_hpi_a`, `sts_cobp_q`, `sts_copi_q`, `prc_hicp_minr`, `nama_10_fte`.
+   - ECB Data API: MIR rate + volume, BSI outstanding.
+   - Together these cover HPI (new/existing), permits index, construction cost, rent inflation, wages (annual) and all three mortgage series.
+2. **Detect new data cheaply:**
+   - **Eurostat:** fetch the TOC txt once per run (~a few MB, one request) and compare the "last update of data" column for your dataset codes against a committed `state.json`. Re-download only the datasets that changed. The `updated` field in each JSON-stat response and the SDMX dataflow annotation `UPDATE_DATA` (`/sdmx/2.1/dataflow/ESTAT/prc_hpi_q`) give the same information. The Eurostat data endpoint did **not** return ETag/Last-Modified headers.
+   - **ECB:** responses carry `Last-Modified` and `ETag`. A conditional `If-None-Match` still returned 200 in testing, so don't rely on 304. Compare the stored `Last-Modified` value, or use `lastNObservations=1` as a cheap probe. `updatedAfter=` worked but returned a 404 with "no results" when nothing had changed, which makes a cheap check.
+   - **BNB XLSX:** has an Apache `ETag` and `Last-Modified`, so a HEAD request is enough.
+3. **Schedule:** daily cron, e.g. `0 9 * * *` UTC (cheap because it is change-gated). Or target the release days: 1st–3rd of Jan/Apr/Jul/Oct for the Eurostat HPI, about the 18th monthly for HICP, and the 1st–3rd and last working day monthly for BNB/ECB. Commit normalized JSON/CSV to the repo, then rebuild and deploy only if `git diff` is non-empty.
+4. **NSI-only series** (average €/m² by city, absolute permits/completions, housing stock, quarterly wages):
+   - Treat as phase 2. Cloudflare rate-limits automated clients (429/1027), and GitHub runners will likely be blocked too.
+   - Options: a manually updated committed CSV (quarterly, about 4 times a year); retry INFOSTAT csv export or data.egov.bg from a non-blocked network; or the NSI SDMX infrastructure if it is confirmed to exist.
+   - Fail soft: keep the last good data if a fetch fails.
+5. **Gotchas:**
+   - Bulgaria adopted the euro on 2026-01-01. Eurostat/ECB series are in EUR, with NAC = EUR and history converted. NSI pre-2026 tables are in BGN; the fixed rate is 1.95583.
+   - `prc_hicp_midx` is frozen at 2025-12. Use `prc_hicp_minr` with the `coicop18` dimension.
+   - Eurostat `sts_cobp_q` has no absolute counts for BG, only indices.
+   - JSON-stat values are a sparse dict indexed by row-major position across `size`. Decode them with the dimension index maps, not by position.
