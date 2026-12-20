@@ -76,3 +76,8 @@ export function getSeasonOutlook(id: string): SeasonOutlook | null {
   }
   return insights![id] ?? null;
 }
+
+export function getTable(id: string): import("./series").Table | null {
+  const f = path.join(root, "data", "tables", `${id}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+}

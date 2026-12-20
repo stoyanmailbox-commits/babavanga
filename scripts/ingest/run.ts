@@ -21,6 +21,17 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
  * The series a model sees: likely source errors dropped, short gaps filled,
  * one-off shocks bridged. Display always uses the data as published.
  */
+/** Data whose latest period ended long ago (18 months; 30 for yearly data): a "forecast" would land in the past. */
+function isStale(period: string, now = new Date()): boolean {
+  const y = Number(period.slice(0, 4));
+  const q = /-Q(\d)/.exec(period);
+  const m = /^\d{4}-(\d{2})$/.exec(period);
+  const endMonth = q ? Number(q[1]) * 3 : m ? Number(m[1]) : 12;
+  const monthsAgo = (now.getUTCFullYear() - y) * 12 + (now.getUTCMonth() + 1 - endMonth);
+  // yearly figures routinely arrive a year or more after the year ends
+  return monthsAgo > (q || m ? 18 : 30);
+}
+
 function modelSeries(s: Series) {
   // ratios only mean something for levels; rates (%, pp) can sit near zero
   const spikes = s.kind === "rate" ? { obs: s.observations, dropped: [] as string[] } : dropSpikes(s.observations, s.freq, 3, s.shock);
@@ -57,12 +68,17 @@ async function main() {
   for (const s of listSeries()) {
     // models need an unbroken series: fill short gaps (never stored or shown)
     const { series, filled, bridged, dropped } = modelSeries(s);
-    if (dropped.length) console.warn(`  ${s.id}: ignoring likely source error(s) for modelling: ${dropped.join(", ")}`);
+    if (dropped.length && !s.noForecast) console.warn(`  ${s.id}: ignoring likely source error(s) for modelling: ${dropped.join(", ")}`);
     const n = series.length;
     const minLen = s.freq === "M" ? 36 : s.freq === "Q" ? 16 : 10;
     const years = s.forecastYears ?? 1;
     // need enough history for the horizon plus a backtest
-    const ok = !s.projection && n >= Math.max(minLen, years * 3 + 10) && series.at(-1)!.period === s.observations.at(-1)!.period;
+    const ok =
+      !s.projection &&
+      !s.noForecast &&
+      !isStale(s.observations.at(-1)!.period) &&
+      n >= Math.max(minLen, years * 3 + 10) &&
+      series.at(-1)!.period === s.observations.at(-1)!.period;
     const fc = ok ? forecast(series, s.freq, { horizonYears: years, keepPaths: SEASONS[s.id] !== undefined }) : null;
     if (fc && filled) fc.method += `; ${filled} missing period(s) estimated for modelling`;
     if (fc && dropped.length) {

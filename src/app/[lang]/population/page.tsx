@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
-import { getGroup, getSeries } from "@/lib/data";
+import { getGroup, getSeries, getTable } from "@/lib/data";
 import { fmt, fmtMillions, fmtPct } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
 import { ChangeChart } from "@/components/charts/ChangeChart";
@@ -47,6 +47,23 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
     values: Object.fromEntries(s.observations.map((o) => [o.period, o.value])),
   }));
   const years = [...new Set(districts.flatMap((x) => Object.keys(x.values)))].sort();
+
+  // NSI open data by municipality: shown only when it is about as recent as the district data
+  // (an old archived copy would sit oddly next to this year's figures)
+  const muni = getTable("pop-municipality");
+  const muniLatest = muni?.periods.at(-1);
+  const municipalities =
+    muni && muniLatest && Number(muniLatest) >= Number(years.at(-1)) - 2
+      ? {
+          years: muni.periods,
+          notes: muni.notes?.[lang],
+          rows: muni.rows.map((r) => ({
+            code: r.code,
+            name: r.parent ? `${r.name[lang]}${r.name[lang] === districtName(r.parent, lang) ? "" : ` (${districtName(r.parent, lang)})`}` : r.name[lang],
+            values: r.values,
+          })),
+        }
+      : null;
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
@@ -129,6 +146,32 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
         </div>
       </section>
 
+      {municipalities && (
+        <section id="municipalities" className="scroll-mt-6 pt-10">
+          <h2 className="t-h1">{bg ? "Общините" : "The municipalities"}</h2>
+          <p className="measure mt-3 pb-4 text-lg text-ink-muted">
+            {bg ? "Всички общини в България. Потърсете своята или вижте кои се топят най-бързо." : "Every municipality in Bulgaria. Find yours, or see which are shrinking fastest."}
+          </p>
+          <div className="border-t border-line py-10">
+            <DistrictExplorer
+              lang={lang}
+              districts={municipalities.rows}
+              years={municipalities.years}
+              defaultBase={municipalities.years.includes("2011") ? "2011" : municipalities.years[0]}
+              summary={{
+                bg: "От {base} до {latest} населението в общините се е променило с {pct}. Намалява в {n} от {m} общини.",
+                en: "From {base} to {latest} the population of the municipalities changed by {pct}. It shrank in {n} of {m}.",
+              }}
+              searchable
+              initialLimit={20}
+            />
+            <p className="t-small mt-3 text-ink-muted">
+              {bg ? "Население към 31 декември. Източник: НСИ, отворени данни (набор 1169)." : "Population on 31 December. Source: NSI open data (dataset 1169)."} {municipalities.notes}
+            </p>
+          </div>
+        </section>
+      )}
+
       <section id="ageing" className="scroll-mt-6 pt-10">
         <h2 className="t-h1">{bg ? "Застаряване и здраве" : "Ageing and health"}</h2>
         <p className="measure mt-3 pb-4 text-lg text-ink-muted">
@@ -141,4 +184,9 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
       </section>
     </main>
   );
+}
+
+function districtName(nuts3: string, lang: "bg" | "en") {
+  const s = getSeries(`pop-district-${nuts3.toLowerCase()}`);
+  return s ? s.title[lang].replace(/^(Население|Population): /, "") : nuts3;
 }

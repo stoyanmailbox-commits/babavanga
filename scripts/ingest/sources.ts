@@ -4,6 +4,7 @@ import * as eurostat from "./adapters/eurostat";
 import * as ecb from "./adapters/ecb";
 import * as population from "./adapters/population";
 import * as tourism from "./adapters/tourism";
+import * as nsi from "./adapters/nsi";
 
 export type Source = { id: string; run: () => Promise<string[]> };
 
@@ -13,4 +14,5 @@ export const sources: Source[] = [
   { id: "ecb", run: ecb.run },
   { id: "population", run: population.run },
   { id: "tourism", run: tourism.run },
+  { id: "nsi", run: nsi.run },
 ];

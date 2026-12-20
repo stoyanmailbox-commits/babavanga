@@ -115,3 +115,42 @@ curl "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.
   2. Locate the INFOSTAT export or the release XLS for the regional and city HPI.
   3. Add an `nsi` adapter that keeps the last good data when NSI is unreachable.
   4. Fall back to a committed CSV in `data/manual/` if automated access keeps failing.
+
+## Update 2026-12-20: NSI access routes
+
+- **Status at 07:00–07:10 UTC:** the Cloudflare 1027 quota error is gone. NSI now serves its own "Сайтът е временно недостъпен" page (HTTP 503, `Retry-After: 300`) on every host, including `/ddb2.1`, `statlib` and `/opendata`. It looks the same from NL and US networks, so it's down for everyone. Infostat (`infostat.nsi.bg/infostat/pages/module.jsf`) now redirects to `www.nsi.bg/pages/is-infostat-926`.
+- **data.egov.bg:** Apache returns 403 on every path, including the API, from both the NL and US networks. `www.egov.bg` answers 200. It may be blocking non-Bulgarian addresses; this needs a test from a Bulgarian connection.
+- **NSI open-data API** (found through data.europa.eu, which harvests data.egov.bg). It needs no key, and per dataset `id` offers:
+  - `https://www.nsi.bg/opendata/getopendata.php?l=en&id=ID`: CSV with columns `RevisionColumn, <dimension codes>…, periods, ValueColumn`.
+  - `.../getopendata_json.php?l=en&id=ID`: JSON-stat.
+  - `.../getfields.php?l=en&id=ID`: column names.
+  - `.../getcodelists.php?l=en&id=ID`: code → label (Bulgarian text in windows-1251).
+  - Index of all datasets: `https://www.nsi.bg/opendata/?l=bg` (131 in the Dec 2025 archive copy).
+- **What the open data covers:** no house price index. It does have municipal and district detail that Eurostat lacks:
+
+  | id | Dataset |
+  |---|---|
+  | 654 | Building permits for new buildings by district: count, dwellings, m² |
+  | 1169 | Population by municipality, residence, sex |
+  | 1130 | Births by municipality |
+  | 1139 | Deaths by municipality |
+  | 1363 | Accommodation by district |
+  | 612 | Average gross wage by activity |
+  | 818 | Marriages by municipality |
+  | 819 | Divorces by municipality |
+
+- **City and regional house prices** are only in Infostat and the quarterly "Housing price statistics" release.
+
+### NSI open-data connector (`scripts/ingest/adapters/nsi.ts`)
+
+- **Datasets read:**
+
+  | id | Content | Stored as |
+  |---|---|---|
+  | 654 | Dwellings in residential building permits, quarterly | `nsi-permits-dwellings`, `nsi-permits-area` (national) and `nsi-permits-district-*` (28 districts) |
+  | 1169 | Population of all municipalities | One table, `data/tables/pop-municipality.json` |
+
+- **While nsi.bg is down:** the job reports HTTP 503 and keeps the last good data.
+- **Fallback:** set `NSI_OPENDATA_BASE` to another URL, or to a local folder (`file:///path`) containing `<id>-data.csv` and `<id>-codes.csv` as downloaded from NSI. Series then say in their notes that they come from a copy.
+- **Current data** came from the Internet Archive copies: permits to Q3 2023, municipalities to 2015. The municipality section of the population page stays hidden until the table is within two years of the district data.
+- **No forecasts** for district permits (lumpy counts), nor for any series whose latest value is too old: more than 18 months for monthly and quarterly data, 30 months for yearly data.

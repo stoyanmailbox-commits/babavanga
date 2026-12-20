@@ -26,3 +26,18 @@ export function listSeries(): Series[] {
   if (!fs.existsSync(DIR)) return [];
   return fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
 }
+
+const TABLES = path.join("data", "tables");
+
+/** Writes a table; returns true if anything but the fetch time changed. */
+export function writeTable(t: import("../../src/lib/series").Table): boolean {
+  fs.mkdirSync(TABLES, { recursive: true });
+  t.rows.sort((a, b) => a.code.localeCompare(b.code));
+  t.periods.sort();
+  const f = path.join(TABLES, `${t.id}.json`);
+  const prev = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+  const strip = (x: unknown) => JSON.stringify({ ...(x as object), fetchedAt: undefined });
+  if (prev && strip(prev) === strip(t)) return false;
+  fs.writeFileSync(f, JSON.stringify(t) + "\n");
+  return true;
+}

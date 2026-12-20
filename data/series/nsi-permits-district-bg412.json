@@ -1,0 +1,334 @@
+{
+ "freq": "Q",
+ "source": {
+  "name": {
+   "bg": "НСИ, отворени данни",
+   "en": "NSI open data"
+  },
+  "url": "https://www.nsi.bg/opendata/?l=bg",
+  "dataset": "opendata 654"
+ },
+ "fetchedAt": "2026-12-20T07:24:31.359Z",
+ "id": "nsi-permits-district-bg412",
+ "title": {
+  "bg": "Жилища в разрешения за строеж: София (област)",
+  "en": "Dwellings in building permits: Sofia (province)"
+ },
+ "unit": {
+  "bg": "жилища",
+  "en": "dwellings"
+ },
+ "decimals": 0,
+ "group": "nsi-permits-district",
+ "dims": {
+  "nuts3": "BG412"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Изтеглено от архивно копие на отворените данни на НСИ, докато nsi.bg е недостъпен.",
+  "en": "Taken from an archived copy of NSI open data while nsi.bg was unreachable."
+ },
+ "observations": [
+  {
+   "period": "2005-Q1",
+   "value": 62
+  },
+  {
+   "period": "2005-Q2",
+   "value": 169
+  },
+  {
+   "period": "2005-Q3",
+   "value": 129
+  },
+  {
+   "period": "2005-Q4",
+   "value": 130
+  },
+  {
+   "period": "2006-Q1",
+   "value": 111
+  },
+  {
+   "period": "2006-Q2",
+   "value": 313
+  },
+  {
+   "period": "2006-Q3",
+   "value": 195
+  },
+  {
+   "period": "2006-Q4",
+   "value": 169
+  },
+  {
+   "period": "2007-Q1",
+   "value": 210
+  },
+  {
+   "period": "2007-Q2",
+   "value": 243
+  },
+  {
+   "period": "2007-Q3",
+   "value": 481
+  },
+  {
+   "period": "2007-Q4",
+   "value": 702
+  },
+  {
+   "period": "2008-Q1",
+   "value": 317
+  },
+  {
+   "period": "2008-Q2",
+   "value": 243
+  },
+  {
+   "period": "2008-Q3",
+   "value": 702
+  },
+  {
+   "period": "2008-Q4",
+   "value": 419
+  },
+  {
+   "period": "2009-Q1",
+   "value": 129
+  },
+  {
+   "period": "2009-Q2",
+   "value": 207
+  },
+  {
+   "period": "2009-Q3",
+   "value": 219
+  },
+  {
+   "period": "2009-Q4",
+   "value": 172
+  },
+  {
+   "period": "2010-Q1",
+   "value": 114
+  },
+  {
+   "period": "2010-Q2",
+   "value": 127
+  },
+  {
+   "period": "2010-Q3",
+   "value": 140
+  },
+  {
+   "period": "2010-Q4",
+   "value": 123
+  },
+  {
+   "period": "2011-Q1",
+   "value": 122
+  },
+  {
+   "period": "2011-Q2",
+   "value": 137
+  },
+  {
+   "period": "2011-Q3",
+   "value": 150
+  },
+  {
+   "period": "2011-Q4",
+   "value": 122
+  },
+  {
+   "period": "2012-Q1",
+   "value": 53
+  },
+  {
+   "period": "2012-Q2",
+   "value": 100
+  },
+  {
+   "period": "2012-Q3",
+   "value": 109
+  },
+  {
+   "period": "2012-Q4",
+   "value": 100
+  },
+  {
+   "period": "2013-Q1",
+   "value": 42
+  },
+  {
+   "period": "2013-Q2",
+   "value": 169
+  },
+  {
+   "period": "2013-Q3",
+   "value": 91
+  },
+  {
+   "period": "2013-Q4",
+   "value": 88
+  },
+  {
+   "period": "2014-Q1",
+   "value": 76
+  },
+  {
+   "period": "2014-Q2",
+   "value": 73
+  },
+  {
+   "period": "2014-Q3",
+   "value": 76
+  },
+  {
+   "period": "2014-Q4",
+   "value": 242
+  },
+  {
+   "period": "2015-Q1",
+   "value": 75
+  },
+  {
+   "period": "2015-Q2",
+   "value": 88
+  },
+  {
+   "period": "2015-Q3",
+   "value": 80
+  },
+  {
+   "period": "2015-Q4",
+   "value": 66
+  },
+  {
+   "period": "2016-Q1",
+   "value": 71
+  },
+  {
+   "period": "2016-Q2",
+   "value": 101
+  },
+  {
+   "period": "2016-Q3",
+   "value": 115
+  },
+  {
+   "period": "2016-Q4",
+   "value": 78
+  },
+  {
+   "period": "2017-Q1",
+   "value": 91
+  },
+  {
+   "period": "2017-Q2",
+   "value": 139
+  },
+  {
+   "period": "2017-Q3",
+   "value": 123
+  },
+  {
+   "period": "2017-Q4",
+   "value": 77
+  },
+  {
+   "period": "2018-Q1",
+   "value": 93
+  },
+  {
+   "period": "2018-Q2",
+   "value": 147
+  },
+  {
+   "period": "2018-Q3",
+   "value": 160
+  },
+  {
+   "period": "2018-Q4",
+   "value": 141
+  },
+  {
+   "period": "2019-Q1",
+   "value": 302
+  },
+  {
+   "period": "2019-Q2",
+   "value": 152
+  },
+  {
+   "period": "2019-Q3",
+   "value": 228
+  },
+  {
+   "period": "2019-Q4",
+   "value": 243
+  },
+  {
+   "period": "2020-Q1",
+   "value": 122
+  },
+  {
+   "period": "2020-Q2",
+   "value": 121
+  },
+  {
+   "period": "2020-Q3",
+   "value": 148
+  },
+  {
+   "period": "2020-Q4",
+   "value": 141
+  },
+  {
+   "period": "2021-Q1",
+   "value": 171
+  },
+  {
+   "period": "2021-Q2",
+   "value": 294
+  },
+  {
+   "period": "2021-Q3",
+   "value": 293
+  },
+  {
+   "period": "2021-Q4",
+   "value": 292
+  },
+  {
+   "period": "2022-Q1",
+   "value": 294
+  },
+  {
+   "period": "2022-Q2",
+   "value": 307
+  },
+  {
+   "period": "2022-Q3",
+   "value": 296
+  },
+  {
+   "period": "2022-Q4",
+   "value": 269
+  },
+  {
+   "period": "2023-Q1",
+   "value": 298
+  },
+  {
+   "period": "2023-Q2",
+   "value": 362
+  },
+  {
+   "period": "2023-Q3",
+   "value": 401
+  }
+ ]
+}

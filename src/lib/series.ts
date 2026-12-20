@@ -26,8 +26,25 @@ export type Series = {
   projection?: boolean;
   /** hide from site-wide lists (accuracy table, data inventory), e.g. one of 28 district series */
   unlisted?: boolean;
+  /** never forecast (e.g. small, lumpy counts where a trend means little) */
+  noForecast?: boolean;
   /** one-off shock (e.g. COVID-19) bridged over for modelling only; inclusive periods */
   shock?: { from: string; to: string; label: L10n };
 };
 
 export type SeriesWithForecast = Series & { forecast: Forecast | null };
+
+/**
+ * A wide table (one row per area, one value per period), for data with many
+ * small areas, e.g. 265 municipalities, where one file per series would be noise.
+ */
+export type Table = {
+  id: string;
+  title: L10n;
+  unit: L10n;
+  source: Series["source"];
+  fetchedAt: string;
+  notes?: L10n;
+  periods: string[];
+  rows: { code: string; parent?: string; name: L10n; values: Record<string, number> }[];
+};

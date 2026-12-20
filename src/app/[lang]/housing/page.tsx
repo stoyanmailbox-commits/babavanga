@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { toneText } from "@/components/tone";
 import { isLocale, ui, type Locale } from "@/lib/i18n";
-import { getSeries, getModel } from "@/lib/data";
+import { getGroup, getSeries, getModel } from "@/lib/data";
 import { annualMean } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import type { SeriesWithForecast } from "@/lib/series";
@@ -10,6 +10,7 @@ import { CompareChart } from "@/components/charts/CompareChart";
 import { MortgageCalculator } from "@/components/MortgageCalculator";
 import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
 import { ModelExplainer } from "@/components/ModelExplainer";
+import { DistrictExplorer, type District } from "@/components/DistrictExplorer";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -142,6 +143,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
 
       <Section id="construction" title={bg ? "Строителство" : "Construction"} lead={bg ? "Какво ще се строи и колко струва то." : "What is about to be built, and what building costs."}>
         <SeriesPanel s={permits} lang={lang} window={60} intro={bg ? "Брой жилища в издадените разрешения за строеж, като индекс (2021 = 100). Изпреварва завършените жилища с 1–3 години." : "Dwellings in building permits issued, as an index (2021 = 100). Leads completed homes by 1–3 years."} />
+        <PermitsByDistrict lang={lang} />
         <SeriesPanel s={cost} lang={lang} window={60} intro={bg ? "Разходи за материали и труд при ново жилищно строителство." : "Material and labour costs for new residential construction."} />
         <SeriesPanel s={rent} lang={lang} window={120} intro={bg ? "Наемите като част от потребителските цени." : "Rents as part of consumer prices."} />
       </Section>
@@ -174,3 +176,60 @@ function Rise({ s, lang }: { s: SeriesWithForecast; lang: Locale }) {
   );
 }
 
+
+/** NSI open data: dwellings in building permits, per district and year, and per 1,000 residents. */
+function PermitsByDistrict({ lang }: { lang: Locale }) {
+  const bg = lang === "bg";
+  const national = getSeries("nsi-permits-dwellings");
+  const series = getGroup("nsi-permits-district");
+  if (!national || !series.length) return null;
+  // whole years only: sum the four quarters
+  const yearly = (obs: { period: string; value: number }[]) => {
+    const acc = new Map<string, { sum: number; n: number }>();
+    for (const o of obs) {
+      const y = o.period.slice(0, 4);
+      const a = acc.get(y) ?? { sum: 0, n: 0 };
+      acc.set(y, { sum: a.sum + o.value, n: a.n + 1 });
+    }
+    return Object.fromEntries([...acc].filter(([, a]) => a.n === 4).map(([y, a]) => [y, a.sum]));
+  };
+  const districts: District[] = series.map((s) => ({
+    code: s.dims!.nuts3,
+    name: s.title[lang].replace(/^[^:]+: /, ""),
+    values: yearly(s.observations),
+  }));
+  const years = [...new Set(districts.flatMap((d) => Object.keys(d.values)))].sort();
+  const latest = years.at(-1)!;
+  const perThousand = Object.fromEntries(
+    districts.flatMap((d) => {
+      const pop = getSeries(`pop-district-${d.code.toLowerCase()}`)?.observations;
+      const p = pop?.find((o) => o.period === latest) ?? pop?.filter((o) => o.period <= latest).at(-1);
+      return p && d.values[latest] !== undefined ? [[d.code, (d.values[latest] / p.value) * 1000]] : [];
+    }),
+  );
+  const last = national.observations.at(-1)!;
+  return (
+    <article className="space-y-6 border-t border-line py-10">
+      <h3 className="t-h2">{bg ? "Къде се строи" : "Where homes are being built"}</h3>
+      <p className="measure text-ink-muted">
+        {bg
+          ? `Жилища в издадените разрешения за строеж на нови жилищни сгради, по области и години. „На 1000 души“ показва къде се строи най-интензивно спрямо населението. Последни данни от НСИ: ${formatPeriod(last.period, lang)}.`
+          : `Dwellings in permits for new residential buildings, by district and year. "Per 1,000 people" shows where building is most intense relative to population. Latest NSI data: ${formatPeriod(last.period, lang)}.`}
+      </p>
+      <DistrictExplorer
+        lang={lang}
+        districts={districts}
+        years={years}
+        defaultBase={years.includes("2019") ? "2019" : years[0]}
+        summary={{
+          bg: "От {base} до {latest} жилищата в новите разрешения в страната са се променили с {pct}. Намаляват в {n} от {m} области.",
+          en: "From {base} to {latest} dwellings in new permits across the country changed by {pct}. They fell in {n} of {m} districts.",
+        }}
+        share={{ label: bg ? "На 1000 души" : "Per 1,000 people", values: perThousand, suffix: "", decimals: 1 }}
+      />
+      <p className="t-small measure text-ink-muted">
+        {bg ? "Източник: НСИ, отворени данни (набор 654)." : "Source: NSI open data (dataset 654)."} {national.notes?.[lang]}
+      </p>
+    </article>
+  );
+}

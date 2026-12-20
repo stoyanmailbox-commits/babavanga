@@ -7,25 +7,32 @@ export type District = { code: string; name: string; values: Record<string, numb
 
 type Sort = "change" | "size" | "name" | "share";
 
-/** All 28 districts: population now and change since a chosen year, sortable. */
+/** Areas (districts, municipalities): value now and change since a chosen year, sortable and searchable. */
 /** Summary sentence; placeholders {base} {latest} {pct} {n} {m}. */
 const DEFAULT_SUMMARY = {
   bg: "От {base} до {latest} населението на страната се е променило с {pct}. Намалява в {n} от {m} области.",
   en: "From {base} to {latest} the country's population changed by {pct}. It shrank in {n} of {m} districts.",
 };
 
-export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share }: {
+export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share, searchable = false, initialLimit }: {
   lang: Locale;
   districts: District[];
   years: string[];
   defaultBase: string;
   summary?: { bg: string; en: string };
   /** optional second figure per district, e.g. share of foreign visitors (%) in the latest year */
-  share?: { label: string; values: Record<string, number> };
+  share?: { label: string; values: Record<string, number>; suffix?: string; decimals?: number };
+  /** show a search box (for long lists such as 265 municipalities) */
+  searchable?: boolean;
+  /** show only this many rows until "show all" */
+  initialLimit?: number;
 }) {
   const bg = lang === "bg";
   const [base, setBase] = useState(defaultBase);
   const [sort, setSort] = useState<Sort>("change");
+  const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const shareFmt = (v: number) => `${fmt(v, lang, share?.decimals ?? 0)}${share?.suffix ?? "%"}`;
   const latest = years.at(-1)!;
   const rows = useMemo(() => {
     const r = districts
@@ -40,6 +47,9 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
   const nationalBase = rows.reduce((s, r) => s + r.values[base], 0);
   const nationalNow = rows.reduce((s, r) => s + r.now, 0);
   const shrinking = rows.filter((r) => r.change < 0).length;
+  const q = query.trim().toLocaleLowerCase(lang);
+  const matched = q ? rows.filter((r) => r.name.toLocaleLowerCase(lang).includes(q)) : rows;
+  const shown = initialLimit && !showAll && !q ? matched.slice(0, initialLimit) : matched;
   const sortBtn = (k: Sort, label: string) => (
     <button
       type="button"
@@ -78,24 +88,36 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
           .replace("{n}", String(shrinking))
           .replace("{m}", String(rows.length))}
       </p>
+      {searchable && (
+        <label className="block max-w-sm">
+          <span className="sr-only">{bg ? "Търсене" : "Search"}</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={bg ? "Търсене по име…" : "Search by name…"}
+            className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted"
+          />
+        </label>
+      )}
       <ol className="divide-y divide-line border-y border-line">
-        {rows.map((r) => (
+        {shown.map((r) => (
           <li
             key={r.code}
             className={`grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 ${share ? "sm:grid-cols-[minmax(0,12rem)_6rem_4rem_minmax(0,1fr)_5rem]" : "sm:grid-cols-[minmax(0,12rem)_6rem_minmax(0,1fr)_5rem]"}`}
           >
             <span className="min-w-0">
-              <span className="block truncate font-semibold">{r.name}</span>
+              <span className="block font-semibold leading-snug [overflow-wrap:anywhere]">{r.name}</span>
               {share && share.values[r.code] !== undefined && (
                 <span className="block text-xs text-ink-muted sm:hidden">
-                  {share.label}: {fmt(share.values[r.code], lang, 0)}%
+                  {share.label}: {shareFmt(share.values[r.code])}
                 </span>
               )}
             </span>
             <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block">{fmt(r.now, lang)}</span>
             {share && (
               <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block" title={share.label}>
-                {share.values[r.code] !== undefined ? `${fmt(share.values[r.code], lang, 0)}%` : "–"}
+                {share.values[r.code] !== undefined ? shareFmt(share.values[r.code]) : "–"}
               </span>
             )}
             <span className="relative h-3 rounded-full bg-surface-2" aria-hidden>
@@ -109,6 +131,12 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
           </li>
         ))}
       </ol>
+      {q && !matched.length && <p className="text-ink-muted">{bg ? "Няма съвпадения. Опитайте с друго име." : "No matches. Try another name."}</p>}
+      {initialLimit && !q && matched.length > initialLimit && (
+        <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2">
+          {showAll ? (bg ? "Покажи по-малко" : "Show fewer") : bg ? `Покажи всички ${matched.length}` : `Show all ${matched.length}`}
+        </button>
+      )}
     </div>
   );
 }
