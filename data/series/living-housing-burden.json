@@ -1,0 +1,109 @@
+{
+ "id": "living-housing-burden",
+ "title": {
+  "bg": "Домът поглъща над 40% от дохода",
+  "en": "Housing takes over 40% of income"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "living",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table",
+  "dataset": "ilc_lvho07a"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.544Z",
+ "sourceUpdated": "2026-12-08T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 15.4
+  },
+  {
+   "period": "2007",
+   "value": 21.2
+  },
+  {
+   "period": "2008",
+   "value": 13.3
+  },
+  {
+   "period": "2009",
+   "value": 7
+  },
+  {
+   "period": "2010",
+   "value": 5.9
+  },
+  {
+   "period": "2011",
+   "value": 8.7
+  },
+  {
+   "period": "2012",
+   "value": 14.5
+  },
+  {
+   "period": "2013",
+   "value": 14.3
+  },
+  {
+   "period": "2014",
+   "value": 12.9
+  },
+  {
+   "period": "2015",
+   "value": 14.8
+  },
+  {
+   "period": "2016",
+   "value": 20.7
+  },
+  {
+   "period": "2017",
+   "value": 18.9
+  },
+  {
+   "period": "2018",
+   "value": 17.9
+  },
+  {
+   "period": "2019",
+   "value": 16
+  },
+  {
+   "period": "2020",
+   "value": 14.4
+  },
+  {
+   "period": "2021",
+   "value": 11.6
+  },
+  {
+   "period": "2022",
+   "value": 15.1
+  },
+  {
+   "period": "2023",
+   "value": 11.1
+  },
+  {
+   "period": "2024",
+   "value": 8
+  },
+  {
+   "period": "2025",
+   "value": 6.9
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "living-satisfaction",
+ "title": {
+  "bg": "Доволни ли сме от живота",
+  "en": "How satisfied we are with life"
+ },
+ "unit": {
+  "bg": "средна оценка от 0 до 10",
+  "en": "average score from 0 to 10"
+ },
+ "group": "living",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw01/default/table",
+  "dataset": "ilc_pw01"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.529Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 4.8
+  },
+  {
+   "period": "2018",
+   "value": 5.4
+  },
+  {
+   "period": "2021",
+   "value": 5.7
+  },
+  {
+   "period": "2022",
+   "value": 5.6
+  },
+  {
+   "period": "2023",
+   "value": 5.9
+  },
+  {
+   "period": "2024",
+   "value": 6.2
+  },
+  {
+   "period": "2025",
+   "value": 6.3
+  }
+ ]
+}

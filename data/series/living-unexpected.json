@@ -1,0 +1,113 @@
+{
+ "id": "living-unexpected",
+ "title": {
+  "bg": "Неочакван по-голям разход",
+  "en": "A larger unexpected bill"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "living",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes04/default/table",
+  "dataset": "ilc_mdes04"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.496Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2005",
+   "value": 76.8
+  },
+  {
+   "period": "2006",
+   "value": 76.8
+  },
+  {
+   "period": "2007",
+   "value": 79.2
+  },
+  {
+   "period": "2008",
+   "value": 57.4
+  },
+  {
+   "period": "2009",
+   "value": 58.4
+  },
+  {
+   "period": "2010",
+   "value": 65
+  },
+  {
+   "period": "2011",
+   "value": 65.3
+  },
+  {
+   "period": "2012",
+   "value": 68.6
+  },
+  {
+   "period": "2013",
+   "value": 64.1
+  },
+  {
+   "period": "2014",
+   "value": 49.6
+  },
+  {
+   "period": "2015",
+   "value": 53.4
+  },
+  {
+   "period": "2016",
+   "value": 54.2
+  },
+  {
+   "period": "2017",
+   "value": 53.2
+  },
+  {
+   "period": "2018",
+   "value": 32.1
+  },
+  {
+   "period": "2019",
+   "value": 36.5
+  },
+  {
+   "period": "2020",
+   "value": 43.5
+  },
+  {
+   "period": "2021",
+   "value": 36.4
+  },
+  {
+   "period": "2022",
+   "value": 42.4
+  },
+  {
+   "period": "2023",
+   "value": 46.7
+  },
+  {
+   "period": "2024",
+   "value": 45.6
+  },
+  {
+   "period": "2025",
+   "value": 42.4
+  }
+ ]
+}

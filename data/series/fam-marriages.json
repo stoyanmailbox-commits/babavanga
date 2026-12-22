@@ -1,0 +1,288 @@
+{
+ "id": "fam-marriages",
+ "title": {
+  "bg": "Сватби",
+  "en": "Weddings"
+ },
+ "unit": {
+  "bg": "за годината",
+  "en": "in the year"
+ },
+ "group": "family",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_nind/default/table",
+  "dataset": "demo_nind"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.606Z",
+ "sourceUpdated": "2026-11-26T11:00:00+0100",
+ "observations": [
+  {
+   "period": "1960",
+   "value": 68952
+  },
+  {
+   "period": "1961",
+   "value": 66770
+  },
+  {
+   "period": "1962",
+   "value": 64646
+  },
+  {
+   "period": "1963",
+   "value": 66443
+  },
+  {
+   "period": "1964",
+   "value": 66342
+  },
+  {
+   "period": "1965",
+   "value": 65893
+  },
+  {
+   "period": "1966",
+   "value": 67358
+  },
+  {
+   "period": "1967",
+   "value": 72466
+  },
+  {
+   "period": "1968",
+   "value": 74279
+  },
+  {
+   "period": "1969",
+   "value": 73660
+  },
+  {
+   "period": "1970",
+   "value": 73126
+  },
+  {
+   "period": "1971",
+   "value": 69693
+  },
+  {
+   "period": "1972",
+   "value": 70357
+  },
+  {
+   "period": "1973",
+   "value": 74272
+  },
+  {
+   "period": "1974",
+   "value": 73740
+  },
+  {
+   "period": "1975",
+   "value": 74949
+  },
+  {
+   "period": "1976",
+   "value": 73363
+  },
+  {
+   "period": "1977",
+   "value": 74893
+  },
+  {
+   "period": "1978",
+   "value": 71316
+  },
+  {
+   "period": "1979",
+   "value": 69693
+  },
+  {
+   "period": "1980",
+   "value": 69726
+  },
+  {
+   "period": "1981",
+   "value": 66539
+  },
+  {
+   "period": "1982",
+   "value": 67154
+  },
+  {
+   "period": "1983",
+   "value": 67032
+  },
+  {
+   "period": "1984",
+   "value": 65361
+  },
+  {
+   "period": "1985",
+   "value": 66682
+  },
+  {
+   "period": "1986",
+   "value": 64965
+  },
+  {
+   "period": "1987",
+   "value": 64429
+  },
+  {
+   "period": "1988",
+   "value": 62617
+  },
+  {
+   "period": "1989",
+   "value": 63263
+  },
+  {
+   "period": "1990",
+   "value": 59874
+  },
+  {
+   "period": "1991",
+   "value": 48820
+  },
+  {
+   "period": "1992",
+   "value": 44806
+  },
+  {
+   "period": "1993",
+   "value": 40022
+  },
+  {
+   "period": "1994",
+   "value": 37910
+  },
+  {
+   "period": "1995",
+   "value": 36795
+  },
+  {
+   "period": "1996",
+   "value": 35723
+  },
+  {
+   "period": "1997",
+   "value": 34772
+  },
+  {
+   "period": "1998",
+   "value": 35582
+  },
+  {
+   "period": "1999",
+   "value": 33484
+  },
+  {
+   "period": "2000",
+   "value": 35164
+  },
+  {
+   "period": "2001",
+   "value": 31974
+  },
+  {
+   "period": "2002",
+   "value": 29218
+  },
+  {
+   "period": "2003",
+   "value": 30645
+  },
+  {
+   "period": "2004",
+   "value": 31038
+  },
+  {
+   "period": "2005",
+   "value": 33501
+  },
+  {
+   "period": "2006",
+   "value": 32773
+  },
+  {
+   "period": "2007",
+   "value": 29640
+  },
+  {
+   "period": "2008",
+   "value": 27722
+  },
+  {
+   "period": "2009",
+   "value": 25923
+  },
+  {
+   "period": "2010",
+   "value": 24286
+  },
+  {
+   "period": "2011",
+   "value": 21448
+  },
+  {
+   "period": "2012",
+   "value": 21167
+  },
+  {
+   "period": "2013",
+   "value": 21943
+  },
+  {
+   "period": "2014",
+   "value": 24596
+  },
+  {
+   "period": "2015",
+   "value": 27720
+  },
+  {
+   "period": "2016",
+   "value": 26803
+  },
+  {
+   "period": "2017",
+   "value": 28593
+  },
+  {
+   "period": "2018",
+   "value": 28961
+  },
+  {
+   "period": "2019",
+   "value": 29198
+  },
+  {
+   "period": "2020",
+   "value": 22172
+  },
+  {
+   "period": "2021",
+   "value": 26620
+  },
+  {
+   "period": "2022",
+   "value": 26013
+  },
+  {
+   "period": "2023",
+   "value": 21800
+  },
+  {
+   "period": "2024",
+   "value": 20643
+  }
+ ]
+}

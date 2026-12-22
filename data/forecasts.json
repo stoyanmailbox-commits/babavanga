@@ -628,6 +628,77 @@
  "env-recycling": null,
  "env-sox": null,
  "env-waste": null,
+ "fam-age-first-child": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 26.853,
+    "p25": 26.887,
+    "p50": 26.985,
+    "p75": 27.083,
+    "p90": 27.216
+   }
+  ],
+  "probUp": 0.729,
+  "medianChangePct": 0.316,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.307,
+   "coverage80": 1,
+   "mae": 0.081
+  }
+ },
+ "fam-age-men": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 32.029,
+    "p25": 32.137,
+    "p50": 32.273,
+    "p75": 32.364,
+    "p90": 32.592
+   }
+  ],
+  "probUp": 0.846,
+  "medianChangePct": 0.539,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.245,
+   "coverage80": 1,
+   "mae": 0.076
+  }
+ },
+ "fam-age-women": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 29.296,
+    "p25": 29.451,
+    "p50": 29.573,
+    "p75": 29.657,
+    "p90": 29.776
+   }
+  ],
+  "probUp": 0.877,
+  "medianChangePct": 0.933,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.31,
+   "coverage80": 1,
+   "mae": 0.087
+  }
+ },
+ "fam-divorces": null,
+ "fam-household": null,
+ "fam-leave-home": null,
+ "fam-marriages": null,
+ "fam-outside-marriage": null,
  "fin-balance": null,
  "fin-debt-eur": null,
  "fin-debt": {
@@ -2691,6 +2762,80 @@
    "mae": 4.245
   }
  },
+ "living-deprived": null,
+ "living-hard": null,
+ "living-holiday": null,
+ "living-housing-burden": null,
+ "living-meat": null,
+ "living-overcrowded": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 30.581,
+    "p25": 31.372,
+    "p50": 31.841,
+    "p75": 32.602,
+    "p90": 33.489
+   }
+  ],
+  "probUp": 0.277,
+  "medianChangePct": -2.028,
+  "backtest": {
+   "origins": 8,
+   "mape": 2.713,
+   "coverage80": 1,
+   "mae": 0.997
+  }
+ },
+ "living-poverty-kids": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 24.079,
+    "p25": 25.719,
+    "p50": 27.483,
+    "p75": 27.878,
+    "p90": 30.873
+   }
+  ],
+  "probUp": 0.583,
+  "medianChangePct": 1.787,
+  "backtest": {
+   "origins": 8,
+   "mape": 4.927,
+   "coverage80": 0.875,
+   "mae": 1.258
+  }
+ },
+ "living-poverty-old": null,
+ "living-poverty": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 20.19,
+    "p25": 20.687,
+    "p50": 21.533,
+    "p75": 22.143,
+    "p90": 23.128
+   }
+  ],
+  "probUp": 0.674,
+  "medianChangePct": 1.571,
+  "backtest": {
+   "origins": 8,
+   "mape": 4.261,
+   "coverage80": 0.75,
+   "mae": 0.935
+  }
+ },
+ "living-satisfaction": null,
+ "living-unexpected": null,
  "mortgage-new-volume": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1",
   "horizon": 12,
@@ -4313,6 +4458,136 @@
    "mae": 15.568
   }
  },
+ "sav-consumer-loans": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1; corrected for the trend's usual miss (weight 0.80)",
+  "horizon": 12,
+  "points": [
+   {
+    "period": "2026-11",
+    "p10": 13374.639,
+    "p25": 13418.674,
+    "p50": 13468.696,
+    "p75": 13503.263,
+    "p90": 13533.107
+   },
+   {
+    "period": "2026-12",
+    "p10": 13459.686,
+    "p25": 13569.887,
+    "p50": 13640.303,
+    "p75": 13701.128,
+    "p90": 13749.671
+   },
+   {
+    "period": "2027-01",
+    "p10": 13560.01,
+    "p25": 13712.565,
+    "p50": 13817.719,
+    "p75": 13896.274,
+    "p90": 13963.806
+   },
+   {
+    "period": "2027-02",
+    "p10": 13674.001,
+    "p25": 13866.097,
+    "p50": 13993.289,
+    "p75": 14100.135,
+    "p90": 14180.225
+   },
+   {
+    "period": "2027-03",
+    "p10": 13809.614,
+    "p25": 14008.021,
+    "p50": 14177.894,
+    "p75": 14297.299,
+    "p90": 14403.389
+   },
+   {
+    "period": "2027-04",
+    "p10": 13931.604,
+    "p25": 14163.45,
+    "p50": 14359.623,
+    "p75": 14502.251,
+    "p90": 14628.066
+   },
+   {
+    "period": "2027-05",
+    "p10": 14070.664,
+    "p25": 14312.405,
+    "p50": 14540.568,
+    "p75": 14713.775,
+    "p90": 14854.471
+   },
+   {
+    "period": "2027-06",
+    "p10": 14215.14,
+    "p25": 14475.777,
+    "p50": 14724.667,
+    "p75": 14912.755,
+    "p90": 15080.612
+   },
+   {
+    "period": "2027-07",
+    "p10": 14332.797,
+    "p25": 14624.734,
+    "p50": 14907.529,
+    "p75": 15134.322,
+    "p90": 15319.496
+   },
+   {
+    "period": "2027-08",
+    "p10": 14486.714,
+    "p25": 14780.019,
+    "p50": 15102.473,
+    "p75": 15355.867,
+    "p90": 15545.826
+   },
+   {
+    "period": "2027-09",
+    "p10": 14619.222,
+    "p25": 14955.95,
+    "p50": 15290.494,
+    "p75": 15573.169,
+    "p90": 15810.385
+   },
+   {
+    "period": "2027-10",
+    "p10": 14749.053,
+    "p25": 15104.392,
+    "p50": 15480.179,
+    "p75": 15789.453,
+    "p90": 16056.153
+   }
+  ],
+  "probUp": 1,
+  "medianChangePct": 16.548,
+  "backtest": {
+   "origins": 12,
+   "mape": 3.328,
+   "coverage80": 1,
+   "mae": 297.488
+  },
+  "indicators": {
+   "kind": "bias",
+   "count": 38,
+   "weight": 0.803,
+   "effect": 2.539,
+   "trendMape": 4.188,
+   "trendMae": 392.682,
+   "top": [
+    {
+     "id": "bias",
+     "effect": 2.539
+    }
+   ]
+  }
+ },
+ "sav-consumer-rate": null,
+ "sav-deposits": null,
+ "sav-overnight-rate": null,
+ "sav-overnight": null,
+ "sav-term-rate": null,
+ "sav-term": null,
  "tour-arrivals": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1; 1 missing period(s) estimated for modelling; 2024-07 ignored as likely source error; 2020-03–2021-12 shock bridged for modelling",
   "horizon": 12,

@@ -12,8 +12,8 @@ import type { Series } from "../../../src/lib/series";
  * rate 1.95583 and add the parts; rates are volume-weighted across currencies.
  */
 const BGN_PER_EUR = 1.95583;
-const MIR = "https://data-api.ecb.europa.eu/service/data/MIR/";
-const BSI = "https://data-api.ecb.europa.eu/service/data/BSI/";
+export const MIR = "https://data-api.ecb.europa.eu/service/data/MIR/";
+export const BSI = "https://data-api.ecb.europa.eu/service/data/BSI/";
 const K = {
   volBGN: `${MIR}M.BG.B.A2C.A.B.A.2250.BGN.N`,
   volEUR: `${MIR}M.BG.B.A2C.A.B.A.2250.EUR.N`,
@@ -22,8 +22,8 @@ const K = {
   stock: `${BSI}M.BG.N.A.A22.A.1.U2.2250.Z01.E`,
 };
 
-async function get(url: string, force: boolean): Promise<Map<string, number> | null> {
-  const full = `${url}?format=csvdata`;
+export async function get(url: string, force: boolean, extra = ""): Promise<Map<string, number> | null> {
+  const full = `${url}?format=csvdata${extra}`;
   const buf = await fetchIfChanged(full, {}, force);
   if (!buf) return null;
   const [head, ...rows] = parseCsv(buf.toString("utf8"));
@@ -35,7 +35,7 @@ async function get(url: string, force: boolean): Promise<Map<string, number> | n
   return new Map(rows.filter((r) => r[vi] !== "" && r[vi] !== "NaN").map((r) => [r[ti], Number(r[vi])]));
 }
 
-const src = (keys: string[]): Series["source"] => ({
+export const src = (keys: string[]): Series["source"] => ({
   name: { bg: "БНБ (чрез ЕЦБ)", en: "BNB (via ECB)" },
   url: "https://data.ecb.europa.eu/data/datasets/MIR",
   dataset: keys.map((k) => k.replace(/^.*\/data\//, "").replace("/", ".")).join(" + "),

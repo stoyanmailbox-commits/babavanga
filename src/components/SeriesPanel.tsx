@@ -43,7 +43,10 @@ export function changeText(s: SeriesWithForecast, years: number, lang: Locale): 
   const from = o.find((x) => x.period === `${Number(last.period.slice(0, 4)) - years}${last.period.slice(4)}`);
   if (!from) return null;
   const sign = (v: number, d: number, unit: string) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), lang, d)}${unit}`;
-  if (s.kind === "rate") return { v: last.value - from.value, text: sign(last.value - from.value, 1, lang === "bg" ? " п.п." : " pp") };
+  if (s.kind === "rate") {
+    const v = Number((last.value - from.value).toFixed(1)); // too small to show is no change, not "−0.0"
+    return { v, text: sign(v, 1, lang === "bg" ? " п.п." : " pp") };
+  }
   if (from.value <= 0 || last.value <= 0) return { v: last.value - from.value, text: sign(last.value - from.value, s.decimals ?? 0, "") };
   const pct = (last.value / from.value - 1) * 100;
   return { v: pct, text: fmtPct(pct, lang, Math.abs(pct) >= 100 ? 0 : 1) };

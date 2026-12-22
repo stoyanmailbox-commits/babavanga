@@ -1,0 +1,112 @@
+{
+ "id": "living-overcrowded",
+ "title": {
+  "bg": "Живеят в претъпкан дом",
+  "en": "Living in an overcrowded home"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "living",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Домът има по-малко стаи, отколкото са нужни за семейството по европейското правило.",
+  "en": "The home has fewer rooms than the family needs under the European rule."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table",
+  "dataset": "ilc_lvho05a"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.543Z",
+ "sourceUpdated": "2026-12-08T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 48.2
+  },
+  {
+   "period": "2007",
+   "value": 51.1
+  },
+  {
+   "period": "2008",
+   "value": 48.1
+  },
+  {
+   "period": "2009",
+   "value": 47
+  },
+  {
+   "period": "2010",
+   "value": 47.4
+  },
+  {
+   "period": "2011",
+   "value": 47.4
+  },
+  {
+   "period": "2012",
+   "value": 44.5
+  },
+  {
+   "period": "2013",
+   "value": 44.2
+  },
+  {
+   "period": "2014",
+   "value": 43.3
+  },
+  {
+   "period": "2015",
+   "value": 41.4
+  },
+  {
+   "period": "2016",
+   "value": 42.5
+  },
+  {
+   "period": "2017",
+   "value": 41.9
+  },
+  {
+   "period": "2018",
+   "value": 41.6
+  },
+  {
+   "period": "2019",
+   "value": 41.1
+  },
+  {
+   "period": "2020",
+   "value": 39.5
+  },
+  {
+   "period": "2021",
+   "value": 37.9
+  },
+  {
+   "period": "2022",
+   "value": 36.2
+  },
+  {
+   "period": "2023",
+   "value": 34.9
+  },
+  {
+   "period": "2024",
+   "value": 33.8
+  },
+  {
+   "period": "2025",
+   "value": 32.5
+  }
+ ]
+}

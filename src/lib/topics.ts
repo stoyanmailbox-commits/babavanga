@@ -119,6 +119,65 @@ export const topics: Topic[] = [
     headline: { series: "wage-month", mode: "level", prefix: "€", label: { bg: "средна брутна заплата", en: "average gross monthly wage" } },
   },
   {
+    slug: "savings",
+    group: "money",
+    title: { bg: "Спестявания и кредити", en: "Savings and loans" },
+    question: { bg: "Колко пари държим в банката?", en: "How much do we keep in the bank?" },
+    lead: {
+      bg: "Влоговете и потребителските кредити на домакинствата и лихвите по тях.",
+      en: "Household deposits and consumer loans, and the interest on them.",
+    },
+    headline: { series: "sav-deposits", mode: "level", prefix: "€", divide: 1e3, decimals: 1, suffix: BLN, label: { bg: "спестявания на домакинствата в банките", en: "household savings in banks" } },
+    sections: [
+      {
+        title: { bg: "Къде стоят парите", en: "Where the money sits" },
+        lead: { bg: "Повечето пари са по сметки без срок, които почти не носят лихва.", en: "Most of the money is in accounts without a term, which pay almost no interest." },
+        series: ["sav-deposits", "sav-overnight", "sav-term"],
+      },
+      { title: { bg: "Какво носят", en: "What they earn" }, series: ["sav-overnight-rate", "sav-term-rate"] },
+      {
+        title: { bg: "Потребителски кредити", en: "Consumer loans" },
+        lead: { bg: "Без жилищните: те са на страницата за жилища.", en: "Without housing loans, which are on the housing page." },
+        series: ["sav-consumer-loans", "sav-consumer-rate"],
+      },
+    ],
+  },
+  {
+    slug: "living",
+    group: "money",
+    title: { bg: "Бедност и условия на живот", en: "Poverty and living conditions" },
+    question: { bg: "Колко хора живеят в бедност?", en: "How many people live in poverty?" },
+    lead: {
+      bg: "Кой живее под прага на бедност, какво не можем да си позволим и колко доволни сме.",
+      en: "Who lives below the poverty line, what we cannot afford, and how satisfied we are.",
+    },
+    headline: { series: "living-poverty", mode: "level", decimals: 1, suffix: PCT, label: { bg: "от хората живеят под прага на бедност", en: "of people live below the poverty line" } },
+    sections: [
+      {
+        title: { bg: "Под прага", en: "Below the line" },
+        lead: { bg: "Тежките лишения намаляват бързо, но делът на бедните почти не се мени: доходите растат, а разликите остават.", en: "Severe hardship is falling fast, but the share of poor people barely moves: incomes grow, and the gaps remain." },
+        series: ["living-poverty", "living-poverty-kids", "living-poverty-old", "living-deprived"],
+      },
+      {
+        title: { bg: "Какво не можем да си позволим", en: "What we cannot afford" },
+        lead: { bg: "Дял от хората, за които това е непосилно.", en: "Share of people for whom this is out of reach." },
+        bars: {
+          series: ["living-unexpected", "living-holiday", "living-meat", "energy-cold-homes"],
+          labels: [
+            { bg: "Неочакван по-голям разход", en: "A larger unexpected bill" },
+            { bg: "Една седмица почивка годишно", en: "One week of holiday a year" },
+            { bg: "Месо или риба през ден", en: "Meat or fish every other day" },
+            { bg: "Топъл дом през зимата", en: "A warm home in winter" },
+          ],
+          then: "2015",
+          outOf: 100,
+        },
+      },
+      { title: { bg: "У дома", en: "At home" }, series: ["living-overcrowded", "living-housing-burden", "living-hard"] },
+      { title: { bg: "Как се чувстваме", en: "How we feel" }, series: ["living-satisfaction"] },
+    ],
+  },
+  {
     slug: "finance",
     group: "money",
     title: { bg: "Държавни пари", en: "Public finances" },
@@ -149,6 +208,26 @@ export const topics: Topic[] = [
     title: { bg: "Население", en: "Population" },
     question: { bg: "Колко сме?", en: "How many of us are there?" },
     headline: { series: "pop-total", mode: "level", divide: 1e6, decimals: 2, suffix: MLN, label: { bg: "души живеят в България", en: "people live in Bulgaria" } },
+  },
+  {
+    slug: "family",
+    group: "people",
+    title: { bg: "Семейство", en: "Family" },
+    question: { bg: "Кога създаваме семейство?", en: "When do we start a family?" },
+    lead: {
+      bg: "На колко години се женим и ставаме родители, колко са сватбите и разводите и как живеем заедно.",
+      en: "How old we are when we marry and become parents, how many weddings and divorces there are, and how we live together.",
+    },
+    headline: { series: "fam-age-women", mode: "level", decimals: 1, suffix: { bg: " г.", en: " years" }, label: { bg: "средна възраст на жените при първи брак", en: "women's average age at first marriage" } },
+    sections: [
+      { title: { bg: "На каква възраст", en: "At what age" }, series: ["fam-age-women", "fam-age-men", "fam-age-first-child", "fam-leave-home"] },
+      { title: { bg: "Сватби и разводи", en: "Weddings and divorces" }, series: ["fam-marriages", "fam-divorces"] },
+      {
+        title: { bg: "Как живеем", en: "How we live" },
+        lead: { bg: "Повечето деца вече се раждат извън брак, а домакинствата стават все по-малки.", en: "Most children are now born outside marriage, and households keep getting smaller." },
+        series: ["fam-outside-marriage", "fam-household"],
+      },
+    ],
   },
   {
     slug: "health",

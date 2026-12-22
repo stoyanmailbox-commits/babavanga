@@ -1,0 +1,77 @@
+{
+ "id": "living-deprived",
+ "title": {
+  "bg": "Живеят в тежки лишения",
+  "en": "Living in severe hardship"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "living",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Не могат да си позволят поне 7 от 13 обичайни неща, например топъл дом, пълноценна храна или неочакван разход.",
+  "en": "Cannot afford at least 7 of 13 everyday things, such as a warm home, a proper meal or an unexpected bill."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mdsd11/default/table",
+  "dataset": "ilc_mdsd11"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.399Z",
+ "sourceUpdated": "2026-12-08T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2015",
+   "value": 36.8
+  },
+  {
+   "period": "2016",
+   "value": 33.5
+  },
+  {
+   "period": "2017",
+   "value": 30
+  },
+  {
+   "period": "2018",
+   "value": 22.3
+  },
+  {
+   "period": "2019",
+   "value": 22.1
+  },
+  {
+   "period": "2020",
+   "value": 22.1
+  },
+  {
+   "period": "2021",
+   "value": 19.1
+  },
+  {
+   "period": "2022",
+   "value": 18.7
+  },
+  {
+   "period": "2023",
+   "value": 18
+  },
+  {
+   "period": "2024",
+   "value": 16.6
+  },
+  {
+   "period": "2025",
+   "value": 15
+  }
+ ]
+}

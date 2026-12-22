@@ -102,6 +102,33 @@ export const FORCES: Record<string, Forces> = {
     ],
     without: l("За домовете с интернет моделът беше точен, но вероятният диапазон минаваше 100%, което е невъзможно. При банкирането, разговорите и здравната информация диапазонът беше твърде широк. За останалите годините са твърде малко или резултатът не беше ясно по-добър от „без промяна“.", "For homes with internet the model was accurate, but its likely range went past 100%, which is impossible. For banking, calls and health information the range was too wide. The rest have too few years, or did not clearly beat \"no change\"."),
   },
+  savings: {
+    lead: l("Потребителските кредити растат, когато хората са сигурни за работата и заплатата си. По-високата лихва ги забавя.", "Consumer loans grow when people feel sure of their job and pay. Higher interest slows them."),
+    forces: [
+      { id: "wage-month", why: l("С по-висока заплата банката отпуска по-голям кредит.", "With higher pay, the bank lends more.") },
+      { id: "unemployment", why: l("Когато работа има, хората по-лесно се решават да взимат назаем.", "When there are jobs, people borrow more readily.") },
+      { id: "sav-consumer-rate", why: l("Цената на кредита.", "The price of borrowing.") },
+    ],
+    without: l("Спестяванията нямат прогноза, макар моделът да ги познаваше добре в миналото. Преди еврото хората внесоха много пари в банките: само през декември 2025 г. влоговете скочиха с 6,1%. Моделът приема този скок за тенденция и очаква нов ръст от около 15%, а от началото на 2026 г. темпът е около 6% годишно. Срочните депозити и лихвите не се предвиждаха по-добре от „без промяна“.", "Savings have no forecast, although the model used to predict them well. Before the euro people brought a lot of money to the banks: in December 2025 alone deposits jumped by 6.1%. The model takes that jump for a trend and expects about 15% more, while the pace since the start of 2026 is about 6% a year. For term deposits and interest rates it did no better than \"no change\"."),
+  },
+  living: {
+    lead: l("Прагът на бедност се вдига с доходите. Затова делът на бедните намалява само ако ниските доходи растат по-бързо от средните, а това става бавно.", "The poverty line rises with incomes. So the share of poor people falls only if low incomes grow faster than the middle, and that is slow."),
+    forces: [
+      { id: "income-gini", why: l("Колко неравно са разделени доходите: 0 е пълно равенство.", "How unevenly incomes are spread: 0 is full equality.") },
+      { id: "unemployment", why: l("Загубената работа е сред най-честите пътища към бедност.", "Losing a job is among the most common ways into poverty.") },
+      { id: "hicp-food", why: l("Скъпата храна тежи най-много на хората с ниски доходи.", "Dear food weighs most on people with low incomes.") },
+    ],
+    without: l("Останалите нямат прогноза: или „без промяна“ беше почти толкова точно, или вероятният диапазон беше твърде широк. За тежките лишения и удовлетвореността от живота годините са твърде малко за проверка.", "The rest have no forecast: either \"no change\" was nearly as accurate, or the likely range was too wide. For severe hardship and life satisfaction there are too few years to test."),
+  },
+  family: {
+    lead: l("Възрастта при брак и първо дете расте от десетилетия, защото младите учат по-дълго и по-късно стъпват на краката си. Мени се бавно, затова прогнозата е сравнително точна.", "Age at marriage and at first child has been rising for decades, because young people study longer and settle later. It changes slowly, so the forecast is fairly accurate."),
+    forces: [
+      { id: "edu-degree", why: l("Който учи по-дълго, обикновено създава семейство по-късно.", "Those who study longer usually start a family later.") },
+      { id: "fam-leave-home", why: l("Кога младите заживяват отделно. Напоследък става по-рано.", "When young people move out. Lately it has been earlier.") },
+      { id: "hpi-total", why: l("По-скъпите жилища отлагат собствения дом.", "Dearer homes put off having a place of one's own.") },
+    ],
+    without: l("Сватбите, разводите, децата извън брак, напускането на дома и големината на домакинството нямат прогноза: „без промяна“ познаваше поне толкова добре.", "Weddings, divorces, births outside marriage, leaving home and household size have no forecast: \"no change\" did at least as well."),
+  },
   labour: {
     lead: l("Заетостта следва икономиката със закъснение: фирмите първо усещат по-малко поръчки, после спират да наемат и чак накрая съкращават.", "Jobs follow the economy with a delay: firms first see fewer orders, then stop hiring, and only then let people go."),
     forces: [
