@@ -205,10 +205,12 @@ Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Eu
   | `pay-spread` | Pay at the 10th, 50th and 90th percentile, 2018 and 2022 | 2018 covers firms with 10+ employees, 2022 all sizes; both leave out public administration. The dimension is called `quantile`, not `quant_inc` |
   | `min-wage` | Minimum wage | |
   | `income-cutoffs` | Household income cut-offs | Filter with `statinfo=TC`; the 2025 survey reflects 2024 incomes |
+  | `price-groups` | Consumer prices for 22 groups that together make up the whole basket, last 61 months | NSI Infostat 2791 first, Eurostat `prc_hicp_minr` as the backup |
+  | `price-weights` | Weights of the same groups, latest year | Eurostat `prc_hicp_iw`; must add up to 1,000 |
   | `age-structure`, `life-table` | People by age; years of life left | |
 
 - **Pay percentile** (`src/lib/pay.ts`): survey points moved forward with the average wage, lowest pay held above the minimum wage. Applied from 2018 to 2022 it gives 420 / 695 / 1,735 against 372 / 684 / 1,672 measured.
-- **Update by hand:** `PAYROLL` in `src/lib/pay.ts` (contributions, cap, tax) whenever the rules change. The next pay survey is for October 2026.
+- **Update by hand:** `RULES` in `src/lib/pay.ts` (contributions, cap, tax): add a line with the month new rules start, and builds from that month on use it. The 2,400 € cap from January 2027 is already in. `src/lib/tax.ts` holds the VAT rate and fuel excise (363.02 € petrol, 330.29 € diesel per 1,000 l, August 2026). The next pay survey is for October 2026.
 
 ### Panel for the pooled outlooks (`scripts/ingest/adapters/panel.ts`, added 2026-12-22)
 

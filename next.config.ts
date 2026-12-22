@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   basePath,
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // the build month picks the payroll rules (src/lib/pay.ts), so the page and the browser always agree
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_BUILD_MONTH: new Date().toISOString().slice(0, 7) },
   // two root layouts (redirect, [lang]) → the 404 page needs its own document
   experimental: { globalNotFound: true },
   images: { unoptimized: true },

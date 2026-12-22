@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gross, net, payPoints, probit, shareBelow, valueAt } from "../src/lib/pay";
+import { gross, net, PAYROLL, payPoints, payrollIn, probit, shareBelow, valueAt } from "../src/lib/pay";
 import { generationData, householdData, payData } from "../src/lib/tools";
 import { ageCode } from "../scripts/ingest/adapters/tools";
 import { yearsFromHalves } from "../scripts/ingest/adapters/eurostat";
@@ -10,10 +10,13 @@ const SURVEY = { p10: 372, median: 684, p90: 1672, lowShare: 27.25 };
 describe("take-home pay", () => {
   it("takes contributions up to the cap and 10% tax", () => {
     expect(net(1000)).toBeCloseTo((1000 - 137.8) * 0.9, 6);
-    expect(net(5000)).toBeCloseTo((5000 - 0.1378 * 2300) * 0.9, 6);
+    expect(net(5000)).toBeCloseTo((5000 - 0.1378 * PAYROLL.cap) * 0.9, 6);
+  });
+  it("moves to the higher cap in January 2027", () => {
+    expect([payrollIn("2026-12").cap, payrollIn("2027-01").cap, payrollIn("2028-05").cap]).toEqual([2300, 2400, 2400]);
   });
   it("gross undoes net on both sides of the cap", () => {
-    for (const g of [500, 1458, 2299, 2300, 2301, 9000]) expect(gross(net(g))).toBeCloseTo(g, 6);
+    for (const g of [500, 1458, PAYROLL.cap - 1, PAYROLL.cap, PAYROLL.cap + 1, 9000]) expect(gross(net(g))).toBeCloseTo(g, 6);
   });
 });
 

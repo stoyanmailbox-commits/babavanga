@@ -1,6 +1,7 @@
 // Build-time data for the calculators: small plain objects handed to client components.
 import { getSeries, getTable } from "./data";
-import { payPoints, type PaySurvey, type Points } from "./pay";
+import { GROUPS, type Group } from "./basket";
+import { PAYROLL, payPoints, type PaySurvey, type Points } from "./pay";
 import type { Locale } from "./i18n";
 import type { Table } from "./series";
 
@@ -13,10 +14,28 @@ export const TOOLS = [
     short: { bg: "Заплатата ми", en: "My pay" },
   },
   {
+    slug: "taxes",
+    title: { bg: "Колко ми взима държавата?", en: "How much does the state take?" },
+    lead: { bg: "Осигуровки, данък върху дохода, ДДС и акциз, събрани в един процент. И за какво отиват.", en: "Contributions, income tax, VAT and excise added up into one percentage. And what they pay for." },
+    short: { bg: "Моите данъци", en: "My taxes" },
+  },
+  {
     slug: "raise",
     title: { bg: "Изпревари ли увеличението ми цените?", en: "Did my raise beat prices?" },
     lead: { bg: "Старата и новата заплата срещу инфлацията между двете.", en: "Your old and new pay against the inflation in between." },
     short: { bg: "Увеличение и инфлация", en: "Raise and inflation" },
+  },
+  {
+    slug: "inflation",
+    title: { bg: "Каква е моята инфлация?", en: "What is my own inflation?" },
+    lead: { bg: "Подредете разходите си и вижте дали вашият живот поскъпва повече от средното.", en: "Set your own spending and see whether your life is getting dearer faster than average." },
+    short: { bg: "Моята инфлация", en: "My inflation" },
+  },
+  {
+    slug: "savings",
+    title: { bg: "Колко се стопиха спестяванията ми?", en: "How much did my savings melt?" },
+    lead: { bg: "Какво купуват днес парите, които сте оставили вкъщи, по сметка или на депозит.", en: "What money left at home, in an account or on deposit buys today." },
+    short: { bg: "Спестяванията ми", en: "My savings" },
   },
   {
     slug: "household",
@@ -114,6 +133,45 @@ export function payData(lang: Locale): PayData {
       ],
     },
   };
+}
+
+export type TaxData = { points: Points; average: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[] };
+
+/** Budget functions, as shown on the public finances page. */
+export const BUDGET = Array.from({ length: 10 }, (_, i) => `fin-spend-gf${String(i + 1).padStart(2, "0")}`);
+
+export function taxData(lang: Locale): TaxData {
+  const { points, average } = payData(lang);
+  const parts = BUDGET.map((id) => ({ name: getSeries(id)?.title[lang] ?? id, last: obs(id).at(-1)! }));
+  const sum = parts.reduce((a, p) => a + p.last.value, 0);
+  return {
+    points,
+    average,
+    cap: PAYROLL.cap,
+    budgetYear: parts[0].last.period,
+    budget: parts.map((p) => ({ name: p.name, share: p.last.value / sum })).sort((a, b) => b.share - a.share),
+  };
+}
+
+/** Prices by group of spending, relative to the latest month, and how much the average household spends on each. */
+export function inflationData(): { months: string[]; groups: Group[] } {
+  const prices = table("price-groups"), weights = table("price-weights");
+  const year = weights.periods.at(-1)!, months = prices.periods, last = months.at(-1)!;
+  // the official weights are in prices of the December before; bring them to what the same things cost now
+  const december = `${Number(year) - 1}-12`;
+  const spend = (c: string) => (cell(weights, c, year) * cell(prices, c, last)) / cell(prices, c, december);
+  const all = GROUPS.flatMap((g) => g.of).reduce((sum, c) => sum + spend(c), 0);
+  const groups = GROUPS.map(({ id, name, of }) => {
+    const weight = of.reduce((sum, c) => sum + spend(c), 0);
+    const rel = months.map((m) => of.reduce((sum, c) => sum + (spend(c) * cell(prices, c, m)) / cell(prices, c, last), 0) / weight);
+    return { id, name, weight: weight / all, prices: rel.map((v) => Math.round(v * 1e5) / 1e5) };
+  });
+  return { months, groups };
+}
+
+export function savingsData() {
+  const pairs = (id: string) => obs(id).map((x) => [x.period, x.value] as [string, number]);
+  return { cpi: pairs("hicp-total").filter(([p]) => p >= "2007-01"), account: pairs("sav-overnight-rate"), deposit: pairs("sav-term-rate") };
 }
 
 /** Monthly consumer prices, for the raise calculator. */

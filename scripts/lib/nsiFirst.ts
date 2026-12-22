@@ -44,7 +44,7 @@ const month = (year: string, i: number, label: string) => {
 };
 /** The other ways Infostat writes time: "2026Q3", "2026"/"November", "2026"/"XI" in a monthly table. */
 const quarter = (d: Record<string, string>) => d.periods.replace(/^(\d{4})Q([1-4])$/, "$1-Q$2");
-const named = (d: Record<string, string>) => month(d.periods, MONTHS.indexOf(d.periods_name), d.periods_name);
+export const namedMonth = (d: Record<string, string>) => month(d.periods, MONTHS.indexOf(d.periods_name), d.periods_name);
 const roman = (d: Record<string, string>) => month(d.periods, ROMAN.indexOf(d.periods1), d.periods1);
 
 type When = (d: Record<string, string>) => string;
@@ -56,7 +56,7 @@ const nextYear: When = (d) => String(Number((d.Edu_schYear ?? d.periods).slice(0
 const TOTAL = "Total for the country";
 const BASE25: L10n = { bg: "индекс, 2025 = 100", en: "index, 2025 = 100" };
 
-const hicp = (label: string) => pick({ COICOP_HICP_2026: label }, named);
+const hicp = (label: string) => pick({ COICOP_HICP_2026: label }, namedMonth);
 const hpi = (label: string) => pick({ DwlHPI: label });
 const industry = (code: string) => pick({ IND_NOM: new RegExp(`^${code} `), Ind_BYPCH_STS: "2021=100" }, roman);
 

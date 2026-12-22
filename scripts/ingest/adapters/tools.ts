@@ -1,5 +1,7 @@
 import { fetchIfChanged, forget, FORCE } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
+import { fetchInfostat } from "../../lib/infostat";
+import { infostatSource, namedMonth } from "../../lib/nsiFirst";
 import { hasTable, writeTable } from "../../lib/store";
 import type { Table } from "../../../src/lib/series";
 import type { L10n } from "../../../src/lib/i18n";
@@ -110,8 +112,88 @@ async function build(d: Def): Promise<string[]> {
   }
 }
 
+/**
+ * Consumer prices by group of spending, for the "my inflation" tool: together the
+ * groups cover the whole basket, without overlaps. Code at Eurostat → name at NSI.
+ */
+const BASKET: Record<string, string> = {
+  CP01: "Food and non-alcoholic beverages",
+  CP02: "Alcoholic beverages, tobacco and narcotics",
+  CP03: "Clothing and footwear",
+  CP041: "Actual rental payments made for housing",
+  CP043: "Maintenance, repair and security of the dwelling",
+  CP044: "Water supply and miscellaneous services relating to the dwelling",
+  CP045: "Electricity, gas and other fuels",
+  CP05: "Furnishings, household equipment and routine household maintenance",
+  CP06: "Health",
+  CP071: "Purchase of vehicles",
+  CP0721: "Parts and accessories for personal transport equipment",
+  CP0722: "Fuels and lubricants for personal transport equipment",
+  CP0723: "Maintenance and repair of personal transport equipment",
+  CP0724: "Other services related to personal transport equipment",
+  CP073: "Passenger transport services",
+  CP074: "Transport services for goods",
+  CP08: "Information and communication",
+  CP09: "Recreation, sport and culture",
+  CP10: "Education services",
+  CP11: "Restaurants and accommodation services",
+  CP12: "Insurance and financial services",
+  CP13: "Personal care, social protection and miscellaneous goods and services",
+};
+const BASKET_MONTHS = 61;
+const INFOSTAT_HICP = 2791;
+type Rows = Map<string, Record<string, number>>;
+
+async function eurostatRows(dataset: string, filters: Record<string, string>): Promise<Rows> {
+  const buf = await fetchIfChanged(eurostatUrl(dataset, { geo: "BG", coicop18: Object.keys(BASKET), ...filters }), {}, true);
+  return new Map(decode(JSON.parse(buf!.toString("utf8")) as JsonStat).map(({ key, obs }) => [key.coicop18, Object.fromEntries(obs.map((o) => [o.period, o.value]))]));
+}
+async function nsiRows(): Promise<Rows> {
+  const names = Object.values(BASKET);
+  const got = await fetchInfostat(INFOSTAT_HICP, { Indicators: /^HICP, 2025 = 100$/, COICOP_HICP_2026: new RegExp(`^(${names.join("|")})$`) });
+  const rows: Rows = new Map(Object.keys(BASKET).map((c) => [c, {}]));
+  const code = new Map(Object.entries(BASKET).map(([c, n]) => [n, c]));
+  for (const r of got) rows.get(code.get(r.dims.COICOP_HICP_2026)!)![namedMonth(r.dims)] = r.value;
+  return rows;
+}
+/** The latest months, each complete; throws if a group is missing or has a gap. */
+export function lastMonths(rows: Rows, n: number): string[] {
+  const periods = [...new Set([...rows.values()].flatMap((v) => Object.keys(v)))].sort().slice(-n);
+  for (const c of Object.keys(BASKET)) for (const p of periods) if (!((rows.get(c)?.[p] ?? 0) > 0)) throw new Error(`no ${c} for ${p}`);
+  if (periods.length < n) throw new Error(`only ${periods.length} months`);
+  return periods;
+}
+const toTable = (rows: Rows, periods: string[]) => [...rows].map(([code, v]) => ({ code, name: same(BASKET[code]), values: Object.fromEntries(periods.map((p) => [p, v[p]])) }));
+
+async function buildBasket(): Promise<string[]> {
+  const eurostat = (dataset: string) => ({ name: { bg: "Евростат / НСИ", en: "Eurostat / NSI" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset });
+  const now = new Date().toISOString();
+  const changed: string[] = [];
+
+  const weights = await eurostatRows("prc_hicp_iw", { lastTimePeriod: "1" });
+  const year = Object.keys(weights.get("CP01") ?? {})[0];
+  const sum = [...weights.values()].reduce((a, v) => a + (v[year] ?? NaN), 0);
+  if (weights.size !== Object.keys(BASKET).length || !(Math.abs(sum - 1000) < 1)) throw new Error(`price-weights: ${weights.size} groups add up to ${sum}, not 1000`);
+  if (writeTable({ id: "price-weights", title: { bg: "Тегла в потребителската кошница", en: "Weights in the consumer basket" }, unit: { bg: "на хиляда", en: "per thousand" }, source: eurostat("prc_hicp_iw"), fetchedAt: now, periods: [year], rows: toTable(weights, [year]) })) changed.push("table:price-weights");
+
+  // NSI first, Eurostat if NSI cannot be read or is behind
+  const backup = await eurostatRows("prc_hicp_minr", { unit: "I25" });
+  const theirs = lastMonths(backup, BASKET_MONTHS);
+  let rows = backup, periods = theirs, source: Table["source"] = eurostat("prc_hicp_minr");
+  try {
+    const nsi = await nsiRows();
+    const months = lastMonths(nsi, BASKET_MONTHS);
+    if (months.at(-1)! < theirs.at(-1)!) throw new Error(`NSI stops at ${months.at(-1)}`);
+    [rows, periods, source] = [nsi, months, infostatSource([INFOSTAT_HICP])];
+  } catch (e) {
+    console.warn(`  price-groups: using Eurostat (${(e as Error).message})`);
+  }
+  if (writeTable({ id: "price-groups", title: { bg: "Потребителски цени по групи разходи", en: "Consumer prices by group of spending" }, unit: { bg: "индекс, 2025 = 100", en: "index, 2025 = 100" }, source, fetchedAt: now, periods, rows: toTable(rows, periods) })) changed.push("table:price-groups");
+  return changed;
+}
+
 export async function run(): Promise<string[]> {
-  const res = await Promise.allSettled(DEFS.map(build));
+  const res = await Promise.allSettled([...DEFS.map(build), buildBasket()]);
   const changed = res.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
   const errors = res.flatMap((r) => (r.status === "rejected" ? [(r.reason as Error).message] : []));
   if (errors.length) throw new Error(errors.join("; "));

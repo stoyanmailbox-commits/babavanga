@@ -1,0 +1,93 @@
+"use client";
+import { useMemo, useState } from "react";
+import { fmt, fmtPct, formatPeriod } from "@/lib/format";
+import { ui, type Locale } from "@/lib/i18n";
+import { accountPath, depositPath, type Monthly } from "@/lib/savings";
+import { ForecastChart } from "../charts/ForecastChart";
+import { toneText } from "../tone";
+import { Field } from "./Field";
+
+/** An old sum in today's prices, kept at home, in an account or in deposits. */
+export function SavingsTool({ lang, cpi, account, deposit }: { lang: Locale; cpi: Monthly; account: Monthly; deposit: Monthly }) {
+  const bg = lang === "bg";
+  const months = useMemo(() => cpi.map(([p]) => p).filter((p) => p >= deposit[0][0] && p >= account[0][0]), [cpi, deposit, account]);
+  const last = months.at(-1)!;
+  const years = [...new Set(months.map((p) => p.slice(0, 4)))].filter((y) => `${y}-01` < last && months.includes(`${y}-01`)).reverse();
+  const [text, setText] = useState("10000");
+  const [year, setYear] = useState(String(Number(last.slice(0, 4)) - 5));
+  const [place, setPlace] = useState<"cash" | "account" | "deposit">("account");
+  const from = `${year}-01`;
+  const n = Number(text.replace(",", "."));
+  const sum = text.trim() !== "" && Number.isFinite(n) && n > 0 ? n : null;
+
+  const paths = useMemo(() => {
+    const price = new Map(cpi);
+    const span = months.slice(months.indexOf(from));
+    const deflator = span.map((p) => price.get(p)! / price.get(from)!);
+    return { span, deflator, cash: span.map(() => 1), account: accountPath(account, from, months), deposit: depositPath(deposit, from, months) };
+  }, [cpi, months, account, deposit, from]);
+  const history = useMemo(() => (sum === null ? [] : paths.span.map((period, i) => ({ period, value: (sum * paths[place][i]) / paths.deflator[i] }))), [paths, place, sum]);
+  const labels = useMemo(() => ({ measured: bg ? "какво купуват" : "what it buys", forecast: ui.forecast[lang], range80: "", range50: "" }), [bg, lang]);
+  const flat = useMemo(() => (sum === null ? undefined : { name: bg ? "сумата в началото" : "the sum at the start", obs: paths.span.map((period) => ({ period, value: sum })) }), [paths, sum, bg]);
+
+  const places = [
+    { id: "cash", name: bg ? "Вкъщи, в брой" : "At home, in cash" },
+    { id: "account", name: bg ? "По сметка без срок" : "In an instant-access account" },
+    { id: "deposit", name: bg ? "На едногодишни депозити" : "In one-year deposits" },
+  ] as const;
+  const real = (id: (typeof places)[number]["id"]) => paths[id].at(-1)! / paths.deflator.at(-1)!;
+  const change = (real(place) - 1) * 100;
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+      <div className="space-y-5">
+        <Field label={bg ? "Колко сте имали" : "How much you had"} value={text} onChange={setText} prefix="€" />
+        <label className="block space-y-1.5">
+          <span className="block text-sm font-semibold">{bg ? "В началото на коя година" : "At the start of which year"}</span>
+          <select value={year} onChange={(e) => setYear(e.target.value)} className="field rounded-lg px-3 py-2.5 font-bold">
+            {years.map((y) => <option key={y}>{y}</option>)}
+          </select>
+        </label>
+        <fieldset className="space-y-2">
+          <legend className="mb-1.5 text-sm font-semibold">{bg ? "Къде са стояли" : "Where you kept it"}</legend>
+          {places.map((p) => (
+            <label key={p.id} className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 transition-colors ${place === p.id ? "border-ink bg-surface-2" : "border-line hover:bg-surface-2"}`}>
+              <span className="flex items-center gap-3 font-semibold">
+                <input type="radio" name="place" checked={place === p.id} onChange={() => setPlace(p.id)} className="size-4 accent-[var(--ink)]" />
+                {p.name}
+              </span>
+              <b className={`tabular-nums ${toneText(real(p.id) - 1)}`}>{fmtPct((real(p.id) - 1) * 100, lang)}</b>
+            </label>
+          ))}
+        </fieldset>
+        <p className="t-small text-ink-muted">{bg ? "Процентите са след инфлацията: с колко повече или по-малко купуват парите днес." : "The percentages are after inflation: how much more or less the money buys today."}</p>
+      </div>
+      <div className="min-w-0 space-y-6">
+        <div aria-live="polite" className="space-y-3">
+          {sum === null ? (
+            <p className="t-h1">{bg ? "Въведете сума." : "Enter an amount."}</p>
+          ) : (
+            <>
+              <p className="t-h2 text-balance">{bg ? `Днес парите ви купуват колкото през ${formatPeriod(from, lang)} са купували` : `Today your money buys what this much bought in ${formatPeriod(from, lang)}`}</p>
+              <p className={`t-display ${toneText(Math.abs(change) < 0.05 ? 0 : change)}`}>€{fmt(sum * real(place), lang)}</p>
+              <p className="measure text-lg">
+                {bg
+                  ? `Имате €${fmt(sum * paths[place].at(-1)!, lang)}, а за да купувате същото, ви трябват €${fmt(sum * paths.deflator.at(-1)!, lang)}. Цените са се променили с ${fmtPct((paths.deflator.at(-1)! - 1) * 100, lang)}.`
+                  : `You have €${fmt(sum * paths[place].at(-1)!, lang)}, but to buy the same you need €${fmt(sum * paths.deflator.at(-1)!, lang)}. Prices changed by ${fmtPct((paths.deflator.at(-1)! - 1) * 100, lang)}.`}
+              </p>
+            </>
+          )}
+        </div>
+        {history.length > 1 && (
+          <div>
+            <p className="t-small mb-2 flex flex-wrap gap-x-5 gap-y-1 text-ink-muted">
+              <span className="flex items-center gap-2"><i className="block h-[3px] w-5 rounded bg-ink" /> {bg ? `какво купуват парите, в цени от ${formatPeriod(from, lang)}` : `what the money buys, in ${formatPeriod(from, lang)} prices`}</span>
+              <span className="flex items-center gap-2"><i className="block w-5 border-t-2 border-dashed border-series-2" /> {flat!.name}</span>
+            </p>
+            <ForecastChart lang={lang} history={history} unit="€" decimals={0} height={280} labels={labels} reference={flat} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
