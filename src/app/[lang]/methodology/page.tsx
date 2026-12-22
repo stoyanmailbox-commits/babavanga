@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { alternates, isLocale } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
 import { allSeries } from "@/lib/data";
@@ -132,8 +133,8 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
 
       <section className="space-y-4">
         <h2 className="t-h2">{bg ? "Данни" : "Data"}</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-sm">
+        <div>
+          <table className="stack-table w-full text-left text-sm [--stack:1.6fr_1fr_1fr]">
             <thead className="text-ink-muted">
               <tr className="border-b border-line">
                 <th className="py-2 pr-4 font-semibold">{bg ? "Показател" : "Series"}</th>
@@ -146,13 +147,13 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
               {series.map((s) => (
                 <tr key={s.id} className="border-b border-line">
                   <td className="py-2.5 pr-4">{s.title[lang]}</td>
-                  <td className="py-2.5 pr-4">
+                  <td data-label={bg ? "Източник" : "Source"} className="py-2.5 pr-4">
                     <a href={s.source.url} className="underline decoration-line underline-offset-2" target="_blank" rel="noreferrer">
                       {s.source.name[lang]}
                     </a>
                   </td>
-                  <td className="py-2.5 pr-4">{formatPeriod(s.observations[0].period, lang)}</td>
-                  <td className="py-2.5">{formatPeriod(s.observations.at(-1)!.period, lang)}</td>
+                  <td data-label={bg ? "От" : "From"} className="py-2.5 pr-4">{formatPeriod(s.observations[0].period, lang)}</td>
+                  <td data-label={bg ? "Последно" : "Latest"} className="py-2.5">{formatPeriod(s.observations.at(-1)!.period, lang)}</td>
                 </tr>
               ))}
             </tbody>
@@ -164,6 +165,7 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
         <h2 className="t-h2">{bg ? "Важно" : "Important"}</h2>
         <Disclaimer lang={lang} />
       </section>
+      <PageMap lang={lang} />
     </main>
   );
 }

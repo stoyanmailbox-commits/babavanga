@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { TopicCards } from "@/components/TopicCards";
 import { ToolList } from "@/components/ToolList";
 import { PayTool } from "@/components/tools/PayTool";
@@ -32,6 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <h2 id="tools" className="t-h1 mb-5">{bg ? "Сметнете за себе си" : "Work it out for yourself"}</h2>
         <ToolList lang={lang} without="pay" />
       </section>
+      <PageMap lang={lang} />
     </main>
   );
 }

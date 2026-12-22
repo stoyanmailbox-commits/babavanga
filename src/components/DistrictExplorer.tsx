@@ -84,7 +84,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
             ))}
           </select>
         </label>
-        <div className="flex gap-2" role="group" aria-label={bg ? "Подреди" : "Sort"}>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={bg ? "Подреди" : "Sort"}>
           {sortBtn("change", bg ? "По промяна" : "By change")}
           {sortBtn("size", bg ? "По големина" : "By size")}
           {/* a share of the average sorts exactly like the value itself */}
@@ -125,7 +125,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
         {shown.map((r) => (
           <li
             key={r.code}
-            className={`grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 ${cols}`}
+            className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-3 sm:gap-3 sm:py-2 ${cols}`}
           >
             <span className="min-w-0">
               <span className="block font-semibold leading-snug [overflow-wrap:anywhere]">{r.name}</span>
@@ -142,7 +142,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
                 {share.values[r.code] !== undefined ? shareFmt(share.values[r.code]) : "–"}
               </span>
             )}
-            <span className="relative h-3 rounded-full bg-surface-2" aria-hidden>
+            <span className="relative order-last col-span-2 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:h-3" aria-hidden>
               <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
               <span
                 className={`absolute inset-y-0 rounded-full transition-[width] duration-300 ${toneBar(r.change)}`}

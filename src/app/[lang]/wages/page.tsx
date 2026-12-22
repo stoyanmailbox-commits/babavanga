@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
@@ -222,9 +223,9 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           </p>
           <ul className="mt-6 grid gap-x-12 gap-y-3 lg:grid-cols-2">
             {gaps.map((g) => (
-              <li key={g.name} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
+              <li key={g.name} className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-3 gap-y-1.5 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3.5rem]">
                 <span className="font-semibold">{g.name}</span>
-                <span className="h-3 rounded-full bg-surface-2" aria-hidden>
+                <span className="order-last col-span-2 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:h-3" aria-hidden>
                   <span className={`block h-full rounded-full ${toneBar(g.v, -1)}`} style={{ width: `${(Math.abs(g.v) / gapMax) * 100}%` }} />
                 </span>
                 <span className="text-right font-bold tabular-nums">{g.v < 0 ? "−" : ""}{fmt(Math.abs(g.v), lang)}%</span>
@@ -281,7 +282,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
                 <th className="py-2 pr-3 text-right font-semibold">2005</th>
                 <th className="py-2 pr-3 text-right font-semibold">2015</th>
                 <th className="py-2 pr-3 text-right font-semibold">{buyYear}</th>
-                <th className="py-2 text-right font-semibold">{bg ? "от 2015" : "since 2015"}</th>
+                <th className="py-2 text-right min-[360px]:whitespace-nowrap font-semibold">{bg ? "от 2015" : "since 2015"}</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -289,7 +290,11 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
                 const c = (r.values[buyYear] / r.values["2015"] - 1) * 100;
                 return (
                   <tr key={r.code} className="border-b border-line">
-                    <td className="py-2.5 pr-3 font-semibold">{r.name[lang]}</td>
+                    <td className="py-2.5 pr-3 font-semibold">
+                      {/* "fresh milk, l": on phones the unit gets its own quiet line instead of wrapping at random */}
+                      {r.name[lang].replace(/, [^,]+$/, "")}
+                      <span className="block text-xs font-normal text-ink-muted sm:inline sm:text-sm sm:font-semibold sm:text-ink"><span className="hidden sm:inline">, </span>{r.name[lang].match(/, ([^,]+)$/)?.[1]}</span>
+                    </td>
                     <td className="py-2.5 pr-3 text-right text-ink-muted">{r.values["2005"] === undefined ? "–" : fmt(r.values["2005"], lang)}</td>
                     <td className="py-2.5 pr-3 text-right text-ink-muted">{fmt(r.values["2015"], lang)}</td>
                     <td className="py-2.5 pr-3 text-right font-bold">{fmt(r.values[buyYear], lang)}</td>
@@ -333,6 +338,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           }
         />
       </section>
+      <PageMap lang={lang} />
     </main>
   );
 }

@@ -11,8 +11,8 @@ export function Accuracy({ lang, series }: { lang: Locale; series: SeriesWithFor
   const bg = lang === "bg";
   const grade = (m: number) => (m < 6 ? (bg ? "добра" : "good") : m < 15 ? (bg ? "умерена" : "moderate") : bg ? "слаба" : "weak");
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-left text-sm">
+    <div>
+      <table className="stack-table w-full text-left text-sm [--stack:1.2fr_1.2fr_0.9fr]">
         <thead className="text-ink-muted">
           <tr className="border-b border-line">
             <th className="py-2 pr-4 font-semibold">{bg ? "Показател" : "Measure"}</th>
@@ -27,7 +27,7 @@ export function Accuracy({ lang, series }: { lang: Locale; series: SeriesWithFor
             return (
               <tr key={s.id} className="border-b border-line">
                 <td className="py-2.5 pr-4">{s.title[lang]}</td>
-                <td className="py-2.5 pr-4 text-right font-bold">
+                <td data-label={bg ? "Типична грешка" : "Typical miss"} className="py-2.5 pr-4 text-right font-bold">
                   {isRate(s)
                     ? `±${fmt(b.mae ?? 0, lang, 1)} ${bg ? "п.п." : "pp"}`
                     : crossesZero(s)
@@ -35,8 +35,8 @@ export function Accuracy({ lang, series }: { lang: Locale; series: SeriesWithFor
                       : `±${fmt(b.mape, lang, 1)}%`}
                   {(s.forecastYears ?? 1) > 1 && <span className="ml-1 font-normal text-ink-muted">({s.forecastYears} {bg ? "г." : "yrs"})</span>}
                 </td>
-                <td className="py-2.5 pr-4 text-right">{fmt(b.coverage80 * 100, lang)}%</td>
-                <td className="py-2.5">{isRate(s) ? grade(((b.mae ?? 0) / 0.25) * 6) : crossesZero(s) ? "–" : grade(b.mape / Math.sqrt(s.forecastYears ?? 1))}</td>
+                <td data-label={bg ? "В 80% лентата" : "Inside 80% band"} className="py-2.5 pr-4 text-right">{fmt(b.coverage80 * 100, lang)}%</td>
+                <td data-label={bg ? "Надеждност" : "Reliability"} className="py-2.5">{isRate(s) ? grade(((b.mae ?? 0) / 0.25) * 6) : crossesZero(s) ? "–" : grade(b.mape / Math.sqrt(s.forecastYears ?? 1))}</td>
               </tr>
             );
           })}
