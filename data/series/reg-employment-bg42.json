@@ -17,14 +17,13 @@
  "kind": "rate",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table",
-  "dataset": "lfst_r_lfe2emprt"
+  "url": "https://www.nsi.bg/en/infostat/1760",
+  "dataset": "Infostat 1760"
  },
- "fetchedAt": "2026-12-22T21:39:59.737Z",
- "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:41.423Z",
  "observations": [
   {
    "period": "2003",
@@ -96,7 +95,7 @@
   },
   {
    "period": "2020",
-   "value": 72
+   "value": 71.9
   },
   {
    "period": "2021",
@@ -118,5 +117,16 @@
    "period": "2025",
    "value": 73
   }
- ]
+ ],
+ "earlier": {
+  "before": "2010",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table",
+   "dataset": "lfst_r_lfe2emprt"
+  }
+ }
 }

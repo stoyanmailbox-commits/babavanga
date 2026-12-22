@@ -1,0 +1,105 @@
+{
+ "id": "digi-calls",
+ "title": {
+  "bg": "Говорят или водят видеоразговори",
+  "en": "Make voice or video calls"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
+  "dataset": "isoc_ci_ac_i"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.005Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 17.45
+  },
+  {
+   "period": "2009",
+   "value": 26.78
+  },
+  {
+   "period": "2010",
+   "value": 27.11
+  },
+  {
+   "period": "2011",
+   "value": 26.14
+  },
+  {
+   "period": "2012",
+   "value": 39.62
+  },
+  {
+   "period": "2013",
+   "value": 34.17
+  },
+  {
+   "period": "2014",
+   "value": 45.59
+  },
+  {
+   "period": "2015",
+   "value": 46.56
+  },
+  {
+   "period": "2016",
+   "value": 47.63
+  },
+  {
+   "period": "2017",
+   "value": 54.04
+  },
+  {
+   "period": "2018",
+   "value": 53.9
+  },
+  {
+   "period": "2019",
+   "value": 57.52
+  },
+  {
+   "period": "2020",
+   "value": 58.53
+  },
+  {
+   "period": "2021",
+   "value": 63.42
+  },
+  {
+   "period": "2022",
+   "value": 67.32
+  },
+  {
+   "period": "2023",
+   "value": 69.04
+  },
+  {
+   "period": "2024",
+   "value": 71.38
+  },
+  {
+   "period": "2025",
+   "value": 75.56
+  },
+  {
+   "period": "2026",
+   "value": 77.35
+  }
+ ]
+}

@@ -16,30 +16,29 @@
  "kind": "rate",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
-  "dataset": "isoc_ci_ac_i"
+  "url": "https://www.nsi.bg/en/infostat/1039",
+  "dataset": "Infostat 1039"
  },
- "fetchedAt": "2026-12-22T21:18:43.022Z",
- "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:42.152Z",
  "observations": [
   {
    "period": "2013",
-   "value": 37.85
+   "value": 37.8
   },
   {
    "period": "2014",
-   "value": 40.88
+   "value": 40.9
   },
   {
    "period": "2015",
-   "value": 39.73
+   "value": 39.7
   },
   {
    "period": "2016",
-   "value": 40.6
+   "value": 40.7
   },
   {
    "period": "2017",
@@ -47,35 +46,35 @@
   },
   {
    "period": "2019",
-   "value": 44.88
+   "value": 44.9
   },
   {
    "period": "2020",
-   "value": 40.82
+   "value": 40.8
   },
   {
    "period": "2021",
-   "value": 54.43
+   "value": 54.4
   },
   {
    "period": "2022",
-   "value": 50.85
+   "value": 50.9
   },
   {
    "period": "2023",
-   "value": 59.03
+   "value": 59
   },
   {
    "period": "2024",
-   "value": 52.35
+   "value": 52.4
   },
   {
    "period": "2025",
-   "value": 59.56
+   "value": 59.6
   },
   {
    "period": "2026",
-   "value": 54.01
+   "value": 54
   }
  ]
 }

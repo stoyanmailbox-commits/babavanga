@@ -1,0 +1,132 @@
+{
+ "id": "sci-researchers",
+ "title": {
+  "bg": "Учени и изследователи",
+  "en": "Researchers"
+ },
+ "unit": {
+  "bg": "души на пълно работно време",
+  "en": "full-time equivalents"
+ },
+ "group": "science",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_p_persocc/default/table",
+  "dataset": "rd_p_persocc"
+ },
+ "fetchedAt": "2026-12-22T21:39:13.153Z",
+ "sourceUpdated": "2026-12-07T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 9479
+  },
+  {
+   "period": "2001",
+   "value": 9217
+  },
+  {
+   "period": "2002",
+   "value": 9223
+  },
+  {
+   "period": "2003",
+   "value": 9589
+  },
+  {
+   "period": "2004",
+   "value": 9827
+  },
+  {
+   "period": "2005",
+   "value": 10053
+  },
+  {
+   "period": "2006",
+   "value": 10336
+  },
+  {
+   "period": "2007",
+   "value": 11203
+  },
+  {
+   "period": "2008",
+   "value": 11384
+  },
+  {
+   "period": "2009",
+   "value": 11968
+  },
+  {
+   "period": "2010",
+   "value": 10979
+  },
+  {
+   "period": "2011",
+   "value": 11902
+  },
+  {
+   "period": "2012",
+   "value": 11300
+  },
+  {
+   "period": "2013",
+   "value": 12275
+  },
+  {
+   "period": "2014",
+   "value": 13201
+  },
+  {
+   "period": "2015",
+   "value": 14236
+  },
+  {
+   "period": "2016",
+   "value": 16001
+  },
+  {
+   "period": "2017",
+   "value": 15094
+  },
+  {
+   "period": "2018",
+   "value": 16521
+  },
+  {
+   "period": "2019",
+   "value": 16940
+  },
+  {
+   "period": "2020",
+   "value": 16691
+  },
+  {
+   "period": "2021",
+   "value": 16230
+  },
+  {
+   "period": "2022",
+   "value": 17487
+  },
+  {
+   "period": "2023",
+   "value": 16356
+  },
+  {
+   "period": "2024",
+   "value": 17601
+  },
+  {
+   "period": "2025",
+   "value": 17200
+  }
+ ]
+}
