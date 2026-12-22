@@ -8,6 +8,11 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // publishing creates the DNS records and HTTPS certificates for these
+  "routes": [
+    { "pattern": "vangababa.eu", "custom_domain": true },
+    { "pattern": "www.vangababa.eu", "custom_domain": true }
+  ],
   // the free *.workers.dev address, and a preview address per pull request
   "workers_dev": true,
   "preview_urls": true
