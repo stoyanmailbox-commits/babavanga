@@ -1,0 +1,175 @@
+{
+ "id": "trans-cars",
+ "title": {
+  "bg": "Леки автомобили",
+  "en": "Passenger cars"
+ },
+ "unit": {
+  "bg": "на 1000 души",
+  "en": "per 1,000 people"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "notes": {
+  "bg": "Резките спадове през 2006 и 2017 г. вероятно идват от изчистване на регистъра, не от по-малко коли по пътищата.",
+  "en": "The sudden drops in 2006 and 2017 probably come from cleaning up the register, not from fewer cars on the road."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carhab/default/table",
+  "dataset": "road_eqs_carhab"
+ },
+ "fetchedAt": "2026-12-22T21:21:14.146Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 152
+  },
+  {
+   "period": "1991",
+   "value": 158
+  },
+  {
+   "period": "1992",
+   "value": 166
+  },
+  {
+   "period": "1993",
+   "value": 178
+  },
+  {
+   "period": "1994",
+   "value": 188
+  },
+  {
+   "period": "1995",
+   "value": 197
+  },
+  {
+   "period": "1996",
+   "value": 205
+  },
+  {
+   "period": "1997",
+   "value": 209
+  },
+  {
+   "period": "1998",
+   "value": 220
+  },
+  {
+   "period": "1999",
+   "value": 233
+  },
+  {
+   "period": "2000",
+   "value": 245
+  },
+  {
+   "period": "2001",
+   "value": 265
+  },
+  {
+   "period": "2002",
+   "value": 279
+  },
+  {
+   "period": "2003",
+   "value": 298
+  },
+  {
+   "period": "2004",
+   "value": 317
+  },
+  {
+   "period": "2005",
+   "value": 333
+  },
+  {
+   "period": "2006",
+   "value": 233
+  },
+  {
+   "period": "2007",
+   "value": 277
+  },
+  {
+   "period": "2008",
+   "value": 317
+  },
+  {
+   "period": "2009",
+   "value": 337
+  },
+  {
+   "period": "2010",
+   "value": 353
+  },
+  {
+   "period": "2011",
+   "value": 368
+  },
+  {
+   "period": "2012",
+   "value": 385
+  },
+  {
+   "period": "2013",
+   "value": 409
+  },
+  {
+   "period": "2014",
+   "value": 429
+  },
+  {
+   "period": "2015",
+   "value": 456
+  },
+  {
+   "period": "2016",
+   "value": 459
+  },
+  {
+   "period": "2017",
+   "value": 410
+  },
+  {
+   "period": "2018",
+   "value": 416
+  },
+  {
+   "period": "2019",
+   "value": 431
+  },
+  {
+   "period": "2020",
+   "value": 439
+  },
+  {
+   "period": "2021",
+   "value": 437
+  },
+  {
+   "period": "2022",
+   "value": 449
+  },
+  {
+   "period": "2023",
+   "value": 466
+  },
+  {
+   "period": "2024",
+   "value": 484
+  },
+  {
+   "period": "2025",
+   "value": 507
+  }
+ ]
+}

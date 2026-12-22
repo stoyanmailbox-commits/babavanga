@@ -1,0 +1,81 @@
+{
+ "id": "digi-news",
+ "title": {
+  "bg": "Четат новини",
+  "en": "Read the news"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
+  "dataset": "isoc_ci_ac_i"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.022Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 37.85
+  },
+  {
+   "period": "2014",
+   "value": 40.88
+  },
+  {
+   "period": "2015",
+   "value": 39.73
+  },
+  {
+   "period": "2016",
+   "value": 40.6
+  },
+  {
+   "period": "2017",
+   "value": 47
+  },
+  {
+   "period": "2019",
+   "value": 44.88
+  },
+  {
+   "period": "2020",
+   "value": 40.82
+  },
+  {
+   "period": "2021",
+   "value": 54.43
+  },
+  {
+   "period": "2022",
+   "value": 50.85
+  },
+  {
+   "period": "2023",
+   "value": 59.03
+  },
+  {
+   "period": "2024",
+   "value": 52.35
+  },
+  {
+   "period": "2025",
+   "value": 59.56
+  },
+  {
+   "period": "2026",
+   "value": 54.01
+  }
+ ]
+}

@@ -463,6 +463,39 @@
  "ctx-sentiment-eu": null,
  "ctx-sentiment": null,
  "ctx-vacancies": null,
+ "digi-ai-firms": null,
+ "digi-bank": null,
+ "digi-calls": null,
+ "digi-gov": null,
+ "digi-health": null,
+ "digi-homes": null,
+ "digi-news": null,
+ "digi-online": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2027",
+    "p10": 86.509,
+    "p25": 89.878,
+    "p50": 90.957,
+    "p75": 93.013,
+    "p90": 94.357
+   }
+  ],
+  "probUp": 0.844,
+  "medianChangePct": 2.858,
+  "backtest": {
+   "origins": 9,
+   "mape": 1.724,
+   "coverage80": 0.889,
+   "mae": 1.336
+  }
+ },
+ "digi-sell": null,
+ "digi-shop": null,
+ "digi-skills": null,
+ "digi-social": null,
  "edu-degree": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1",
   "horizon": 1,
@@ -566,6 +599,35 @@
   }
  },
  "energy-renewable": null,
+ "env-bathing": null,
+ "env-nox": null,
+ "env-pm25-deaths": null,
+ "env-pm25-homes": null,
+ "env-pm25": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 16069.69,
+    "p25": 16858.333,
+    "p50": 17611.446,
+    "p75": 19183.028,
+    "p90": 20286.323
+   }
+  ],
+  "probUp": 0.274,
+  "medianChangePct": -5.366,
+  "backtest": {
+   "origins": 12,
+   "mape": 6.047,
+   "coverage80": 0.75,
+   "mae": 1532.244
+  }
+ },
+ "env-recycling": null,
+ "env-sox": null,
+ "env-waste": null,
  "fin-balance": null,
  "fin-debt-eur": null,
  "fin-debt": {
@@ -5152,6 +5214,37 @@
    "mae": 738.741
   }
  },
+ "trans-air": null,
+ "trans-cars": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 497.441,
+    "p25": 511.287,
+    "p50": 521.298,
+    "p75": 526.703,
+    "p90": 535.658
+   }
+  ],
+  "probUp": 0.805,
+  "medianChangePct": 2.82,
+  "backtest": {
+   "origins": 12,
+   "mape": 3.135,
+   "coverage80": 0.917,
+   "mae": 13.565
+  }
+ },
+ "trans-electric": null,
+ "trans-fuel-diesel": null,
+ "trans-fuel-lpg": null,
+ "trans-fuel-petrol": null,
+ "trans-motorways": null,
+ "trans-new-cars": null,
+ "trans-rail": null,
+ "trans-road-ghg": null,
  "unemployment": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1",
   "horizon": 12,

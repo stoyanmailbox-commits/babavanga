@@ -1,0 +1,184 @@
+{
+ "id": "env-nox",
+ "title": {
+  "bg": "Азотни оксиди",
+  "en": "Nitrogen oxides"
+ },
+ "unit": {
+  "bg": "тона",
+  "en": "tonnes"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Идват от двигателите и от горенето на горива.",
+  "en": "They come from engines and from burning fuel."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_air_emis/default/table",
+  "dataset": "env_air_emis"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.497Z",
+ "sourceUpdated": "2026-09-07T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1987",
+   "value": 337610
+  },
+  {
+   "period": "1988",
+   "value": 321270
+  },
+  {
+   "period": "1989",
+   "value": 304920
+  },
+  {
+   "period": "1990",
+   "value": 301470
+  },
+  {
+   "period": "1991",
+   "value": 208960
+  },
+  {
+   "period": "1992",
+   "value": 193750
+  },
+  {
+   "period": "1993",
+   "value": 202210
+  },
+  {
+   "period": "1994",
+   "value": 188910
+  },
+  {
+   "period": "1995",
+   "value": 193970
+  },
+  {
+   "period": "1996",
+   "value": 194090
+  },
+  {
+   "period": "1997",
+   "value": 181230
+  },
+  {
+   "period": "1998",
+   "value": 170430
+  },
+  {
+   "period": "1999",
+   "value": 158040
+  },
+  {
+   "period": "2000",
+   "value": 162850
+  },
+  {
+   "period": "2001",
+   "value": 159370
+  },
+  {
+   "period": "2002",
+   "value": 167500
+  },
+  {
+   "period": "2003",
+   "value": 176380
+  },
+  {
+   "period": "2004",
+   "value": 176090
+  },
+  {
+   "period": "2005",
+   "value": 178110
+  },
+  {
+   "period": "2006",
+   "value": 152320
+  },
+  {
+   "period": "2007",
+   "value": 151420
+  },
+  {
+   "period": "2008",
+   "value": 144460
+  },
+  {
+   "period": "2009",
+   "value": 128780
+  },
+  {
+   "period": "2010",
+   "value": 119830
+  },
+  {
+   "period": "2011",
+   "value": 126590
+  },
+  {
+   "period": "2012",
+   "value": 112160
+  },
+  {
+   "period": "2013",
+   "value": 98730
+  },
+  {
+   "period": "2014",
+   "value": 105000
+  },
+  {
+   "period": "2015",
+   "value": 107710
+  },
+  {
+   "period": "2016",
+   "value": 103070
+  },
+  {
+   "period": "2017",
+   "value": 99860
+  },
+  {
+   "period": "2018",
+   "value": 97500
+  },
+  {
+   "period": "2019",
+   "value": 97160
+  },
+  {
+   "period": "2020",
+   "value": 90170
+  },
+  {
+   "period": "2021",
+   "value": 97900
+  },
+  {
+   "period": "2022",
+   "value": 99570
+  },
+  {
+   "period": "2023",
+   "value": 87960
+  },
+  {
+   "period": "2024",
+   "value": 87130
+  }
+ ]
+}

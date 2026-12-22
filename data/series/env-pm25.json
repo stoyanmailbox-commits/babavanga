@@ -1,0 +1,171 @@
+{
+ "id": "env-pm25",
+ "title": {
+  "bg": "Изпуснат фин прах (PM2.5)",
+  "en": "Fine dust released (PM2.5)"
+ },
+ "unit": {
+  "bg": "тона",
+  "en": "tonnes"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "notes": {
+  "bg": "Най-опасните частици: толкова малки, че стигат до белите дробове и кръвта.",
+  "en": "The most harmful particles: small enough to reach the lungs and the blood."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_air_emis/default/table",
+  "dataset": "env_air_emis"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.436Z",
+ "sourceUpdated": "2026-09-07T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 33240
+  },
+  {
+   "period": "1991",
+   "value": 30560
+  },
+  {
+   "period": "1992",
+   "value": 31130
+  },
+  {
+   "period": "1993",
+   "value": 32330
+  },
+  {
+   "period": "1994",
+   "value": 28520
+  },
+  {
+   "period": "1995",
+   "value": 27190
+  },
+  {
+   "period": "1996",
+   "value": 30590
+  },
+  {
+   "period": "1997",
+   "value": 28510
+  },
+  {
+   "period": "1998",
+   "value": 31490
+  },
+  {
+   "period": "1999",
+   "value": 27970
+  },
+  {
+   "period": "2000",
+   "value": 32630
+  },
+  {
+   "period": "2001",
+   "value": 29400
+  },
+  {
+   "period": "2002",
+   "value": 35160
+  },
+  {
+   "period": "2003",
+   "value": 38640
+  },
+  {
+   "period": "2004",
+   "value": 38630
+  },
+  {
+   "period": "2005",
+   "value": 38000
+  },
+  {
+   "period": "2006",
+   "value": 38720
+  },
+  {
+   "period": "2007",
+   "value": 35800
+  },
+  {
+   "period": "2008",
+   "value": 35200
+  },
+  {
+   "period": "2009",
+   "value": 32610
+  },
+  {
+   "period": "2010",
+   "value": 33280
+  },
+  {
+   "period": "2011",
+   "value": 36480
+  },
+  {
+   "period": "2012",
+   "value": 34560
+  },
+  {
+   "period": "2013",
+   "value": 32520
+  },
+  {
+   "period": "2014",
+   "value": 31220
+  },
+  {
+   "period": "2015",
+   "value": 30940
+  },
+  {
+   "period": "2016",
+   "value": 30860
+  },
+  {
+   "period": "2017",
+   "value": 29890
+  },
+  {
+   "period": "2018",
+   "value": 29270
+  },
+  {
+   "period": "2019",
+   "value": 28040
+  },
+  {
+   "period": "2020",
+   "value": 31310
+  },
+  {
+   "period": "2021",
+   "value": 29890
+  },
+  {
+   "period": "2022",
+   "value": 26190
+  },
+  {
+   "period": "2023",
+   "value": 22690
+  },
+  {
+   "period": "2024",
+   "value": 18610
+  }
+ ]
+}

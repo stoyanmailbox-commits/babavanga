@@ -1,0 +1,84 @@
+{
+ "id": "trans-electric",
+ "title": {
+  "bg": "Електромобили",
+  "en": "Electric cars"
+ },
+ "unit": {
+  "bg": "автомобила",
+  "en": "cars"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Само изцяло електрически, без хибридите. Брой в края на годината.",
+  "en": "Fully electric only, without hybrids. Counted at the end of the year."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carpda/default/table",
+  "dataset": "road_eqs_carpda"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.561Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 91
+  },
+  {
+   "period": "2014",
+   "value": 147
+  },
+  {
+   "period": "2015",
+   "value": 183
+  },
+  {
+   "period": "2016",
+   "value": 215
+  },
+  {
+   "period": "2017",
+   "value": 384
+  },
+  {
+   "period": "2018",
+   "value": 710
+  },
+  {
+   "period": "2019",
+   "value": 1185
+  },
+  {
+   "period": "2020",
+   "value": 1933
+  },
+  {
+   "period": "2021",
+   "value": 3369
+  },
+  {
+   "period": "2022",
+   "value": 6293
+  },
+  {
+   "period": "2023",
+   "value": 11472
+  },
+  {
+   "period": "2024",
+   "value": 17826
+  },
+  {
+   "period": "2025",
+   "value": 25587
+  }
+ ]
+}

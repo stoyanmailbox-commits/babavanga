@@ -1,0 +1,49 @@
+{
+ "id": "digi-gov",
+ "title": {
+  "bg": "Ползват сайтове и приложения на държавата",
+  "en": "Use government websites and apps"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ciegi_ac/default/table",
+  "dataset": "isoc_ciegi_ac"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.255Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2022",
+   "value": 26.38
+  },
+  {
+   "period": "2023",
+   "value": 29.72
+  },
+  {
+   "period": "2024",
+   "value": 31.76
+  },
+  {
+   "period": "2025",
+   "value": 35.95
+  },
+  {
+   "period": "2026",
+   "value": 37.08
+  }
+ ]
+}

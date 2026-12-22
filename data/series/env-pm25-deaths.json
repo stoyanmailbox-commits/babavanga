@@ -1,0 +1,100 @@
+{
+ "id": "env-pm25-deaths",
+ "title": {
+  "bg": "Преждевременна смърт заради фин прах",
+  "en": "Early deaths from fine dust"
+ },
+ "unit": {
+  "bg": "души за годината",
+  "en": "people in the year"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Оценка на Европейската агенция по околна среда за смъртта, свързана с дългото дишане на фини прахови частици (PM2.5). Не са преброени случаи.",
+  "en": "An estimate by the European Environment Agency of deaths linked to long exposure to fine particles (PM2.5). These are not counted cases."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_52/default/table",
+  "dataset": "sdg_11_52"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.424Z",
+ "sourceUpdated": "2025-12-09T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2007",
+   "value": 16105
+  },
+  {
+   "period": "2008",
+   "value": 17459
+  },
+  {
+   "period": "2009",
+   "value": 15200
+  },
+  {
+   "period": "2010",
+   "value": 14699
+  },
+  {
+   "period": "2011",
+   "value": 18333
+  },
+  {
+   "period": "2012",
+   "value": 14873
+  },
+  {
+   "period": "2013",
+   "value": 12700
+  },
+  {
+   "period": "2014",
+   "value": 13100
+  },
+  {
+   "period": "2015",
+   "value": 13730
+  },
+  {
+   "period": "2016",
+   "value": 12330
+  },
+  {
+   "period": "2017",
+   "value": 12340
+  },
+  {
+   "period": "2018",
+   "value": 11375
+  },
+  {
+   "period": "2019",
+   "value": 9365
+  },
+  {
+   "period": "2020",
+   "value": 10004
+  },
+  {
+   "period": "2021",
+   "value": 10375
+  },
+  {
+   "period": "2022",
+   "value": 8297
+  },
+  {
+   "period": "2023",
+   "value": 6729
+  }
+ ]
+}

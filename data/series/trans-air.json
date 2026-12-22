@@ -1,0 +1,352 @@
+{
+ "id": "trans-air",
+ "title": {
+  "bg": "Пътници по летищата",
+  "en": "Airport passengers"
+ },
+ "unit": {
+  "bg": "пътници за тримесечието",
+  "en": "passengers in the quarter"
+ },
+ "group": "transport",
+ "freq": "Q",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "shock": {
+  "from": "2020-Q1",
+  "to": "2022-Q1",
+  "label": {
+   "bg": "COVID-19",
+   "en": "COVID-19"
+  }
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table",
+  "dataset": "avia_paoc"
+ },
+ "fetchedAt": "2026-12-22T21:19:53.120Z",
+ "sourceUpdated": "2026-12-03T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2007-Q1",
+   "value": 644400
+  },
+  {
+   "period": "2007-Q2",
+   "value": 1512090
+  },
+  {
+   "period": "2007-Q3",
+   "value": 3143038
+  },
+  {
+   "period": "2007-Q4",
+   "value": 772829
+  },
+  {
+   "period": "2008-Q1",
+   "value": 755462
+  },
+  {
+   "period": "2008-Q2",
+   "value": 1629355
+  },
+  {
+   "period": "2008-Q3",
+   "value": 3187386
+  },
+  {
+   "period": "2008-Q4",
+   "value": 845789
+  },
+  {
+   "period": "2009-Q1",
+   "value": 773604
+  },
+  {
+   "period": "2009-Q2",
+   "value": 1465413
+  },
+  {
+   "period": "2009-Q3",
+   "value": 2803347
+  },
+  {
+   "period": "2009-Q4",
+   "value": 798461
+  },
+  {
+   "period": "2010-Q1",
+   "value": 789522
+  },
+  {
+   "period": "2010-Q2",
+   "value": 1463828
+  },
+  {
+   "period": "2010-Q3",
+   "value": 3050236
+  },
+  {
+   "period": "2010-Q4",
+   "value": 865737
+  },
+  {
+   "period": "2011-Q1",
+   "value": 825438
+  },
+  {
+   "period": "2011-Q2",
+   "value": 1640920
+  },
+  {
+   "period": "2011-Q3",
+   "value": 3325937
+  },
+  {
+   "period": "2011-Q4",
+   "value": 859712
+  },
+  {
+   "period": "2012-Q1",
+   "value": 813277
+  },
+  {
+   "period": "2012-Q2",
+   "value": 1703281
+  },
+  {
+   "period": "2012-Q3",
+   "value": 3439400
+  },
+  {
+   "period": "2012-Q4",
+   "value": 863145
+  },
+  {
+   "period": "2013-Q1",
+   "value": 826369
+  },
+  {
+   "period": "2013-Q2",
+   "value": 1772382
+  },
+  {
+   "period": "2013-Q3",
+   "value": 3555364
+  },
+  {
+   "period": "2013-Q4",
+   "value": 925177
+  },
+  {
+   "period": "2014-Q1",
+   "value": 888015
+  },
+  {
+   "period": "2014-Q2",
+   "value": 1942816
+  },
+  {
+   "period": "2014-Q3",
+   "value": 3702110
+  },
+  {
+   "period": "2014-Q4",
+   "value": 987756
+  },
+  {
+   "period": "2015-Q1",
+   "value": 922910
+  },
+  {
+   "period": "2015-Q2",
+   "value": 1839665
+  },
+  {
+   "period": "2015-Q3",
+   "value": 3764956
+  },
+  {
+   "period": "2015-Q4",
+   "value": 1083418
+  },
+  {
+   "period": "2016-Q1",
+   "value": 1053099
+  },
+  {
+   "period": "2016-Q2",
+   "value": 2204605
+  },
+  {
+   "period": "2016-Q3",
+   "value": 4556859
+  },
+  {
+   "period": "2016-Q4",
+   "value": 1509654
+  },
+  {
+   "period": "2017-Q1",
+   "value": 1518232
+  },
+  {
+   "period": "2017-Q2",
+   "value": 2768318
+  },
+  {
+   "period": "2017-Q3",
+   "value": 5089256
+  },
+  {
+   "period": "2017-Q4",
+   "value": 1716845
+  },
+  {
+   "period": "2018-Q1",
+   "value": 1664128
+  },
+  {
+   "period": "2018-Q2",
+   "value": 3192112
+  },
+  {
+   "period": "2018-Q3",
+   "value": 5448973
+  },
+  {
+   "period": "2018-Q4",
+   "value": 1832501
+  },
+  {
+   "period": "2019-Q1",
+   "value": 1725247
+  },
+  {
+   "period": "2019-Q2",
+   "value": 3010693
+  },
+  {
+   "period": "2019-Q3",
+   "value": 5042636
+  },
+  {
+   "period": "2019-Q4",
+   "value": 1934492
+  },
+  {
+   "period": "2020-Q1",
+   "value": 1509581
+  },
+  {
+   "period": "2020-Q2",
+   "value": 263677
+  },
+  {
+   "period": "2020-Q3",
+   "value": 1386775
+  },
+  {
+   "period": "2020-Q4",
+   "value": 568984
+  },
+  {
+   "period": "2021-Q1",
+   "value": 432763
+  },
+  {
+   "period": "2021-Q2",
+   "value": 799045
+  },
+  {
+   "period": "2021-Q3",
+   "value": 2646631
+  },
+  {
+   "period": "2021-Q4",
+   "value": 1169438
+  },
+  {
+   "period": "2022-Q1",
+   "value": 1116987
+  },
+  {
+   "period": "2022-Q2",
+   "value": 2229967
+  },
+  {
+   "period": "2022-Q3",
+   "value": 3619710
+  },
+  {
+   "period": "2022-Q4",
+   "value": 1840838
+  },
+  {
+   "period": "2023-Q1",
+   "value": 1802111
+  },
+  {
+   "period": "2023-Q2",
+   "value": 2707776
+  },
+  {
+   "period": "2023-Q3",
+   "value": 4040238
+  },
+  {
+   "period": "2023-Q4",
+   "value": 2011472
+  },
+  {
+   "period": "2024-Q1",
+   "value": 1881056
+  },
+  {
+   "period": "2024-Q2",
+   "value": 2753873
+  },
+  {
+   "period": "2024-Q3",
+   "value": 4152972
+  },
+  {
+   "period": "2024-Q4",
+   "value": 2173565
+  },
+  {
+   "period": "2025-Q1",
+   "value": 2068721
+  },
+  {
+   "period": "2025-Q2",
+   "value": 3040540
+  },
+  {
+   "period": "2025-Q3",
+   "value": 4383993
+  },
+  {
+   "period": "2025-Q4",
+   "value": 2521152
+  },
+  {
+   "period": "2026-Q1",
+   "value": 2263192
+  },
+  {
+   "period": "2026-Q2",
+   "value": 3248634
+  },
+  {
+   "period": "2026-Q3",
+   "value": 4748550
+  }
+ ]
+}

@@ -8,6 +8,7 @@ import * as nsi from "./adapters/nsi";
 import * as infostat from "./adapters/infostat";
 import * as wages from "./adapters/wages";
 import * as topics from "./adapters/topics";
+import * as topicsMore from "./adapters/topics-more";
 import * as tools from "./adapters/tools";
 import * as panel from "./adapters/panel";
 
@@ -23,6 +24,7 @@ export const sources: Source[] = [
   { id: "infostat", run: infostat.run },
   { id: "wages", run: wages.run },
   { id: "topics", run: topics.run },
+  { id: "topics-more", run: topicsMore.run },
   { id: "tools", run: tools.run },
   { id: "panel", run: panel.run },
 ];

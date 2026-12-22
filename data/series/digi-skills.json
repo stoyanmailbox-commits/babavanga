@@ -1,0 +1,49 @@
+{
+ "id": "digi-skills",
+ "title": {
+  "bg": "Поне основни дигитални умения",
+  "en": "At least basic digital skills"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Умеят да търсят информация, да общуват, да създават съдържание, да се пазят и да решават проблеми онлайн.",
+  "en": "Can find information, communicate, create content, stay safe and solve problems online."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_sk_dskl_i21/default/table",
+  "dataset": "isoc_sk_dskl_i21"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.086Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2021",
+   "value": 31.18
+  },
+  {
+   "period": "2023",
+   "value": 35.52
+  },
+  {
+   "period": "2025",
+   "value": 38.26
+  },
+  {
+   "period": "2026",
+   "value": 38.36
+  }
+ ]
+}

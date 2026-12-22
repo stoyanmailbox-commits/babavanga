@@ -3,6 +3,7 @@ import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
 import { readSeries, writeSeries } from "../../lib/store";
 import type { Series } from "../../../src/lib/series";
 import type { Obs } from "../../../src/lib/forecast";
+import type { L10n } from "../../../src/lib/i18n";
 
 /** Config-driven Eurostat series for Bulgaria (one series per definition). */
 const PCT = { bg: "%", en: "%" };
@@ -16,6 +17,10 @@ export type Def = Omit<Series, "observations" | "fetchedAt" | "source"> & {
   filters: Record<string, string>;
   /** source publishes half-years: store the average of the two halves, full years only */
   halfYears?: boolean;
+  /** first period to keep, e.g. where the years before it are patchy */
+  since?: string;
+  /** whom to credit, when Bulgaria's figures do not come from the statistics office */
+  credit?: L10n;
 };
 
 const DEFS: Def[] = [
@@ -163,12 +168,12 @@ async function runDef(d: Def): Promise<boolean> {
     const js: JsonStat = JSON.parse(buf.toString("utf8"));
     const parts = decode(js);
     if (parts.length !== 1) throw new Error(`expected 1 series, got ${parts.length}`);
-    const { dataset, filters: _f, halfYears, ...meta } = d;
+    const { dataset, filters: _f, halfYears, since, credit, ...meta } = d;
     void _f;
-    const obs = parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) }));
+    const obs = parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) })).filter((o) => !since || o.period >= since);
     return writeSeries({
       ...meta,
-      source: { name: d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
+      source: { name: credit ?? (d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }), url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
       fetchedAt: new Date().toISOString(),
       sourceUpdated: js.updated,
       observations: halfYears ? yearsFromHalves(obs) : obs,

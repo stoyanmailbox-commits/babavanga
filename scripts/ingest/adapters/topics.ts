@@ -12,7 +12,7 @@ import { DEATH_AGES } from "../../../src/lib/topics";
  * clearly beat "no change" in past tests (about 15% smaller misses or better, over at least 5 tests):
  * road deaths, school rolls, livestock and most crime did not.
  */
-const l = (bg: string, en: string): L10n => ({ bg, en });
+export const l = (bg: string, en: string): L10n => ({ bg, en });
 const PCT = l("%", "%");
 const GDP = l("% от БВП", "% of GDP");
 const MEUR = l("млн. €", "€ million");
@@ -24,11 +24,11 @@ const GWH = l("гигаватчаса", "gigawatt-hours");
 const BEDS = l("легла на 100 хил. души", "beds per 100,000 people");
 
 type Row = [id: string, dataset: string, filters: Record<string, string>, title: L10n, unit: L10n, extra?: Partial<Def>];
-const make = (group: string, base: Partial<Def>, rows: Row[]): Def[] =>
+export const make = (group: string, base: Partial<Def>, rows: Row[]): Def[] =>
   rows.map(([id, dataset, filters, title, unit, extra]) => ({ id, dataset, filters: { geo: "BG", ...filters }, title, unit, group, freq: "A", decimals: 1, noIndicator: true, noForecast: true, ...base, ...extra }) as Def);
 
-const FC = { noForecast: undefined };
-const rate = { kind: "rate" as const };
+export const FC = { noForecast: undefined };
+export const rate = { kind: "rate" as const };
 
 const trade = (flow: string, partner: string, bec = "TOTAL") => ({ indic_et: "TRD_VAL", bclas_bec: bec, partner, stk_flow: flow });
 const TRADE = make("trade", { freq: "M", decimals: 0 }, [

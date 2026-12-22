@@ -1,0 +1,116 @@
+{
+ "id": "digi-online",
+ "title": {
+  "bg": "Ползват интернет",
+  "en": "Use the internet"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Поне веднъж през последните три месеца.",
+  "en": "At least once in the last three months."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ifp_iu/default/table",
+  "dataset": "isoc_ci_ifp_iu"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.894Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 24.35
+  },
+  {
+   "period": "2007",
+   "value": 30.78
+  },
+  {
+   "period": "2008",
+   "value": 34.86
+  },
+  {
+   "period": "2009",
+   "value": 41.79
+  },
+  {
+   "period": "2010",
+   "value": 43.36
+  },
+  {
+   "period": "2011",
+   "value": 47.98
+  },
+  {
+   "period": "2012",
+   "value": 51.9
+  },
+  {
+   "period": "2013",
+   "value": 53.06
+  },
+  {
+   "period": "2014",
+   "value": 55.49
+  },
+  {
+   "period": "2015",
+   "value": 56.66
+  },
+  {
+   "period": "2016",
+   "value": 59.47
+  },
+  {
+   "period": "2017",
+   "value": 63.41
+  },
+  {
+   "period": "2018",
+   "value": 64.78
+  },
+  {
+   "period": "2019",
+   "value": 67.95
+  },
+  {
+   "period": "2020",
+   "value": 70.16
+  },
+  {
+   "period": "2021",
+   "value": 75.27
+  },
+  {
+   "period": "2022",
+   "value": 79.13
+  },
+  {
+   "period": "2023",
+   "value": 80.39
+  },
+  {
+   "period": "2024",
+   "value": 82.44
+  },
+  {
+   "period": "2025",
+   "value": 86.85
+  },
+  {
+   "period": "2026",
+   "value": 88.43
+  }
+ ]
+}

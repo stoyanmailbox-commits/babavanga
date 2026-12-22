@@ -1,0 +1,89 @@
+{
+ "id": "digi-social",
+ "title": {
+  "bg": "Ползват социални мрежи",
+  "en": "Use social networks"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
+  "dataset": "isoc_ci_ac_i"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.009Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 30.01
+  },
+  {
+   "period": "2013",
+   "value": 37.3
+  },
+  {
+   "period": "2014",
+   "value": 39.57
+  },
+  {
+   "period": "2015",
+   "value": 42.15
+  },
+  {
+   "period": "2016",
+   "value": 45.03
+  },
+  {
+   "period": "2017",
+   "value": 49.95
+  },
+  {
+   "period": "2018",
+   "value": 51.36
+  },
+  {
+   "period": "2019",
+   "value": 52.85
+  },
+  {
+   "period": "2020",
+   "value": 54.74
+  },
+  {
+   "period": "2021",
+   "value": 60.05
+  },
+  {
+   "period": "2022",
+   "value": 63.42
+  },
+  {
+   "period": "2023",
+   "value": 64.2
+  },
+  {
+   "period": "2024",
+   "value": 64.99
+  },
+  {
+   "period": "2025",
+   "value": 71.06
+  },
+  {
+   "period": "2026",
+   "value": 71.46
+  }
+ ]
+}

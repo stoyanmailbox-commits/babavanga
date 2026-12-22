@@ -1,0 +1,172 @@
+{
+ "id": "env-sox",
+ "title": {
+  "bg": "Серни оксиди",
+  "en": "Sulphur oxides"
+ },
+ "unit": {
+  "bg": "тона",
+  "en": "tonnes"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Идват главно от горенето на въглища.",
+  "en": "They come mainly from burning coal."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_air_emis/default/table",
+  "dataset": "env_air_emis"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.436Z",
+ "sourceUpdated": "2026-09-07T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 1438070
+  },
+  {
+   "period": "1991",
+   "value": 1230710
+  },
+  {
+   "period": "1992",
+   "value": 1257290
+  },
+  {
+   "period": "1993",
+   "value": 1205750
+  },
+  {
+   "period": "1994",
+   "value": 1272520
+  },
+  {
+   "period": "1995",
+   "value": 1314240
+  },
+  {
+   "period": "1996",
+   "value": 1297360
+  },
+  {
+   "period": "1997",
+   "value": 1429610
+  },
+  {
+   "period": "1998",
+   "value": 1465200
+  },
+  {
+   "period": "1999",
+   "value": 1082870
+  },
+  {
+   "period": "2000",
+   "value": 1119740
+  },
+  {
+   "period": "2001",
+   "value": 1062290
+  },
+  {
+   "period": "2002",
+   "value": 923120
+  },
+  {
+   "period": "2003",
+   "value": 1020670
+  },
+  {
+   "period": "2004",
+   "value": 982850
+  },
+  {
+   "period": "2005",
+   "value": 971680
+  },
+  {
+   "period": "2006",
+   "value": 769690
+  },
+  {
+   "period": "2007",
+   "value": 969750
+  },
+  {
+   "period": "2008",
+   "value": 732910
+  },
+  {
+   "period": "2009",
+   "value": 557780
+  },
+  {
+   "period": "2010",
+   "value": 489400
+  },
+  {
+   "period": "2011",
+   "value": 600620
+  },
+  {
+   "period": "2012",
+   "value": 211450
+  },
+  {
+   "period": "2013",
+   "value": 160590
+  },
+  {
+   "period": "2014",
+   "value": 150530
+  },
+  {
+   "period": "2015",
+   "value": 121030
+  },
+  {
+   "period": "2016",
+   "value": 93360
+  },
+  {
+   "period": "2017",
+   "value": 105680
+  },
+  {
+   "period": "2018",
+   "value": 103730
+  },
+  {
+   "period": "2019",
+   "value": 85910
+  },
+  {
+   "period": "2020",
+   "value": 48400
+  },
+  {
+   "period": "2021",
+   "value": 60190
+  },
+  {
+   "period": "2022",
+   "value": 68750
+  },
+  {
+   "period": "2023",
+   "value": 43810
+  },
+  {
+   "period": "2024",
+   "value": 42160
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "trans-fuel-lpg",
+ "title": {
+  "bg": "Газ (пропан-бутан)",
+  "en": "LPG"
+ },
+ "unit": {
+  "bg": "автомобила",
+  "en": "cars"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carpda/default/table",
+  "dataset": "road_eqs_carpda"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.910Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 141205
+  },
+  {
+   "period": "2014",
+   "value": 141205
+  },
+  {
+   "period": "2015",
+   "value": 141205
+  },
+  {
+   "period": "2016",
+   "value": 141205
+  },
+  {
+   "period": "2017",
+   "value": 142984
+  },
+  {
+   "period": "2018",
+   "value": 157440
+  },
+  {
+   "period": "2019",
+   "value": 170707
+  },
+  {
+   "period": "2020",
+   "value": 300137
+  },
+  {
+   "period": "2021",
+   "value": 322369
+  },
+  {
+   "period": "2022",
+   "value": 348366
+  },
+  {
+   "period": "2023",
+   "value": 374686
+  },
+  {
+   "period": "2024",
+   "value": 389462
+  },
+  {
+   "period": "2025",
+   "value": 397010
+  }
+ ]
+}

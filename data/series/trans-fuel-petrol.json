@@ -1,0 +1,68 @@
+{
+ "id": "trans-fuel-petrol",
+ "title": {
+  "bg": "Бензин",
+  "en": "Petrol"
+ },
+ "unit": {
+  "bg": "автомобила",
+  "en": "cars"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carpda/default/table",
+  "dataset": "road_eqs_carpda"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.878Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2016",
+   "value": 1674119
+  },
+  {
+   "period": "2017",
+   "value": 1399723
+  },
+  {
+   "period": "2018",
+   "value": 1345174
+  },
+  {
+   "period": "2019",
+   "value": 1320397
+  },
+  {
+   "period": "2020",
+   "value": 1180829
+  },
+  {
+   "period": "2021",
+   "value": 1100508
+  },
+  {
+   "period": "2022",
+   "value": 1092156
+  },
+  {
+   "period": "2023",
+   "value": 1111175
+  },
+  {
+   "period": "2024",
+   "value": 1138681
+  },
+  {
+   "period": "2025",
+   "value": 1181074
+  }
+ ]
+}
