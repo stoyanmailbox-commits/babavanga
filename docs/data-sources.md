@@ -233,3 +233,7 @@ file lists what was tested and left without a forecast, and why.
 - **Break in `road_eqr_carmot`:** until 2012 "new" cars include used imports (196,614 in 2012, 15,114 in 2013), so `trans-new-cars` starts in 2013.
 - **Break in online shopping:** the 2002–2019 and 2020+ surveys are separate datasets with a changed question; only the second is used.
 - **`sdg_11_52` deaths are modelled** by the European Environment Agency, not counted.
+
+Poverty and living conditions (`living-*`) and family (`fam-*`) are in the same file. Savings and loans (`sav-*`) come
+from the BNB through the ECB, in `scripts/ingest/adapters/savings.ts`; its header explains the seams at January 2020
+and at the switch to the euro, and why total deposits have no forecast for now.

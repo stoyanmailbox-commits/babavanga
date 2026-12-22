@@ -49,7 +49,7 @@ export function MixBars({ bars, lang }: { bars: Bars; lang: Locale }) {
         <a href={first.source.url} className="underline decoration-line underline-offset-2 hover:text-ink" target="_blank" rel="noreferrer">
           {first.source.name[lang]}
         </a>{" "}
-        ({first.source.dataset}).
+        ({[...new Set(bars.series.map((id) => getSeries(id)!.source.dataset))].join(", ")}).
       </p>
     </div>
   );

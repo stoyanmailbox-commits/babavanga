@@ -10,7 +10,9 @@ import { FC, l, make, rate } from "./topics";
  * passed 100%), airport passengers (13%), sulphur and nitrogen oxides (9%, 4%),
  * dust from home heating (14%). Online banking, calls and health information passed the test, but with
  * likely ranges some 20 points wide or more. Waste, recycling, rail, motorways, road
- * emissions and dust deaths did no better than "no change". The rest have too few years to test.
+ * emissions and dust deaths did no better than "no change". Housing over 40% of income (16%, range
+ * 4 to 11%); making ends meet (11%), old-age poverty (2%), weddings, divorces, births outside marriage,
+ * leaving home, household size, unexpected bills, holidays and meat: little or no better. The rest have too few years to test.
  */
 // reported by environment, transport and aviation authorities rather than the statistics office
 const EUROSTAT = { credit: l("Евростат", "Eurostat") };
@@ -61,5 +63,34 @@ const DIGITAL = make("digital", rate, [
   ["digi-ai-firms", "isoc_eb_ai", { size_emp: "GE10", unit: "PC_ENT", indic_is: "E_AI_TANY", nace_r2: "C10-S951_X_K" }, l("Фирми, които ползват изкуствен интелект", "Firms using artificial intelligence"), l("% от фирмите с 10 и повече заети", "% of firms with 10 or more staff")],
 ]);
 
-export const MORE_DEFS: Def[] = [...ENVIRONMENT, ...TRANSPORT, ...DIGITAL];
+const OFPEOPLE = l("% от хората", "% of people");
+const all = { hhcomp: "TOTAL", rskpovth: "TOTAL" };
+const poor = (age: string) => ({ age, sex: "T", unit: "PC", rskpovth: "B_60", statinfo: "MED_EI" });
+const LIVING = make("living", rate, [
+  ["living-poverty", "ilc_li02", poor("TOTAL"), l("Живеят под прага на бедност", "Living below the poverty line"), OFPEOPLE, { ...FC, notes: l("Хората с доход под 60% от средния (медианния) за страната. Прагът се вдига заедно с доходите, затова числото мери неравенство, а не само недоимък.", "People with an income below 60% of the national median. The line rises with incomes, so this measures inequality, not only hardship.") }],
+  ["living-poverty-kids", "ilc_li02", poor("Y_LT18"), l("Деца под прага на бедност", "Children below the poverty line"), l("% от децата до 18 г.", "% of children under 18"), FC],
+  ["living-poverty-old", "ilc_li02", poor("Y_GE65"), l("Възрастни под прага на бедност", "Older people below the poverty line"), l("% от хората над 65 г.", "% of people aged 65 and over")],
+  ["living-deprived", "ilc_mdsd11", { age: "TOTAL", sex: "T", unit: "PC" }, l("Живеят в тежки лишения", "Living in severe hardship"), OFPEOPLE, { notes: l("Не могат да си позволят поне 7 от 13 обичайни неща, например топъл дом, пълноценна храна или неочакван разход.", "Cannot afford at least 7 of 13 everyday things, such as a warm home, a proper meal or an unexpected bill.") }],
+  ["living-hard", "ilc_mdes09", { ...all, lev_diff: "GRT" }, l("Свързват двата края с голяма трудност", "Make ends meet with great difficulty"), OFPEOPLE],
+  ["living-unexpected", "ilc_mdes04", { ...all, unit: "PC" }, l("Неочакван по-голям разход", "A larger unexpected bill"), OFPEOPLE],
+  ["living-holiday", "ilc_mdes02", all, l("Една седмица почивка годишно", "One week of holiday a year"), OFPEOPLE],
+  ["living-meat", "ilc_mdes03", all, l("Месо или риба през ден", "Meat or fish every other day"), OFPEOPLE],
+  ["living-overcrowded", "ilc_lvho05a", { age: "TOTAL", sex: "T", rskpovth: "TOTAL" }, l("Живеят в претъпкан дом", "Living in an overcrowded home"), OFPEOPLE, { ...FC, notes: l("Домът има по-малко стаи, отколкото са нужни за семейството по европейското правило.", "The home has fewer rooms than the family needs under the European rule.") }],
+  ["living-housing-burden", "ilc_lvho07a", { age: "TOTAL", sex: "T", rskpovth: "TOTAL" }, l("Домът поглъща над 40% от дохода", "Housing takes over 40% of income"), OFPEOPLE],
+  ["living-satisfaction", "ilc_pw01", { age: "Y_GE16", sex: "T", isced11: "TOTAL", life_sat: "LIFE" }, l("Доволни ли сме от живота", "How satisfied we are with life"), l("средна оценка от 0 до 10", "average score from 0 to 10"), { kind: undefined }],
+]);
+
+const YEARS = l("години", "years");
+const FAMILY = make("family", {}, [
+  ["fam-age-women", "demo_nind", { indic_de: "FAGEMAR1" }, l("Възраст на жените при първи брак", "Women's age at first marriage"), YEARS, FC],
+  ["fam-age-men", "demo_nind", { indic_de: "MAGEMAR1" }, l("Възраст на мъжете при първи брак", "Men's age at first marriage"), YEARS, FC],
+  ["fam-age-first-child", "demo_find", { indic_de: "AGEMOTH1" }, l("Възраст на майката при първо дете", "Mother's age at first child"), YEARS, FC],
+  ["fam-marriages", "demo_nind", { indic_de: "MARRIAGE" }, l("Сватби", "Weddings"), l("за годината", "in the year"), { decimals: 0 }],
+  ["fam-divorces", "demo_ndivind", { indic_de: "DIV" }, l("Разводи", "Divorces"), l("за годината", "in the year"), { decimals: 0 }],
+  ["fam-outside-marriage", "demo_find", { indic_de: "NMARPCT" }, l("Деца, родени извън брак", "Children born outside marriage"), l("% от родените", "% of births"), rate],
+  ["fam-leave-home", "yth_demo_030", { sex: "T" }, l("Възраст, на която младите напускат дома", "Age at which young people leave home"), YEARS],
+  ["fam-household", "ilc_lvph01", {}, l("Хора в едно домакинство", "People in a household"), l("средно", "on average")],
+]);
+
+export const MORE_DEFS: Def[] = [...ENVIRONMENT, ...TRANSPORT, ...DIGITAL, ...LIVING, ...FAMILY];
 export const run = () => runDefs(MORE_DEFS);

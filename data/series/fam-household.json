@@ -1,0 +1,112 @@
+{
+ "id": "fam-household",
+ "title": {
+  "bg": "Хора в едно домакинство",
+  "en": "People in a household"
+ },
+ "unit": {
+  "bg": "средно",
+  "en": "on average"
+ },
+ "group": "family",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvph01/default/table",
+  "dataset": "ilc_lvph01"
+ },
+ "fetchedAt": "2026-12-22T21:25:40.661Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2005",
+   "value": 2.9
+  },
+  {
+   "period": "2006",
+   "value": 2.9
+  },
+  {
+   "period": "2007",
+   "value": 2.9
+  },
+  {
+   "period": "2008",
+   "value": 2.9
+  },
+  {
+   "period": "2009",
+   "value": 2.9
+  },
+  {
+   "period": "2010",
+   "value": 2.9
+  },
+  {
+   "period": "2011",
+   "value": 2.9
+  },
+  {
+   "period": "2012",
+   "value": 2.8
+  },
+  {
+   "period": "2013",
+   "value": 2.7
+  },
+  {
+   "period": "2014",
+   "value": 2.6
+  },
+  {
+   "period": "2015",
+   "value": 2.5
+  },
+  {
+   "period": "2016",
+   "value": 2.5
+  },
+  {
+   "period": "2017",
+   "value": 2.4
+  },
+  {
+   "period": "2018",
+   "value": 2.4
+  },
+  {
+   "period": "2019",
+   "value": 2.4
+  },
+  {
+   "period": "2020",
+   "value": 2.4
+  },
+  {
+   "period": "2021",
+   "value": 2.4
+  },
+  {
+   "period": "2022",
+   "value": 2.3
+  },
+  {
+   "period": "2023",
+   "value": 2.3
+  },
+  {
+   "period": "2024",
+   "value": 2.3
+  },
+  {
+   "period": "2025",
+   "value": 2.2
+  }
+ ]
+}
