@@ -93,6 +93,9 @@ keeps working alongside it until it is switched off.
    domain opens to search engines; `workers.dev` addresses always stay `noindex`.
 6. Set `PAGES_ENABLED` to `false` and unpublish GitHub Pages, so there is one public copy.
 
+**Open pages survive a publish:** each live publish also carries the script and style files of
+the last 10 releases (`scripts/keep-previous-assets.sh`), so a page loaded before it keeps working.
+
 **Undo a bad release:** `npx wrangler rollback`, or Deployments in the Cloudflare dashboard.
 The next deploy replaces it, so revert the change in git too.
 
