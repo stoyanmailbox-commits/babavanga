@@ -3,6 +3,7 @@ import { Noto_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { isLocale, locales, ui } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 import { ThemeScript } from "@/components/ThemeScript";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: { default: l === "bg" ? "babavanga: България в числа" : "babavanga: Bulgaria in numbers", template: "%s · babavanga" },
     description: ui.tagline[l],
-    metadataBase: new URL("https://stoyanmailbox-commits.github.io/babavanga/"),
+    metadataBase: siteUrl,
     // under review: stay out of search engines until ALLOW_INDEXING=true is set at build time
     robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
     openGraph: { images: ["og-image.png"], locale: l === "bg" ? "bg_BG" : "en_GB" },
