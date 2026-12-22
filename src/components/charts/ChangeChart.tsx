@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import type { Obs } from "@/lib/forecast";
 import { numberLocale, type Locale } from "@/lib/i18n";
+import { axisTip, tipHtml } from "./hover";
 import { useEcharts, usePalette } from "./useEcharts";
 
 /** Births (up), deaths (down), net migration, and the resulting total change per year. */
@@ -26,13 +27,15 @@ export function ChangeChart({ lang, births, deaths, migration, from = "1990", la
       animationDuration: 400,
       grid: { left: 8, right: 8, top: 40, bottom: 24, containLabel: true },
       legend: { top: 0, left: 0, textStyle: { color: pal.inkMuted }, itemWidth: 14, itemHeight: 8 },
-      tooltip: {
-        trigger: "axis",
-        backgroundColor: pal.surface,
-        borderColor: pal.line,
-        textStyle: { color: pal.ink },
-        valueFormatter: (v: number) => (v == null ? "–" : nf.format(v)),
-      },
+      tooltip: axisTip(pal, "shadow", (i) => {
+        const y = years[i];
+        return tipHtml(y, [
+          { color: pal.s2, label: labels.births, value: nf.format(b.get(y)!) },
+          { color: pal.inkMuted, label: labels.deaths, value: nf.format(-d.get(y)!) },
+          { color: pal.s4, label: labels.migration, value: m.has(y) ? nf.format(m.get(y)!) : "–" },
+          { color: pal.ink, label: labels.total, value: nf.format(total[i]) },
+        ]);
+      }),
       xAxis: { type: "category", data: years, axisLine: { lineStyle: { color: pal.line } }, axisTick: { show: false }, axisLabel: { color: pal.inkMuted, hideOverlap: true } },
       yAxis: { type: "value", splitLine: { lineStyle: { color: pal.line } }, axisLabel: { color: pal.inkMuted, formatter: (v: number) => nf.format(v / 1000) + "k" } },
       series: [

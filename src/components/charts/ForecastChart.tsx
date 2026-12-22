@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import type { Forecast, Obs } from "@/lib/forecast";
 import { numberLocale, ui, type Locale } from "@/lib/i18n";
 import { formatPeriod } from "@/lib/format";
+import { axisTip, tipHtml, type TipRow } from "./hover";
 import { useEcharts, usePalette } from "./useEcharts";
 
 export type ForecastChartProps = {
@@ -66,23 +67,21 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
     const option = {
       animationDuration: 600,
       grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
-      tooltip: {
-        trigger: "axis",
-        backgroundColor: pal.surface,
-        borderColor: pal.line,
-        textStyle: { color: pal.ink, fontFamily: "inherit" },
-        axisPointer: { type: "line", lineStyle: { color: pal.inkMuted, type: "dashed" } },
-        formatter: (ps: { dataIndex: number }[]) => {
-          const i = ps[0].dataIndex;
-          const head = `<b>${formatPeriod(cats[i], lang)}</b>`;
-          const r = refMap.get(cats[i]);
-          const refLine = r !== undefined && reference ? `<br/><span style="color:${pal.s2}">–</span> ${reference.name}: ${nf.format(r)}` : "";
-          if (i <= lastIdx) return `${head}<br/>${labels.measured}: <b>${nf.format(history[i].value)}</b> ${unit}${refLine}`;
-          const p = fc[i - lastIdx - 1];
-          if (!p) return `${head}${refLine}`;
-          return `${head}${refLine}<br/><span style="color:${pal.gold}">●</span> ${labels.forecast}: <b>${nf.format(p.p50)}</b> ${unit}<br/>${labels.range50}: ${nf.format(p.p25)}–${nf.format(p.p75)}<br/>${labels.range80}: ${nf.format(p.p10)}–${nf.format(p.p90)}`;
-        },
-      },
+      tooltip: axisTip(pal, "line", (i) => {
+        const rows: TipRow[] = [];
+        const p = fc[i - lastIdx - 1];
+        const u = unit === "%" || unit === "€" ? unit : "";
+        const val = (v: number) => (u === "€" ? `€${nf.format(v)}` : `${nf.format(v)}${u}`);
+        if (i <= lastIdx) rows.push({ color: pal.ink, label: labels.measured, value: val(history[i].value) });
+        else if (p) rows.push({ color: pal.gold, label: labels.forecast, value: val(p.p50) });
+        const r = refMap.get(cats[i]);
+        if (r !== undefined && reference) rows.push({ color: pal.s2, label: reference.name, value: val(r) });
+        if (i > lastIdx && p) {
+          rows.push({ label: labels.range50, value: `${nf.format(p.p25)}–${nf.format(p.p75)}`, strong: false });
+          rows.push({ label: labels.range80, value: `${nf.format(p.p10)}–${nf.format(p.p90)}`, strong: false });
+        }
+        return tipHtml(u ? formatPeriod(cats[i], lang) : `${formatPeriod(cats[i], lang)}, ${unit}`, rows);
+      }),
       xAxis: {
         type: "category",
         data: cats,
@@ -138,9 +137,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
           name: labels.measured,
           type: "line",
           data: hist,
-          symbol: "circle",
-          showSymbol: false,
-          symbolSize: 7,
+          symbol: "none",
           itemStyle: { color: pal.ink },
           lineStyle: { color: pal.ink, width: 3 },
           z: 4,
@@ -152,7 +149,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
                 label: { show: false },
                 data: [{ xAxis: last.period }],
               }
-            : undefined,
+            : { data: [] }, // series are merged, so an empty list is what removes the line
         },
       ],
     };

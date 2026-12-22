@@ -30,7 +30,7 @@ export function GenerationTool({ lang, year, people, births, left, lifeYear }: {
       <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
         <label className="space-y-1.5">
           <span className="block text-sm font-semibold">{bg ? "Година на раждане" : "Birth year"}</span>
-          <select value={born} onChange={(e) => setBorn(Number(e.target.value))} className="rounded-xl border-2 border-ink bg-surface px-4 py-2.5 text-3xl font-extrabold text-ink">
+          <select value={born} onChange={(e) => setBorn(Number(e.target.value))} className="field field-strong rounded-xl px-4 py-2.5 text-3xl font-extrabold">
             {Array.from({ length: 100 }, (_, i) => max - i).map((y) => <option key={y}>{y}</option>)}
           </select>
         </label>

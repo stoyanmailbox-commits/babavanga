@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import type { Obs, ForecastPoint } from "@/lib/forecast";
 import { numberLocale, type Locale } from "@/lib/i18n";
+import { axisTip, tipHtml, type TipRow } from "./hover";
 import { useEcharts, usePalette } from "./useEcharts";
 
 const MONTHS = {
@@ -40,34 +41,41 @@ export function YearOverlayChart({ lang, obs, forecast, years, unitScale = 1e6, 
         symbol: "none",
         lineStyle: { width: emph ? 3 : 1.5, color: emph ? pal.ink : older[k % older.length] },
         itemStyle: { color: emph ? pal.ink : older[k % older.length] },
-        z: emph ? 4 : 2,
+        z: emph ? 5 : 2,
       };
     });
+    const fcName = `${fcYear} · ${labels.forecast}`;
+    let joinedAt = -1;
     if (forecast?.length && fcYear) {
       // forecast months of the coming year, joined to the last measured month when it is the same year
       const pts = forecast.filter((p) => p.period.startsWith(`${fcYear}-`)).map((p) => ({ period: p.period, v: p.p50 }));
       const joint = hist.filter((x) => x.period.startsWith(`${fcYear}-`)).slice(-1);
+      if (joint.length) joinedAt = Number(joint[0].period.slice(5)) - 1;
       series.push({
-        name: `${fcYear} · ${labels.forecast}`,
+        name: fcName,
         type: "line",
         data: byYear(fcYear, [...joint, ...pts]),
         symbol: "circle",
         lineStyle: { width: 2.5, color: pal.gold, type: "dotted" } as never,
         itemStyle: { color: pal.gold },
-        z: 5,
+        z: 4,
       } as never);
     }
     return {
       animationDuration: 400,
       grid: { left: 8, right: 8, top: 44, bottom: 24, containLabel: true },
       legend: { top: 0, left: 0, textStyle: { color: pal.inkMuted }, itemWidth: 16, itemHeight: 3, icon: "rect" },
-      tooltip: {
-        trigger: "axis",
-        backgroundColor: pal.surface,
-        borderColor: pal.line,
-        textStyle: { color: pal.ink },
-        valueFormatter: (v: number) => (v == null ? "–" : nf.format(v / unitScale)),
-      },
+      tooltip: axisTip(pal, "line", (i) =>
+        tipHtml(
+          MONTHS[lang][i],
+          series.flatMap((s): TipRow[] => {
+            const v = s.data[i];
+            // the forecast line starts on the last measured month: that value is not a forecast
+            if (v === null || (s.name === fcName && i === joinedAt)) return [];
+            return [{ color: s.itemStyle.color, label: s.name, value: nf.format(v / unitScale) }];
+          }),
+        ),
+      ),
       xAxis: { type: "category", data: MONTHS[lang], boundaryGap: false, axisLine: { lineStyle: { color: pal.line } }, axisTick: { show: false }, axisLabel: { color: pal.inkMuted } },
       yAxis: { type: "value", splitLine: { lineStyle: { color: pal.line } }, axisLabel: { color: pal.inkMuted, formatter: (v: number) => nf.format(v / unitScale) } },
       series,

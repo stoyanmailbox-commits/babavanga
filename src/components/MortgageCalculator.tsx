@@ -11,7 +11,7 @@ export function MortgageCalculator({ lang, rate, ratePeriod, end }: { lang: Loca
   const [years, setYears] = useState(30);
   const now = payment(amount, rate, years);
   const bg = lang === "bg";
-  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-lg font-bold text-ink";
+  const field = "field w-full rounded-lg px-3 py-2.5 text-lg font-bold";
   return (
     <div className="grid gap-6 rounded-2xl bg-surface p-5 sm:p-7 md:grid-cols-2">
       <div className="space-y-4">

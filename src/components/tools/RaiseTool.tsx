@@ -35,7 +35,7 @@ export function RaiseTool({ lang, cpi, wage }: { lang: Locale; cpi: [string, num
   const need = path.at(-1)?.value;
   const real = need && b !== null ? (b / need - 1) * 100 : null;
   const inflation = a && need ? (need / a - 1) * 100 : null;
-  const select = "rounded-lg border border-line bg-surface px-3 py-2.5 font-bold text-ink";
+  const select = "field rounded-lg px-3 py-2.5 font-bold";
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">

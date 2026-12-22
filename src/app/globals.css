@@ -77,10 +77,120 @@ body {
   line-height: 1.55;
 }
 
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* In the base layer, so a component can hand its focus ring to its wrapper (.field).
+   No border-radius here: the ring follows the shape of whatever is focused. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select,
+  input:is([type="range"], [type="checkbox"]) {
+    cursor: pointer;
+  }
+}
+
+/* Every text field and select: one border, which turns into the focus ring. */
+@layer components {
+  .field {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field-strong {
+    border: 2px solid var(--ink);
+  }
+  .field:hover {
+    border-color: var(--ink-muted);
+  }
+  .field-strong:hover {
+    border-color: var(--ink);
+  }
+  .field:focus-visible,
+  .field:has(:focus-visible) {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+    outline: 2px solid transparent; /* drawn only in forced-colours mode */
+  }
+}
+
+/* Hover marks: gliding crosshair and tooltip (src/components/charts/hover.ts), card sparklines. */
+.chart-cross {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.chart-cross-line {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: var(--ink-muted);
+  opacity: 0.45;
+}
+.chart-cross-dot {
+  position: absolute;
+  left: -5.5px;
+  top: -5.5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+}
+.chart-tip {
+  pointer-events: none;
+  max-width: min(100%, 22rem);
+  white-space: normal !important; /* ECharts sets nowrap inline; long names must wrap on phones */
+  line-height: 1.4 !important;
+}
+.chart-tip-head {
+  padding: 8px 12px 0;
+  font-weight: 700;
+}
+.chart-tip-rows {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 16px;
+  padding: 4px 12px 9px;
+}
+.chart-tip-label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink-muted);
+}
+.chart-tip-label i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+}
+.chart-tip-value,
+.chart-tip-quiet {
+  white-space: nowrap;
+}
+.chart-tip-value {
+  text-align: right;
+  font-weight: 700;
+}
+.chart-tip-quiet {
+  text-align: right;
+  color: var(--ink-muted);
+}
+.glide {
+  transition-property: left, top, transform;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hover-in {
+  animation: hover-in 120ms ease-out;
+}
+@keyframes hover-in {
+  from { opacity: 0; }
 }
 
 ::selection {

@@ -22,7 +22,7 @@ export function DecileBars({ lang, years, rows }: { lang: Locale; years: string[
           <li key={r.name} className="grid grid-cols-[6.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 text-sm">
             <span className="text-ink-muted">{i === 0 ? (bg ? "най-бедните" : "poorest") : i === rows.length - 1 ? (bg ? "най-богатите" : "richest") : `${i + 1}`}</span>
             <span className="h-4 rounded-full bg-surface-2" aria-hidden>
-              <span className="block h-full rounded-full bg-ink transition-[width] motion-reduce:transition-none" style={{ width: `${(r.values[year] / max) * 100}%` }} />
+              <span className="block h-full rounded-full bg-ink transition-[width] duration-300" style={{ width: `${(r.values[year] / max) * 100}%` }} />
             </span>
             <span className="text-right font-bold tabular-nums">€{fmt(r.values[year], lang)}</span>
           </li>

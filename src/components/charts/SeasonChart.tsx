@@ -1,6 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { numberLocale, type Locale } from "@/lib/i18n";
+import { axisTip, tipHtml } from "./hover";
 import { useEcharts, usePalette } from "./useEcharts";
 
 /**
@@ -23,22 +24,19 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
     const nf = new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: 1 });
     const mln = (v: number) => nf.format(v / 1e6);
     const fcIdx = years.length - 1;
+    const barColor = (y: number) => (y >= shock[0] && y <= shock[1] ? pal.mist : y === outlook.recordYear ? pal.ink : pal.s2);
     const blank = (v: number) => [...Array(fcIdx).fill(null), v];
     return {
       animationDuration: 400,
       grid: { left: 8, right: 8, top: 24, bottom: 24, containLabel: true },
-      tooltip: {
-        trigger: "axis",
-        axisPointer: { type: "shadow" },
-        backgroundColor: pal.surface,
-        borderColor: pal.line,
-        textStyle: { color: pal.ink },
-        formatter: (ps: { dataIndex: number }[]) => {
-          const i = ps[0].dataIndex;
-          if (i < fcIdx) return `<b>${years[i]}</b><br/>${labels.measured}: <b>${mln(h[i].total)}</b>`;
-          return `<b>${years[i]}</b><br/><span style="color:${pal.gold}">●</span> ${labels.forecast}: <b>${mln(outlook.p50)}</b><br/>${labels.range}: ${mln(outlook.p10)}–${mln(outlook.p90)}`;
-        },
-      },
+      tooltip: axisTip(pal, "shadow", (i) =>
+        i < fcIdx
+          ? tipHtml(years[i], [{ color: barColor(h[i].year), label: labels.measured, value: mln(h[i].total) }])
+          : tipHtml(years[i], [
+              { color: pal.gold, label: labels.forecast, value: mln(outlook.p50) },
+              { label: labels.range, value: `${mln(outlook.p10)}–${mln(outlook.p90)}`, strong: false },
+            ]),
+      ),
       xAxis: { type: "category", data: years, axisLine: { lineStyle: { color: pal.line } }, axisTick: { show: false }, axisLabel: { color: pal.inkMuted, hideOverlap: true } },
       yAxis: { type: "value", splitLine: { lineStyle: { color: pal.line } }, axisLabel: { color: pal.inkMuted, formatter: (v: number) => mln(v) } },
       series: [
@@ -50,7 +48,7 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
           data: [
             ...h.map((x) => ({
               value: x.total,
-              itemStyle: { color: x.year >= shock[0] && x.year <= shock[1] ? pal.mist : x.year === outlook.recordYear ? pal.ink : pal.s2 },
+              itemStyle: { color: barColor(x.year) },
             })),
             { value: outlook.p10, itemStyle: { color: "transparent" } },
           ],
