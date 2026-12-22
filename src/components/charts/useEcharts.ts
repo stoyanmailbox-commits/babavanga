@@ -13,7 +13,7 @@ import {
 import { LabelLayout } from "echarts/features";
 import { SVGRenderer } from "echarts/renderers";
 import { mountAxes } from "./axes";
-import { mountCrosshair, tipPosition } from "./hover";
+import { mountCrosshair, mountTapAway, tipPosition } from "./hover";
 
 echarts.use([
   LineChart,
@@ -87,8 +87,10 @@ export function useEcharts(option: echarts.EChartsCoreOption | null) {
       c.resize();
     });
     ro.observe(ref.current);
+    const unmountTapAway = mountTapAway(c, ref.current);
     return () => {
       ro.disconnect();
+      unmountTapAway();
       cross.current?.dispose();
       cross.current = null;
       axes.current?.dispose();
