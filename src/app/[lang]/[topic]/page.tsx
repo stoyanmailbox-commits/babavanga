@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { alternates, isLocale, locales } from "@/lib/i18n";
 import { getSeries } from "@/lib/data";
 import { genericTopics, topicBySlug } from "@/lib/topics";
@@ -51,6 +52,7 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">
           </div>
         </section>
       ))}
+      <PageMap lang={lang} />
     </main>
   );
 }

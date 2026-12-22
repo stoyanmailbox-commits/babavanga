@@ -66,5 +66,5 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
     };
   }, [pal, history, outlook, from, shock, lang, labels]);
   const ref = useEcharts(option);
-  return <div ref={ref} style={{ height: 360 }} className="w-full" />;
+  return <div data-forecast="" ref={ref} style={{ height: 360 }} className="w-full" />;
 }

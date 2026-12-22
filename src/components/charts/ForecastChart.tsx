@@ -160,7 +160,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
   const range = built?.range;
   const since = lang === "bg" ? "от" : "since";
   return (
-    <div className="w-full">
+    <div className="w-full" data-forecast={has ? "" : undefined}>
       {(has || (range && range.recent !== range.all)) && (
         <div className="mb-2 flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs font-semibold">
           {has && (

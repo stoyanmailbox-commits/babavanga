@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale, type Locale } from "@/lib/i18n";
@@ -151,6 +152,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
           </p>
         </Section>
       )}
+      <PageMap lang={lang} />
     </main>
   );
 }

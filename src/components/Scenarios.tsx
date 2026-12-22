@@ -27,7 +27,7 @@ export function Scenarios({ lang, o, latest }: { lang: Locale; o: Outlook; /** l
   const typical = (s: Scenario) => (pct ? n(s.median) : `${fmt(latest + s.median, lang, 2)}%`);
   const max = Math.max(...o.scenarios.map((s) => s.p));
   return (
-    <div className="space-y-4">
+    <div className="scroll-mt-20 space-y-4" data-forecast="">
       <p className="t-small text-ink-muted">{bg ? `Промяна до ${formatPeriod(o.period, lang)} спрямо последните данни` : `Change by ${formatPeriod(o.period, lang)} from the latest data`}</p>
       <ol className="space-y-5">
         {o.scenarios.map((s) => {

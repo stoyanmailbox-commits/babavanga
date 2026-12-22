@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale } from "@/lib/i18n";
@@ -171,6 +172,7 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
           return s ? <SeriesPanel key={id} s={s} lang={lang} /> : null;
         })}
       </section>
+      <PageMap lang={lang} />
     </main>
   );
 }

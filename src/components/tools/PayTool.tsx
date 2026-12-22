@@ -140,7 +140,7 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
   };
   return (
     <div className="space-y-12">
-      <div className="grid gap-12 border-t border-line pt-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 border-t border-line pt-10 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-7">
           <h2 className="t-h2">{bg ? "Спрямо хора като вас" : "Against people like you"}</h2>
           {pick(bg ? "Дейност" : "Sector", data.sectors, sector, setSector)}

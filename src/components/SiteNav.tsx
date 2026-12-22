@@ -33,10 +33,10 @@ export function SiteNav({ label, groups, links }: { label: string; groups: NavGr
 
   const here = (href: string) => path === href || path === href.replace(/\/$/, "");
   const inTopics = groups.some((g) => g.items.some((i) => here(i.href)));
-  const pill = (on: boolean) => `rounded-full px-3 py-1.5 font-semibold transition-colors ${on ? "bg-ink text-bg" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`;
+  const pill = (on: boolean) => `rounded-full px-3 py-1.5 font-semibold max-[359px]:px-2 transition-colors ${on ? "bg-ink text-bg" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`;
   return (
     <nav ref={root} aria-label={label} className="relative z-20 mx-auto w-full max-w-6xl px-5 text-sm sm:px-8">
-      <ul className="flex items-center gap-1 border-b border-line pb-2">
+      <ul className="flex flex-wrap items-center gap-1 border-b border-line pb-2">
         <li>
           <button ref={button} type="button" aria-expanded={open} aria-controls="topic-menu" onClick={() => setOpenOn(open ? null : path)} className={`flex items-center gap-1.5 ${pill(inTopics || open)}`}>
             {label}
