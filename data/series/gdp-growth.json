@@ -14,15 +14,30 @@
  "group": "economy",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
-  "dataset": "namq_10_gdp"
+  "url": "https://www.nsi.bg/en/infostat/2756",
+  "dataset": "Infostat 2756"
  },
- "fetchedAt": "2026-12-19T21:48:53.318Z",
- "sourceUpdated": "2026-12-18T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:53.142Z",
  "observations": [
+  {
+   "period": "1996-Q1",
+   "value": 24.7
+  },
+  {
+   "period": "1996-Q2",
+   "value": 8.5
+  },
+  {
+   "period": "1996-Q3",
+   "value": 4.3
+  },
+  {
+   "period": "1996-Q4",
+   "value": -7.3
+  },
   {
    "period": "1997-Q1",
    "value": -16.3
@@ -37,7 +52,7 @@
   },
   {
    "period": "1997-Q4",
-   "value": -13
+   "value": -12.9
   },
   {
    "period": "1998-Q1",
@@ -45,7 +60,7 @@
   },
   {
    "period": "1998-Q2",
-   "value": 2
+   "value": 1.9
   },
   {
    "period": "1998-Q3",
@@ -305,7 +320,7 @@
   },
   {
    "period": "2014-Q3",
-   "value": 0.5
+   "value": 0.4
   },
   {
    "period": "2014-Q4",
@@ -499,5 +514,9 @@
    "period": "2026-Q3",
    "value": 2.2
   }
- ]
+ ],
+ "notes": {
+  "bg": "Изчислено от нас по БВП в постоянни цени, както го публикува НСИ.",
+  "en": "Calculated by us from GDP in constant prices as published by NSI."
+ }
 }

@@ -16,14 +16,13 @@
  "kind": "rate",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
-  "dataset": "gov_10a_main"
+  "url": "https://www.nsi.bg/en/infostat/2751",
+  "dataset": "Infostat 2761, 2751"
  },
- "fetchedAt": "2026-12-22T19:12:04.537Z",
- "sourceUpdated": "2026-10-21T11:00:00+0200",
+ "fetchedAt": "2026-12-22T21:31:54.618Z",
  "observations": [
   {
    "period": "1995",
@@ -55,7 +54,7 @@
   },
   {
    "period": "2002",
-   "value": 38
+   "value": 38.1
   },
   {
    "period": "2003",
@@ -149,5 +148,9 @@
    "period": "2025",
    "value": 38.1
   }
- ]
+ ],
+ "notes": {
+  "bg": "Делът е изчислен от нас по сумите, които НСИ публикува.",
+  "en": "We calculated the share from the amounts NSI publishes."
+ }
 }

@@ -13,7 +13,7 @@ better, red = a change for the worse (`src/components/tone.ts`).
 ## How it works
 
 ```
-Eurostat / ECB (BNB) APIs ──► scripts/ingest (GitHub Actions, weekdays) ──► data/series/*.json
+NSI, Eurostat, ECB (BNB)  ──► scripts/ingest (GitHub Actions, weekdays) ──► data/series/*.json
                                                    │                         data/forecasts.json
                                                    └─ commit only if data changed
                                                                      │

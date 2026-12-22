@@ -24,17 +24,22 @@ const text = (h: string) =>
 
 const attr = (tag: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
 
-/** Every selectable option of every filter group: { HPI_Cities: ["124505", …], … }. */
-export function parseFilters(page: string): Record<string, string[]> {
+/** Which options to ask for, by label. Groups not named are requested whole. */
+export type Keep = Record<string, RegExp>;
+
+/** Every selectable option of every filter group: { HPI_Cities: ["124505", …], … }, narrowed by `keep`. */
+export function parseFilters(page: string, keep: Keep = {}): Record<string, string[]> {
   const form = /<form id="formDetail"[\s\S]*?<\/form>/.exec(page)?.[0];
   if (!form) throw new Error("no Infostat form on the page (site down or layout changed?)");
   const out: Record<string, string[]> = {};
-  for (const [tag] of form.matchAll(/<input[^>]*>/g)) {
+  for (const [, tag, label] of form.matchAll(/(<input[^>]*>)((?:(?!<input|<\/label>)[\s\S])*)/g)) {
     const field = /name="filters\[([^\]]+)\]\[\]"/.exec(tag)?.[1];
     if (!field || attr(tag, "type") !== "checkbox" || /\bdisabled\b/.test(tag)) continue;
+    if (keep[field] && !keep[field].test(text(label))) continue;
     (out[field] ??= []).push(attr(tag, "value") ?? "");
   }
   if (!Object.keys(out).length) throw new Error("Infostat form has no filters");
+  for (const field of Object.keys(keep)) if (!out[field]) throw new Error(`Infostat: nothing in "${field}" matches ${keep[field]}`);
   return out;
 }
 
@@ -119,10 +124,10 @@ async function request(url: string, init: RequestInit = {}): Promise<string> {
   throw new Error(`${last} for ${url}`);
 }
 
-/** Downloads a whole dataset (English labels). */
-export async function fetchInfostat(id: number): Promise<InfostatRecord[]> {
+/** Downloads a dataset (English labels): all of it, or only the options `keep` names. */
+export async function fetchInfostat(id: number, keep?: Keep): Promise<InfostatRecord[]> {
   const url = `https://www.nsi.bg/en/infostat/${id}`;
-  const filters = parseFilters(await request(url));
+  const filters = parseFilters(await request(url), keep);
   const body = new URLSearchParams({ filter: "1", "filters[__dataJSON]": JSON.stringify({ ...filters, filter: "filter", post: "1" }) });
   const rows = parsePivot(await request(url, { method: "POST", body }));
   if (!rows.length) throw new Error(`Infostat ${id}: no values`);

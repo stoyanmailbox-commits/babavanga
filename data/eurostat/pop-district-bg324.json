@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg324",
+ "title": {
+  "bg": "Население: Разград",
+  "en": "Population: Razgrad"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG324"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 183374
+  },
+  {
+   "period": "1991",
+   "value": 176695
+  },
+  {
+   "period": "1992",
+   "value": 173568
+  },
+  {
+   "period": "1993",
+   "value": 167268
+  },
+  {
+   "period": "1994",
+   "value": 167654
+  },
+  {
+   "period": "1995",
+   "value": 169236
+  },
+  {
+   "period": "2000",
+   "value": 164971
+  },
+  {
+   "period": "2001",
+   "value": 164001
+  },
+  {
+   "period": "2002",
+   "value": 149093
+  },
+  {
+   "period": "2003",
+   "value": 146056
+  },
+  {
+   "period": "2004",
+   "value": 143164
+  },
+  {
+   "period": "2005",
+   "value": 140433
+  },
+  {
+   "period": "2006",
+   "value": 137714
+  },
+  {
+   "period": "2007",
+   "value": 135080
+  },
+  {
+   "period": "2008",
+   "value": 132438
+  },
+  {
+   "period": "2009",
+   "value": 130097
+  },
+  {
+   "period": "2010",
+   "value": 127825
+  },
+  {
+   "period": "2011",
+   "value": 125369
+  },
+  {
+   "period": "2012",
+   "value": 123600
+  },
+  {
+   "period": "2013",
+   "value": 120971
+  },
+  {
+   "period": "2014",
+   "value": 118781
+  },
+  {
+   "period": "2015",
+   "value": 116478
+  },
+  {
+   "period": "2016",
+   "value": 114176
+  },
+  {
+   "period": "2017",
+   "value": 111865
+  },
+  {
+   "period": "2018",
+   "value": 109460
+  },
+  {
+   "period": "2019",
+   "value": 107049
+  },
+  {
+   "period": "2020",
+   "value": 104634
+  },
+  {
+   "period": "2021",
+   "value": 103632
+  },
+  {
+   "period": "2022",
+   "value": 102029
+  },
+  {
+   "period": "2023",
+   "value": 101107
+  },
+  {
+   "period": "2024",
+   "value": 100696
+  },
+  {
+   "period": "2025",
+   "value": 99459
+  }
+ ]
+}

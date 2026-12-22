@@ -1,0 +1,52 @@
+{
+ "id": "health-d-covid-15-29",
+ "title": {
+  "bg": "COVID-19, 15–29 г.",
+  "en": "COVID-19, 15–29"
+ },
+ "unit": {
+  "bg": "починали",
+  "en": "deaths"
+ },
+ "group": "health-age",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "dims": {
+  "age": "15-29"
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
+  "dataset": "hlth_cd_aro"
+ },
+ "fetchedAt": "2026-12-22T20:48:20.688Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 22
+  },
+  {
+   "period": "2021",
+   "value": 94
+  },
+  {
+   "period": "2022",
+   "value": 14
+  },
+  {
+   "period": "2023",
+   "value": 4
+  },
+  {
+   "period": "2024",
+   "value": 0
+  }
+ ]
+}

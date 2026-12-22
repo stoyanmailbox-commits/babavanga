@@ -19,18 +19,21 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
-  "dataset": "hlth_cd_aro"
+  "url": "https://www.nsi.bg/en/infostat/1829",
+  "dataset": "Infostat 1568, 1569, 1829"
  },
- "fetchedAt": "2026-12-22T20:48:22.981Z",
- "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:32:05.532Z",
  "observations": [
   {
+   "period": "2010",
+   "value": 822
+  },
+  {
    "period": "2011",
-   "value": 760
+   "value": 759
   },
   {
    "period": "2012",
@@ -38,51 +41,55 @@
   },
   {
    "period": "2013",
-   "value": 944
+   "value": 942
   },
   {
    "period": "2014",
-   "value": 904
+   "value": 903
   },
   {
    "period": "2015",
-   "value": 893
+   "value": 891
   },
   {
    "period": "2016",
-   "value": 918
+   "value": 917
   },
   {
    "period": "2017",
-   "value": 877
+   "value": 875
   },
   {
    "period": "2018",
-   "value": 861
+   "value": 859
   },
   {
    "period": "2019",
-   "value": 889
+   "value": 888
   },
   {
    "period": "2020",
-   "value": 912
+   "value": 909
   },
   {
    "period": "2021",
-   "value": 948
+   "value": 944
   },
   {
    "period": "2022",
-   "value": 910
+   "value": 908
   },
   {
    "period": "2023",
-   "value": 994
+   "value": 992
   },
   {
    "period": "2024",
-   "value": 984
+   "value": 981
+  },
+  {
+   "period": "2025",
+   "value": 1030
   }
  ]
 }

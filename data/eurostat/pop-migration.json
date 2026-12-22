@@ -1,0 +1,294 @@
+{
+ "id": "pop-migration",
+ "title": {
+  "bg": "Нетна миграция",
+  "en": "Net migration"
+ },
+ "unit": {
+  "bg": "души за година",
+  "en": "people a year"
+ },
+ "decimals": 0,
+ "group": "population",
+ "notes": {
+  "bg": "Заселили се минус изселили се (с корекции от преброяването).",
+  "en": "People moving in minus moving out (including census adjustments)."
+ },
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table",
+  "dataset": "demo_gind"
+ },
+ "fetchedAt": "2026-12-19T22:00:27.618Z",
+ "sourceUpdated": "2026-11-26T11:00:00+0100",
+ "observations": [
+  {
+   "period": "1960",
+   "value": -161
+  },
+  {
+   "period": "1961",
+   "value": -67
+  },
+  {
+   "period": "1962",
+   "value": -84
+  },
+  {
+   "period": "1963",
+   "value": -112
+  },
+  {
+   "period": "1964",
+   "value": -64
+  },
+  {
+   "period": "1965",
+   "value": -5580
+  },
+  {
+   "period": "1966",
+   "value": -136
+  },
+  {
+   "period": "1967",
+   "value": -85
+  },
+  {
+   "period": "1968",
+   "value": -330
+  },
+  {
+   "period": "1969",
+   "value": -2693
+  },
+  {
+   "period": "1970",
+   "value": -11031
+  },
+  {
+   "period": "1971",
+   "value": -9594
+  },
+  {
+   "period": "1972",
+   "value": -10555
+  },
+  {
+   "period": "1973",
+   "value": -5296
+  },
+  {
+   "period": "1974",
+   "value": -1348
+  },
+  {
+   "period": "1975",
+   "value": -33309
+  },
+  {
+   "period": "1976",
+   "value": -2252
+  },
+  {
+   "period": "1977",
+   "value": -10501
+  },
+  {
+   "period": "1978",
+   "value": -61137
+  },
+  {
+   "period": "1979",
+   "value": 0
+  },
+  {
+   "period": "1980",
+   "value": -5
+  },
+  {
+   "period": "1981",
+   "value": -2
+  },
+  {
+   "period": "1982",
+   "value": -122
+  },
+  {
+   "period": "1983",
+   "value": 1
+  },
+  {
+   "period": "1984",
+   "value": 186
+  },
+  {
+   "period": "1985",
+   "value": -32804
+  },
+  {
+   "period": "1986",
+   "value": 543
+  },
+  {
+   "period": "1987",
+   "value": 334
+  },
+  {
+   "period": "1988",
+   "value": 326
+  },
+  {
+   "period": "1989",
+   "value": -224715
+  },
+  {
+   "period": "1990",
+   "value": -94611
+  },
+  {
+   "period": "1991",
+   "value": -59291
+  },
+  {
+   "period": "1992",
+   "value": -91738
+  },
+  {
+   "period": "1993",
+   "value": 40
+  },
+  {
+   "period": "1994",
+   "value": 40
+  },
+  {
+   "period": "1995",
+   "value": 0
+  },
+  {
+   "period": "1996",
+   "value": 1089
+  },
+  {
+   "period": "1997",
+   "value": 0
+  },
+  {
+   "period": "1998",
+   "value": 0
+  },
+  {
+   "period": "1999",
+   "value": 1
+  },
+  {
+   "period": "2000",
+   "value": 0
+  },
+  {
+   "period": "2001",
+   "value": -236465
+  },
+  {
+   "period": "2002",
+   "value": -17191
+  },
+  {
+   "period": "2003",
+   "value": -15791
+  },
+  {
+   "period": "2004",
+   "value": -16350
+  },
+  {
+   "period": "2005",
+   "value": -16903
+  },
+  {
+   "period": "2006",
+   "value": -17238
+  },
+  {
+   "period": "2007",
+   "value": -17016
+  },
+  {
+   "period": "2008",
+   "value": -18072
+  },
+  {
+   "period": "2009",
+   "value": -18241
+  },
+  {
+   "period": "2010",
+   "value": -17683
+  },
+  {
+   "period": "2011",
+   "value": -4795
+  },
+  {
+   "period": "2012",
+   "value": -2512
+  },
+  {
+   "period": "2013",
+   "value": -47336
+  },
+  {
+   "period": "2014",
+   "value": -46396
+  },
+  {
+   "period": "2015",
+   "value": -46764
+  },
+  {
+   "period": "2016",
+   "value": -46645
+  },
+  {
+   "period": "2017",
+   "value": -46264
+  },
+  {
+   "period": "2018",
+   "value": -46912
+  },
+  {
+   "period": "2019",
+   "value": -48357
+  },
+  {
+   "period": "2020",
+   "value": 28491
+  },
+  {
+   "period": "2021",
+   "value": 40684
+  },
+  {
+   "period": "2022",
+   "value": 27444
+  },
+  {
+   "period": "2023",
+   "value": 41580
+  },
+  {
+   "period": "2024",
+   "value": 39187
+  },
+  {
+   "period": "2025",
+   "value": 35085
+  }
+ ]
+}

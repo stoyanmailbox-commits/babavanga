@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-bg314",
+ "title": {
+  "bg": "Нощувки: Плевен",
+  "en": "Nights: Pleven"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district",
+ "dims": {
+  "nuts3": "BG314"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.346Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 82289
+  },
+  {
+   "period": "2021",
+   "value": 74394
+  },
+  {
+   "period": "2022",
+   "value": 117390
+  },
+  {
+   "period": "2023",
+   "value": 156893
+  },
+  {
+   "period": "2024",
+   "value": 137221
+  },
+  {
+   "period": "2025",
+   "value": 151617
+  }
+ ]
+}

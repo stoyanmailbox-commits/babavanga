@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg323",
+ "title": {
+  "bg": "Население: Русе",
+  "en": "Population: Ruse"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG323"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 306430
+  },
+  {
+   "period": "1991",
+   "value": 300847
+  },
+  {
+   "period": "1992",
+   "value": 294134
+  },
+  {
+   "period": "1993",
+   "value": 288758
+  },
+  {
+   "period": "1994",
+   "value": 287301
+  },
+  {
+   "period": "1995",
+   "value": 284217
+  },
+  {
+   "period": "2000",
+   "value": 275538
+  },
+  {
+   "period": "2001",
+   "value": 273234
+  },
+  {
+   "period": "2002",
+   "value": 262576
+  },
+  {
+   "period": "2003",
+   "value": 259036
+  },
+  {
+   "period": "2004",
+   "value": 255670
+  },
+  {
+   "period": "2005",
+   "value": 252717
+  },
+  {
+   "period": "2006",
+   "value": 249467
+  },
+  {
+   "period": "2007",
+   "value": 246494
+  },
+  {
+   "period": "2008",
+   "value": 243580
+  },
+  {
+   "period": "2009",
+   "value": 240808
+  },
+  {
+   "period": "2010",
+   "value": 238173
+  },
+  {
+   "period": "2011",
+   "value": 235477
+  },
+  {
+   "period": "2012",
+   "value": 233767
+  },
+  {
+   "period": "2013",
+   "value": 227354
+  },
+  {
+   "period": "2014",
+   "value": 223275
+  },
+  {
+   "period": "2015",
+   "value": 219109
+  },
+  {
+   "period": "2016",
+   "value": 214998
+  },
+  {
+   "period": "2017",
+   "value": 210812
+  },
+  {
+   "period": "2018",
+   "value": 206652
+  },
+  {
+   "period": "2019",
+   "value": 202270
+  },
+  {
+   "period": "2020",
+   "value": 197841
+  },
+  {
+   "period": "2021",
+   "value": 194978
+  },
+  {
+   "period": "2022",
+   "value": 192314
+  },
+  {
+   "period": "2023",
+   "value": 189623
+  },
+  {
+   "period": "2024",
+   "value": 187830
+  },
+  {
+   "period": "2025",
+   "value": 186093
+  }
+ ]
+}

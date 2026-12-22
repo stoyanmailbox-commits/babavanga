@@ -21,14 +21,13 @@
  "freq": "A",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_cap_nat/default/table",
-  "dataset": "tour_cap_nat"
+  "url": "https://www.nsi.bg/en/infostat/2673",
+  "dataset": "Infostat 2673"
  },
- "fetchedAt": "2026-12-19T22:15:44.465Z",
- "sourceUpdated": "2026-10-12T23:00:00+0200",
+ "fetchedAt": "2026-12-22T21:30:57.892Z",
  "observations": [
   {
    "period": "1990",
@@ -174,5 +173,16 @@
    "period": "2025",
    "value": 374665
   }
- ]
+ ],
+ "earlier": {
+  "before": "2012",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_cap_nat/default/table",
+   "dataset": "tour_cap_nat"
+  }
+ }
 }

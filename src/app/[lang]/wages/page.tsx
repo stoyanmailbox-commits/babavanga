@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
@@ -147,7 +148,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
       >
         <CompareChart lang={lang} lines={lines} years={years} defaultBase="2015" />
         <p className="t-small mt-3 text-ink-muted">
-          {bg ? "Средногодишни стойности, базова година = 100. Източници: НСИ (заплати), Евростат / НСИ (цени)." : "Annual averages, base year = 100. Sources: NSI (wages), Eurostat / NSI (prices)."}
+          {bg ? "Средногодишни стойности, базова година = 100. Източници: " : "Annual averages, base year = 100. Sources: "}
+          <Credit of={lines.map((l) => l.id)} lang={lang} />.
         </p>
       </Section>
 

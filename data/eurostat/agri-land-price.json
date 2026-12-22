@@ -1,0 +1,84 @@
+{
+ "id": "agri-land-price",
+ "title": {
+  "bg": "Цена на нивите",
+  "en": "Price of arable land"
+ },
+ "unit": {
+  "bg": "€ за хектар",
+  "en": "€ per hectare"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apri_lprc/default/table",
+  "dataset": "apri_lprc"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.563Z",
+ "sourceUpdated": "2026-11-24T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 2112
+  },
+  {
+   "period": "2012",
+   "value": 2843
+  },
+  {
+   "period": "2013",
+   "value": 3175
+  },
+  {
+   "period": "2014",
+   "value": 3620
+  },
+  {
+   "period": "2015",
+   "value": 3891
+  },
+  {
+   "period": "2016",
+   "value": 4131
+  },
+  {
+   "period": "2017",
+   "value": 4622
+  },
+  {
+   "period": "2018",
+   "value": 5011
+  },
+  {
+   "period": "2019",
+   "value": 5382
+  },
+  {
+   "period": "2020",
+   "value": 5281
+  },
+  {
+   "period": "2021",
+   "value": 6001
+  },
+  {
+   "period": "2022",
+   "value": 7303
+  },
+  {
+   "period": "2023",
+   "value": 8189
+  },
+  {
+   "period": "2024",
+   "value": 8679
+  }
+ ]
+}

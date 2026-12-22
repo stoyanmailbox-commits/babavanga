@@ -1,0 +1,290 @@
+{
+ "id": "pop-births",
+ "title": {
+  "bg": "Живородени",
+  "en": "Live births"
+ },
+ "unit": {
+  "bg": "души за година",
+  "en": "people a year"
+ },
+ "decimals": 0,
+ "group": "population",
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table",
+  "dataset": "demo_gind"
+ },
+ "fetchedAt": "2026-12-19T22:00:27.619Z",
+ "sourceUpdated": "2026-11-26T11:00:00+0100",
+ "observations": [
+  {
+   "period": "1960",
+   "value": 140082
+  },
+  {
+   "period": "1961",
+   "value": 137861
+  },
+  {
+   "period": "1962",
+   "value": 134148
+  },
+  {
+   "period": "1963",
+   "value": 132143
+  },
+  {
+   "period": "1964",
+   "value": 130958
+  },
+  {
+   "period": "1965",
+   "value": 125791
+  },
+  {
+   "period": "1966",
+   "value": 123039
+  },
+  {
+   "period": "1967",
+   "value": 124582
+  },
+  {
+   "period": "1968",
+   "value": 141460
+  },
+  {
+   "period": "1969",
+   "value": 143060
+  },
+  {
+   "period": "1970",
+   "value": 138745
+  },
+  {
+   "period": "1971",
+   "value": 135422
+  },
+  {
+   "period": "1972",
+   "value": 131316
+  },
+  {
+   "period": "1973",
+   "value": 139713
+  },
+  {
+   "period": "1974",
+   "value": 149196
+  },
+  {
+   "period": "1975",
+   "value": 144668
+  },
+  {
+   "period": "1976",
+   "value": 144929
+  },
+  {
+   "period": "1977",
+   "value": 141702
+  },
+  {
+   "period": "1978",
+   "value": 136442
+  },
+  {
+   "period": "1979",
+   "value": 135358
+  },
+  {
+   "period": "1980",
+   "value": 128190
+  },
+  {
+   "period": "1981",
+   "value": 124372
+  },
+  {
+   "period": "1982",
+   "value": 124166
+  },
+  {
+   "period": "1983",
+   "value": 122993
+  },
+  {
+   "period": "1984",
+   "value": 122303
+  },
+  {
+   "period": "1985",
+   "value": 118955
+  },
+  {
+   "period": "1986",
+   "value": 120078
+  },
+  {
+   "period": "1987",
+   "value": 116672
+  },
+  {
+   "period": "1988",
+   "value": 117440
+  },
+  {
+   "period": "1989",
+   "value": 112289
+  },
+  {
+   "period": "1990",
+   "value": 105180
+  },
+  {
+   "period": "1991",
+   "value": 95910
+  },
+  {
+   "period": "1992",
+   "value": 89134
+  },
+  {
+   "period": "1993",
+   "value": 84400
+  },
+  {
+   "period": "1994",
+   "value": 79442
+  },
+  {
+   "period": "1995",
+   "value": 71967
+  },
+  {
+   "period": "1996",
+   "value": 72188
+  },
+  {
+   "period": "1997",
+   "value": 64125
+  },
+  {
+   "period": "1998",
+   "value": 65361
+  },
+  {
+   "period": "1999",
+   "value": 72290
+  },
+  {
+   "period": "2000",
+   "value": 73679
+  },
+  {
+   "period": "2001",
+   "value": 68180
+  },
+  {
+   "period": "2002",
+   "value": 66499
+  },
+  {
+   "period": "2003",
+   "value": 67359
+  },
+  {
+   "period": "2004",
+   "value": 69886
+  },
+  {
+   "period": "2005",
+   "value": 71075
+  },
+  {
+   "period": "2006",
+   "value": 73978
+  },
+  {
+   "period": "2007",
+   "value": 75349
+  },
+  {
+   "period": "2008",
+   "value": 77712
+  },
+  {
+   "period": "2009",
+   "value": 80956
+  },
+  {
+   "period": "2010",
+   "value": 75513
+  },
+  {
+   "period": "2011",
+   "value": 70846
+  },
+  {
+   "period": "2012",
+   "value": 69121
+  },
+  {
+   "period": "2013",
+   "value": 66578
+  },
+  {
+   "period": "2014",
+   "value": 67585
+  },
+  {
+   "period": "2015",
+   "value": 65950
+  },
+  {
+   "period": "2016",
+   "value": 64984
+  },
+  {
+   "period": "2017",
+   "value": 63955
+  },
+  {
+   "period": "2018",
+   "value": 62197
+  },
+  {
+   "period": "2019",
+   "value": 61538
+  },
+  {
+   "period": "2020",
+   "value": 59086
+  },
+  {
+   "period": "2021",
+   "value": 58678
+  },
+  {
+   "period": "2022",
+   "value": 56596
+  },
+  {
+   "period": "2023",
+   "value": 57197
+  },
+  {
+   "period": "2024",
+   "value": 53428
+  },
+  {
+   "period": "2025",
+   "value": 50241
+  }
+ ]
+}

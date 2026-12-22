@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg315",
+ "title": {
+  "bg": "Население: Ловеч",
+  "en": "Population: Lovech"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG315"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 195450
+  },
+  {
+   "period": "1991",
+   "value": 193681
+  },
+  {
+   "period": "1992",
+   "value": 192253
+  },
+  {
+   "period": "1993",
+   "value": 190160
+  },
+  {
+   "period": "1994",
+   "value": 188300
+  },
+  {
+   "period": "1995",
+   "value": 184847
+  },
+  {
+   "period": "2000",
+   "value": 176389
+  },
+  {
+   "period": "2001",
+   "value": 174458
+  },
+  {
+   "period": "2002",
+   "value": 166468
+  },
+  {
+   "period": "2003",
+   "value": 163234
+  },
+  {
+   "period": "2004",
+   "value": 160169
+  },
+  {
+   "period": "2005",
+   "value": 157224
+  },
+  {
+   "period": "2006",
+   "value": 154322
+  },
+  {
+   "period": "2007",
+   "value": 151577
+  },
+  {
+   "period": "2008",
+   "value": 148903
+  },
+  {
+   "period": "2009",
+   "value": 146431
+  },
+  {
+   "period": "2010",
+   "value": 144057
+  },
+  {
+   "period": "2011",
+   "value": 141553
+  },
+  {
+   "period": "2012",
+   "value": 139609
+  },
+  {
+   "period": "2013",
+   "value": 136516
+  },
+  {
+   "period": "2014",
+   "value": 133892
+  },
+  {
+   "period": "2015",
+   "value": 131190
+  },
+  {
+   "period": "2016",
+   "value": 128517
+  },
+  {
+   "period": "2017",
+   "value": 125726
+  },
+  {
+   "period": "2018",
+   "value": 122827
+  },
+  {
+   "period": "2019",
+   "value": 120098
+  },
+  {
+   "period": "2020",
+   "value": 117236
+  },
+  {
+   "period": "2021",
+   "value": 117124
+  },
+  {
+   "period": "2022",
+   "value": 115146
+  },
+  {
+   "period": "2023",
+   "value": 113356
+  },
+  {
+   "period": "2024",
+   "value": 112225
+  },
+  {
+   "period": "2025",
+   "value": 110823
+  }
+ ]
+}

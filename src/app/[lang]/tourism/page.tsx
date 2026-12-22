@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
@@ -157,8 +158,9 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
           />
           <p className="t-small mt-3 text-ink-muted">
             {bg
-              ? `Брой нощувки за годината; „Дял чужденци“ е за ${latest} г. Източник: Евростат / НСИ (tour_occ_nin2).`
-              : `Nights over the year; "foreign share" is for ${latest}. Source: Eurostat / NSI (tour_occ_nin2).`}
+              ? `Брой нощувки за годината; „Дял чужденци“ е за ${latest} г. Източник: `
+              : `Nights over the year; "foreign share" is for ${latest}. Source: `}
+            <Credit of={[...getGroup("tour-district"), ...getGroup("tour-district-for")]} lang={lang} />.
           </p>
         </div>
       </section>

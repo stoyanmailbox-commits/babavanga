@@ -3,6 +3,7 @@ import { rolling12 } from "@/lib/cards";
 import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { Section } from "@/lib/topics";
+import { Credit } from "./Credit";
 import { PanelPicker } from "./PanelPicker";
 
 type Bars = NonNullable<Section["bars"]>;
@@ -28,7 +29,6 @@ const share = (v: number, total: number, lang: Locale) => {
  */
 export function MixBars({ bars, lang }: { bars: Bars; lang: Locale }) {
   const bg = lang === "bg";
-  const { s: first } = load(bars.series[0], bars.then);
   const { groups } = bars;
   return (
     <div className="border-t border-line py-10">
@@ -46,10 +46,7 @@ export function MixBars({ bars, lang }: { bars: Bars; lang: Locale }) {
       {bars.note && <p className="t-small measure mt-5 text-ink-muted">{bars.note[lang]}</p>}
       <p className="t-small mt-2 text-ink-muted">
         {bg ? "Източник" : "Source"}:{" "}
-        <a href={first.source.url} className="underline decoration-line underline-offset-2 hover:text-ink" target="_blank" rel="noreferrer">
-          {first.source.name[lang]}
-        </a>{" "}
-        ({[...new Set(bars.series.map((id) => getSeries(id)!.source.dataset))].join(", ")}).
+        <Credit of={bars.series} lang={lang} />.
       </p>
     </div>
   );

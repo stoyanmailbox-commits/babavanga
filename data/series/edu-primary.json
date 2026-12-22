@@ -15,14 +15,13 @@
  "noForecast": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enra01/default/table",
-  "dataset": "educ_uoe_enra01"
+  "url": "https://www.nsi.bg/en/infostat/2361",
+  "dataset": "Infostat 2361"
  },
- "fetchedAt": "2026-12-22T19:12:03.236Z",
- "sourceUpdated": "2026-12-07T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:58.884Z",
  "observations": [
   {
    "period": "2013",
@@ -74,7 +73,22 @@
   },
   {
    "period": "2025",
-   "value": 237543
+   "value": 237579
+  },
+  {
+   "period": "2026",
+   "value": 236894
   }
- ]
+ ],
+ "earlier": {
+  "before": "2020",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enra01/default/table",
+   "dataset": "educ_uoe_enra01"
+  }
+ }
 }

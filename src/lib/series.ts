@@ -9,6 +9,8 @@ export type Series = {
   freq: Freq;
   decimals?: number;
   source: { name: L10n; url: string; dataset?: string };
+  /** where the periods before `before` come from, when the main source starts later */
+  earlier?: { before: string; source: Series["source"] };
   /** ISO timestamp of when we fetched it */
   fetchedAt: string;
   /** when the publisher says it last changed, if known */

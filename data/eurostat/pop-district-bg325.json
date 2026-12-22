@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg325",
+ "title": {
+  "bg": "Население: Силистра",
+  "en": "Population: Silistra"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG325"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 169569
+  },
+  {
+   "period": "1991",
+   "value": 166810
+  },
+  {
+   "period": "1992",
+   "value": 163977
+  },
+  {
+   "period": "1993",
+   "value": 160946
+  },
+  {
+   "period": "1994",
+   "value": 160027
+  },
+  {
+   "period": "1995",
+   "value": 159939
+  },
+  {
+   "period": "2000",
+   "value": 152392
+  },
+  {
+   "period": "2001",
+   "value": 151827
+  },
+  {
+   "period": "2002",
+   "value": 139290
+  },
+  {
+   "period": "2003",
+   "value": 136677
+  },
+  {
+   "period": "2004",
+   "value": 134281
+  },
+  {
+   "period": "2005",
+   "value": 132052
+  },
+  {
+   "period": "2006",
+   "value": 129800
+  },
+  {
+   "period": "2007",
+   "value": 127604
+  },
+  {
+   "period": "2008",
+   "value": 125453
+  },
+  {
+   "period": "2009",
+   "value": 123477
+  },
+  {
+   "period": "2010",
+   "value": 121583
+  },
+  {
+   "period": "2011",
+   "value": 119594
+  },
+  {
+   "period": "2012",
+   "value": 118433
+  },
+  {
+   "period": "2013",
+   "value": 115037
+  },
+  {
+   "period": "2014",
+   "value": 112979
+  },
+  {
+   "period": "2015",
+   "value": 110812
+  },
+  {
+   "period": "2016",
+   "value": 108586
+  },
+  {
+   "period": "2017",
+   "value": 106512
+  },
+  {
+   "period": "2018",
+   "value": 104370
+  },
+  {
+   "period": "2019",
+   "value": 101999
+  },
+  {
+   "period": "2020",
+   "value": 99664
+  },
+  {
+   "period": "2021",
+   "value": 98412
+  },
+  {
+   "period": "2022",
+   "value": 96826
+  },
+  {
+   "period": "2023",
+   "value": 95614
+  },
+  {
+   "period": "2024",
+   "value": 94739
+  },
+  {
+   "period": "2025",
+   "value": 93549
+  }
+ ]
+}

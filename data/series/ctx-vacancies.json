@@ -15,14 +15,13 @@
  "noForecast": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/jvs_q_nace2/default/table",
-  "dataset": "jvs_q_nace2"
+  "url": "https://www.nsi.bg/en/infostat/1145",
+  "dataset": "Infostat 1145"
  },
- "fetchedAt": "2026-12-22T17:55:56.839Z",
- "sourceUpdated": "2026-03-20T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:52.667Z",
  "observations": [
   {
    "period": "2005-Q1",
@@ -118,7 +117,7 @@
   },
   {
    "period": "2010-Q4",
-   "value": 0.7
+   "value": 0.8
   },
   {
    "period": "2011-Q1",
@@ -154,7 +153,7 @@
   },
   {
    "period": "2013-Q1",
-   "value": 0.7
+   "value": 0.8
   },
   {
    "period": "2013-Q2",
@@ -178,7 +177,7 @@
   },
   {
    "period": "2014-Q3",
-   "value": 0.7
+   "value": 0.6
   },
   {
    "period": "2014-Q4",
@@ -194,7 +193,7 @@
   },
   {
    "period": "2015-Q3",
-   "value": 0.8
+   "value": 0.7
   },
   {
    "period": "2015-Q4",
@@ -282,7 +281,7 @@
   },
   {
    "period": "2021-Q1",
-   "value": 0.8
+   "value": 0.9
   },
   {
    "period": "2021-Q2",
@@ -294,7 +293,7 @@
   },
   {
    "period": "2021-Q4",
-   "value": 0.7
+   "value": 0.8
   },
   {
    "period": "2022-Q1",
@@ -346,7 +345,7 @@
   },
   {
    "period": "2025-Q1",
-   "value": 0.9
+   "value": 1
   },
   {
    "period": "2025-Q2",
@@ -359,6 +358,29 @@
   {
    "period": "2025-Q4",
    "value": 0.8
+  },
+  {
+   "period": "2026-Q1",
+   "value": 0.9
+  },
+  {
+   "period": "2026-Q2",
+   "value": 0.8
+  },
+  {
+   "period": "2026-Q3",
+   "value": 0.7
   }
- ]
+ ],
+ "earlier": {
+  "before": "2008-Q1",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/jvs_q_nace2/default/table",
+   "dataset": "jvs_q_nace2"
+  }
+ }
 }

@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-bg412",
+ "title": {
+  "bg": "Нощувки: София (област)",
+  "en": "Nights: Sofia (province)"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district",
+ "dims": {
+  "nuts3": "BG412"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.348Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 515648
+  },
+  {
+   "period": "2021",
+   "value": 544325
+  },
+  {
+   "period": "2022",
+   "value": 657196
+  },
+  {
+   "period": "2023",
+   "value": 658259
+  },
+  {
+   "period": "2024",
+   "value": 707173
+  },
+  {
+   "period": "2025",
+   "value": 758345
+  }
+ ]
+}

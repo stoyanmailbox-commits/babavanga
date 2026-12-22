@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-bg344",
+ "title": {
+  "bg": "Нощувки: Стара Загора",
+  "en": "Nights: Stara Zagora"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district",
+ "dims": {
+  "nuts3": "BG344"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.348Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 225594
+  },
+  {
+   "period": "2021",
+   "value": 319157
+  },
+  {
+   "period": "2022",
+   "value": 499109
+  },
+  {
+   "period": "2023",
+   "value": 636963
+  },
+  {
+   "period": "2024",
+   "value": 657087
+  },
+  {
+   "period": "2025",
+   "value": 665024
+  }
+ ]
+}

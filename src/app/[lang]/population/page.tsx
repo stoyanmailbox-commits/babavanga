@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
@@ -119,8 +120,9 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
           />
           <p className="t-small mt-3 text-ink-muted">
             {bg
-              ? "Хора за година. Скокът в миграцията около 2021 г. включва корекции след преброяването. Източник: Евростат / НСИ (demo_gind)."
-              : "People per year. The migration jump around 2021 includes post-census adjustments. Source: Eurostat / NSI (demo_gind)."}
+              ? "Хора за година. Скокът в миграцията около 2021 г. включва корекции след преброяването. Източник: "
+              : "People per year. The migration jump around 2021 includes post-census adjustments. Source: "}
+            <Credit of={[births, deaths, migration]} lang={lang} />.
           </p>
         </div>
         <SeriesPanel s={births} lang={lang} />
@@ -134,7 +136,7 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
         </p>
         <div className="border-t border-line py-10">
           <DistrictExplorer lang={lang} districts={districts} years={years} defaultBase={years.includes("2011") ? "2011" : years[0]} />
-          <p className="t-small mt-3 text-ink-muted">{bg ? "Население към 1 януари. Източник: Евростат / НСИ (demo_r_pjanaggr3)." : "Population on 1 January. Source: Eurostat / NSI (demo_r_pjanaggr3)."}</p>
+          <p className="t-small mt-3 text-ink-muted">{bg ? "Население към 1 януари. Източник: " : "Population on 1 January. Source: "}<Credit of={getGroup("pop-district")} lang={lang} />.</p>
         </div>
       </section>
 

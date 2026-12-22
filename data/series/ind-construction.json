@@ -14,14 +14,13 @@
  "noIndicator": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_copr_m/default/table",
-  "dataset": "sts_copr_m"
+  "url": "https://www.nsi.bg/en/infostat/2292",
+  "dataset": "Infostat 2292"
  },
- "fetchedAt": "2026-12-22T19:12:00.963Z",
- "sourceUpdated": "2026-12-22T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:51.631Z",
  "observations": [
   {
    "period": "2000-01",
@@ -1311,5 +1310,16 @@
    "period": "2026-10",
    "value": 112.9
   }
- ]
+ ],
+ "earlier": {
+  "before": "2015-01",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_copr_m/default/table",
+   "dataset": "sts_copr_m"
+  }
+ }
 }

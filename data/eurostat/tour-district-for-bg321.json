@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-for-bg321",
+ "title": {
+  "bg": "Нощувки на чужденци: Велико Търново",
+  "en": "Foreign nights: Veliko Tarnovo"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district-for",
+ "dims": {
+  "nuts3": "BG321"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.342Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 48697
+  },
+  {
+   "period": "2021",
+   "value": 33090
+  },
+  {
+   "period": "2022",
+   "value": 65683
+  },
+  {
+   "period": "2023",
+   "value": 75748
+  },
+  {
+   "period": "2024",
+   "value": 78903
+  },
+  {
+   "period": "2025",
+   "value": 89598
+  }
+ ]
+}

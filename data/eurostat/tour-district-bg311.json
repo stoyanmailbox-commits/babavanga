@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-bg311",
+ "title": {
+  "bg": "Нощувки: Видин",
+  "en": "Nights: Vidin"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district",
+ "dims": {
+  "nuts3": "BG311"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.345Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 87614
+  },
+  {
+   "period": "2021",
+   "value": 50050
+  },
+  {
+   "period": "2022",
+   "value": 66967
+  },
+  {
+   "period": "2023",
+   "value": 71534
+  },
+  {
+   "period": "2024",
+   "value": 75508
+  },
+  {
+   "period": "2025",
+   "value": 78710
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "id": "pop-total",
+ "title": {
+  "bg": "Население към 1 януари",
+  "en": "Population on 1 January"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "population",
+ "forecastYears": 10,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
+  "dataset": "demo_pjan"
+ },
+ "fetchedAt": "2026-12-19T22:00:27.243Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1960",
+   "value": 7829246
+  },
+  {
+   "period": "1961",
+   "value": 7905502
+  },
+  {
+   "period": "1962",
+   "value": 7980734
+  },
+  {
+   "period": "1963",
+   "value": 8045158
+  },
+  {
+   "period": "1964",
+   "value": 8111132
+  },
+  {
+   "period": "1965",
+   "value": 8177547
+  },
+  {
+   "period": "1966",
+   "value": 8230788
+  },
+  {
+   "period": "1967",
+   "value": 8285325
+  },
+  {
+   "period": "1968",
+   "value": 8335126
+  },
+  {
+   "period": "1969",
+   "value": 8404080
+  },
+  {
+   "period": "1970",
+   "value": 8464264
+  },
+  {
+   "period": "1971",
+   "value": 8514883
+  },
+  {
+   "period": "1972",
+   "value": 8557906
+  },
+  {
+   "period": "1973",
+   "value": 8594493
+  },
+  {
+   "period": "1974",
+   "value": 8647440
+  },
+  {
+   "period": "1975",
+   "value": 8710049
+  },
+  {
+   "period": "1976",
+   "value": 8731434
+  },
+  {
+   "period": "1977",
+   "value": 8785763
+  },
+  {
+   "period": "1978",
+   "value": 8822602
+  },
+  {
+   "period": "1979",
+   "value": 8805462
+  },
+  {
+   "period": "1980",
+   "value": 8846417
+  },
+  {
+   "period": "1981",
+   "value": 8876652
+  },
+  {
+   "period": "1982",
+   "value": 8905581
+  },
+  {
+   "period": "1983",
+   "value": 8929332
+  },
+  {
+   "period": "1984",
+   "value": 8950144
+  },
+  {
+   "period": "1985",
+   "value": 8971214
+  },
+  {
+   "period": "1986",
+   "value": 8949880
+  },
+  {
+   "period": "1987",
+   "value": 8966462
+  },
+  {
+   "period": "1988",
+   "value": 8976255
+  },
+  {
+   "period": "1989",
+   "value": 8986636
+  },
+  {
+   "period": "1990",
+   "value": 8767308
+  },
+  {
+   "period": "1991",
+   "value": 8669269
+  },
+  {
+   "period": "1992",
+   "value": 8595465
+  },
+  {
+   "period": "1993",
+   "value": 8484863
+  },
+  {
+   "period": "1994",
+   "value": 8459763
+  },
+  {
+   "period": "1995",
+   "value": 8427418
+  },
+  {
+   "period": "1996",
+   "value": 8384715
+  },
+  {
+   "period": "1997",
+   "value": 8340936
+  },
+  {
+   "period": "1998",
+   "value": 8283200
+  },
+  {
+   "period": "1999",
+   "value": 8230371
+  },
+  {
+   "period": "2000",
+   "value": 8190876
+  },
+  {
+   "period": "2001",
+   "value": 8149468
+  },
+  {
+   "period": "2002",
+   "value": 7868815
+  },
+  {
+   "period": "2003",
+   "value": 7805506
+  },
+  {
+   "period": "2004",
+   "value": 7745147
+  },
+  {
+   "period": "2005",
+   "value": 7688573
+  },
+  {
+   "period": "2006",
+   "value": 7629371
+  },
+  {
+   "period": "2007",
+   "value": 7572673
+  },
+  {
+   "period": "2008",
+   "value": 7518002
+  },
+  {
+   "period": "2009",
+   "value": 7467119
+  },
+  {
+   "period": "2010",
+   "value": 7421766
+  },
+  {
+   "period": "2011",
+   "value": 7369431
+  },
+  {
+   "period": "2012",
+   "value": 7327224
+  },
+  {
+   "period": "2013",
+   "value": 7202556
+  },
+  {
+   "period": "2014",
+   "value": 7117453
+  },
+  {
+   "period": "2015",
+   "value": 7029690
+  },
+  {
+   "period": "2016",
+   "value": 6938759
+  },
+  {
+   "period": "2017",
+   "value": 6849518
+  },
+  {
+   "period": "2018",
+   "value": 6757418
+  },
+  {
+   "period": "2019",
+   "value": 6664177
+  },
+  {
+   "period": "2020",
+   "value": 6569275
+  },
+  {
+   "period": "2021",
+   "value": 6532117
+  },
+  {
+   "period": "2022",
+   "value": 6482484
+  },
+  {
+   "period": "2023",
+   "value": 6447710
+  },
+  {
+   "period": "2024",
+   "value": 6445481
+  },
+  {
+   "period": "2025",
+   "value": 6437360
+  }
+ ]
+}
