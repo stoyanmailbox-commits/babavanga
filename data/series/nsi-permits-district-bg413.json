@@ -8,7 +8,7 @@
   "url": "https://www.nsi.bg/opendata/?l=bg",
   "dataset": "opendata 654"
  },
- "fetchedAt": "2026-12-20T07:24:31.359Z",
+ "fetchedAt": "2026-12-22T15:06:02.232Z",
  "id": "nsi-permits-district-bg413",
  "title": {
   "bg": "Жилища в разрешения за строеж: Благоевград",
@@ -25,10 +25,6 @@
  },
  "unlisted": true,
  "noForecast": true,
- "notes": {
-  "bg": "Изтеглено от архивно копие на отворените данни на НСИ, докато nsi.bg е недостъпен.",
-  "en": "Taken from an archived copy of NSI open data while nsi.bg was unreachable."
- },
  "observations": [
   {
    "period": "2005-Q1",
@@ -329,6 +325,54 @@
   {
    "period": "2023-Q3",
    "value": 300
+  },
+  {
+   "period": "2023-Q4",
+   "value": 452
+  },
+  {
+   "period": "2024-Q1",
+   "value": 309
+  },
+  {
+   "period": "2024-Q2",
+   "value": 381
+  },
+  {
+   "period": "2024-Q3",
+   "value": 376
+  },
+  {
+   "period": "2024-Q4",
+   "value": 322
+  },
+  {
+   "period": "2025-Q1",
+   "value": 486
+  },
+  {
+   "period": "2025-Q2",
+   "value": 394
+  },
+  {
+   "period": "2025-Q3",
+   "value": 445
+  },
+  {
+   "period": "2025-Q4",
+   "value": 845
+  },
+  {
+   "period": "2026-Q1",
+   "value": 537
+  },
+  {
+   "period": "2026-Q2",
+   "value": 364
+  },
+  {
+   "period": "2026-Q3",
+   "value": 332
   }
  ]
 }

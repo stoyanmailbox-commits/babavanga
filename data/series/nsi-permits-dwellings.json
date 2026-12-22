@@ -8,7 +8,7 @@
   "url": "https://www.nsi.bg/opendata/?l=bg",
   "dataset": "opendata 654"
  },
- "fetchedAt": "2026-12-20T07:24:07.316Z",
+ "fetchedAt": "2026-12-22T15:06:02.232Z",
  "id": "nsi-permits-dwellings",
  "title": {
   "bg": "Жилища в издадени разрешения за строеж",
@@ -21,8 +21,8 @@
  "decimals": 0,
  "group": "nsi-permits",
  "notes": {
-  "bg": "Брой жилища в новите жилищни сгради, за които са издадени разрешения през тримесечието. Изтеглено от архивно копие на отворените данни на НСИ, докато nsi.bg е недостъпен.",
-  "en": "Dwellings in new residential buildings granted a permit during the quarter. Taken from an archived copy of NSI open data while nsi.bg was unreachable."
+  "bg": "Брой жилища в новите жилищни сгради, за които са издадени разрешения през тримесечието.",
+  "en": "Dwellings in new residential buildings granted a permit during the quarter."
  },
  "observations": [
   {
@@ -324,6 +324,54 @@
   {
    "period": "2023-Q3",
    "value": 9805
+  },
+  {
+   "period": "2023-Q4",
+   "value": 16788
+  },
+  {
+   "period": "2024-Q1",
+   "value": 10487
+  },
+  {
+   "period": "2024-Q2",
+   "value": 10271
+  },
+  {
+   "period": "2024-Q3",
+   "value": 9215
+  },
+  {
+   "period": "2024-Q4",
+   "value": 9861
+  },
+  {
+   "period": "2025-Q1",
+   "value": 10576
+  },
+  {
+   "period": "2025-Q2",
+   "value": 10089
+  },
+  {
+   "period": "2025-Q3",
+   "value": 13541
+  },
+  {
+   "period": "2025-Q4",
+   "value": 15642
+  },
+  {
+   "period": "2026-Q1",
+   "value": 13567
+  },
+  {
+   "period": "2026-Q2",
+   "value": 11499
+  },
+  {
+   "period": "2026-Q3",
+   "value": 8624
   }
  ]
 }

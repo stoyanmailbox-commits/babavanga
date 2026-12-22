@@ -1201,7 +1201,52 @@
    "mae": 0.073
   }
  },
- "nsi-permits-area": null,
+ "nsi-permits-area": {
+  "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1",
+  "horizon": 4,
+  "points": [
+   {
+    "period": "2026-Q4",
+    "p10": 1006580.026,
+    "p25": 1106870.106,
+    "p50": 1272662.422,
+    "p75": 1428103.285,
+    "p90": 1524732.518
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 801674.735,
+    "p25": 909588.067,
+    "p50": 1074134.769,
+    "p75": 1251189.842,
+    "p90": 1427000.252
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 799678.037,
+    "p25": 956680.944,
+    "p50": 1164544.127,
+    "p75": 1410819.136,
+    "p90": 1669051.062
+   },
+   {
+    "period": "2027-Q3",
+    "p10": 738736.163,
+    "p25": 902975.791,
+    "p50": 1128262.969,
+    "p75": 1414665.643,
+    "p90": 1709804.016
+   }
+  ],
+  "probUp": 0.487,
+  "medianChangePct": -1.075,
+  "backtest": {
+   "origins": 12,
+   "mape": 21.991,
+   "coverage80": 0.833,
+   "mae": 280139.926
+  }
+ },
  "nsi-permits-district-bg311": null,
  "nsi-permits-district-bg312": null,
  "nsi-permits-district-bg313": null,
@@ -1230,7 +1275,52 @@
  "nsi-permits-district-bg423": null,
  "nsi-permits-district-bg424": null,
  "nsi-permits-district-bg425": null,
- "nsi-permits-dwellings": null,
+ "nsi-permits-dwellings": {
+  "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1",
+  "horizon": 4,
+  "points": [
+   {
+    "period": "2026-Q4",
+    "p10": 7889.978,
+    "p25": 8891.416,
+    "p50": 9875.357,
+    "p75": 11558.274,
+    "p90": 12555.067
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 5700.289,
+    "p25": 6672.088,
+    "p50": 7815.551,
+    "p75": 9253.024,
+    "p90": 10701.828
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 5546.217,
+    "p25": 6781.579,
+    "p50": 8451.025,
+    "p75": 10282.185,
+    "p90": 12187.135
+   },
+   {
+    "period": "2027-Q3",
+    "p10": 5284.065,
+    "p25": 6580.263,
+    "p50": 8440.148,
+    "p75": 10646.029,
+    "p90": 12990.919
+   }
+  ],
+  "probUp": 0.474,
+  "medianChangePct": -2.132,
+  "backtest": {
+   "origins": 12,
+   "mape": 29.364,
+   "coverage80": 0.75,
+   "mae": 3096.182
+  }
+ },
  "pop-births": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1",
   "horizon": 1,

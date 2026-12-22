@@ -8,7 +8,7 @@
   "url": "https://www.nsi.bg/opendata/?l=bg",
   "dataset": "opendata 654"
  },
- "fetchedAt": "2026-12-20T07:24:31.359Z",
+ "fetchedAt": "2026-12-22T15:06:02.232Z",
  "id": "nsi-permits-district-bg325",
  "title": {
   "bg": "Жилища в разрешения за строеж: Силистра",
@@ -25,10 +25,6 @@
  },
  "unlisted": true,
  "noForecast": true,
- "notes": {
-  "bg": "Изтеглено от архивно копие на отворените данни на НСИ, докато nsi.bg е недостъпен.",
-  "en": "Taken from an archived copy of NSI open data while nsi.bg was unreachable."
- },
  "observations": [
   {
    "period": "2005-Q1",
@@ -313,6 +309,54 @@
   {
    "period": "2023-Q3",
    "value": 18
+  },
+  {
+   "period": "2023-Q4",
+   "value": 8
+  },
+  {
+   "period": "2024-Q1",
+   "value": 9
+  },
+  {
+   "period": "2024-Q2",
+   "value": 11
+  },
+  {
+   "period": "2024-Q3",
+   "value": 14
+  },
+  {
+   "period": "2024-Q4",
+   "value": 5
+  },
+  {
+   "period": "2025-Q1",
+   "value": 3
+  },
+  {
+   "period": "2025-Q2",
+   "value": 15
+  },
+  {
+   "period": "2025-Q3",
+   "value": 15
+  },
+  {
+   "period": "2025-Q4",
+   "value": 17
+  },
+  {
+   "period": "2026-Q1",
+   "value": 13
+  },
+  {
+   "period": "2026-Q2",
+   "value": 18
+  },
+  {
+   "period": "2026-Q3",
+   "value": 10
   }
  ]
 }

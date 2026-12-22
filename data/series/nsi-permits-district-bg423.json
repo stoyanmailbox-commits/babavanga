@@ -8,7 +8,7 @@
   "url": "https://www.nsi.bg/opendata/?l=bg",
   "dataset": "opendata 654"
  },
- "fetchedAt": "2026-12-20T07:24:31.359Z",
+ "fetchedAt": "2026-12-22T15:06:02.232Z",
  "id": "nsi-permits-district-bg423",
  "title": {
   "bg": "Жилища в разрешения за строеж: Пазарджик",
@@ -25,10 +25,6 @@
  },
  "unlisted": true,
  "noForecast": true,
- "notes": {
-  "bg": "Изтеглено от архивно копие на отворените данни на НСИ, докато nsi.bg е недостъпен.",
-  "en": "Taken from an archived copy of NSI open data while nsi.bg was unreachable."
- },
  "observations": [
   {
    "period": "2005-Q1",
@@ -329,6 +325,54 @@
   {
    "period": "2023-Q3",
    "value": 191
+  },
+  {
+   "period": "2023-Q4",
+   "value": 284
+  },
+  {
+   "period": "2024-Q1",
+   "value": 206
+  },
+  {
+   "period": "2024-Q2",
+   "value": 121
+  },
+  {
+   "period": "2024-Q3",
+   "value": 275
+  },
+  {
+   "period": "2024-Q4",
+   "value": 168
+  },
+  {
+   "period": "2025-Q1",
+   "value": 244
+  },
+  {
+   "period": "2025-Q2",
+   "value": 325
+  },
+  {
+   "period": "2025-Q3",
+   "value": 378
+  },
+  {
+   "period": "2025-Q4",
+   "value": 153
+  },
+  {
+   "period": "2026-Q1",
+   "value": 341
+  },
+  {
+   "period": "2026-Q2",
+   "value": 282
+  },
+  {
+   "period": "2026-Q3",
+   "value": 248
   }
  ]
 }

@@ -20,8 +20,8 @@
   "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
   "dataset": "une_rt_m"
  },
- "fetchedAt": "2026-12-19T21:48:53.171Z",
- "sourceUpdated": "2026-12-18T23:00:00+0100",
+ "fetchedAt": "2026-12-22T15:05:02.670Z",
+ "sourceUpdated": "2026-12-22T11:00:00+0100",
  "observations": [
   {
    "period": "2000-01",
