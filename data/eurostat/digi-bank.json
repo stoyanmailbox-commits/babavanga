@@ -1,0 +1,113 @@
+{
+ "id": "digi-bank",
+ "title": {
+  "bg": "Банкират онлайн",
+  "en": "Bank online"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
+  "dataset": "isoc_ci_ac_i"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.954Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 1.34
+  },
+  {
+   "period": "2007",
+   "value": 1.66
+  },
+  {
+   "period": "2008",
+   "value": 1.52
+  },
+  {
+   "period": "2009",
+   "value": 1.84
+  },
+  {
+   "period": "2010",
+   "value": 2.48
+  },
+  {
+   "period": "2011",
+   "value": 3.2
+  },
+  {
+   "period": "2012",
+   "value": 3.61
+  },
+  {
+   "period": "2013",
+   "value": 4.57
+  },
+  {
+   "period": "2014",
+   "value": 4.7
+  },
+  {
+   "period": "2015",
+   "value": 5.35
+  },
+  {
+   "period": "2016",
+   "value": 4.4
+  },
+  {
+   "period": "2017",
+   "value": 5.49
+  },
+  {
+   "period": "2018",
+   "value": 7.37
+  },
+  {
+   "period": "2019",
+   "value": 8.57
+  },
+  {
+   "period": "2020",
+   "value": 12.57
+  },
+  {
+   "period": "2021",
+   "value": 14.87
+  },
+  {
+   "period": "2022",
+   "value": 22.44
+  },
+  {
+   "period": "2023",
+   "value": 23.43
+  },
+  {
+   "period": "2024",
+   "value": 31.33
+  },
+  {
+   "period": "2025",
+   "value": 31.08
+  },
+  {
+   "period": "2026",
+   "value": 39.52
+  }
+ ]
+}

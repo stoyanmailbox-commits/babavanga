@@ -1,0 +1,108 @@
+{
+ "id": "trans-rail",
+ "title": {
+  "bg": "Пътници с влак",
+  "en": "Rail passengers"
+ },
+ "unit": {
+  "bg": "хил. пътници",
+  "en": "thousand passengers"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rail_pa_total/default/table",
+  "dataset": "rail_pa_total"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.689Z",
+ "sourceUpdated": "2026-12-14T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 34089
+  },
+  {
+   "period": "2007",
+   "value": 33242
+  },
+  {
+   "period": "2008",
+   "value": 33724
+  },
+  {
+   "period": "2009",
+   "value": 31348
+  },
+  {
+   "period": "2010",
+   "value": 30079
+  },
+  {
+   "period": "2011",
+   "value": 29287
+  },
+  {
+   "period": "2012",
+   "value": 26508
+  },
+  {
+   "period": "2013",
+   "value": 26059
+  },
+  {
+   "period": "2014",
+   "value": 24615
+  },
+  {
+   "period": "2015",
+   "value": 22518
+  },
+  {
+   "period": "2016",
+   "value": 21425
+  },
+  {
+   "period": "2017",
+   "value": 21195
+  },
+  {
+   "period": "2018",
+   "value": 21329
+  },
+  {
+   "period": "2019",
+   "value": 21329
+  },
+  {
+   "period": "2020",
+   "value": 16808
+  },
+  {
+   "period": "2021",
+   "value": 17142
+  },
+  {
+   "period": "2022",
+   "value": 23065
+  },
+  {
+   "period": "2023",
+   "value": 21811
+  },
+  {
+   "period": "2024",
+   "value": 21141
+  },
+  {
+   "period": "2025",
+   "value": 20979
+  }
+ ]
+}

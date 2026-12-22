@@ -1,0 +1,129 @@
+{
+ "id": "reg-gdp-bg411",
+ "title": {
+  "bg": "БВП на човек: София (столица)",
+  "en": "GDP per person: Sofia (capital)"
+ },
+ "unit": {
+  "bg": "€ на човек",
+  "en": "€ per person"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table",
+  "dataset": "nama_10r_3gdp"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.412Z",
+ "sourceUpdated": "2026-02-10T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 3000
+  },
+  {
+   "period": "2001",
+   "value": 3800
+  },
+  {
+   "period": "2002",
+   "value": 4300
+  },
+  {
+   "period": "2003",
+   "value": 4600
+  },
+  {
+   "period": "2004",
+   "value": 5200
+  },
+  {
+   "period": "2005",
+   "value": 6100
+  },
+  {
+   "period": "2006",
+   "value": 7500
+  },
+  {
+   "period": "2007",
+   "value": 9600
+  },
+  {
+   "period": "2008",
+   "value": 11200
+  },
+  {
+   "period": "2009",
+   "value": 11500
+  },
+  {
+   "period": "2010",
+   "value": 12200
+  },
+  {
+   "period": "2011",
+   "value": 12700
+  },
+  {
+   "period": "2012",
+   "value": 13300
+  },
+  {
+   "period": "2013",
+   "value": 14100
+  },
+  {
+   "period": "2014",
+   "value": 14200
+  },
+  {
+   "period": "2015",
+   "value": 15200
+  },
+  {
+   "period": "2016",
+   "value": 16100
+  },
+  {
+   "period": "2017",
+   "value": 17100
+  },
+  {
+   "period": "2018",
+   "value": 18200
+  },
+  {
+   "period": "2019",
+   "value": 20900
+  },
+  {
+   "period": "2020",
+   "value": 20800
+  },
+  {
+   "period": "2021",
+   "value": 24000
+  },
+  {
+   "period": "2022",
+   "value": 27700
+  },
+  {
+   "period": "2023",
+   "value": 31500
+  },
+  {
+   "period": "2024",
+   "value": 35400
+  }
+ ]
+}

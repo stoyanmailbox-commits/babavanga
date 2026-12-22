@@ -15,14 +15,13 @@
  "noForecast": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_ndivind/default/table",
-  "dataset": "demo_ndivind"
+  "url": "https://www.nsi.bg/en/infostat/745",
+  "dataset": "Infostat 745"
  },
- "fetchedAt": "2026-12-22T21:25:40.605Z",
- "sourceUpdated": "2026-11-26T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:34.435Z",
  "observations": [
   {
    "period": "1961",
@@ -279,6 +278,21 @@
   {
    "period": "2024",
    "value": 8650
+  },
+  {
+   "period": "2025",
+   "value": 8298
   }
- ]
+ ],
+ "earlier": {
+  "before": "2000",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_ndivind/default/table",
+   "dataset": "demo_ndivind"
+  }
+ }
 }

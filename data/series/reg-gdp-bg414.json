@@ -16,114 +16,113 @@
  "unlisted": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table",
-  "dataset": "nama_10r_3gdp"
+  "url": "https://www.nsi.bg/en/infostat/2786",
+  "dataset": "Infostat 2786"
  },
- "fetchedAt": "2026-12-22T21:39:59.458Z",
- "sourceUpdated": "2026-02-10T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:41.381Z",
  "observations": [
   {
    "period": "2000",
-   "value": 1300
+   "value": 1332
   },
   {
    "period": "2001",
-   "value": 1500
+   "value": 1503
   },
   {
    "period": "2002",
-   "value": 1800
+   "value": 1787
   },
   {
    "period": "2003",
-   "value": 1800
+   "value": 1781
   },
   {
    "period": "2004",
-   "value": 2300
+   "value": 2268
   },
   {
    "period": "2005",
-   "value": 2400
+   "value": 2421
   },
   {
    "period": "2006",
-   "value": 2600
+   "value": 2553
   },
   {
    "period": "2007",
-   "value": 3200
+   "value": 3177
   },
   {
    "period": "2008",
-   "value": 4000
+   "value": 4047
   },
   {
    "period": "2009",
-   "value": 3000
+   "value": 3003
   },
   {
    "period": "2010",
-   "value": 3300
+   "value": 3272
   },
   {
    "period": "2011",
-   "value": 3400
+   "value": 3387
   },
   {
    "period": "2012",
-   "value": 3100
+   "value": 3110
   },
   {
    "period": "2013",
-   "value": 3000
+   "value": 2993
   },
   {
    "period": "2014",
-   "value": 3100
+   "value": 3101
   },
   {
    "period": "2015",
-   "value": 3200
+   "value": 3171
   },
   {
    "period": "2016",
-   "value": 3700
+   "value": 3667
   },
   {
    "period": "2017",
-   "value": 4100
+   "value": 4142
   },
   {
    "period": "2018",
-   "value": 4900
+   "value": 4857
   },
   {
    "period": "2019",
-   "value": 5000
+   "value": 5001
   },
   {
    "period": "2020",
-   "value": 5100
+   "value": 5062
   },
   {
    "period": "2021",
-   "value": 5900
+   "value": 5917
   },
   {
    "period": "2022",
-   "value": 7500
+   "value": 7472
   },
   {
    "period": "2023",
-   "value": 8000
+   "value": 7982
   },
   {
    "period": "2024",
-   "value": 9100
+   "value": 9087
   }
  ]
 }

@@ -1,0 +1,129 @@
+{
+ "id": "reg-gdp-bg343",
+ "title": {
+  "bg": "БВП на човек: Ямбол",
+  "en": "GDP per person: Yambol"
+ },
+ "unit": {
+  "bg": "€ на човек",
+  "en": "€ per person"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table",
+  "dataset": "nama_10r_3gdp"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.386Z",
+ "sourceUpdated": "2026-02-10T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 1200
+  },
+  {
+   "period": "2001",
+   "value": 1400
+  },
+  {
+   "period": "2002",
+   "value": 1500
+  },
+  {
+   "period": "2003",
+   "value": 1700
+  },
+  {
+   "period": "2004",
+   "value": 1800
+  },
+  {
+   "period": "2005",
+   "value": 1900
+  },
+  {
+   "period": "2006",
+   "value": 2100
+  },
+  {
+   "period": "2007",
+   "value": 2300
+  },
+  {
+   "period": "2008",
+   "value": 2700
+  },
+  {
+   "period": "2009",
+   "value": 2900
+  },
+  {
+   "period": "2010",
+   "value": 3200
+  },
+  {
+   "period": "2011",
+   "value": 3500
+  },
+  {
+   "period": "2012",
+   "value": 3800
+  },
+  {
+   "period": "2013",
+   "value": 3700
+  },
+  {
+   "period": "2014",
+   "value": 4000
+  },
+  {
+   "period": "2015",
+   "value": 4300
+  },
+  {
+   "period": "2016",
+   "value": 4500
+  },
+  {
+   "period": "2017",
+   "value": 4800
+  },
+  {
+   "period": "2018",
+   "value": 5200
+  },
+  {
+   "period": "2019",
+   "value": 5500
+  },
+  {
+   "period": "2020",
+   "value": 5700
+  },
+  {
+   "period": "2021",
+   "value": 6800
+  },
+  {
+   "period": "2022",
+   "value": 8400
+  },
+  {
+   "period": "2023",
+   "value": 9100
+  },
+  {
+   "period": "2024",
+   "value": 9900
+  }
+ ]
+}

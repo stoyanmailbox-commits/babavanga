@@ -1,0 +1,172 @@
+{
+ "id": "trans-motorways",
+ "title": {
+  "bg": "Магистрали",
+  "en": "Motorways"
+ },
+ "unit": {
+  "bg": "километра",
+  "en": "kilometres"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_if_motorwa/default/table",
+  "dataset": "road_if_motorwa"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.759Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 273
+  },
+  {
+   "period": "1991",
+   "value": 273
+  },
+  {
+   "period": "1992",
+   "value": 273
+  },
+  {
+   "period": "1993",
+   "value": 276
+  },
+  {
+   "period": "1994",
+   "value": 276
+  },
+  {
+   "period": "1995",
+   "value": 277
+  },
+  {
+   "period": "1996",
+   "value": 314
+  },
+  {
+   "period": "1997",
+   "value": 314
+  },
+  {
+   "period": "1998",
+   "value": 319
+  },
+  {
+   "period": "1999",
+   "value": 324
+  },
+  {
+   "period": "2000",
+   "value": 324
+  },
+  {
+   "period": "2001",
+   "value": 328
+  },
+  {
+   "period": "2002",
+   "value": 328
+  },
+  {
+   "period": "2003",
+   "value": 328
+  },
+  {
+   "period": "2004",
+   "value": 331
+  },
+  {
+   "period": "2005",
+   "value": 331
+  },
+  {
+   "period": "2006",
+   "value": 394
+  },
+  {
+   "period": "2007",
+   "value": 418
+  },
+  {
+   "period": "2008",
+   "value": 418
+  },
+  {
+   "period": "2009",
+   "value": 418
+  },
+  {
+   "period": "2010",
+   "value": 437
+  },
+  {
+   "period": "2011",
+   "value": 458
+  },
+  {
+   "period": "2012",
+   "value": 541
+  },
+  {
+   "period": "2013",
+   "value": 605
+  },
+  {
+   "period": "2014",
+   "value": 610
+  },
+  {
+   "period": "2015",
+   "value": 734
+  },
+  {
+   "period": "2016",
+   "value": 734
+  },
+  {
+   "period": "2017",
+   "value": 734
+  },
+  {
+   "period": "2018",
+   "value": 757
+  },
+  {
+   "period": "2019",
+   "value": 790
+  },
+  {
+   "period": "2020",
+   "value": 806
+  },
+  {
+   "period": "2021",
+   "value": 806
+  },
+  {
+   "period": "2022",
+   "value": 825
+  },
+  {
+   "period": "2023",
+   "value": 840
+  },
+  {
+   "period": "2024",
+   "value": 845
+  },
+  {
+   "period": "2025",
+   "value": 877
+  }
+ ]
+}

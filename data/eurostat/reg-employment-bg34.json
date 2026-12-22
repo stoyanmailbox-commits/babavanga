@@ -1,0 +1,122 @@
+{
+ "id": "reg-employment-bg34",
+ "title": {
+  "bg": "Заетост: Югоизточен",
+  "en": "Employment: South-East"
+ },
+ "unit": {
+  "bg": "% от хората на 20–64 г.",
+  "en": "% of people aged 20–64"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table",
+  "dataset": "lfst_r_lfe2emprt"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.713Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2003",
+   "value": 58.3
+  },
+  {
+   "period": "2004",
+   "value": 61.2
+  },
+  {
+   "period": "2005",
+   "value": 61.7
+  },
+  {
+   "period": "2006",
+   "value": 65
+  },
+  {
+   "period": "2007",
+   "value": 66.8
+  },
+  {
+   "period": "2008",
+   "value": 69.5
+  },
+  {
+   "period": "2009",
+   "value": 67.9
+  },
+  {
+   "period": "2010",
+   "value": 63.6
+  },
+  {
+   "period": "2011",
+   "value": 62
+  },
+  {
+   "period": "2012",
+   "value": 62.4
+  },
+  {
+   "period": "2013",
+   "value": 61.6
+  },
+  {
+   "period": "2014",
+   "value": 62.2
+  },
+  {
+   "period": "2015",
+   "value": 64.8
+  },
+  {
+   "period": "2016",
+   "value": 66.7
+  },
+  {
+   "period": "2017",
+   "value": 70.3
+  },
+  {
+   "period": "2018",
+   "value": 71.7
+  },
+  {
+   "period": "2019",
+   "value": 74.6
+  },
+  {
+   "period": "2020",
+   "value": 72.6
+  },
+  {
+   "period": "2021",
+   "value": 71.6
+  },
+  {
+   "period": "2022",
+   "value": 74.5
+  },
+  {
+   "period": "2023",
+   "value": 75.9
+  },
+  {
+   "period": "2024",
+   "value": 76.7
+  },
+  {
+   "period": "2025",
+   "value": 75
+  }
+ ]
+}

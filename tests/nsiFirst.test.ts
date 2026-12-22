@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseFilters } from "../scripts/lib/infostat";
-import { deaths, NSI_FIRST, preferNsi, yearlyGrowth } from "../scripts/lib/nsiFirst";
+import { deaths, NSI_FIRST, percentOf, preferNsi, yearlyGrowth } from "../scripts/lib/nsiFirst";
 import type { Series } from "../src/lib/series";
 
 const o = (from: number, ...v: number[]) => v.map((value, i) => ({ period: String(from + i), value }));
@@ -45,7 +45,12 @@ describe("NSI first", () => {
   it("works out yearly growth from levels", () => {
     expect(yearlyGrowth([{ period: "2025-Q3", value: 200 }, { period: "2026-Q3", value: 204.4 }])).toEqual([{ period: "2026-Q3", value: 2.2 }]);
   });
+  it("works out a share only for years both tables have", () => {
+    const part = [{ period: "2024", value: 1 }, { period: "2025", value: 2 }, { period: "2026", value: 5 }];
+    expect(percentOf(part, [{ period: "2024", value: 3 }, { period: "2025", value: 8 }], 1)).toEqual([{ period: "2024", value: 33.3 }, { period: "2025", value: 25 }]);
+  });
   it("covers all 28 districts", () => {
+    expect([...NSI_FIRST].filter((id) => id.startsWith("reg-gdp-bg"))).toHaveLength(28);
     expect([...NSI_FIRST].filter((id) => id.startsWith("pop-district-"))).toHaveLength(28);
     expect([...NSI_FIRST].filter((id) => id.startsWith("tour-district-"))).toHaveLength(56);
   });

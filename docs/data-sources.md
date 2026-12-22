@@ -263,6 +263,14 @@ Where NSI and Eurostat publish the same figure, the site shows NSI's. The list o
 | GDP growth (2756) | Calculated from NSI's constant-price GDP, because its own index is in whole percents |
 | Government revenue, spending, balance (2761 / 2751) | Share of GDP calculated from NSI's amounts |
 | Cancer deaths (1568, 1569, 1829) | NSI groups all neoplasms (C00–D48), about 0.7% more than malignant ones only |
+| Births outside marriage (1026), research spending as a share of GDP (2716 / 2751) | Calculated from NSI's counts and amounts |
+| People 65+ per 100 of working age (113) | NSI from 1 January 2023, for the same census reason; 31 December counts as 1 January of the next year |
+| Work at 55–64 (1618) | NSI from 2021: it did not revise 2011–2020 after the census |
+| Severe hardship (2263) | Taken from the table by income, because the one by age (1920) comes back empty |
+| Unemployment by region (886) | NSI counts people aged 15 and over, Eurostat 15–74; within 0.3 points of each other from 2005, the first NSI year used |
+| GDP per person by district (2786) | The English labels say levs, but the values are euro. Eurostat rounds to €100 |
+| Online shopping (1048) | From 2020, when the question changed |
+| Rail passengers (775) | The English label says "thousand tons"; the values are thousand passengers |
 
 **Still from Eurostat, although NSI has a table on the subject:**
 
@@ -279,4 +287,15 @@ Where NSI and Eurostat publish the same figure, the site shows NSI's. The list o
 | Food industry output | NSI splits it into three branches with no total |
 | Upper secondary pupils, nurses | Counted differently |
 | Permits index, quarterly government debt | NSI has permit counts (shown separately) and yearly debt |
-| Crime, road safety, livestock, harvests, air, cars, internet use | Not in Infostat in a matching form, or not checked yet |
+| Age at first marriage and at first child | NSI (1752, 1753) gives the plain average; Eurostat adjusts for how many people there are of each age. NSI is up to 1.9 years higher |
+| Poverty by region | NSI (134) uses a separate poverty line for each region, Eurostat one line for the country |
+| GDP per person, national | NSI's table (2786) ends in 2024, Eurostat has 2025. Against the EU: Eurostat only |
+| Household waste | NSI (1276) is up to 13% lower before 2023, more than the census explains |
+| Household waste recycled | NSI (1672) gives tonnes sent for recycling, a different measure |
+| Dust, sulphur and nitrogen oxides | NSI (365) rounds to whole thousand tonnes |
+| Airport passengers | NSI (2029) is 2–5% higher than Eurostat |
+| Uses the internet | NSI (1038) counts weekly use, Eurostat anyone in the last three months |
+| Looks up health information | NSI (1039) has two lines with the same name |
+| Pensioners, pension spending | NSI's social protection tables (2744, 2772) have no line that matches |
+| Cars, electric cars, housing and what people cannot afford, household size, leaving home, life satisfaction, working life, IT and high-tech jobs, patents, graduates per 1,000 | No matching table found in Infostat |
+| Crime, road safety, livestock, harvests | Not in Infostat in a matching form, or not checked yet |

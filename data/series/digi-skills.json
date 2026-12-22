@@ -20,30 +20,29 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_sk_dskl_i21/default/table",
-  "dataset": "isoc_sk_dskl_i21"
+  "url": "https://www.nsi.bg/en/infostat/2209",
+  "dataset": "Infostat 2209"
  },
- "fetchedAt": "2026-12-22T21:18:43.086Z",
- "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:42.529Z",
  "observations": [
   {
    "period": "2021",
-   "value": 31.18
+   "value": 31.2
   },
   {
    "period": "2023",
-   "value": 35.52
+   "value": 35.5
   },
   {
    "period": "2025",
-   "value": 38.26
+   "value": 38.3
   },
   {
    "period": "2026",
-   "value": 38.36
+   "value": 38.4
   }
  ]
 }

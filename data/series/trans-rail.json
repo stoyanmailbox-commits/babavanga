@@ -15,94 +15,117 @@
  "noForecast": true,
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/rail_pa_total/default/table",
-  "dataset": "rail_pa_total"
+  "url": "https://www.nsi.bg/en/infostat/775",
+  "dataset": "Infostat 775"
  },
- "fetchedAt": "2026-12-22T21:18:42.689Z",
- "sourceUpdated": "2026-12-14T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:53:42.778Z",
  "observations": [
   {
+   "period": "2000",
+   "value": 50028.7
+  },
+  {
+   "period": "2001",
+   "value": 41817.4
+  },
+  {
+   "period": "2002",
+   "value": 33718.5
+  },
+  {
+   "period": "2003",
+   "value": 35205.7
+  },
+  {
+   "period": "2004",
+   "value": 34148.7
+  },
+  {
+   "period": "2005",
+   "value": 33747.6
+  },
+  {
    "period": "2006",
-   "value": 34089
+   "value": 34112.7
   },
   {
    "period": "2007",
-   "value": 33242
+   "value": 33283
   },
   {
    "period": "2008",
-   "value": 33724
+   "value": 33757.8
   },
   {
    "period": "2009",
-   "value": 31348
+   "value": 31360.2
   },
   {
    "period": "2010",
-   "value": 30079
+   "value": 30101.9
   },
   {
    "period": "2011",
-   "value": 29287
+   "value": 29308.2
   },
   {
    "period": "2012",
-   "value": 26508
+   "value": 26523.2
   },
   {
    "period": "2013",
-   "value": 26059
+   "value": 26071.5
   },
   {
    "period": "2014",
-   "value": 24615
+   "value": 24627.3
   },
   {
    "period": "2015",
-   "value": 22518
+   "value": 22526.3
   },
   {
    "period": "2016",
-   "value": 21425
+   "value": 21433.6
   },
   {
    "period": "2017",
-   "value": 21195
+   "value": 21203.2
   },
   {
    "period": "2018",
-   "value": 21329
+   "value": 21337.7
   },
   {
    "period": "2019",
-   "value": 21329
+   "value": 21339.5
   },
   {
    "period": "2020",
-   "value": 16808
+   "value": 16810.4
   },
   {
    "period": "2021",
-   "value": 17142
+   "value": 17147.2
   },
   {
    "period": "2022",
-   "value": 23065
+   "value": 23074.4
   },
   {
    "period": "2023",
-   "value": 21811
+   "value": 21821.5
   },
   {
    "period": "2024",
-   "value": 21141
+   "value": 21149.6
   },
   {
    "period": "2025",
-   "value": 20979
+   "value": 20986.4
   }
  ]
 }

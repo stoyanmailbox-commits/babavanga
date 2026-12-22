@@ -81,6 +81,25 @@ const shareOfGdp = (label: RegExp) => (accounts: InfostatRecord[], gdp: Infostat
   return where(accounts, { GFS_Annual: label }).flatMap((r) => (g.has(r.dims.periods) ? [{ period: r.dims.periods, value: Math.round((r.value / g.get(r.dims.periods)!) * 1000) / 10 }] : []));
 };
 
+/** `part` as % of `whole`, year by year. */
+export function percentOf(part: Obs[], whole: Obs[], decimals: number): Obs[] {
+  const w = new Map(whole.map((o) => [o.period, o.value]));
+  return part.flatMap((o) => {
+    const of = w.get(o.period);
+    return of ? [{ period: o.period, value: Number(((o.value / of) * 100).toFixed(decimals)) }] : [];
+  });
+}
+/** Research spending (thousand €) as % of GDP (million €). */
+const researchShare = (sector: string) => (rd: InfostatRecord[], gdp: InfostatRecord[]) =>
+  percentOf(obs(where(rd, { RD_Sectors: sector }), undefined, (v) => v / 1000), obs(gdp), 2);
+
+const REGION_NAMES: Record<string, string> = {
+  Severozapaden: "BG31", "Severen tsentralen": "BG32", Severoiztochen: "BG33", Yugoiztochen: "BG34", Yugozapaden: "BG41", "Yuzhen tsentralen": "BG42",
+};
+const byRegion = (id: string) => Object.fromEntries(Object.entries(REGION_NAMES).map(([name, nuts]) => [`${id}-${nuts.toLowerCase()}`, pick({ NUTS: name })]));
+const ANY_REGION = new RegExp(`^(${Object.keys(REGION_NAMES).join("|")})$`);
+const COUNTRY = /^(BG )?Total for the country$/;
+
 const DISTRICT_NAMES: Record<string, string> = {
   Vidin: "BG311", Montana: "BG312", Vratsa: "BG313", Pleven: "BG314", Lovech: "BG315", "Veliko Tarnovo": "BG321", Gabrovo: "BG322", Ruse: "BG323", Razgrad: "BG324", Silistra: "BG325",
   Varna: "BG331", Dobrich: "BG332", Shumen: "BG333", Targovishte: "BG334", Burgas: "BG341", Sliven: "BG342", Yambol: "BG343", "Stara Zagora": "BG344",
@@ -234,6 +253,67 @@ export const JOBS: Job[] = [
     },
     series: { "fin-revenue": shareOfGdp(/^Total revenue/), "fin-spending": shareOfGdp(/^Total expenditure/), "fin-balance": shareOfGdp(/^Net lending/) },
   },
+
+  { tables: [{ id: 744, keep: { EKATTE: COUNTRY, Residence: /^Total$/ } }], series: { "fam-marriages": pick({}) } },
+  { tables: [{ id: 745, keep: { EKATTE: COUNTRY, Residence: /^Total$/ } }], series: { "fam-divorces": pick({}) } },
+  {
+    tables: [{ id: 1026, keep: { EKATTE: COUNTRY, Residence: /^Total$/ } }],
+    rule: { abs: 0.11, notes: { bg: "Делът е изчислен от нас по броя, който НСИ публикува.", en: "We calculated the share from the counts NSI publishes." } },
+    series: { "fam-outside-marriage": (rows) => percentOf(obs(where(rows, { Birth_Type: "Outside marriage" })), obs(where(rows, { Birth_Type: "Total" })), 1) },
+  },
+
+  {
+    tables: [{ id: 134, keep: { NUTS: COUNTRY, SILC_Median: /^60%/, GenderID: /^Total$/, Units: /^PC_POP$/ } }],
+    rule: { abs: 0.11 },
+    series: { "living-poverty": pick({ SILC_Age: "Total" }), "living-poverty-kids": pick({ SILC_Age: "Less than 18 years" }), "living-poverty-old": pick({ SILC_Age: "65 years and over" }) },
+  },
+  // the table by age (1920) comes back empty; this one, by income, has the same total
+  { tables: [{ id: 2263, keep: { Quintile: /^Total$/ } }], rule: { abs: 0.11 }, series: { "living-deprived": pick({}) } },
+
+  // on 31 December, like the population; the years before 2022 were not revised after the census
+  { tables: [{ id: 113, keep: { NUTS: COUNTRY, Residence: /^Total$/, Indicators: /^Old-/ } }], rule: { from: AFTER_CENSUS, abs: 0.11 }, series: { "pen-old-ratio": pick({}, nextYear) } },
+  // NSI did not revise 2011-2020 here after the census, Eurostat did
+  { tables: [{ id: 1618, keep: { GenderID: /^Total$/, Age10_LFS: /^55 - 64$/ } }], rule: { from: "2021", abs: 0.11 }, series: { "pen-work-older": pick({}) } },
+
+  { tables: [{ id: 2716, keep: { NUTS: COUNTRY, RD_Sectors: /^Total$/ } }], series: { "sci-rd-eur": pick({}, undefined, (v) => v / 1000) } },
+  {
+    tables: [{ id: 2716, keep: { NUTS: COUNTRY } }, { id: 2751, keep: { Price_Index_Rates: /^Current prices$/, GDP_FU: /^Gross Domestic Product$/ } }],
+    rule: { abs: 0.011, notes: { bg: "Делът е изчислен от нас по сумите, които НСИ публикува.", en: "We calculated the share from the amounts NSI publishes." } },
+    series: { "sci-rd": researchShare("Total"), "sci-rd-firms": researchShare("Business enterprises"), "sci-rd-state": researchShare("Government"), "sci-rd-universities": researchShare("Higher education") },
+  },
+  { tables: [{ id: 1289, keep: { Units: /^Full-time/, RD_Gender: /^Total$/, RD_Occupation: /^Researchers$/ } }], series: { "sci-researchers": pick({}) } },
+
+  {
+    // the English labels say levs, but the table is the euro one and the values are euro. Eurostat rounds to 100 €
+    tables: [{ id: 2786, keep: { GDP_Region: /per capita/, NACE2008A3: /^Total$/ } }],
+    rule: { abs: 60 },
+    series: Object.fromEntries(Object.entries(DISTRICT_NAMES).map(([name, nuts]) => [`reg-gdp-${nuts.toLowerCase()}`, pick({ NUTS: name })])),
+  },
+  { tables: [{ id: 1760, keep: { NUTS: ANY_REGION } }], rule: { abs: 0.11 }, series: byRegion("reg-employment") },
+  // people aged 15 and over, Eurostat's 15-74: the same rate to within 0.3 points, except in 2003-2004
+  { tables: [{ id: 886, keep: { NUTS: ANY_REGION, GenderID: /^Total$/ } }], rule: { from: "2005", abs: 0.11 }, series: byRegion("reg-unemployment") },
+
+  { tables: [{ id: 809, keep: { NUTS: COUNTRY } }], rule: { from: "2006", abs: 0.11 }, series: { "digi-homes": pick({}) } },
+  {
+    tables: [{ id: 1039, keep: { HH_purp: /^(Internet .anking|Making calls|Participating in social networks|Reading online news|Selling of goods)/ } }],
+    rule: { from: "2006", abs: 0.11 },
+    series: {
+      "digi-bank": pick({ HH_purp: /^Internet .anking/ }),
+      "digi-calls": pick({ HH_purp: /^Making calls/ }),
+      "digi-social": pick({ HH_purp: /^Participating in social networks/ }),
+      "digi-news": pick({ HH_purp: /^Reading online news/ }),
+      "digi-sell": pick({ HH_purp: /^Selling of goods/ }),
+    },
+  },
+  { tables: [{ id: 2050, keep: { HH_govern: /^Total$/ } }], rule: { abs: 0.11 }, series: { "digi-gov": pick({}) } },
+  // the question changed in 2020
+  { tables: [{ id: 1048, keep: { ICT_HH_Integral: /^Total$/ } }], rule: { from: "2020", abs: 0.11 }, series: { "digi-shop": pick({}) } },
+  { tables: [{ id: 2209, keep: { ICT_HH_Integral: /^Total$/ } }], rule: { abs: 0.11 }, series: { "digi-skills": pick({}) } },
+  { tables: [{ id: 2316, keep: { SZCLS_EMPL: /^Total$/ } }], rule: { abs: 0.11 }, series: { "digi-ai-firms": pick({}) } },
+
+  // NSI's English label says "thousand tons"; the values are thousand passengers
+  { tables: [{ id: 775, keep: { Indicators: /^Passengers carried/ } }], series: { "trans-rail": pick({}) } },
+  { tables: [{ id: 36, keep: { NUTS: COUNTRY, Indicators: /^Motorway/ } }], series: { "trans-motorways": pick({}) } },
 ];
 
 export const NSI_FIRST: ReadonlySet<string> = new Set(JOBS.flatMap((j) => Object.keys(j.series)));

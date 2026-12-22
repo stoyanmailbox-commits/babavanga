@@ -3388,21 +3388,21 @@
   "horizon": 1,
   "points": [
    {
-    "period": "2026",
-    "p10": 38.569,
-    "p25": 38.99,
-    "p50": 39.246,
-    "p75": 39.45,
-    "p90": 40.047
+    "period": "2027",
+    "p10": 39.046,
+    "p25": 39.475,
+    "p50": 39.72,
+    "p75": 39.933,
+    "p90": 40.425
    }
   ],
-  "probUp": 0.847,
-  "medianChangePct": 1.411,
+  "probUp": 0.84,
+  "medianChangePct": 1.327,
   "backtest": {
    "origins": 12,
-   "mape": 0.767,
+   "mape": 0.67,
    "coverage80": 1,
-   "mae": 0.265
+   "mae": 0.237
   }
  },
  "pen-pay-ratio": null,
