@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers, static files only: serves the export in out/, no server code.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "babavanga",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // the free *.workers.dev address, and a preview address per pull request
+  "workers_dev": true,
+  "preview_urls": true
+}

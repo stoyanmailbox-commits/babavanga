@@ -39,6 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PAGES_ENABLED: ${{ vars.PAGES_ENABLED }}
+          CLOUDFLARE_ENABLED: ${{ vars.CLOUDFLARE_ENABLED }}
         run: |
           # data/meta only records when we last looked; on its own it is not worth a commit
           if [ -n "$(git status --porcelain data ':!data/meta')" ]; then
@@ -49,6 +50,7 @@ jobs:
             git push
             # pushes made with the workflow token do not trigger other workflows
             if [ "$PAGES_ENABLED" = "true" ]; then gh workflow run deploy.yml --ref main; fi
+            if [ "$CLOUDFLARE_ENABLED" = "true" ]; then gh workflow run cloudflare.yml --ref main; fi
           else
             echo "No new data."
           fi

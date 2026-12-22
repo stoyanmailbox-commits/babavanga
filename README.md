@@ -69,3 +69,27 @@ with NSI, BNB, the ECB or Eurostat.
 3. Run the "Deploy site" workflow. Later pushes and data updates deploy by themselves.
 
 Pages carry `noindex` until `ALLOW_INDEXING: "true"` is set in the build step.
+
+## Moving to Cloudflare
+
+`.github/workflows/cloudflare.yml` tests and builds every pull request. Once Cloudflare is
+connected it also gives each pull request a preview link and publishes `main`. GitHub Pages
+keeps working alongside it until it is switched off.
+
+1. In Cloudflare, create an API token with the "Edit Cloudflare Workers" permission, limited
+   to the one account.
+2. In GitHub, Settings → Secrets and variables → Actions, add the secrets
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. Add the variable `CLOUDFLARE_ENABLED` = `true`, then run the "Cloudflare" workflow on
+   `main` once. That first run creates the site; previews work after it.
+4. With a domain: add it to Cloudflare, point its nameservers there, add it to
+   `wrangler.jsonc` as `"routes": [{ "pattern": "example.bg", "custom_domain": true }]`,
+   and set the variable `SITE_URL` to `https://example.bg/`.
+5. When the review is finished, set the variable `ALLOW_INDEXING` to `true`. Only the
+   domain opens to search engines; `workers.dev` addresses always stay `noindex`.
+6. Set `PAGES_ENABLED` to `false` and unpublish GitHub Pages, so there is one public copy.
+
+**Undo a bad release:** `npx wrangler rollback`, or Deployments in the Cloudflare dashboard.
+The next deploy replaces it, so revert the change in git too.
+
+**Try it locally:** `npm run build && npm run preview:cloudflare`.
