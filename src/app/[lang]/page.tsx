@@ -87,6 +87,7 @@ function TopicRow({ t, lang }: { t: Topic; lang: Locale }) {
   const bg = lang === "bg";
   const change = s ? yoy(s) : null;
   const f = s?.forecast;
+  const level = t.headlineMode === "level";
   return (
     <li className="border-t border-line">
       <Link href={`/${lang}/${t.slug}/`} className="group grid items-center gap-x-8 gap-y-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_auto]">
@@ -98,9 +99,10 @@ function TopicRow({ t, lang }: { t: Topic; lang: Locale }) {
         {s && change !== null && (
           <div>
             <p className="t-small whitespace-nowrap text-ink-muted">
-              {bg ? "за година до" : "year to"} {formatPeriod(s.observations.at(-1)!.period, lang)}
+              {level ? "" : bg ? "за година до " : "year to "}
+              {formatPeriod(s.observations.at(-1)!.period, lang)}
             </p>
-            <p className={`text-3xl font-extrabold tracking-tight ${toneText(change)}`}>{fmtPct(change, lang)}</p>
+            <p className={`text-3xl font-extrabold tracking-tight ${level ? "" : toneText(change)}`}>{level ? `${fmt(s.observations.at(-1)!.value, lang, 1)}%` : fmtPct(change, lang)}</p>
           </div>
         )}
         {f && (
@@ -109,7 +111,7 @@ function TopicRow({ t, lang }: { t: Topic; lang: Locale }) {
               <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
               {ui.forecast[lang]} {formatPeriod(f.points.at(-1)!.period, lang)}
             </p>
-            <p className={`text-3xl font-extrabold tracking-tight ${toneText(f.medianChangePct)}`}>{fmtPct(f.medianChangePct, lang)}</p>
+            <p className={`text-3xl font-extrabold tracking-tight ${level ? "" : toneText(f.medianChangePct)}`}>{level ? `${fmt(f.points.at(-1)!.p50, lang, 1)}%` : fmtPct(f.medianChangePct, lang)}</p>
             <p className="t-small text-ink-muted">
               {bg ? "шанс за ръст" : "chance of a rise"} {fmt(f.probUp * 100, lang)}%
             </p>

@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // two root layouts (redirect, [lang]) → the 404 page needs its own document
+  experimental: { globalNotFound: true },
   images: { unoptimized: true },
   turbopack: {
     rules: {

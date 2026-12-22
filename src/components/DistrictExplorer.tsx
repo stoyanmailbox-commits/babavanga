@@ -14,7 +14,7 @@ const DEFAULT_SUMMARY = {
   en: "From {base} to {latest} the country's population changed by {pct}. It shrank in {n} of {m} districts.",
 };
 
-export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share, searchable = false, initialLimit }: {
+export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share, searchable = false, initialLimit, national, valuePrefix = "", valueLabel, defaultSort = "change" }: {
   lang: Locale;
   districts: District[];
   years: string[];
@@ -26,10 +26,17 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
   searchable?: boolean;
   /** show only this many rows until "show all" */
   initialLimit?: number;
+  /** country value per year, for averages (wages); without it rows are summed (people, nights) */
+  national?: Record<string, number>;
+  /** e.g. "€" */
+  valuePrefix?: string;
+  /** names the value: adds column headings and shows the value on phones too */
+  valueLabel?: string;
+  defaultSort?: Sort;
 }) {
   const bg = lang === "bg";
   const [base, setBase] = useState(defaultBase);
-  const [sort, setSort] = useState<Sort>("change");
+  const [sort, setSort] = useState<Sort>(defaultSort);
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const shareFmt = (v: number) => `${fmt(v, lang, share?.decimals ?? 0)}${share?.suffix ?? "%"}`;
@@ -44,12 +51,15 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
     );
   }, [districts, base, latest, sort, lang, share]);
   const maxAbs = Math.max(...rows.map((r) => Math.abs(r.change)), 1);
-  const nationalBase = rows.reduce((s, r) => s + r.values[base], 0);
-  const nationalNow = rows.reduce((s, r) => s + r.now, 0);
+  const nationalBase = national?.[base] ?? rows.reduce((s, r) => s + r.values[base], 0);
+  const nationalNow = national?.[latest] ?? rows.reduce((s, r) => s + r.now, 0);
   const shrinking = rows.filter((r) => r.change < 0).length;
   const q = query.trim().toLocaleLowerCase(lang);
   const matched = q ? rows.filter((r) => r.name.toLocaleLowerCase(lang).includes(q)) : rows;
   const shown = initialLimit && !showAll && !q ? matched.slice(0, initialLimit) : matched;
+  const cols = share
+    ? valueLabel ? "sm:grid-cols-[minmax(0,15rem)_6rem_6rem_minmax(0,1fr)_5rem]" : "sm:grid-cols-[minmax(0,12rem)_6rem_4rem_minmax(0,1fr)_5rem]"
+    : valueLabel ? "sm:grid-cols-[minmax(0,15rem)_6rem_minmax(0,1fr)_5rem]" : "sm:grid-cols-[minmax(0,12rem)_6rem_minmax(0,1fr)_5rem]";
   const sortBtn = (k: Sort, label: string) => (
     <button
       type="button"
@@ -76,7 +86,8 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
         <div className="flex gap-2" role="group" aria-label={bg ? "Подреди" : "Sort"}>
           {sortBtn("change", bg ? "По промяна" : "By change")}
           {sortBtn("size", bg ? "По големина" : "By size")}
-          {share && sortBtn("share", share.label)}
+          {/* a share of the average sorts exactly like the value itself */}
+          {share && !national && sortBtn("share", share.label)}
           {sortBtn("name", bg ? "По име" : "By name")}
         </div>
       </div>
@@ -100,21 +111,31 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
           />
         </label>
       )}
+      {valueLabel && (
+        <div aria-hidden className={`hidden items-end gap-3 text-xs text-ink-muted sm:grid ${cols}`}>
+          <span />
+          <span className="text-right">{valueLabel}</span>
+          {share && <span className="text-right">{share.label}</span>}
+          <span />
+          <span className="text-right">{bg ? `от ${base}` : `since ${base}`}</span>
+        </div>
+      )}
       <ol className="divide-y divide-line border-y border-line">
         {shown.map((r) => (
           <li
             key={r.code}
-            className={`grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 ${share ? "sm:grid-cols-[minmax(0,12rem)_6rem_4rem_minmax(0,1fr)_5rem]" : "sm:grid-cols-[minmax(0,12rem)_6rem_minmax(0,1fr)_5rem]"}`}
+            className={`grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 ${cols}`}
           >
             <span className="min-w-0">
               <span className="block font-semibold leading-snug [overflow-wrap:anywhere]">{r.name}</span>
+              {valueLabel && <span className="block text-sm tabular-nums text-ink-muted sm:hidden">{valuePrefix}{fmt(r.now, lang)}</span>}
               {share && share.values[r.code] !== undefined && (
                 <span className="block text-xs text-ink-muted sm:hidden">
                   {share.label}: {shareFmt(share.values[r.code])}
                 </span>
               )}
             </span>
-            <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block">{fmt(r.now, lang)}</span>
+            <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block">{valuePrefix}{fmt(r.now, lang)}</span>
             {share && (
               <span className="hidden text-right text-sm tabular-nums text-ink-muted sm:block" title={share.label}>
                 {share.values[r.code] !== undefined ? shareFmt(share.values[r.code]) : "–"}

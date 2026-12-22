@@ -33,6 +33,9 @@ describe("Infostat", () => {
   it("builds periods", () => {
     expect(infostatPeriod({ periods1: "2026", periods: "II" })).toBe("2026-Q2");
     expect(infostatPeriod({ periods: "2014" })).toBe("2014");
+    expect(infostatPeriod({ periods: "2026IX" })).toBe("2026-09");
+    expect(infostatPeriod({ periods: "2025", periods_name: "fourth quarter" })).toBe("2025-Q4");
+    expect(() => infostatPeriod({ periods: "2026", periods_name: "spring" })).toThrow();
   });
 });
 

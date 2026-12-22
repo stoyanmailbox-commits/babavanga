@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, ui } from "@/lib/i18n";
+import { alternates, isLocale, ui } from "@/lib/i18n";
 import { getGroup, getSeasonOutlook, getSeries } from "@/lib/data";
 import { fmtMillions } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
@@ -11,7 +11,7 @@ import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tourism">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Tourism" : "Туризъм" };
+  return { title: lang === "en" ? "Tourism" : "Туризъм", alternates: alternates("tourism") };
 }
 
 /** "млн." at a sentence end must not get a second full stop */

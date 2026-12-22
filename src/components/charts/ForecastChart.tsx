@@ -92,6 +92,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
       yAxis: {
         type: "value",
         scale: true,
+        minInterval: 10 ** -(decimals ?? 0), // finer steps would print the same label twice
         splitLine: { lineStyle: { color: pal.line } },
         axisLabel: { color: pal.inkMuted, formatter: (v: number) => nf.format(v) },
       },

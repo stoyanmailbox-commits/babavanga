@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/lib/i18n";
+import { alternates, isLocale } from "@/lib/i18n";
 import { getGroup, getSeries, getTable } from "@/lib/data";
 import { fmt, fmtMillions, fmtPct } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
@@ -11,7 +11,7 @@ import { ui } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/population">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Population" : "Население" };
+  return { title: lang === "en" ? "Population" : "Население", alternates: alternates("population") };
 }
 
 /** "млн." at a sentence end must not get a second full stop */

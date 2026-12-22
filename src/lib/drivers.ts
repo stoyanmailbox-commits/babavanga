@@ -79,7 +79,7 @@ const asMap = (o: Obs[]) => new Map(o.map((x) => [x.period, x.value]));
 const prevQ = (p: string, k = 1) => nextPeriod(p, "Q", -k);
 
 /** Solve (XᵀX + λI)β = Xᵀy by Gaussian elimination (intercept not penalised). */
-function ridge(X: number[][], y: number[], lambda: number): number[] {
+export function ridge(X: number[][], y: number[], lambda: number): number[] {
   const k = X[0].length;
   const A = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => X.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i > 0 ? lambda : 0)));
   const b = Array.from({ length: k }, (_, i) => X.reduce((s, r, n) => s + r[i] * y[n], 0));

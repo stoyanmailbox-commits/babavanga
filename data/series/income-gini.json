@@ -1,0 +1,103 @@
+{
+ "id": "income-gini",
+ "title": {
+  "bg": "Неравенство (коефициент на Джини)",
+  "en": "Inequality (Gini coefficient)"
+ },
+ "unit": {
+  "bg": "0 = всички имат еднакъв доход, 100 = един има всичко",
+  "en": "0 = everyone has the same income, 100 = one person has it all"
+ },
+ "freq": "A",
+ "decimals": 1,
+ "kind": "rate",
+ "group": "income",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/259",
+  "dataset": "Infostat 259"
+ },
+ "noForecast": true,
+ "notes": {
+  "bg": "Годината е тази на изследването; доходите са от предходната.",
+  "en": "The year is that of the survey; incomes are from the year before."
+ },
+ "fetchedAt": "2026-12-22T17:51:36.817Z",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 35.9
+  },
+  {
+   "period": "2009",
+   "value": 33.4
+  },
+  {
+   "period": "2010",
+   "value": 33.2
+  },
+  {
+   "period": "2011",
+   "value": 35
+  },
+  {
+   "period": "2012",
+   "value": 33.6
+  },
+  {
+   "period": "2013",
+   "value": 35.4
+  },
+  {
+   "period": "2014",
+   "value": 35.4
+  },
+  {
+   "period": "2015",
+   "value": 37
+  },
+  {
+   "period": "2016",
+   "value": 37.7
+  },
+  {
+   "period": "2017",
+   "value": 40.1
+  },
+  {
+   "period": "2018",
+   "value": 39.6
+  },
+  {
+   "period": "2019",
+   "value": 40.8
+  },
+  {
+   "period": "2020",
+   "value": 40
+  },
+  {
+   "period": "2021",
+   "value": 39.7
+  },
+  {
+   "period": "2022",
+   "value": 38.4
+  },
+  {
+   "period": "2023",
+   "value": 37.2
+  },
+  {
+   "period": "2024",
+   "value": 38.4
+  },
+  {
+   "period": "2025",
+   "value": 37.7
+  }
+ ]
+}

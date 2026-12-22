@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { toneText } from "@/components/tone";
-import { isLocale, ui, type Locale } from "@/lib/i18n";
+import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
 import { getGroup, getSeries, getModel } from "@/lib/data";
 import { annualMean } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
@@ -23,7 +23,7 @@ const need = (id: string) => {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/housing">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Housing and mortgages" : "Жилища и ипотеки" };
+  return { title: lang === "en" ? "Housing and mortgages" : "Жилища и ипотеки", alternates: alternates("housing") };
 }
 
 export default async function Housing({ params }: PageProps<"/[lang]/housing">) {

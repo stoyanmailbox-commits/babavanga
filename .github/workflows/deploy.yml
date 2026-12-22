@@ -1,7 +1,9 @@
 name: Deploy site
 
 # Builds the static export and publishes it to GitHub Pages.
-# Runs on every push to main (including the data bot's commits).
+# Runs on every push to main; after a data commit the ingest workflow starts it.
+# Pages carry "noindex" while the site is under review: add ALLOW_INDEXING: "true"
+# to the build step's env to let search engines in.
 on:
   push:
     branches: [main]

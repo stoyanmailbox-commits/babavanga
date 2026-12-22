@@ -175,3 +175,22 @@ nsi.bg, its open data and a rebuilt Infostat (`https://www.nsi.bg/en/infostat`, 
 - **Next house price release:** 23 December 2026 (Q3 2026), then 26 March, 24 June and 23 September 2027.
 - **Not used:** 1434/1439, average prices per square metre by district centre. NSI stopped them in 2014.
 - **Worth adding later:** 549 (completed dwellings by district and rooms), 534 (housing stock by district), 2140 (income by district).
+
+### Wages and incomes (`scripts/ingest/adapters/wages.ts`)
+
+| id | Content | Stored as |
+|---|---|---|
+| 2420 | Average gross monthly wage, total/public/private, from 2000 | `wage-month`, `wage-public`, `wage-private` |
+| 2418, 2422 | The same by sector (19) and district (28), from 2008 | tables `wage-sector`, `wage-district` |
+| 2584 + 2861 | Annual pay of men and women, from 2000 | `wage-men`, `wage-women`, `wage-gap`, table `wage-gap-sector` |
+| 2701 | Income per household member, quarterly, from 2010 | `income-quarter` |
+| 2676 | Income by decile and by source, yearly | tables `income-decile`, `income-source` |
+| 2140, 259, 258 | Median income by district, Gini, richest/poorest 20% | table `income-district`, `income-gini`, `income-ratio` |
+| 619 | What an average income buys | table `income-buys` |
+
+- **Source error in 2584 (and its lev twin 1650):** the 2025 rows are mislabelled. "Public sector" holds the men's average and "Private sector" the women's, which would put the pay gap at 4%. Table 2861 gives 17% and agrees with earlier years, so 2025 comes from there.
+- **Safeguards:** the national average must match in 2418, 2420 and 2422 every month; a year of pay by sex is dropped if the overall average is not a plausible mix of men and women; all 28 districts, 19 sectors and 10 deciles must be present.
+
+### Context indicators (Eurostat, `ctx-*`)
+
+Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Euribor, industrial production, retail sales, employment rate, vacancies, EU growth and EU prices. They feed the indicator model (`src/lib/indicators.ts`); several are also shown on the labour page.

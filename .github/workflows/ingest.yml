@@ -2,7 +2,7 @@ name: Ingest data
 
 # Polls the official sources on a schedule. Each source uses conditional requests
 # (ETag / Last-Modified / "updated" fields), so a run with nothing new is cheap
-# and makes no commit. New data → commit → the deploy workflow rebuilds the site.
+# and makes no commit. New data → commit → this job starts the deploy workflow.
 on:
   schedule:
     # 09:20 and 12:20 Sofia time on weekdays (NSI/BNB publish in the morning, ~11:00 EET)
@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start the deploy workflow
 
 concurrency:
   group: ingest
@@ -35,6 +36,9 @@ jobs:
       - name: Fetch sources and recompute forecasts
         run: npm run ingest -- ${{ inputs.force && '--force' || '' }}
       - name: Commit if data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ENABLED: ${{ vars.PAGES_ENABLED }}
         run: |
           # data/meta only records when we last looked; on its own it is not worth a commit
           if [ -n "$(git status --porcelain data ':!data/meta')" ]; then
@@ -43,6 +47,8 @@ jobs:
             git add data
             git commit -m "data: $(date -u +%Y-%m-%d) update"
             git push
+            # pushes made with the workflow token do not trigger other workflows
+            if [ "$PAGES_ENABLED" = "true" ]; then gh workflow run deploy.yml --ref main; fi
           else
             echo "No new data."
           fi

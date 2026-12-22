@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/lib/i18n";
+import { alternates, isLocale } from "@/lib/i18n";
 import { allSeries } from "@/lib/data";
 import { formatPeriod } from "@/lib/format";
 import { Accuracy } from "@/components/Accuracy";
@@ -8,7 +8,7 @@ import { Disclaimer } from "@/components/Disclaimer";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/methodology">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Methodology" : "Методология" };
+  return { title: lang === "en" ? "Methodology" : "Методология", alternates: alternates("methodology") };
 }
 
 export default async function Methodology({ params }: PageProps<"/[lang]/methodology">) {
@@ -16,6 +16,8 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
   if (!isLocale(lang)) notFound();
   const bg = lang === "bg";
   const series = allSeries().filter((s) => !s.unlisted).sort((a, b) => (a.group ?? "").localeCompare(b.group ?? "") || a.id.localeCompare(b.id));
+  const helped = series.filter((s) => s.forecast?.indicators?.kind === "variables");
+  const biased = series.filter((s) => s.forecast?.indicators?.kind === "bias");
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-5 pt-10 sm:px-8 lg:pt-14">
       <header className="space-y-4">
@@ -46,7 +48,27 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
       </section>
 
       <section className="space-y-4">
-        <h2 className="t-h2">{bg ? "2. Модел с фактори (цени на жилищата)" : "2. Driver model (house prices)"}</h2>
+        <h2 className="t-h2">{bg ? "2. Всички показатели заедно" : "2. All the statistics together"}</h2>
+        <P>
+          {bg
+            ? `Трендът познава само миналото на самия показател. Затова за всяка месечна и тримесечна прогноза проверяваме и останалите показатели на сайта: инфлация, лихви, кредити, заплати, безработица, строителство, продажби, туризъм, икономически нагласи в България и ЕС и други. Моделът търси какво се е случвало с тях, преди трендът да сгреши нагоре или надолу, и поправя днешната прогноза според днешните им стойности.`
+            : `The trend knows only a series' own past. So for every monthly and quarterly forecast we also test the other statistics on the site: inflation, interest rates, lending, wages, unemployment, construction, sales, tourism, economic sentiment in Bulgaria and the EU, and more. The model looks at how they were moving before the trend turned out too low or too high, and adjusts today's forecast by how they are moving now.`}
+        </P>
+        <P>
+          {bg
+            ? `С толкова много показатели е лесно да се намерят случайни съвпадения. Затова влиянието им е силно ограничено, всяка проверка ползва само грешките, известни към онзи момент, и поправката остава само ако е намалила грешката в миналото и е по-добра от просто „трендът обичайно подценява с толкова“. В момента те помагат в ${helped.length} прогнози; в още ${biased.length} е достатъчна простата поправка, а в останалите не подобряват нищо и не се ползват. Понеже изборът и оценката стъпват на едни и същи минали моменти, показаната точност при тези прогнози може да е леко по-оптимистична. Годишните данни и цените по градове имат твърде кратка история за тази проверка.`
+            : `With this many statistics it is easy to find coincidences. So their influence is strongly limited, each test uses only the misses known at that time, and an adjustment stays only if it lowered past error and beats simply saying "the trend usually runs this much too low". Right now they help in ${helped.length} forecasts; in ${biased.length} more the simple adjustment is enough; in the rest they improve nothing and are not used. Because the choice and the score rely on the same past dates, the accuracy shown for these forecasts may be slightly optimistic. Yearly data and city house prices have too short a history for this test.`}
+        </P>
+        {helped.length > 0 && (
+          <P>
+            {bg ? "Помагат при: " : "They help with: "}
+            {helped.map((s) => s.title[lang]).join("; ")}.
+          </P>
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "3. Модел с фактори (цени на жилищата)" : "3. Driver model (house prices)"}</h2>
         <P>
           {bg
             ? "Тримесечното изменение на реалните цени (след инфлацията) се обяснява с шест фактора от предходното тримесечие: инерция на цените, годишно изменение на новите ипотечни кредити (реално), изменение на лихвата, изменение на разрешенията за строеж, реален ръст на разходите за труд и разрив в достъпността (цени спрямо заплати, сравнено с дългосрочната им връзка). Коефициентите са от ridge регресия, а силата на регуляризацията е избрана по историческата грешка. Бъдещите стойности на факторите и инфлацията идват от трендовия модел и се симулират заедно с грешките на модела."

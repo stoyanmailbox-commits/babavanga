@@ -9,6 +9,7 @@ import path from "node:path";
 import { saveHttpMeta } from "../lib/http";
 import { listSeries } from "../lib/store";
 import { bridgeShock, dropSpikes, fillGaps, forecast, type Forecast } from "../../src/lib/forecast";
+import { forecastWithIndicators, type Indicator } from "../../src/lib/indicators";
 import { blend, driverForecast } from "../../src/lib/drivers";
 import type { Model, SeasonOutlook } from "../../src/lib/data";
 import { readSeries } from "../lib/store";
@@ -65,6 +66,10 @@ async function main() {
 
   // Forecasts: recompute for every series (cheap, deterministic) so method changes apply everywhere.
   const out: Record<string, Forecast | null> = {};
+  // Every national monthly or quarterly series is a candidate input to every other forecast.
+  const pool: Indicator[] = listSeries()
+    .filter((s) => s.freq !== "A" && !s.projection && !s.unlisted && !s.dims)
+    .map((s) => ({ id: s.id, freq: s.freq, rate: s.kind === "rate", obs: modelSeries(s).series }));
   for (const s of listSeries()) {
     // models need an unbroken series: fill short gaps (never stored or shown)
     const { series, filled, bridged, dropped } = modelSeries(s);
@@ -79,7 +84,8 @@ async function main() {
       !isStale(s.observations.at(-1)!.period) &&
       n >= Math.max(minLen, years * 3 + 10) &&
       series.at(-1)!.period === s.observations.at(-1)!.period;
-    const fc = ok ? forecast(series, s.freq, { horizonYears: years, keepPaths: SEASONS[s.id] !== undefined }) : null;
+    const keepPaths = SEASONS[s.id] !== undefined;
+    const fc = !ok ? null : years === 1 ? forecastWithIndicators({ id: s.id, obs: series, freq: s.freq }, pool, { keepPaths }) : forecast(series, s.freq, { horizonYears: years, keepPaths });
     if (fc && filled) fc.method += `; ${filled} missing period(s) estimated for modelling`;
     if (fc && dropped.length) {
       fc.method += `; ${dropped.join(", ")} ignored as likely source error`;
@@ -143,7 +149,8 @@ async function main() {
       console.warn(`driver model unavailable for ${id}`);
       continue;
     }
-    const trend = forecast(price, "Q", { keepPaths: true });
+    const trend = forecastWithIndicators({ id, obs: price, freq: "Q" }, pool, { keepPaths: true });
+    const ind = trend.indicators;
     const base = price.at(-1)!.value;
     const b = blend(trend, drv, base);
     const { samples: _d, ...drvOut } = drv;
@@ -159,6 +166,7 @@ async function main() {
     out[id] = {
       method: `blend: driver model ${Math.round(b.weightDriver * 100)}% + trend ${Math.round((1 - b.weightDriver) * 100)}%`,
       horizon: b.points.length,
+      ...(ind ? { indicators: { ...ind, weight: ind.weight * (1 - b.weightDriver), effect: ind.effect * (1 - b.weightDriver), top: ind.top.map((t) => ({ ...t, effect: t.effect * (1 - b.weightDriver) })) } } : {}),
       points: b.points,
       probUp: b.probUp,
       medianChangePct: (b.points.at(-1)!.p50 / base - 1) * 100,

@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: l === "bg" ? "babavanga — България в числа и какво следва" : "babavanga — Bulgaria in numbers, and what comes next", template: "%s · babavanga" },
     description: ui.tagline[l],
     metadataBase: new URL("https://stoyanmailbox-commits.github.io/babavanga/"),
+    // under review: stay out of search engines until ALLOW_INDEXING=true is set at build time
+    robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
     openGraph: { images: ["og-image.png"], locale: l === "bg" ? "bg_BG" : "en_GB" },
     alternates: { languages: { bg: "/bg/", en: "/en/" } },
     manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/manifest.webmanifest`,

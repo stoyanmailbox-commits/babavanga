@@ -26,6 +26,25 @@ export type ForecastPoint = {
   p90: number;
 };
 
+export type IndicatorSummary = {
+  /** "variables": other statistics improved past forecasts. "bias": they did not, but the trend's usual miss was worth correcting. */
+  kind: "variables" | "bias";
+  /** how many variables were weighed */
+  count: number;
+  /** 0–1: how much of the indicators' correction is applied, learned from past performance */
+  weight: number;
+  /** shift of the year-ahead forecast against trend alone, % (or units, for series that cross zero) */
+  effect: number;
+  /** typical past miss of the trend model alone, same dates, for comparison */
+  trendMape: number;
+  trendMae: number;
+  /** strongest variables now, with their share of the shift; "self" = the series' own recent path, "bias" = the trend's usual miss */
+  top: { id: string; effect: number }[];
+};
+
+/** Correction to the end of the horizon (log scale for positive series), now and at past origins. */
+export type Tilt = { now: number; at: (end: number) => number };
+
 export type Forecast = {
   method: string;
   horizon: number;
@@ -35,6 +54,8 @@ export type Forecast = {
   /** median % change from latest observation to end of horizon */
   medianChangePct: number;
   backtest: { origins: number; mape: number; coverage80: number; mae?: number } | null;
+  /** what other variables said, when they earned a say (see indicators.ts) */
+  indicators?: IndicatorSummary;
   /** periods left out of the model as likely source errors (still shown as published) */
   ignored?: string[];
   /** simulated value paths (only with keepPaths; never written to disk) */
@@ -210,7 +231,7 @@ function core(y: number[], h: number, sims: number, seed: number, scale = 1, s =
 export function forecast(
   obs: Obs[],
   freq: Freq,
-  opts: { horizonYears?: number; sims?: number; seed?: number; backtest?: boolean; scale?: number; keepPaths?: boolean } = {},
+  opts: { horizonYears?: number; sims?: number; seed?: number; backtest?: boolean; scale?: number; keepPaths?: boolean; tilt?: Tilt } = {},
 ): Forecast {
   // Calibrate band width: widen residuals until the historical 80% band actually
   // contained ~80% of outcomes in the backtest (one-step residuals understate
@@ -237,6 +258,9 @@ export function forecast(
   const startIdx = obs.length; // seasonal index of the first forecast step
   const des = values.map((v, i) => fwd(sf ? v / sf.hist[i] : v));
   const { paths } = core(des, h, sims, seed, opts.scale ?? 1, s);
+  // other variables' correction, phased in evenly over the horizon
+  const tilt = opts.tilt?.now ?? 0;
+  if (tilt) for (const path of paths) for (let k = 0; k < h; k++) path[k] += (tilt * (k + 1)) / h;
 
   const reseason = (v: number, k: number) => {
     const x = inv(v);
@@ -272,21 +296,38 @@ export function forecast(
     points,
     probUp,
     medianChangePct,
-    backtest: opts.backtest === false ? null : backtest(obs, freq, h, opts.scale ?? 1),
+    backtest: opts.backtest === false ? null : backtest(obs, freq, h, opts.scale ?? 1, opts.tilt?.at),
     ...(opts.keepPaths ? { samples: paths.map((path) => path.map((v, k) => reseason(v, k))) } : {}),
   };
 }
 
-/** Rolling-origin backtest: how far off was the h-step-ahead median, historically? */
-export function backtest(obs: Obs[], freq: Freq, h: number, scale = 1) {
+/** Shortest history a backtest may start from. */
+export const minTrain = (freq: Freq) => Math.max(periodsPerYear(freq) * 4, 12);
+
+/** Up to 12 past moments, half a year apart, as the number of observations known then. */
+export function backtestOrigins(n: number, freq: Freq, h: number): number[] {
+  const out: number[] = [];
+  for (let end = n - h; end >= minTrain(freq) && out.length < 12; end -= Math.max(1, Math.floor(periodsPerYear(freq) / 2))) out.push(end);
+  return out;
+}
+
+/** Trend model's central h-step forecast only, without simulation (log scale for positive series). */
+export function trendEnd(values: number[], freq: Freq, h: number, log: boolean): number {
   const s = periodsPerYear(freq);
-  const minTrain = Math.max(s * 4, 12);
-  const origins: number[] = [];
-  for (let end = obs.length - h; end >= minTrain && origins.length < 12; end -= Math.max(1, Math.floor(s / 2))) origins.push(end);
+  const sf = values.every((v) => v > 0) ? seasonalPattern(values, s) : null;
+  const y = values.map((v, i) => (log ? Math.log(sf ? v / sf.hist[i] : v) : v));
+  const end = (holtPath(fitHolt(y, s), h)[h - 1] + driftPath(y, h, s)[h - 1]) / 2;
+  return sf ? end + Math.log(sf.future[(values.length + h - 1) % s]) : end;
+}
+
+/** Rolling-origin backtest: how far off was the h-step-ahead median, historically? */
+export function backtest(obs: Obs[], freq: Freq, h: number, scale = 1, tiltAt?: (end: number) => number) {
+  const s = periodsPerYear(freq);
+  const origins = backtestOrigins(obs.length, freq, h);
   if (origins.length < 3) return null;
   let ape = 0, ae = 0, inside = 0;
   for (const end of origins) {
-    const f = forecast(obs.slice(0, end), freq, { sims: 400, backtest: false, horizonYears: h / s, scale });
+    const f = forecast(obs.slice(0, end), freq, { sims: 400, backtest: false, horizonYears: h / s, scale, tilt: tiltAt ? { now: tiltAt(end), at: tiltAt } : undefined });
     const actual = obs[end + h - 1].value;
     const pt = f.points[h - 1];
     ape += Math.abs((pt.p50 - actual) / actual);

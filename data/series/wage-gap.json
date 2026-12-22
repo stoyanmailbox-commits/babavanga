@@ -1,0 +1,134 @@
+{
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/2584",
+  "dataset": "Infostat 2584, 2861"
+ },
+ "group": "wages",
+ "fetchedAt": "2026-12-22T17:51:33.426Z",
+ "id": "wage-gap",
+ "title": {
+  "bg": "С колко жените получават по-малко",
+  "en": "How much less women are paid"
+ },
+ "unit": {
+  "bg": "% под заплатата на мъжете",
+  "en": "% below men's pay"
+ },
+ "kind": "rate",
+ "decimals": 1,
+ "notes": {
+  "bg": "Разлика в средните годишни заплати, без поправка за професия, стаж или работно време.",
+  "en": "Difference in average annual pay, not adjusted for occupation, experience or hours."
+ },
+ "observations": [
+  {
+   "period": "2000",
+   "value": 24.4755
+  },
+  {
+   "period": "2001",
+   "value": 23.3254
+  },
+  {
+   "period": "2002",
+   "value": 21.5532
+  },
+  {
+   "period": "2003",
+   "value": 18.8476
+  },
+  {
+   "period": "2004",
+   "value": 17.6471
+  },
+  {
+   "period": "2005",
+   "value": 17.736
+  },
+  {
+   "period": "2006",
+   "value": 16.7496
+  },
+  {
+   "period": "2007",
+   "value": 16.6435
+  },
+  {
+   "period": "2008",
+   "value": 17.8367
+  },
+  {
+   "period": "2009",
+   "value": 19.0891
+  },
+  {
+   "period": "2010",
+   "value": 19.2779
+  },
+  {
+   "period": "2011",
+   "value": 19.3998
+  },
+  {
+   "period": "2012",
+   "value": 20.5518
+  },
+  {
+   "period": "2013",
+   "value": 19.6703
+  },
+  {
+   "period": "2014",
+   "value": 20.0999
+  },
+  {
+   "period": "2015",
+   "value": 21.195
+  },
+  {
+   "period": "2016",
+   "value": 20.1763
+  },
+  {
+   "period": "2017",
+   "value": 20.1414
+  },
+  {
+   "period": "2018",
+   "value": 19.959
+  },
+  {
+   "period": "2019",
+   "value": 19.6912
+  },
+  {
+   "period": "2020",
+   "value": 18.3854
+  },
+  {
+   "period": "2021",
+   "value": 17.6852
+  },
+  {
+   "period": "2022",
+   "value": 18.8862
+  },
+  {
+   "period": "2023",
+   "value": 19.2639
+  },
+  {
+   "period": "2024",
+   "value": 17.7216
+  },
+  {
+   "period": "2025",
+   "value": 17.0092
+  }
+ ]
+}

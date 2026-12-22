@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, locales } from "@/lib/i18n";
+import { alternates, isLocale, locales } from "@/lib/i18n";
 import { getSeries } from "@/lib/data";
 import { genericTopics, topicBySlug } from "@/lib/topics";
 import { SeriesPanel } from "@/components/SeriesPanel";
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[topic]">): Promise<Metadata> {
   const { lang, topic } = await params;
   const t = topicBySlug(topic);
-  return t && isLocale(lang) ? { title: t.title[lang], description: t.lead?.[lang] } : {};
+  return t && isLocale(lang) ? { title: t.title[lang], description: t.lead?.[lang], alternates: alternates(topic) } : {};
 }
 
 export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">) {

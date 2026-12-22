@@ -1,9 +1,15 @@
-import { fetchIfChanged, forget } from "../../lib/http";
+import { fetchIfChanged, forget, FORCE } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
-import { writeSeries } from "../../lib/store";
+import { readSeries, writeSeries } from "../../lib/store";
 import type { Series } from "../../../src/lib/series";
 
 /** Config-driven Eurostat series for Bulgaria (one series per definition). */
+const PCT = { bg: "%", en: "%" };
+const I21 = { bg: "индекс, 2021 = 100", en: "index, 2021 = 100" };
+const I25 = { bg: "индекс, 2025 = 100", en: "index, 2025 = 100" };
+const AVG = { bg: "дългосрочна средна = 100", en: "long-run average = 100" };
+const BAL = { bg: "баланс: оптимисти минус песимисти", en: "balance: optimists minus pessimists" };
+
 type Def = Omit<Series, "observations" | "fetchedAt" | "source"> & { dataset: string; filters: Record<string, string> };
 
 const DEFS: Def[] = [
@@ -100,6 +106,35 @@ const DEFS: Def[] = [
     decimals: 1,
     group: "economy",
   },
+  // Economy-wide context: inputs to the indicator model (src/lib/indicators.ts); some also shown on the labour page.
+  ...(
+    [
+      ["ctx-sentiment", "ei_bssi_m_r2", { geo: "BG", indic: "BS-ESI-I", s_adj: "SA" }, "Икономически нагласи, България", "Economic sentiment, Bulgaria", "M", "level", AVG, false],
+      ["ctx-sentiment-eu", "ei_bssi_m_r2", { geo: "EU27_2020", indic: "BS-ESI-I", s_adj: "SA" }, "Икономически нагласи, ЕС", "Economic sentiment, EU", "M", "level", AVG, false],
+      ["ctx-consumer", "ei_bsco_m", { geo: "BG", indic: "BS-CSMCI", s_adj: "SA", unit: "BAL" }, "Доверие на потребителите", "Consumer confidence", "M", "rate", BAL, false],
+      ["ctx-builders", "ei_bsbu_m_r2", { geo: "BG", indic: "BS-CCI-BAL", s_adj: "SA" }, "Доверие на строителите", "Builders' confidence", "M", "rate", BAL, false],
+      ["ctx-euribor", "irt_st_m", { geo: "EA", int_rt: "IRT_M3" }, "Тримесечен Euribor", "3-month Euribor", "M", "rate", PCT, false],
+      ["ctx-industry", "sts_inpr_m", { geo: "BG", nace_r2: "B-D", s_adj: "SCA", unit: "I21" }, "Промишлено производство", "Industrial production", "M", "level", I21, true],
+      ["ctx-retail", "sts_trtu_m", { geo: "BG", nace_r2: "G47", s_adj: "SCA", unit: "I21", indic_bt: "VOL_SLS" }, "Продажби на дребно (обем)", "Retail sales (volume)", "M", "level", I21, true],
+      ["ctx-employment", "lfsi_emp_q", { geo: "BG", indic_em: "EMP_LFS", s_adj: "SA", sex: "T", age: "Y20-64", unit: "PC_POP" }, "Заетост (20–64 г.)", "Employment rate (20–64)", "Q", "rate", PCT, true],
+      ["ctx-vacancies", "jvs_q_nace2", { geo: "BG", nace_r2: "B-S", s_adj: "NSA", indic_em: "JVR", sizeclas: "TOTAL" }, "Свободни работни места", "Job vacancy rate", "Q", "rate", PCT, false],
+      ["ctx-gdp-eu", "namq_10_gdp", { geo: "EU27_2020", unit: "CLV_PCH_SM", s_adj: "SCA", na_item: "B1GQ" }, "Растеж на БВП, ЕС", "GDP growth, EU", "Q", "rate", PCT, false],
+      ["ctx-hicp-eu", "prc_hicp_minr", { geo: "EU27_2020", coicop18: "TOTAL", unit: "I25" }, "Потребителски цени, ЕС", "Consumer prices, EU", "M", "level", I25, false],
+    ] as const
+  ).map(
+    ([id, dataset, filters, bg, en, freq, kind, unit, fc]): Def => ({
+      id,
+      dataset,
+      filters: { ...filters },
+      title: { bg, en },
+      unit,
+      kind,
+      freq,
+      decimals: 1,
+      group: "context",
+      ...(fc ? {} : { noForecast: true }),
+    }),
+  ),
 ];
 
 const normPeriod = (p: string) => p.replace(/^(\d{4})M(\d{2})$/, "$1-$2").replace(/^(\d{4})Q(\d)$/, "$1-Q$2");
@@ -110,7 +145,7 @@ export async function run(): Promise<string[]> {
   for (const d of DEFS) {
     const url = eurostatUrl(d.dataset, d.filters);
     try {
-    const buf = await fetchIfChanged(url);
+    const buf = await fetchIfChanged(url, {}, FORCE || !readSeries(d.id)); // a missing file is always fetched again
     if (!buf) continue;
     const js: JsonStat = JSON.parse(buf.toString("utf8"));
     const parts = decode(js);
@@ -120,7 +155,7 @@ export async function run(): Promise<string[]> {
     if (
       writeSeries({
         ...meta,
-        source: { name: { bg: "Евростат / НСИ", en: "Eurostat / NSI" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
+        source: { name: d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
         fetchedAt: new Date().toISOString(),
         sourceUpdated: js.updated,
         observations: parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) })),

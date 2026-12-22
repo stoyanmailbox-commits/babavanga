@@ -20,6 +20,9 @@ Next.js static export (src/) ◄────────────────
   content hashing, writes normalised series to `data/series/`, and recomputes
   forecasts. See [docs/data-sources.md](docs/data-sources.md) for sources,
   release calendars and licensing.
+- **Indicator model** (`src/lib/indicators.ts`): tests every other statistic as an
+  input to each monthly and quarterly forecast, and uses them only where they
+  lowered past error.
 - **Forecasts** (`src/lib/forecast.ts`): log damped-trend Holt + drift ensemble,
   bootstrap uncertainty bands, calibrated and scored by a rolling-origin backtest
   that the site publishes.
@@ -52,3 +55,11 @@ npm run build       # static site in out/
 
 Forecasts are statistical extrapolations, not financial advice. Not affiliated
 with NSI, BNB, the ECB or Eurostat.
+
+## Going live on GitHub Pages
+
+1. Settings → Pages → Source: GitHub Actions.
+2. Set the repository variable `PAGES_ENABLED` to `true`.
+3. Run the "Deploy site" workflow. Later pushes and data updates deploy by themselves.
+
+Pages carry `noindex` until `ALLOW_INDEXING: "true"` is set in the build step.

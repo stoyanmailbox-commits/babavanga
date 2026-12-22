@@ -4,6 +4,7 @@ import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import { yoy } from "@/lib/stats";
 import { ForecastChart } from "./charts/ForecastChart";
 import { toneText } from "./tone";
+import { IndicatorNote } from "./IndicatorNote";
 
 export function chartLabels(lang: Locale) {
   return { measured: ui.measured[lang], forecast: ui.forecast[lang], range80: ui.range80[lang], range50: ui.range50[lang] };
@@ -89,6 +90,7 @@ export function SeriesPanel({
           </p>
         ) : null}
         <KeyFigures s={s} lang={lang} />
+        <IndicatorNote s={s} lang={lang} />
         <SourceLine s={s} lang={lang} />
       </div>
       <div className="min-w-0">

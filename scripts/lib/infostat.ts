@@ -76,12 +76,31 @@ export function parsePivot(page: string): InfostatRecord[] {
   return out;
 }
 
-const QUARTER: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4 };
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const ORDINAL = ["first quarter", "second quarter", "third quarter", "fourth quarter"];
 
-/** Quarterly datasets split time into a year (`periods1`) and a Roman quarter (`periods`). */
+/**
+ * Three ways of writing time: year + Roman quarter ("2026" / "II"), year + ordinal
+ * ("2026" / "second quarter"), or months glued to the year ("2026IX").
+ */
 export function infostatPeriod(dims: Record<string, string>): string {
-  const q = QUARTER[dims.periods];
-  return dims.periods1 && q ? `${dims.periods1}-Q${q}` : dims.periods;
+  if (dims.periods1) {
+    const q = ROMAN.indexOf(dims.periods) + 1;
+    if (q < 1 || q > 4) throw new Error(`unexpected Infostat quarter "${dims.periods}"`);
+    return `${dims.periods1}-Q${q}`;
+  }
+  if (dims.periods_name) {
+    const q = ORDINAL.indexOf(dims.periods_name) + 1;
+    if (!q) throw new Error(`unexpected Infostat quarter "${dims.periods_name}"`);
+    return `${dims.periods}-Q${q}`;
+  }
+  const m = /^(\d{4})([IVX]+)$/.exec(dims.periods);
+  if (m) {
+    const month = ROMAN.indexOf(m[2]) + 1;
+    if (!month) throw new Error(`unexpected Infostat month "${dims.periods}"`);
+    return `${m[1]}-${String(month).padStart(2, "0")}`;
+  }
+  return dims.periods;
 }
 
 async function request(url: string, init: RequestInit = {}): Promise<string> {

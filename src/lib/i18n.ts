@@ -1,3 +1,6 @@
+/** The same page in the other language, for search engines. */
+export const alternates = (path: string) => ({ languages: { bg: `/bg/${path}/`, en: `/en/${path}/` } });
+
 export const locales = ["bg", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "bg";

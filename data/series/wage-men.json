@@ -1,0 +1,131 @@
+{
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/2584",
+  "dataset": "Infostat 2584, 2861"
+ },
+ "group": "wages",
+ "fetchedAt": "2026-12-22T17:51:33.426Z",
+ "id": "wage-men",
+ "title": {
+  "bg": "Средна годишна заплата на мъжете",
+  "en": "Average annual pay, men"
+ },
+ "unit": {
+  "bg": "€ годишно, бруто",
+  "en": "€ a year, gross"
+ },
+ "decimals": 0,
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2000",
+   "value": 1573
+  },
+  {
+   "period": "2001",
+   "value": 1672
+  },
+  {
+   "period": "2002",
+   "value": 1777
+  },
+  {
+   "period": "2003",
+   "value": 1857
+  },
+  {
+   "period": "2004",
+   "value": 1972
+  },
+  {
+   "period": "2005",
+   "value": 2182
+  },
+  {
+   "period": "2006",
+   "value": 2412
+  },
+  {
+   "period": "2007",
+   "value": 2878
+  },
+  {
+   "period": "2008",
+   "value": 3661
+  },
+  {
+   "period": "2009",
+   "value": 4128
+  },
+  {
+   "period": "2010",
+   "value": 4404
+  },
+  {
+   "period": "2011",
+   "value": 4665
+  },
+  {
+   "period": "2012",
+   "value": 5002
+  },
+  {
+   "period": "2013",
+   "value": 5277
+  },
+  {
+   "period": "2014",
+   "value": 5607
+  },
+  {
+   "period": "2015",
+   "value": 6025
+  },
+  {
+   "period": "2016",
+   "value": 6468
+  },
+  {
+   "period": "2017",
+   "value": 7070
+  },
+  {
+   "period": "2018",
+   "value": 7801
+  },
+  {
+   "period": "2019",
+   "value": 8613
+  },
+  {
+   "period": "2020",
+   "value": 9377
+  },
+  {
+   "period": "2021",
+   "value": 10489
+  },
+  {
+   "period": "2022",
+   "value": 11977
+  },
+  {
+   "period": "2023",
+   "value": 13829
+  },
+  {
+   "period": "2024",
+   "value": 15625
+  },
+  {
+   "period": "2025",
+   "value": 17373
+  }
+ ]
+}
