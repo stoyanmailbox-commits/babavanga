@@ -4,19 +4,19 @@
 // strokes are thickened so the line survives at 16–32 px.
 import sharp from 'sharp';
 import fs from 'node:fs';
-export const C = { INK: '#14263C', MIST: '#A9C3D4', CORAL: '#F04E30', PAPER: '#F6F1E7', CREAM: '#FFF7E8' };
+export const C = { INK: '#14263C', MIST: '#A9C3D4', GOLD: '#D99A0B', PAPER: '#F6F1E7', CREAM: '#FFF7E8' };
 // Three forecast dots marching up-right from the line end, spaced so they never touch.
-function dots(k, coral) {
+function dots(k, gold) {
   const dir = [0.72, -0.69], gap = 16 * k, rs = [17 * k, 22 * k, 27 * k];
   let d = 30 * k / 2 + gap, out = '';
   for (const r of rs) {
     d += r;
-    out += `<circle cx="${(1002 + dir[0] * d).toFixed(1)}" cy="${(512 + dir[1] * d).toFixed(1)}" r="${r.toFixed(1)}" fill="${coral}"/>`;
+    out += `<circle cx="${(1002 + dir[0] * d).toFixed(1)}" cy="${(512 + dir[1] * d).toFixed(1)}" r="${r.toFixed(1)}" fill="${gold}"/>`;
     d += r + gap;
   }
   return out;
 }
-export function smallMark({ ink = C.INK, mist = C.MIST, coral = C.CORAL, k = 1.9, fold = true } = {}) {
+export function smallMark({ ink = C.INK, mist = C.MIST, gold = C.GOLD, k = 1.9, fold = true } = {}) {
   const w = 30 * k;
   return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M250 600 L322 556 C400 440 450 240 580 150 C620 122 660 110 700 108" stroke="${ink}" stroke-width="${w}"/>
@@ -26,7 +26,7 @@ export function smallMark({ ink = C.INK, mist = C.MIST, coral = C.CORAL, k = 1.9
 </g>
 <circle cx="322" cy="556" r="${w * 1.0}" fill="${ink}"/>
 <circle cx="782" cy="540" r="${w * 1.0}" fill="${ink}"/>
-${dots(k, coral)}`;
+${dots(k, gold)}`;
 }
 // Square icon. bg: colour or 'none'. rx as fraction of size.
 export function icon({ bg = C.INK, dark = true, rx = 0.22, k, fold, pad = 0.1 } = {}) {

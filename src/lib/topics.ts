@@ -5,43 +5,74 @@ import type { L10n } from "./i18n";
  * Adding a topic = add series to the ingest adapters + an entry here.
  * Topics with `custom: true` have their own page folder (e.g. housing);
  * the rest render through the generic topic page from `sections`.
+ *
+ * Questions ask about the present: measured figures lead, the forecast only supports.
  */
+export type GroupId = "money" | "economy" | "people";
+export const GROUPS: { id: GroupId; title: L10n }[] = [
+  { id: "money", title: { bg: "Пари", en: "Money" } },
+  { id: "people", title: { bg: "Хора", en: "People" } },
+  { id: "economy", title: { bg: "Икономика", en: "Economy" } },
+];
+
+/** The figure that stands for the topic, on its card and at the top of its page. */
+export type Headline = {
+  series: string;
+  /** "change": an index, where only its change means something; "level": the value itself */
+  mode: "change" | "level";
+  /** monthly flows (nights, exports) read better as the total of the last twelve months */
+  sum12?: boolean;
+  /** what the number is, in a few words */
+  label: L10n;
+  prefix?: string;
+  suffix?: L10n;
+  divide?: number;
+  decimals?: number;
+};
+
+export type Section = {
+  title: L10n;
+  lead?: L10n;
+  series?: string[];
+  /** latest values side by side as bars, with an earlier year for comparison */
+  bars?: { series: string[]; then: string; total?: string; note?: L10n };
+};
+
 export type Topic = {
   slug: string;
-  status: "live" | "soon";
+  group: GroupId;
   title: L10n;
-  /** the question the page answers, shown on the hub */
+  /** the question the page answers, shown on the card */
   question: L10n;
   lead?: L10n;
-  /** series shown on the hub row */
-  headline?: string;
-  /** how to read the headline on the hub: yoy change of an index, or the level itself */
-  headlineMode?: "yoy" | "level";
+  headline: Headline;
   custom?: boolean;
-  sections?: { title: L10n; lead?: L10n; series: string[] }[];
+  sections?: Section[];
 };
+
+const PCT = { bg: "%", en: "%" };
+const MLN = { bg: " млн.", en: " million" };
+const BLN = { bg: " млрд.", en: " billion" };
 
 export const topics: Topic[] = [
   {
     slug: "housing",
-    status: "live",
+    group: "money",
     custom: true,
     title: { bg: "Жилища и ипотеки", en: "Housing and mortgages" },
-    question: { bg: "Колко ще поскъпнат жилищата догодина?", en: "How much will homes cost a year from now?" },
-    headline: "hpi-total",
-    headlineMode: "yoy",
+    question: { bg: "Колко поскъпнаха жилищата?", en: "How much have homes gone up?" },
+    headline: { series: "hpi-total", mode: "change", label: { bg: "цени на жилищата", en: "house prices" } },
   },
   {
     slug: "prices",
-    status: "live",
+    group: "money",
     title: { bg: "Цени и инфлация", en: "Prices and inflation" },
-    question: { bg: "Колко ще поскъпне животът?", en: "How much dearer will living get?" },
+    question: { bg: "Колко поскъпна животът?", en: "How much dearer is living?" },
     lead: {
       bg: "Хармонизираният индекс на потребителските цени: общо и по групи, които най-много тежат в семейния бюджет.",
       en: "The harmonised index of consumer prices: overall, and the groups that weigh most on a household budget.",
     },
-    headline: "hicp-total",
-    headlineMode: "yoy",
+    headline: { series: "hicp-total", mode: "change", label: { bg: "потребителски цени", en: "consumer prices" } },
     sections: [
       { title: { bg: "Общо", en: "Overall" }, series: ["hicp-total"] },
       {
@@ -53,27 +84,124 @@ export const topics: Topic[] = [
   },
   {
     slug: "wages",
-    status: "live",
+    group: "money",
     custom: true,
     title: { bg: "Заплати и доходи", en: "Wages and income" },
-    question: { bg: "Каква ще е средната заплата догодина?", en: "What will the average wage be next year?" },
-    headline: "wage-month",
-    headlineMode: "yoy",
+    question: { bg: "Колко се получава в България?", en: "What do people earn in Bulgaria?" },
+    headline: { series: "wage-month", mode: "level", prefix: "€", label: { bg: "средна брутна заплата", en: "average gross monthly wage" } },
+  },
+  {
+    slug: "finance",
+    group: "money",
+    title: { bg: "Държавни пари", en: "Public finances" },
+    question: { bg: "Колко дължи държавата?", en: "How much does the state owe?" },
+    lead: {
+      bg: "Дългът, дефицитът и за какво отиват парите, които държавата събира и харчи.",
+      en: "The debt, the deficit, and where the money the state collects ends up.",
+    },
+    headline: { series: "fin-debt", mode: "level", suffix: { bg: "% от БВП", en: "% of GDP" }, decimals: 1, label: { bg: "държавен дълг", en: "government debt" } },
+    sections: [
+      { title: { bg: "Дълг и дефицит", en: "Debt and deficit" }, series: ["fin-debt", "fin-debt-eur", "fin-balance"] },
+      {
+        title: { bg: "За какво се харчат", en: "Where it goes" },
+        lead: { bg: "Как се разпределят всеки 100 евро държавни разходи.", en: "How every €100 of government spending is split." },
+        bars: { series: ["gf10", "gf07", "gf04", "gf09", "gf01", "gf03", "gf02", "gf06", "gf08", "gf05"].map((c) => `fin-spend-${c}`), then: "2015" },
+      },
+      {
+        title: { bg: "Колко голяма е държавата", en: "How big the state is" },
+        lead: { bg: "Приходите и разходите на държавата спрямо цялата икономика.", en: "Government revenue and spending against the whole economy." },
+        series: ["fin-revenue", "fin-spending"],
+      },
+    ],
+  },
+  {
+    slug: "population",
+    group: "people",
+    custom: true,
+    title: { bg: "Население", en: "Population" },
+    question: { bg: "Колко сме?", en: "How many of us are there?" },
+    headline: { series: "pop-total", mode: "level", divide: 1e6, decimals: 2, suffix: MLN, label: { bg: "души живеят в България", en: "people live in Bulgaria" } },
+  },
+  {
+    slug: "health",
+    group: "people",
+    title: { bg: "Здраве", en: "Health" },
+    question: { bg: "Живеем ли по-дълго?", en: "Are we living longer?" },
+    lead: {
+      bg: "Колко живеем и колко от годините са здрави, от какво умираме и кой ни лекува.",
+      en: "How long we live and how many of those years are healthy, what we die of, and who treats us.",
+    },
+    headline: { series: "pop-life-expectancy", mode: "level", decimals: 1, suffix: { bg: " г.", en: " years" }, label: { bg: "очаквана продължителност на живота", en: "life expectancy at birth" } },
+    sections: [
+      { title: { bg: "Колко живеем", en: "How long we live" }, series: ["pop-life-expectancy", "health-healthy-years", "health-infant"] },
+      {
+        title: { bg: "От какво умираме", en: "What we die of" },
+        lead: { bg: "Починали за годината според основната причина.", en: "Deaths in the year by main cause." },
+        bars: {
+          series: ["health-d-circulatory", "health-d-cancer", "health-d-respiratory", "health-d-digestive", "health-d-external", "health-d-covid"],
+          then: "2019",
+          total: "health-d-total",
+          note: { bg: "Процентите са от всички починали. По-редките причини не са показани.", en: "Percentages are of all deaths. Less common causes are not shown." },
+        },
+      },
+      {
+        title: { bg: "Кой ни лекува", en: "Who treats us" },
+        lead: { bg: "В България има повече лекари, отколкото медицински сестри.", en: "Bulgaria has more doctors than nurses." },
+        series: ["health-doctors", "health-nurses", "health-beds", "health-pocket"],
+      },
+    ],
+  },
+  {
+    slug: "education",
+    group: "people",
+    title: { bg: "Образование", en: "Education" },
+    question: { bg: "Колко от младите имат висше?", en: "How many young people have a degree?" },
+    lead: {
+      bg: "Колко деца и младежи учат, колко завършват и колко остават извън училище и работа.",
+      en: "How many children and young people study, how many finish, and how many are left without school or work.",
+    },
+    headline: { series: "edu-degree", mode: "level", decimals: 1, suffix: PCT, label: { bg: "от хората на 25–34 г. са висшисти", en: "of people aged 25–34 have a degree" } },
+    sections: [
+      { title: { bg: "Докъде стигат младите", en: "How far young people get" }, series: ["edu-degree", "edu-leavers", "edu-neet"] },
+      {
+        title: { bg: "Колко деца учат", en: "How many children study" },
+        lead: { bg: "Броят им следва раждаемостта отпреди години.", en: "Their number follows the births of years ago." },
+        series: ["edu-kindergarten", "edu-primary", "edu-secondary", "edu-enrolled"],
+      },
+    ],
+  },
+  {
+    slug: "safety",
+    group: "people",
+    title: { bg: "Пътища и престъпност", en: "Roads and crime" },
+    question: { bg: "По-безопасно ли е?", en: "Is it getting safer?" },
+    lead: {
+      bg: "Загиналите на пътя и престъпленията, регистрирани от полицията.",
+      en: "Deaths on the road, and the crimes recorded by the police.",
+    },
+    headline: { series: "safe-road-deaths", mode: "level", label: { bg: "загинали на пътя за годината", en: "people killed on the road in the year" } },
+    sections: [
+      { title: { bg: "На пътя", en: "On the road" }, series: ["safe-road-deaths", "safe-road-injured"] },
+      {
+        title: { bg: "Престъпления", en: "Crime" },
+        lead: { bg: "Само регистрираните от полицията. Когато хората подават по-малко сигнали, числото пада, без да е станало по-безопасно.", en: "Only what the police recorded. When people report less, the number falls without life getting safer." },
+        series: ["safe-homicide", "safe-robbery", "safe-burglary", "safe-theft", "safe-fraud"],
+      },
+    ],
   },
   {
     slug: "labour",
-    status: "live",
+    group: "economy",
     title: { bg: "Труд и икономика", en: "Work and the economy" },
-    question: { bg: "Ще има ли работа за всички?", en: "Will there be enough jobs?" },
+    question: { bg: "Има ли работа за всички?", en: "Are there enough jobs?" },
     lead: {
       bg: "Колко хора работят, расте ли икономиката и какво очакват фирмите и домакинствата.",
       en: "How many people work, whether the economy is growing, and what firms and households expect.",
     },
-    headline: "unemployment",
-    headlineMode: "level",
+    headline: { series: "unemployment", mode: "level", decimals: 1, suffix: PCT, label: { bg: "безработица", en: "unemployment" } },
     sections: [
       { title: { bg: "Работа", en: "Jobs" }, series: ["unemployment", "ctx-employment", "ctx-vacancies", "labour-cost"] },
-      { title: { bg: "Растеж", en: "Growth" }, series: ["gdp-growth", "ctx-industry", "ctx-retail"] },
+      { title: { bg: "Растеж", en: "Growth" }, series: ["gdp-growth", "ctx-retail"] },
       {
         title: { bg: "Нагласи", en: "Mood" },
         lead: { bg: "Анкети сред фирми и домакинства. Обикновено се обръщат преди самата икономика.", en: "Surveys of firms and households. They tend to turn before the economy does." },
@@ -82,29 +210,90 @@ export const topics: Topic[] = [
     ],
   },
   {
-    slug: "population",
-    status: "live",
-    custom: true,
-    title: { bg: "Население", en: "Population" },
-    question: { bg: "Колко ще сме след десет години?", en: "How many of us will there be in ten years?" },
-    headline: "pop-total",
-    headlineMode: "yoy",
+    slug: "trade",
+    group: "economy",
+    title: { bg: "Външна търговия", en: "Foreign trade" },
+    question: { bg: "Колко продаваме на света?", en: "How much do we sell to the world?" },
+    lead: {
+      bg: "Стоките, които България изнася и внася, накъде отиват и какво представляват.",
+      en: "The goods Bulgaria exports and imports, where they go, and what they are.",
+    },
+    headline: { series: "trade-exports", mode: "level", sum12: true, prefix: "€", divide: 1e3, decimals: 1, suffix: BLN, label: { bg: "износ за 12 месеца", en: "exports over 12 months" } },
+    sections: [
+      { title: { bg: "Износ и внос", en: "Exports and imports" }, series: ["trade-exports", "trade-imports", "trade-balance"] },
+      { title: { bg: "Накъде", en: "Where to" }, series: ["trade-exports-eu", "trade-exports-noneu"] },
+      {
+        title: { bg: "Какво изнасяме", en: "What we export" },
+        lead: { bg: "Повечето са суровини и части, които други довършват.", en: "Most of it is materials and parts that others finish." },
+        bars: { series: ["trade-exports-materials", "trade-exports-consumer", "trade-exports-machines"], then: "2015", note: { bg: "Общо за последните 12 месеца. Горивата и част от стоките не са разпределени.", en: "Totals for the last 12 months. Fuels and some goods are not allocated." } },
+      },
+    ],
+  },
+  {
+    slug: "industry",
+    group: "economy",
+    title: { bg: "Промишленост", en: "Industry" },
+    question: { bg: "Расте ли производството?", en: "Is output growing?" },
+    lead: {
+      bg: "Колко произвеждат заводите и строителите, на какви цени и кои отрасли дърпат напред.",
+      en: "How much factories and builders produce, at what prices, and which industries lead.",
+    },
+    headline: { series: "ctx-industry", mode: "change", label: { bg: "промишлено производство", en: "industrial output" } },
+    sections: [
+      { title: { bg: "Общо", en: "Overall" }, series: ["ctx-industry", "ind-construction", "ind-producer-prices", "ind-capacity"] },
+      {
+        title: { bg: "По отрасли", en: "By industry" },
+        lead: { bg: "Обем на производството, 2021 = 100, изчистен от сезонността.", en: "Volume of output, 2021 = 100, seasonally adjusted." },
+        series: ["ind-electrical", "ind-vehicles", "ind-machinery", "ind-food", "ind-chemicals", "ind-metals", "ind-clothes"],
+      },
+    ],
+  },
+  {
+    slug: "energy",
+    group: "economy",
+    title: { bg: "Енергия", en: "Energy" },
+    question: { bg: "Колко струва токът и откъде идва?", en: "What does power cost, and where is it from?" },
+    lead: {
+      bg: "Цените за домакинствата, производството на ток по източници и колко чиста е енергията ни.",
+      en: "Household prices, power generation by source, and how clean our energy is.",
+    },
+    headline: { series: "energy-power-price", mode: "level", prefix: "€", decimals: 3, label: { bg: "за киловатчас ток у дома", en: "per kilowatt-hour at home" } },
+    sections: [
+      { title: { bg: "Цени за дома", en: "Household prices" }, series: ["energy-power-price", "energy-gas-price", "energy-cold-homes"] },
+      {
+        title: { bg: "Откъде идва токът", en: "Where power comes from" },
+        lead: { bg: "Произведено за последните 12 месеца спрямо 2018 г.", en: "Generated over the last 12 months, against 2018." },
+        bars: { series: ["energy-gen-nuclear", "energy-gen-coal", "energy-gen-solar", "energy-gen-hydro", "energy-gen-wind"], then: "2018", total: "energy-gen-total" },
+      },
+      { title: { bg: "Производство по месеци", en: "Generation by month" }, series: ["energy-gen-total", "energy-gen-solar", "energy-gen-coal"] },
+      { title: { bg: "Колко чиста е", en: "How clean it is" }, series: ["energy-renewable", "energy-dependence", "energy-emissions"] },
+    ],
+  },
+  {
+    slug: "agriculture",
+    group: "economy",
+    title: { bg: "Земеделие", en: "Agriculture" },
+    question: { bg: "Каква беше реколтата?", en: "How was the harvest?" },
+    lead: {
+      bg: "Реколтите от основните култури, цената на земята и животните в стопанствата.",
+      en: "Harvests of the main crops, the price of land, and the animals on farms.",
+    },
+    headline: { series: "agri-wheat", mode: "level", divide: 1e3, decimals: 1, suffix: { bg: " млн. тона", en: " million tonnes" }, label: { bg: "реколта от пшеница", en: "wheat harvest" } },
+    sections: [
+      { title: { bg: "Реколти", en: "Harvests" }, series: ["agri-wheat", "agri-wheat-yield", "agri-sunflower", "agri-maize"] },
+      { title: { bg: "Земя", en: "Land" }, series: ["agri-land-price", "agri-pasture-price"] },
+      { title: { bg: "Животни", en: "Animals" }, lead: { bg: "Броят им в края на годината.", en: "Counted at the end of the year." }, series: ["agri-cattle", "agri-pigs", "agri-sheep"] },
+    ],
   },
   {
     slug: "tourism",
-    status: "live",
+    group: "economy",
     custom: true,
     title: { bg: "Туризъм", en: "Tourism" },
-    question: { bg: "Ще бъде ли рекорден следващият сезон?", en: "Will next season break records?" },
-    headline: "tour-nights",
-    headlineMode: "yoy",
+    question: { bg: "Колко хора почиват в България?", en: "How many people holiday in Bulgaria?" },
+    headline: { series: "tour-nights", mode: "level", sum12: true, divide: 1e6, decimals: 1, suffix: MLN, label: { bg: "нощувки за 12 месеца", en: "hotel nights over 12 months" } },
   },
-  { slug: "trade", status: "soon", title: { bg: "Външна търговия", en: "Foreign trade" }, question: { bg: "Какво продаваме на света?", en: "What does Bulgaria sell to the world?" } },
-  { slug: "industry", status: "soon", title: { bg: "Промишленост", en: "Industry" }, question: { bg: "Расте ли производството?", en: "Is output growing?" } },
-  { slug: "agriculture", status: "soon", title: { bg: "Земеделие", en: "Agriculture" }, question: { bg: "Каква реколта да очакваме?", en: "What harvest to expect?" } },
-  { slug: "education", status: "soon", title: { bg: "Образование", en: "Education" }, question: { bg: "Колко деца ще тръгнат на училище?", en: "How many children will start school?" } },
 ];
 
-export const liveTopics = () => topics.filter((t) => t.status === "live");
-export const genericTopics = () => liveTopics().filter((t) => !t.custom);
+export const genericTopics = () => topics.filter((t) => !t.custom);
 export const topicBySlug = (slug: string) => topics.find((t) => t.slug === slug);

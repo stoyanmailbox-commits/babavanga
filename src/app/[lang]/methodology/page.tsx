@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { alternates, isLocale } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 import { allSeries } from "@/lib/data";
 import { formatPeriod } from "@/lib/format";
 import { Accuracy } from "@/components/Accuracy";
@@ -21,16 +22,36 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-14 px-5 pt-10 sm:px-8 lg:pt-14">
       <header className="space-y-4">
-        <h1 className="t-h1">{bg ? "Как работят прогнозите" : "How the forecasts work"}</h1>
+        <h1 className="t-h1">{bg ? "Откъде идват числата" : "Where the numbers come from"}</h1>
         <P>
           {bg
-            ? "Всяка прогноза тук е изчислима и проверима: кодът и данните са публични. Няма ясновидство, само статистика, честно описана."
-            : "Every forecast here can be recomputed and checked: the code and data are public. No clairvoyance, just statistics, described honestly."}
+            ? "Водещи са измерените данни от официалната статистика, показани както са публикувани. Прогнозите са наши и стоят отделно от тях. Кодът и данните са публични и всичко може да се провери."
+            : "Measured official statistics come first, shown as published. The forecasts are ours and are kept apart from them. The code and data are public, so everything can be checked."}
         </P>
       </header>
 
       <section className="space-y-4">
-        <h2 className="t-h2">{bg ? "1. Трендов модел (за всеки показател)" : "1. Trend model (every series)"}</h2>
+        <h2 className="t-h2">{bg ? "Как да четете цветовете" : "How to read the colours"}</h2>
+        <ul className="measure space-y-2 text-ink-muted">
+          <li><b className="text-ink">{bg ? "Тъмна линия" : "Dark line"}</b>: {bg ? "измерено (светла линия в тъмната тема)." : "measured (a light line in the dark theme)."}</li>
+          <li><b className="text-gold-text">{bg ? "Златно" : "Gold"}</b>: {bg ? "прогноза. Можете да я скриете от всяка графика." : "forecast. You can hide it on any chart."}</li>
+          <li><b className="text-good">{bg ? "Зелено" : "Green"}</b> {bg ? "и" : "and"} <b className="text-bad">{bg ? "червено" : "red"}</b>: {bg ? "промяна към по-добро или по-лошо, а не просто нагоре или надолу. По-висока безработица е червена, по-ниска е зелена. Поскъпването на жилищата е зелено, защото повечето домакинства живеят в собствен дом, но за купувачите то е лоша новина. Където няма ясно добра посока, няма и цвят." : "a change for the better or worse, not simply up or down. Higher unemployment is red, lower is green. Rising house prices are green because most households own their home, though for buyers they are bad news. Where neither direction is clearly good, there is no colour."}</li>
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "Инструментите" : "The tools"}</h2>
+        <P>
+          {bg ? "Сметките стават на вашето устройство и въведеното не се изпраща никъде. Под всеки " : "They calculate on your device and nothing you enter is sent anywhere. Each "}
+          <a href={asset(`/${lang}/tools/`)} className="text-ink underline underline-offset-2">{bg ? "инструмент" : "tool"}</a>
+          {bg ? " пише как е сметнат. Мястото по заплата е оценка, защото пълното разпределение на заплатите не се публикува." : " explains its own method. The pay ranking is an estimate, because the full distribution of pay is not published."}
+        </P>
+      </section>
+
+      <h2 className="t-h1">{bg ? "Как работят прогнозите" : "How the forecasts work"}</h2>
+
+      <section className="space-y-4">
+        <h2 className="t-h2">{bg ? "1. Трендов модел (за всяка прогноза)" : "1. Trend model (every forecast)"}</h2>
         <P>
           {bg
             ? "Два прости модела върху логаритъма на стойностите, след премахване на сезонността (сезонният профил може да се променя с годините, затова за прогнозата се ползва този от последните години): експоненциално изглаждане със затихващ тренд и случайно блуждаене с дрейф от последните три години. Средната им стойност е точковата прогноза. Несигурността идва от 2000 симулирани пътя с исторически грешки, като ширината на лентите е калибрирана така, че в миналото 80% лентата да е съдържала поне 75% от реалните стойности."

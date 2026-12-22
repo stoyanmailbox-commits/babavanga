@@ -1,0 +1,136 @@
+{
+ "id": "agri-wheat",
+ "title": {
+  "bg": "Реколта от пшеница",
+  "en": "Wheat harvest"
+ },
+ "unit": {
+  "bg": "хил. тона",
+  "en": "thousand tonnes"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apro_cpnh1/default/table",
+  "dataset": "apro_cpnh1"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.468Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 3406.3
+  },
+  {
+   "period": "2001",
+   "value": 4077.5
+  },
+  {
+   "period": "2002",
+   "value": 4122.8
+  },
+  {
+   "period": "2003",
+   "value": 2004
+  },
+  {
+   "period": "2004",
+   "value": 3961.2
+  },
+  {
+   "period": "2005",
+   "value": 3478
+  },
+  {
+   "period": "2006",
+   "value": 3301.9
+  },
+  {
+   "period": "2007",
+   "value": 2390.6
+  },
+  {
+   "period": "2008",
+   "value": 4632.2
+  },
+  {
+   "period": "2009",
+   "value": 3976.8
+  },
+  {
+   "period": "2010",
+   "value": 4094.59
+  },
+  {
+   "period": "2011",
+   "value": 4458.49
+  },
+  {
+   "period": "2012",
+   "value": 4455.1
+  },
+  {
+   "period": "2013",
+   "value": 5504.94
+  },
+  {
+   "period": "2014",
+   "value": 5347.08
+  },
+  {
+   "period": "2015",
+   "value": 5140.14
+  },
+  {
+   "period": "2016",
+   "value": 5801.12
+  },
+  {
+   "period": "2017",
+   "value": 6132.67
+  },
+  {
+   "period": "2018",
+   "value": 5832.45
+  },
+  {
+   "period": "2019",
+   "value": 6162
+  },
+  {
+   "period": "2020",
+   "value": 4710.99
+  },
+  {
+   "period": "2021",
+   "value": 7119.47
+  },
+  {
+   "period": "2022",
+   "value": 6230.43
+  },
+  {
+   "period": "2023",
+   "value": 6623.7
+  },
+  {
+   "period": "2024",
+   "value": 6846.32
+  },
+  {
+   "period": "2025",
+   "value": 7332.13
+  },
+  {
+   "period": "2026",
+   "value": 7500
+  }
+ ]
+}

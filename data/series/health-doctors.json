@@ -1,0 +1,248 @@
+{
+ "id": "health-doctors",
+ "title": {
+  "bg": "Практикуващи лекари",
+  "en": "Practising doctors"
+ },
+ "unit": {
+  "bg": "на 100 хил. души",
+  "en": "per 100,000 people"
+ },
+ "group": "health",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table",
+  "dataset": "hlth_rs_prs2"
+ },
+ "fetchedAt": "2026-12-22T19:12:03.357Z",
+ "sourceUpdated": "2026-07-13T11:00:00+0200",
+ "observations": [
+  {
+   "period": "1970",
+   "value": 186.33
+  },
+  {
+   "period": "1971",
+   "value": 189.58
+  },
+  {
+   "period": "1972",
+   "value": 198.49
+  },
+  {
+   "period": "1973",
+   "value": 204.17
+  },
+  {
+   "period": "1974",
+   "value": 210.15
+  },
+  {
+   "period": "1975",
+   "value": 215.23
+  },
+  {
+   "period": "1976",
+   "value": 220.49
+  },
+  {
+   "period": "1977",
+   "value": 225.79
+  },
+  {
+   "period": "1978",
+   "value": 232.06
+  },
+  {
+   "period": "1979",
+   "value": 240.76
+  },
+  {
+   "period": "1980",
+   "value": 245.96
+  },
+  {
+   "period": "1981",
+   "value": 248.43
+  },
+  {
+   "period": "1982",
+   "value": 258.83
+  },
+  {
+   "period": "1983",
+   "value": 268.76
+  },
+  {
+   "period": "1984",
+   "value": 275.85
+  },
+  {
+   "period": "1985",
+   "value": 286.42
+  },
+  {
+   "period": "1986",
+   "value": 295.27
+  },
+  {
+   "period": "1987",
+   "value": 302.15
+  },
+  {
+   "period": "1988",
+   "value": 308.97
+  },
+  {
+   "period": "1989",
+   "value": 317.88
+  },
+  {
+   "period": "1990",
+   "value": 326.86
+  },
+  {
+   "period": "1991",
+   "value": 310
+  },
+  {
+   "period": "1992",
+   "value": 316.61
+  },
+  {
+   "period": "1993",
+   "value": 335.88
+  },
+  {
+   "period": "1994",
+   "value": 332.73
+  },
+  {
+   "period": "1995",
+   "value": 345.81
+  },
+  {
+   "period": "1996",
+   "value": 353.85
+  },
+  {
+   "period": "1997",
+   "value": 344.74
+  },
+  {
+   "period": "1998",
+   "value": 344.88
+  },
+  {
+   "period": "1999",
+   "value": 344.2
+  },
+  {
+   "period": "2000",
+   "value": 336.91
+  },
+  {
+   "period": "2001",
+   "value": 339.44
+  },
+  {
+   "period": "2002",
+   "value": 353.29
+  },
+  {
+   "period": "2003",
+   "value": 361.76
+  },
+  {
+   "period": "2004",
+   "value": 355.14
+  },
+  {
+   "period": "2005",
+   "value": 367.86
+  },
+  {
+   "period": "2006",
+   "value": 369.5
+  },
+  {
+   "period": "2007",
+   "value": 369.53
+  },
+  {
+   "period": "2008",
+   "value": 366.42
+  },
+  {
+   "period": "2009",
+   "value": 375.47
+  },
+  {
+   "period": "2010",
+   "value": 376.83
+  },
+  {
+   "period": "2011",
+   "value": 385.41
+  },
+  {
+   "period": "2012",
+   "value": 389.61
+  },
+  {
+   "period": "2013",
+   "value": 401.05
+  },
+  {
+   "period": "2014",
+   "value": 406.2
+  },
+  {
+   "period": "2015",
+   "value": 415.25
+  },
+  {
+   "period": "2016",
+   "value": 424.58
+  },
+  {
+   "period": "2017",
+   "value": 435.16
+  },
+  {
+   "period": "2018",
+   "value": 441.45
+  },
+  {
+   "period": "2019",
+   "value": 446.58
+  },
+  {
+   "period": "2020",
+   "value": 452.72
+  },
+  {
+   "period": "2021",
+   "value": 454
+  },
+  {
+   "period": "2022",
+   "value": 456.88
+  },
+  {
+   "period": "2023",
+   "value": 462.97
+  },
+  {
+   "period": "2024",
+   "value": 467.07
+  }
+ ]
+}

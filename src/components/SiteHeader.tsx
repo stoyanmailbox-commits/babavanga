@@ -4,13 +4,17 @@ import { ui, type Locale } from "@/lib/i18n";
 import { ThemeToggle } from "./ThemeToggle";
 import { LangSwitch } from "./LangSwitch";
 import { SiteNav } from "./SiteNav";
-import { liveTopics } from "@/lib/topics";
+import { GROUPS, topics } from "@/lib/topics";
 
 export function SiteHeader({ lang }: { lang: Locale }) {
-  const items = [
-    { href: `/${lang}/`, label: lang === "bg" ? "Всички теми" : "All topics" },
-    ...liveTopics().map((t) => ({ href: `/${lang}/${t.slug}/`, label: t.title[lang] })),
-    { href: `/${lang}/methodology/`, label: lang === "bg" ? "Методология" : "Methodology" },
+  const bg = lang === "bg";
+  const groups = GROUPS.map((g) => ({
+    title: g.title[lang],
+    items: topics.filter((t) => t.group === g.id).map((t) => ({ href: `/${lang}/${t.slug}/`, label: t.title[lang] })),
+  }));
+  const links = [
+    { href: `/${lang}/tools/`, label: bg ? "Инструменти" : "Tools" },
+    { href: `/${lang}/methodology/`, label: bg ? "Методология" : "Methodology" },
   ];
   return (
     <>
@@ -26,7 +30,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
         <ThemeToggle labels={{ light: ui.themeLight[lang], dark: ui.themeDark[lang] }} />
       </nav>
     </header>
-    <SiteNav items={items} />
+    <SiteNav label={bg ? "Теми" : "Topics"} groups={groups} links={links} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { fetchIfChanged, forget, FORCE } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
 import { readSeries, writeSeries } from "../../lib/store";
 import type { Series } from "../../../src/lib/series";
+import type { Obs } from "../../../src/lib/forecast";
 
 /** Config-driven Eurostat series for Bulgaria (one series per definition). */
 const PCT = { bg: "%", en: "%" };
@@ -10,7 +11,12 @@ const I25 = { bg: "индекс, 2025 = 100", en: "index, 2025 = 100" };
 const AVG = { bg: "дългосрочна средна = 100", en: "long-run average = 100" };
 const BAL = { bg: "баланс: оптимисти минус песимисти", en: "balance: optimists minus pessimists" };
 
-type Def = Omit<Series, "observations" | "fetchedAt" | "source"> & { dataset: string; filters: Record<string, string> };
+export type Def = Omit<Series, "observations" | "fetchedAt" | "source"> & {
+  dataset: string;
+  filters: Record<string, string>;
+  /** source publishes half-years: store the average of the two halves, full years only */
+  halfYears?: boolean;
+};
 
 const DEFS: Def[] = [
   {
@@ -139,34 +145,58 @@ const DEFS: Def[] = [
 
 const normPeriod = (p: string) => p.replace(/^(\d{4})M(\d{2})$/, "$1-$2").replace(/^(\d{4})Q(\d)$/, "$1-Q$2");
 
-export async function run(): Promise<string[]> {
-  const changed: string[] = [];
-  const errors: string[] = [];
-  for (const d of DEFS) {
-    const url = eurostatUrl(d.dataset, d.filters);
-    try {
+/** "2025-S1", "2025-S2" → the 2025 average; a year with one half is left out. */
+export function yearsFromHalves(obs: Obs[]): Obs[] {
+  const by = new Map<string, number[]>();
+  for (const o of obs) {
+    const y = o.period.slice(0, 4);
+    by.set(y, [...(by.get(y) ?? []), o.value]);
+  }
+  return [...by].filter(([, v]) => v.length === 2).map(([period, v]) => ({ period, value: (v[0] + v[1]) / 2 }));
+}
+
+async function runDef(d: Def): Promise<boolean> {
+  const url = eurostatUrl(d.dataset, d.filters);
+  try {
     const buf = await fetchIfChanged(url, {}, FORCE || !readSeries(d.id)); // a missing file is always fetched again
-    if (!buf) continue;
+    if (!buf) return false;
     const js: JsonStat = JSON.parse(buf.toString("utf8"));
     const parts = decode(js);
-    if (parts.length !== 1) throw new Error(`${d.id}: expected 1 series, got ${parts.length}`);
-    const { dataset, filters: _f, ...meta } = d;
+    if (parts.length !== 1) throw new Error(`expected 1 series, got ${parts.length}`);
+    const { dataset, filters: _f, halfYears, ...meta } = d;
     void _f;
-    if (
-      writeSeries({
-        ...meta,
-        source: { name: d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
-        fetchedAt: new Date().toISOString(),
-        sourceUpdated: js.updated,
-        observations: parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) })),
-      })
-    )
-      changed.push(d.id);
-    } catch (e) {
-      forget(url); // retry next run instead of treating it as "unchanged"
-      errors.push(`${d.id}: ${(e as Error).message}`);
-    }
+    const obs = parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) }));
+    return writeSeries({
+      ...meta,
+      source: { name: d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
+      fetchedAt: new Date().toISOString(),
+      sourceUpdated: js.updated,
+      observations: halfYears ? yearsFromHalves(obs) : obs,
+    });
+  } catch (e) {
+    forget(url); // retry next run instead of treating it as "unchanged"
+    throw new Error(`${d.id}: ${(e as Error).message}`);
   }
+}
+
+/** Fetches a list of definitions, a few at a time; one failure does not stop the rest. */
+export async function runDefs(defs: Def[], parallel = 4): Promise<string[]> {
+  const changed: string[] = [];
+  const errors: string[] = [];
+  const queue = [...defs];
+  await Promise.all(
+    Array.from({ length: parallel }, async () => {
+      for (let d = queue.shift(); d; d = queue.shift()) {
+        try {
+          if (await runDef(d)) changed.push(d.id);
+        } catch (e) {
+          errors.push((e as Error).message);
+        }
+      }
+    }),
+  );
   if (errors.length) throw new Error(errors.join("; ") + (changed.length ? ` (updated: ${changed.join(", ")})` : ""));
   return changed;
 }
+
+export const run = () => runDefs(DEFS);

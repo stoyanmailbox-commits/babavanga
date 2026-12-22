@@ -1,0 +1,132 @@
+{
+ "id": "agri-maize",
+ "title": {
+  "bg": "Реколта от царевица",
+  "en": "Maize harvest"
+ },
+ "unit": {
+  "bg": "хил. тона",
+  "en": "thousand tonnes"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apro_cpnh1/default/table",
+  "dataset": "apro_cpnh1"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.458Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 1097.7
+  },
+  {
+   "period": "2001",
+   "value": 872.6
+  },
+  {
+   "period": "2002",
+   "value": 1288.1
+  },
+  {
+   "period": "2003",
+   "value": 1161.1
+  },
+  {
+   "period": "2004",
+   "value": 2123
+  },
+  {
+   "period": "2005",
+   "value": 1585.7
+  },
+  {
+   "period": "2006",
+   "value": 1587.8
+  },
+  {
+   "period": "2007",
+   "value": 312.9
+  },
+  {
+   "period": "2008",
+   "value": 1368.3
+  },
+  {
+   "period": "2009",
+   "value": 1290.8
+  },
+  {
+   "period": "2010",
+   "value": 2047.41
+  },
+  {
+   "period": "2011",
+   "value": 2209.2
+  },
+  {
+   "period": "2012",
+   "value": 1717.8
+  },
+  {
+   "period": "2013",
+   "value": 2738.67
+  },
+  {
+   "period": "2014",
+   "value": 3137.48
+  },
+  {
+   "period": "2015",
+   "value": 2696.92
+  },
+  {
+   "period": "2016",
+   "value": 2226.09
+  },
+  {
+   "period": "2017",
+   "value": 2562.57
+  },
+  {
+   "period": "2018",
+   "value": 3478.01
+  },
+  {
+   "period": "2019",
+   "value": 3990.19
+  },
+  {
+   "period": "2020",
+   "value": 2969.21
+  },
+  {
+   "period": "2021",
+   "value": 3376.28
+  },
+  {
+   "period": "2022",
+   "value": 2496.32
+  },
+  {
+   "period": "2023",
+   "value": 2393.12
+  },
+  {
+   "period": "2024",
+   "value": 1597.94
+  },
+  {
+   "period": "2025",
+   "value": 974.33
+  }
+ ]
+}

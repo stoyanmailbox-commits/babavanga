@@ -1,0 +1,117 @@
+{
+ "id": "energy-renewable",
+ "title": {
+  "bg": "Дял на възобновяемата енергия",
+  "en": "Share of renewable energy"
+ },
+ "unit": {
+  "bg": "% от потреблението",
+  "en": "% of consumption"
+ },
+ "group": "energy",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table",
+  "dataset": "nrg_ind_ren"
+ },
+ "fetchedAt": "2026-12-22T19:12:04.040Z",
+ "sourceUpdated": "2026-12-18T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2004",
+   "value": 9.231
+  },
+  {
+   "period": "2005",
+   "value": 9.173
+  },
+  {
+   "period": "2006",
+   "value": 9.415
+  },
+  {
+   "period": "2007",
+   "value": 9.098
+  },
+  {
+   "period": "2008",
+   "value": 10.345
+  },
+  {
+   "period": "2009",
+   "value": 12.005
+  },
+  {
+   "period": "2010",
+   "value": 13.927
+  },
+  {
+   "period": "2011",
+   "value": 14.152
+  },
+  {
+   "period": "2012",
+   "value": 15.837
+  },
+  {
+   "period": "2013",
+   "value": 18.898
+  },
+  {
+   "period": "2014",
+   "value": 18.05
+  },
+  {
+   "period": "2015",
+   "value": 18.261
+  },
+  {
+   "period": "2016",
+   "value": 18.76
+  },
+  {
+   "period": "2017",
+   "value": 18.695
+  },
+  {
+   "period": "2018",
+   "value": 20.581
+  },
+  {
+   "period": "2019",
+   "value": 21.545
+  },
+  {
+   "period": "2020",
+   "value": 23.319
+  },
+  {
+   "period": "2021",
+   "value": 19.394
+  },
+  {
+   "period": "2022",
+   "value": 19.079
+  },
+  {
+   "period": "2023",
+   "value": 23.151
+  },
+  {
+   "period": "2024",
+   "value": 23.21
+  },
+  {
+   "period": "2025",
+   "value": 23.258
+  }
+ ]
+}

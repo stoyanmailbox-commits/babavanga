@@ -7,6 +7,8 @@ import * as tourism from "./adapters/tourism";
 import * as nsi from "./adapters/nsi";
 import * as infostat from "./adapters/infostat";
 import * as wages from "./adapters/wages";
+import * as topics from "./adapters/topics";
+import * as tools from "./adapters/tools";
 
 export type Source = { id: string; run: () => Promise<string[]> };
 
@@ -19,4 +21,6 @@ export const sources: Source[] = [
   { id: "nsi", run: nsi.run },
   { id: "infostat", run: infostat.run },
   { id: "wages", run: wages.run },
+  { id: "topics", run: topics.run },
+  { id: "tools", run: tools.run },
 ];

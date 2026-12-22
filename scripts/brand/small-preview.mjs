@@ -1,6 +1,6 @@
 import sharp from 'sharp';
-const INK='#14263C',MIST='#A9C3D4',CORAL='#F04E30',PAPER='#F6F1E7',CREAM='#FFF7E8';
-export function small({ink=INK,mist=MIST,coral=CORAL,sw=5.2,fold=true}={}){
+const INK='#14263C',MIST='#A9C3D4',GOLD='#D99A0B',PAPER='#F6F1E7',CREAM='#FFF7E8';
+export function small({ink=INK,mist=MIST,gold=GOLD,sw=5.2,fold=true}={}){
  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
  <path d="M5 46 L13 40 L20 43.5 C24 31 28 18 37 13.5 C38.5 12.8 40 12.4 41.5 12.3" stroke="${ink}" stroke-width="${sw}"/>
  <path d="M41.5 12.3 C48 12 53 17 53 24.5 C53 29 51.5 32.5 49 35.5" stroke="${mist}" stroke-width="${sw}"/>
@@ -9,7 +9,7 @@ export function small({ink=INK,mist=MIST,coral=CORAL,sw=5.2,fold=true}={}){
  </g>
  <circle cx="13" cy="40" r="${sw*0.68}" fill="${ink}"/><circle cx="20" cy="43.5" r="${sw*0.68}" fill="${ink}"/>
  <circle cx="41" cy="42" r="${sw*0.75}" fill="${ink}"/>
- <circle cx="55.5" cy="38.5" r="2" fill="${coral}"/><circle cx="58.6" cy="34.6" r="2.6" fill="${coral}"/><circle cx="61.4" cy="30" r="3.2" fill="${coral}"/>`;
+ <circle cx="55.5" cy="38.5" r="2" fill="${gold}"/><circle cx="58.6" cy="34.6" r="2.6" fill="${gold}"/><circle cx="61.4" cy="30" r="3.2" fill="${gold}"/>`;
 }
 const tile=(bg,opts)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 60" width="66" height="60"><rect width="66" height="60" rx="${bg==='none'?0:12}" fill="${bg}"/><g transform="translate(0,4)">${small(opts)}</g></svg>`;
 const fs=await import('fs');

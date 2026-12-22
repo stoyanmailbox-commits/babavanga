@@ -1,0 +1,151 @@
+// Build-time data for the calculators: small plain objects handed to client components.
+import { getSeries, getTable } from "./data";
+import { payPoints, type PaySurvey, type Points } from "./pay";
+import type { Locale } from "./i18n";
+import type { Table } from "./series";
+
+export const TOOLS = [
+  {
+    slug: "pay",
+    title: { bg: "Къде съм със заплатата си?", en: "Where does my pay put me?" },
+    lead: { bg: "Въведете заплатата си и вижте колко от сто работещи получават по-малко.", en: "Enter your pay and see how many workers in a hundred earn less." },
+    /** short label for the menu */
+    short: { bg: "Заплатата ми", en: "My pay" },
+  },
+  {
+    slug: "raise",
+    title: { bg: "Изпревари ли увеличението ми цените?", en: "Did my raise beat prices?" },
+    lead: { bg: "Старата и новата заплата срещу инфлацията между двете.", en: "Your old and new pay against the inflation in between." },
+    short: { bg: "Увеличение и инфлация", en: "Raise and inflation" },
+  },
+  {
+    slug: "household",
+    title: { bg: "Колко добре живее домът ми?", en: "How well off is my household?" },
+    lead: { bg: "Доходът на целия дом, преизчислен според броя хора, спрямо всички в България.", en: "Your whole household's income, adjusted for its size, against everyone in Bulgaria." },
+    short: { bg: "Доходът на дома", en: "Household income" },
+  },
+  {
+    slug: "generation",
+    title: { bg: "Колко сме от моя випуск?", en: "How many were born with me?" },
+    lead: { bg: "Въведете годината, в която сте родени: колко сте били, колко сте днес в България и колко са по-млади от вас.", en: "Enter your birth year: how many were born, how many live in Bulgaria today, and how many are younger." },
+    short: { bg: "Моят випуск", en: "My birth year" },
+  },
+] as const;
+export type ToolSlug = (typeof TOOLS)[number]["slug"];
+export const toolBySlug = (slug: string) => TOOLS.find((t) => t.slug === slug);
+
+const table = (id: string): Table => {
+  const t = getTable(id);
+  if (!t) throw new Error(`missing table ${id}: run npm run ingest`);
+  return t;
+};
+const obs = (id: string) => {
+  const s = getSeries(id);
+  if (!s) throw new Error(`missing series ${id}: run npm run ingest`);
+  return s.observations;
+};
+const cell = (t: Table, code: string, period: string) => {
+  const v = t.rows.find((r) => r.code === code)?.values[period];
+  if (v === undefined) throw new Error(`${t.id}: no ${code} for ${period}`);
+  return v;
+};
+const survey = (t: Table, year: string): PaySurvey => ({ p10: cell(t, "P10", year), median: cell(t, "MED", year), p90: cell(t, "P90", year), lowShare: cell(t, "S2_SHARE", year) });
+
+export type Payload = { code: string; name: string; value: number };
+export type PayData = {
+  points: Points;
+  /** latest month of the average wage the estimate is moved to */
+  period: string;
+  surveyYear: string;
+  growthPct: number;
+  average: number;
+  minWage: number;
+  /** averages of groups in today's money (survey averages × wage growth) */
+  groups: { education: Payload[]; sex: Payload[] };
+  sectors: Payload[];
+  districts: Payload[];
+  /** method applied to the 2018 survey, against what the 2022 survey then found */
+  check: { from: string; to: string; rows: { label: string; estimate: number; actual: number }[] };
+};
+
+/** Average of the last three months, to even out bonuses. */
+const lastThree = (t: Table, code: string) => {
+  const v = t.periods.slice(-3).map((p) => t.rows.find((r) => r.code === code)?.values[p]);
+  return v.every((x) => x !== undefined) ? (v as number[]).reduce((a, b) => a + b, 0) / 3 : NaN;
+};
+
+export function payData(lang: Locale): PayData {
+  const bg = lang === "bg";
+  const t = table("pay-spread"), mw = table("min-wage");
+  const wage = new Map(obs("wage-month").map((o) => [o.period, o.value]));
+  const year = t.periods.at(-1)!, prev = t.periods.at(-2)!;
+  const period = [...wage.keys()].at(-1)!;
+  // same month then and now, so bonuses and seasons cancel out; the survey itself is for October
+  const growth = wage.get(period)! / wage.get(`${year}-${period.slice(5)}`)!;
+  const minThen = cell(mw, "BG", `${year}-S2`), minNow = mw.rows[0].values[mw.periods.at(-1)!];
+  const back = payPoints(survey(t, prev), wage.get(`${year}-10`)! / wage.get(`${prev}-10`)!);
+  const actual = survey(t, year);
+  const group = (code: string, name: string) => ({ code, name, value: cell(t, `MEAN_${code}`, year) * growth });
+  const options = (x: Table) =>
+    x.rows
+      .map((r) => ({ code: r.code, name: r.name[lang], value: lastThree(x, r.code) }))
+      .filter((r) => Number.isFinite(r.value))
+      .sort((a, b) => a.name.localeCompare(b.name, lang));
+  return {
+    points: payPoints(actual, growth, { then: minThen, now: minNow }),
+    period,
+    surveyYear: year,
+    growthPct: (growth - 1) * 100,
+    average: wage.get(period)!,
+    minWage: minNow,
+    groups: {
+      education: [group("ED0-2", bg ? "Основно или по-ниско" : "Lower secondary or less"), group("ED3_4", bg ? "Средно" : "Upper secondary"), group("ED5-8", bg ? "Висше" : "Degree")],
+      sex: [group("F", bg ? "Жени" : "Women"), group("M", bg ? "Мъже" : "Men")],
+    },
+    sectors: options(table("wage-sector")),
+    districts: options(table("wage-district")),
+    check: {
+      from: prev,
+      to: year,
+      rows: [
+        { label: bg ? "най-ниските 10% са под" : "lowest 10% are below", estimate: back[0].value, actual: actual.p10 },
+        { label: bg ? "половината са под" : "half are below", estimate: back[2].value, actual: actual.median },
+        { label: bg ? "най-високите 10% са над" : "highest 10% are above", estimate: back[3].value, actual: actual.p90 },
+      ],
+    },
+  };
+}
+
+/** Monthly consumer prices, for the raise calculator. */
+export function raiseData() {
+  const o = obs("hicp-total");
+  const wage = obs("wage-month");
+  return { cpi: o.map((x) => [x.period, x.value] as [string, number]), wage: wage.map((x) => [x.period, x.value] as [string, number]) };
+}
+
+/** Yearly net income per equivalent adult: published cut-offs, in order. */
+export function householdData(): { points: Points; survey: string } {
+  const t = table("income-cutoffs");
+  const year = t.periods.at(-1)!;
+  const share = (code: string) => (/^P\d+$/.test(code) ? Number(code.slice(1)) / 100 : /^D\d$/.test(code) ? Number(code.slice(1)) / 10 : code === "Q1" ? 0.25 : code === "Q3" ? 0.75 : null);
+  const points = t.rows
+    .flatMap((r) => {
+      const s = share(r.code), v = r.values[year];
+      return s !== null && v !== undefined ? [{ share: s, value: v }] : [];
+    })
+    .sort((a, b) => a.share - b.share);
+  return { points, survey: year };
+}
+
+export function generationData() {
+  const ages = table("age-structure"), life = table("life-table");
+  const year = ages.periods.at(-1)!, lifeYear = life.periods.at(-1)!;
+  return {
+    year: Number(year),
+    /** people aged 0, 1, … 99 and 100+ on 1 January */
+    people: ages.rows.map((r) => r.values[year]),
+    births: Object.fromEntries(obs("pop-births").map((o) => [o.period, o.value])) as Record<string, number>,
+    lifeYear,
+    left: life.rows.map((r) => r.values[lifeYear]),
+  };
+}

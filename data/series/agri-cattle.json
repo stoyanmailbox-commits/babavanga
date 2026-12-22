@@ -1,0 +1,184 @@
+{
+ "id": "agri-cattle",
+ "title": {
+  "bg": "Говеда",
+  "en": "Cattle"
+ },
+ "unit": {
+  "bg": "хил. животни",
+  "en": "thousand animals"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apro_mt_lscatl/default/table",
+  "dataset": "apro_mt_lscatl"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.867Z",
+ "sourceUpdated": "2026-11-18T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1987",
+   "value": 1673
+  },
+  {
+   "period": "1988",
+   "value": 1637
+  },
+  {
+   "period": "1989",
+   "value": 1598
+  },
+  {
+   "period": "1990",
+   "value": 1482
+  },
+  {
+   "period": "1991",
+   "value": 1336
+  },
+  {
+   "period": "1992",
+   "value": 996
+  },
+  {
+   "period": "1993",
+   "value": 768
+  },
+  {
+   "period": "1994",
+   "value": 652
+  },
+  {
+   "period": "1995",
+   "value": 645
+  },
+  {
+   "period": "1996",
+   "value": 593
+  },
+  {
+   "period": "1997",
+   "value": 622.3
+  },
+  {
+   "period": "1998",
+   "value": 681.7
+  },
+  {
+   "period": "1999",
+   "value": 690.9
+  },
+  {
+   "period": "2000",
+   "value": 652.2
+  },
+  {
+   "period": "2001",
+   "value": 641.1
+  },
+  {
+   "period": "2002",
+   "value": 699
+  },
+  {
+   "period": "2003",
+   "value": 736.2
+  },
+  {
+   "period": "2004",
+   "value": 679.55
+  },
+  {
+   "period": "2005",
+   "value": 630
+  },
+  {
+   "period": "2006",
+   "value": 636.52
+  },
+  {
+   "period": "2007",
+   "value": 611.02
+  },
+  {
+   "period": "2008",
+   "value": 574.13
+  },
+  {
+   "period": "2009",
+   "value": 547.87
+  },
+  {
+   "period": "2010",
+   "value": 553.7
+  },
+  {
+   "period": "2011",
+   "value": 567.53
+  },
+  {
+   "period": "2012",
+   "value": 535.32
+  },
+  {
+   "period": "2013",
+   "value": 585.55
+  },
+  {
+   "period": "2014",
+   "value": 562.36
+  },
+  {
+   "period": "2015",
+   "value": 561.04
+  },
+  {
+   "period": "2016",
+   "value": 570.14
+  },
+  {
+   "period": "2017",
+   "value": 552.92
+  },
+  {
+   "period": "2018",
+   "value": 542.12
+  },
+  {
+   "period": "2019",
+   "value": 527.19
+  },
+  {
+   "period": "2020",
+   "value": 588.91
+  },
+  {
+   "period": "2021",
+   "value": 611.2
+  },
+  {
+   "period": "2022",
+   "value": 579.86
+  },
+  {
+   "period": "2023",
+   "value": 574.3
+  },
+  {
+   "period": "2024",
+   "value": 558.77
+  },
+  {
+   "period": "2025",
+   "value": 563
+  }
+ ]
+}

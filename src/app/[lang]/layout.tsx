@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const l = isLocale(lang) ? lang : "bg";
   return {
-    title: { default: l === "bg" ? "babavanga — България в числа и какво следва" : "babavanga — Bulgaria in numbers, and what comes next", template: "%s · babavanga" },
+    title: { default: l === "bg" ? "babavanga: България в числа" : "babavanga: Bulgaria in numbers", template: "%s · babavanga" },
     description: ui.tagline[l],
     metadataBase: new URL("https://stoyanmailbox-commits.github.io/babavanga/"),
     // under review: stay out of search engines until ALLOW_INDEXING=true is set at build time

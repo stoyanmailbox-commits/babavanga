@@ -5,7 +5,7 @@ import { useEcharts, usePalette } from "./useEcharts";
 
 /**
  * One bar per summer season (measured, ink), the record marked, and next
- * season as a coral range with a dot at the likely value.
+ * season as a gold range with a dot at the likely value.
  */
 export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020, 2021], labels }: {
   lang: Locale;
@@ -36,7 +36,7 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
         formatter: (ps: { dataIndex: number }[]) => {
           const i = ps[0].dataIndex;
           if (i < fcIdx) return `<b>${years[i]}</b><br/>${labels.measured}: <b>${mln(h[i].total)}</b>`;
-          return `<b>${years[i]}</b><br/><span style="color:${pal.coral}">●</span> ${labels.forecast}: <b>${mln(outlook.p50)}</b><br/>${labels.range}: ${mln(outlook.p10)}–${mln(outlook.p90)}`;
+          return `<b>${years[i]}</b><br/><span style="color:${pal.gold}">●</span> ${labels.forecast}: <b>${mln(outlook.p50)}</b><br/>${labels.range}: ${mln(outlook.p10)}–${mln(outlook.p90)}`;
         },
       },
       xAxis: { type: "category", data: years, axisLine: { lineStyle: { color: pal.line } }, axisTick: { show: false }, axisLabel: { color: pal.inkMuted, hideOverlap: true } },
@@ -62,8 +62,8 @@ export function SeasonChart({ lang, history, outlook, from = 2005, shock = [2020
             data: [{ yAxis: outlook.record }],
           },
         },
-        { name: labels.range, type: "bar", stack: "s", data: blank(outlook.p90 - outlook.p10), itemStyle: { color: pal.coralFan, borderColor: pal.coral, borderWidth: 1, borderType: [3, 3], borderRadius: 3 } },
-        { name: labels.forecast, type: "line", data: blank(outlook.p50), symbol: "circle", symbolSize: 12, itemStyle: { color: pal.coral }, z: 5 },
+        { name: labels.range, type: "bar", stack: "s", data: blank(outlook.p90 - outlook.p10), itemStyle: { color: pal.goldFan, borderColor: pal.gold, borderWidth: 1, borderType: [3, 3], borderRadius: 3 } },
+        { name: labels.forecast, type: "line", data: blank(outlook.p50), symbol: "circle", symbolSize: 12, itemStyle: { color: pal.gold }, z: 5 },
       ],
     };
   }, [pal, history, outlook, from, shock, lang, labels]);

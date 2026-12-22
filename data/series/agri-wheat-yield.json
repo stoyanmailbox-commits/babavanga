@@ -1,0 +1,72 @@
+{
+ "id": "agri-wheat-yield",
+ "title": {
+  "bg": "Добив от пшеница",
+  "en": "Wheat yield"
+ },
+ "unit": {
+  "bg": "тона от хектар",
+  "en": "tonnes per hectare"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 2,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apro_cpnh1/default/table",
+  "dataset": "apro_cpnh1"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.711Z",
+ "sourceUpdated": "2026-12-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2015",
+   "value": 4.65
+  },
+  {
+   "period": "2016",
+   "value": 4.86
+  },
+  {
+   "period": "2017",
+   "value": 5.36
+  },
+  {
+   "period": "2018",
+   "value": 4.81
+  },
+  {
+   "period": "2019",
+   "value": 5.14
+  },
+  {
+   "period": "2020",
+   "value": 3.9
+  },
+  {
+   "period": "2021",
+   "value": 5.9
+  },
+  {
+   "period": "2023",
+   "value": 5.4
+  },
+  {
+   "period": "2024",
+   "value": 5.73
+  },
+  {
+   "period": "2025",
+   "value": 5.76
+  },
+  {
+   "period": "2026",
+   "value": 6.36
+  }
+ ]
+}

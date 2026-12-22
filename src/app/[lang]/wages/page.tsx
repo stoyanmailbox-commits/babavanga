@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { topicBySlug } from "@/lib/topics";
+import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
 import { getSeries, getTable } from "@/lib/data";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
-import { annualMean, yoy } from "@/lib/stats";
+import { annualMean } from "@/lib/stats";
+import type { Obs } from "@/lib/forecast";
 import type { Table } from "@/lib/series";
 import { ForecastChart } from "@/components/charts/ForecastChart";
 import { CompareChart } from "@/components/charts/CompareChart";
 import { DistrictExplorer } from "@/components/DistrictExplorer";
-import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
+import { NextYear, SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
 import { IndicatorNote } from "@/components/IndicatorNote";
-import { PayCompare } from "@/components/PayCompare";
+import { PayTool } from "@/components/tools/PayTool";
+import { payData } from "@/lib/tools";
 import { DecileBars } from "@/components/DecileBars";
+import { toneBar, toneText } from "@/components/tone";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/wages">): Promise<Metadata> {
   const { lang } = await params;
@@ -59,20 +64,14 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
   const L = chartLabels(lang);
 
   const wage = need("wage-month"), cpi = need("hicp-total");
-  if (!wage.forecast || !cpi.forecast) throw new Error("wages page needs the wage and price forecasts");
-  const last = wage.observations.at(-1)!, end = wage.forecast.points.at(-1)!;
-  const growth = wage.forecast.medianChangePct, inflation = cpi.forecast.medianChangePct;
-  const real = ((1 + growth / 100) / (1 + inflation / 100) - 1) * 100;
+  // the same twelve months for both, so the comparison is fair
+  const month = wage.observations.at(-1)!.period, yearAgo = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
+  const over = (o: Obs[]) => o.find((x) => x.period === month)!.value / o.find((x) => x.period === yearAgo)!.value - 1;
+  const priceYear = over(cpi.observations) * 100;
+  const realYear = ((1 + over(wage.observations)) / (1 + priceYear / 100) - 1) * 100;
 
   const sectorT = needTable("wage-sector"), districtT = needTable("wage-district");
   const monthly = Object.fromEntries(wage.observations.map((o) => [o.period, o.value]));
-  const quarterMonths = sectorT.periods.slice(-3);
-  const threeMonths = `${formatPeriod(quarterMonths[0], lang)} – ${formatPeriod(quarterMonths[2], lang)}`;
-  const options = (t: Table) =>
-    t.rows
-      .map((r) => ({ code: r.code, name: r.name[lang], value: trailing(r.values, t.periods.at(-1)!, 3) ?? NaN }))
-      .filter((r) => Number.isFinite(r.value))
-      .sort((a, b) => a.name.localeCompare(b.name, lang));
 
   const explorer = (t: Table) => {
     const month = t.periods.at(-1)!;
@@ -115,29 +114,15 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
-        <div className="space-y-6">
-          <p className="text-sm font-semibold text-ink-muted">{bg ? "Заплати и доходи" : "Wages and income"}</p>
-          <h1 className="t-display text-balance">{bg ? "Каква ще е средната заплата догодина?" : "What will the average wage be next year?"}</h1>
-          <div className="space-y-2">
-            <p className="flex items-center gap-3 text-coral-text">
-              <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
-              <span className="text-sm font-semibold">{bg ? "прогноза за" : "forecast for"} {formatPeriod(end.period, lang)}</span>
-            </p>
-            <p className="t-display">€{fmt(end.p50, lang)}</p>
-            <p className="measure text-lg">
-              {bg
-                ? `Бруто на месец, вероятно между €${fmt(end.p10, lang)} и €${fmt(end.p90, lang)}. През ${formatPeriod(last.period, lang)} беше €${fmt(last.value, lang)}, с ${fmtPct(yoy(wage)!, lang)} за година.`
-                : `Gross a month, likely between €${fmt(end.p10, lang)} and €${fmt(end.p90, lang)}. In ${formatPeriod(last.period, lang)} it was €${fmt(last.value, lang)}, ${fmtPct(yoy(wage)!, lang)} over a year.`}
-            </p>
-            <p className="measure text-lg">
-              {bg
-                ? `Прогнозата е за ${fmtPct(growth, lang)}. При очаквана инфлация около ${fmt(inflation, lang, 1)}% това е реален ръст от ${fmtPct(real, lang)}.`
-                : `That is ${fmtPct(growth, lang)}. With inflation expected at about ${fmt(inflation, lang, 1)}%, what pay can buy grows by ${fmtPct(real, lang)}.`}
-            </p>
-          </div>
+        <TopicHero t={topicBySlug("wages")!} lang={lang}>
+          <p className="measure">
+            {bg
+              ? `Цените за същата година се промениха с ${fmtPct(priceYear, lang)}, така че с една средна заплата може да се купи с ${fmtPct(realYear, lang)} спрямо година по-рано.`
+              : `Prices over the same year changed by ${fmtPct(priceYear, lang)}, so what an average wage can buy changed by ${fmtPct(realYear, lang)}.`}
+          </p>
+          <NextYear s={wage} lang={lang} prefix="€" />
           <IndicatorNote s={wage} lang={lang} />
-          <p className="t-small measure text-ink-muted">{ui.disclaimerShort[lang]}</p>
-        </div>
+        </TopicHero>
         <div className="min-w-0">
           <ForecastChart lang={lang} history={wage.observations} forecast={wage.forecast} unit={wage.unit[lang]} decimals={0} window={96} labels={L} />
           <p className="t-small mt-2 text-ink-muted">{wage.notes?.[lang]}</p>
@@ -145,9 +130,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         </div>
       </section>
 
-      <Section id="compare" title={bg ? "Вашата заплата спрямо средната" : "Your pay against the average"}>
-        <PayCompare lang={lang} country={trailing(monthly, sectorT.periods.at(-1)!, 3)!} sectors={options(sectorT)} districts={options(districtT)} period={threeMonths} />
-        <Src t={sectorT} also={districtT} lang={lang} />
+      <Section id="compare" title={bg ? "Къде е вашата заплата" : "Where your pay sits"}>
+        <PayTool lang={lang} data={payData(lang)} />
       </Section>
 
       <Section
@@ -241,7 +225,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
               <li key={g.name} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
                 <span className="font-semibold">{g.name}</span>
                 <span className="h-3 rounded-full bg-surface-2" aria-hidden>
-                  <span className={`block h-full rounded-full ${g.v >= 0 ? "bg-ink" : "bg-ink-muted/50"}`} style={{ width: `${(Math.abs(g.v) / gapMax) * 100}%` }} />
+                  <span className={`block h-full rounded-full ${toneBar(g.v, -1)}`} style={{ width: `${(Math.abs(g.v) / gapMax) * 100}%` }} />
                 </span>
                 <span className="text-right font-bold tabular-nums">{g.v < 0 ? "−" : ""}{fmt(Math.abs(g.v), lang)}%</span>
               </li>
@@ -309,7 +293,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
                     <td className="py-2.5 pr-3 text-right text-ink-muted">{r.values["2005"] === undefined ? "–" : fmt(r.values["2005"], lang)}</td>
                     <td className="py-2.5 pr-3 text-right text-ink-muted">{fmt(r.values["2015"], lang)}</td>
                     <td className="py-2.5 pr-3 text-right font-bold">{fmt(r.values[buyYear], lang)}</td>
-                    <td className={`py-2.5 text-right font-bold ${c > 0 ? "text-good" : "text-ink-muted"}`}>{fmtPct(c, lang, 0)}</td>
+                    <td className={`py-2.5 text-right font-bold ${toneText(c)}`}>{fmtPct(c, lang, 0)}</td>
                   </tr>
                 );
               })}

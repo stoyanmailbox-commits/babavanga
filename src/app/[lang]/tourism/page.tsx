@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { alternates, isLocale, ui } from "@/lib/i18n";
+import { topicBySlug } from "@/lib/topics";
+import { TopicHero } from "@/components/TopicHero";
+import { alternates, isLocale } from "@/lib/i18n";
 import { getGroup, getSeasonOutlook, getSeries } from "@/lib/data";
 import { fmtMillions } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
@@ -48,39 +50,28 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
     }),
   );
 
-  const recordChance = out.probRecord;
-  const verdict =
-    recordChance >= 0.65
-      ? bg ? "Вероятно да." : "Probably yes."
-      : recordChance >= 0.4
-        ? bg ? "Почти ези-тура." : "Close to a coin toss."
-        : bg ? "По-скоро не." : "Probably not.";
-
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
-        <div className="space-y-6">
-          <p className="text-sm font-semibold text-ink-muted">{bg ? "Туризъм" : "Tourism"}</p>
-          <h1 className="t-display text-balance">{bg ? "Ще бъде ли рекорден следващият сезон?" : "Will next season break records?"}</h1>
-          <div className="space-y-2">
-            <p className="flex items-center gap-3 text-coral-text">
-              <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
-              <span className="text-sm font-semibold">
-                {bg ? `шанс за рекордно лято ${out.year}` : `chance of a record summer ${out.year}`}
-              </span>
-            </p>
-            <p className="t-display">{pct(recordChance)}</p>
-            <p className="t-h2">{verdict}</p>
-            <p className="measure text-lg">
+        <TopicHero t={topicBySlug("tourism")!} lang={lang}>
+          <p className="measure">
+            {dots(
+              bg
+                ? `Лятото на ${out.lastYear} г. донесе ${fmtMillions(out.last, lang, 1)} нощувки от юни до септември. ${out.last >= out.record ? "Това е рекорд." : `Рекордът е ${fmtMillions(out.record, lang, 1)} от ${out.recordYear} г.`}`
+                : `Summer ${out.lastYear} brought ${fmtMillions(out.last, lang, 1)} nights from June to September. ${out.last >= out.record ? "That is a record." : `The record is ${fmtMillions(out.record, lang, 1)} from ${out.recordYear}.`}`,
+            )}
+          </p>
+          <p className="t-small measure flex items-baseline gap-2 text-ink-muted">
+            <span className="forecast-dots shrink-0" aria-hidden><i /><i /><i /></span>
+            <span>
               {dots(
                 bg
-                  ? `Юни–септември ${out.year}: около ${fmtMillions(out.p50, lang, 1)} нощувки в хотели, вероятно между ${fmtMillions(out.p10, lang, 1)} и ${fmtMillions(out.p90, lang, 1)}. Рекордът е ${fmtMillions(out.record, lang, 1)} от ${out.recordYear} г., а миналото лято бяха ${fmtMillions(out.last, lang, 1)}.`
-                  : `June–September ${out.year}: about ${fmtMillions(out.p50, lang, 1)} hotel nights, likely between ${fmtMillions(out.p10, lang, 1)} and ${fmtMillions(out.p90, lang, 1)}. The record is ${fmtMillions(out.record, lang, 1)} from ${out.recordYear}; last summer had ${fmtMillions(out.last, lang, 1)}.`,
+                  ? `Прогноза за лято ${out.year}: около ${fmtMillions(out.p50, lang, 1)}, вероятно между ${fmtMillions(out.p10, lang, 1)} и ${fmtMillions(out.p90, lang, 1)}. Шанс за рекорд: ${pct(out.probRecord)}.`
+                  : `Forecast for summer ${out.year}: about ${fmtMillions(out.p50, lang, 1)}, likely between ${fmtMillions(out.p10, lang, 1)} and ${fmtMillions(out.p90, lang, 1)}. Chance of a record: ${pct(out.probRecord)}.`,
               )}
-            </p>
-          </div>
-          <p className="t-small measure text-ink-muted">{ui.disclaimerShort[lang]}</p>
-        </div>
+            </span>
+          </p>
+        </TopicHero>
         <div className="min-w-0">
           <SeasonChart
             lang={lang}

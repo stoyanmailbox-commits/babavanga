@@ -1,0 +1,192 @@
+{
+ "id": "health-nurses",
+ "title": {
+  "bg": "Практикуващи медицински сестри",
+  "en": "Practising nurses"
+ },
+ "unit": {
+  "bg": "на 100 хил. души",
+  "en": "per 100,000 people"
+ },
+ "group": "health",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table",
+  "dataset": "hlth_rs_prs2"
+ },
+ "fetchedAt": "2026-12-22T19:12:03.456Z",
+ "sourceUpdated": "2026-07-13T11:00:00+0200",
+ "observations": [
+  {
+   "period": "1980",
+   "value": 512.88
+  },
+  {
+   "period": "1985",
+   "value": 566.99
+  },
+  {
+   "period": "1986",
+   "value": 573.1
+  },
+  {
+   "period": "1987",
+   "value": 584.19
+  },
+  {
+   "period": "1988",
+   "value": 592.37
+  },
+  {
+   "period": "1989",
+   "value": 598.45
+  },
+  {
+   "period": "1990",
+   "value": 617.21
+  },
+  {
+   "period": "1991",
+   "value": 584.78
+  },
+  {
+   "period": "1992",
+   "value": 588.16
+  },
+  {
+   "period": "1993",
+   "value": 614.21
+  },
+  {
+   "period": "1994",
+   "value": 601.32
+  },
+  {
+   "period": "1995",
+   "value": 607.12
+  },
+  {
+   "period": "1996",
+   "value": 611.15
+  },
+  {
+   "period": "1997",
+   "value": 570.66
+  },
+  {
+   "period": "1998",
+   "value": 573.38
+  },
+  {
+   "period": "1999",
+   "value": 551.14
+  },
+  {
+   "period": "2000",
+   "value": 385.29
+  },
+  {
+   "period": "2001",
+   "value": 371.69
+  },
+  {
+   "period": "2002",
+   "value": 363.75
+  },
+  {
+   "period": "2003",
+   "value": 381.33
+  },
+  {
+   "period": "2004",
+   "value": 385.77
+  },
+  {
+   "period": "2005",
+   "value": 407.82
+  },
+  {
+   "period": "2006",
+   "value": 415.72
+  },
+  {
+   "period": "2007",
+   "value": 427.34
+  },
+  {
+   "period": "2008",
+   "value": 431.28
+  },
+  {
+   "period": "2009",
+   "value": 429.33
+  },
+  {
+   "period": "2010",
+   "value": 429.8
+  },
+  {
+   "period": "2011",
+   "value": 430.15
+  },
+  {
+   "period": "2012",
+   "value": 441.29
+  },
+  {
+   "period": "2013",
+   "value": 453.28
+  },
+  {
+   "period": "2014",
+   "value": 451.21
+  },
+  {
+   "period": "2015",
+   "value": 449.54
+  },
+  {
+   "period": "2016",
+   "value": 449.31
+  },
+  {
+   "period": "2017",
+   "value": 454.99
+  },
+  {
+   "period": "2018",
+   "value": 455.82
+  },
+  {
+   "period": "2019",
+   "value": 461.65
+  },
+  {
+   "period": "2020",
+   "value": 445.14
+  },
+  {
+   "period": "2021",
+   "value": 442.83
+  },
+  {
+   "period": "2022",
+   "value": 445.89
+  },
+  {
+   "period": "2023",
+   "value": 443.18
+  },
+  {
+   "period": "2024",
+   "value": 440.79
+  }
+ ]
+}

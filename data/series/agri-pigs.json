@@ -1,0 +1,184 @@
+{
+ "id": "agri-pigs",
+ "title": {
+  "bg": "Свине",
+  "en": "Pigs"
+ },
+ "unit": {
+  "bg": "хил. животни",
+  "en": "thousand animals"
+ },
+ "group": "agriculture",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/apro_mt_lspig/default/table",
+  "dataset": "apro_mt_lspig"
+ },
+ "fetchedAt": "2026-12-22T19:12:02.630Z",
+ "sourceUpdated": "2026-11-16T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1987",
+   "value": 4034
+  },
+  {
+   "period": "1988",
+   "value": 4119
+  },
+  {
+   "period": "1989",
+   "value": 4332
+  },
+  {
+   "period": "1990",
+   "value": 4187
+  },
+  {
+   "period": "1991",
+   "value": 3141
+  },
+  {
+   "period": "1992",
+   "value": 2680
+  },
+  {
+   "period": "1993",
+   "value": 2071
+  },
+  {
+   "period": "1994",
+   "value": 1986
+  },
+  {
+   "period": "1995",
+   "value": 2140
+  },
+  {
+   "period": "1996",
+   "value": 1500
+  },
+  {
+   "period": "1997",
+   "value": 1480
+  },
+  {
+   "period": "1998",
+   "value": 1721
+  },
+  {
+   "period": "1999",
+   "value": 1512
+  },
+  {
+   "period": "2000",
+   "value": 831.4
+  },
+  {
+   "period": "2001",
+   "value": 788.5
+  },
+  {
+   "period": "2002",
+   "value": 996.5
+  },
+  {
+   "period": "2003",
+   "value": 1032.3
+  },
+  {
+   "period": "2004",
+   "value": 942.99
+  },
+  {
+   "period": "2005",
+   "value": 932.7
+  },
+  {
+   "period": "2006",
+   "value": 1012.66
+  },
+  {
+   "period": "2007",
+   "value": 888.61
+  },
+  {
+   "period": "2008",
+   "value": 783.69
+  },
+  {
+   "period": "2009",
+   "value": 729.8
+  },
+  {
+   "period": "2010",
+   "value": 664
+  },
+  {
+   "period": "2011",
+   "value": 608.27
+  },
+  {
+   "period": "2012",
+   "value": 530.95
+  },
+  {
+   "period": "2013",
+   "value": 586.42
+  },
+  {
+   "period": "2014",
+   "value": 553.11
+  },
+  {
+   "period": "2015",
+   "value": 600.07
+  },
+  {
+   "period": "2016",
+   "value": 616.43
+  },
+  {
+   "period": "2017",
+   "value": 593.15
+  },
+  {
+   "period": "2018",
+   "value": 654.55
+  },
+  {
+   "period": "2019",
+   "value": 491.81
+  },
+  {
+   "period": "2020",
+   "value": 592.1
+  },
+  {
+   "period": "2021",
+   "value": 694.66
+  },
+  {
+   "period": "2022",
+   "value": 601.7
+  },
+  {
+   "period": "2023",
+   "value": 724.75
+  },
+  {
+   "period": "2024",
+   "value": 700.78
+  },
+  {
+   "period": "2025",
+   "value": 718.19
+  }
+ ]
+}

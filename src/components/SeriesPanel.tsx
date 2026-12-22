@@ -1,9 +1,8 @@
 import type { SeriesWithForecast } from "@/lib/series";
 import { ui, type Locale } from "@/lib/i18n";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
-import { yoy } from "@/lib/stats";
 import { ForecastChart } from "./charts/ForecastChart";
-import { toneText } from "./tone";
+import { polarity, toneText } from "./tone";
 import { IndicatorNote } from "./IndicatorNote";
 
 export function chartLabels(lang: Locale) {
@@ -23,43 +22,62 @@ export function SourceLine({ s, lang }: { s: SeriesWithForecast; lang: Locale })
   );
 }
 
-/** Headline numbers for one series: latest, change over a year, forecast in a year. */
+/** The forecast in one quiet line, under the measured figures it supports. */
+export function NextYear({ s, lang, prefix = "" }: { s: SeriesWithForecast; lang: Locale; prefix?: string }) {
+  const end = s.forecast?.points.at(-1);
+  if (!end) return null;
+  const n = (v: number) => `${prefix}${fmt(v, lang, s.decimals ?? 0)}`;
+  return (
+    <p className="t-small flex items-baseline gap-2 text-ink-muted">
+      <span className="forecast-dots shrink-0" aria-hidden><i /><i /><i /></span>
+      <span>
+        {lang === "bg" ? "Прогноза за" : "Forecast for"} {formatPeriod(end.period, lang)}: <b>{n(end.p50)}</b>, {lang === "bg" ? "вероятно между" : "likely between"} {n(end.p10)} {lang === "bg" ? "и" : "and"} {n(end.p90)}
+      </span>
+    </p>
+  );
+}
+
+/** Signed change for a series: percentage points for rates, own unit where the value can go below zero. */
+export function changeText(s: SeriesWithForecast, years: number, lang: Locale): { v: number; text: string } | null {
+  const o = s.observations, last = o.at(-1)!;
+  const from = o.find((x) => x.period === `${Number(last.period.slice(0, 4)) - years}${last.period.slice(4)}`);
+  if (!from) return null;
+  const sign = (v: number, d: number, unit: string) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v), lang, d)}${unit}`;
+  if (s.kind === "rate") return { v: last.value - from.value, text: sign(last.value - from.value, 1, lang === "bg" ? " п.п." : " pp") };
+  if (from.value <= 0 || last.value <= 0) return { v: last.value - from.value, text: sign(last.value - from.value, s.decimals ?? 0, "") };
+  const pct = (last.value / from.value - 1) * 100;
+  return { v: pct, text: fmtPct(pct, lang, Math.abs(pct) >= 100 ? 0 : 1) };
+}
+
+/** Headline numbers for one series: the latest measured value first, then how it has changed. */
 export function KeyFigures({ s, lang }: { s: SeriesWithForecast; lang: Locale }) {
   const last = s.observations.at(-1)!;
-  const d = s.decimals ?? 0;
-  const y = yoy(s);
-  const f = s.forecast;
-  const end = f?.points.at(-1);
+  const good = polarity(s.id);
+  const changes = [
+    { years: 1, label: lang === "bg" ? "за 1 година" : "over 1 year" },
+    { years: 10, label: lang === "bg" ? "за 10 години" : "over 10 years" },
+  ].flatMap(({ years, label }) => {
+    const c = changeText(s, years, lang);
+    return c ? [{ label, ...c }] : [];
+  });
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
-      <div>
-        <dt className="t-small text-ink-muted">{formatPeriod(last.period, lang)}</dt>
-        <dd className="text-2xl font-extrabold tracking-tight">{fmt(last.value, lang, d)}</dd>
-        <dd className="t-small text-ink-muted">{s.unit[lang]}</dd>
-      </div>
-      {y !== null && (
+    <div className="space-y-4">
+      <dl className="flex flex-wrap items-end gap-x-8 gap-y-4">
         <div>
-          <dt className="t-small text-ink-muted">{lang === "bg" ? "за една година" : "over one year"}</dt>
-          <dd className={`text-2xl font-extrabold tracking-tight ${toneText(y)}`}>
-            {s.kind === "rate" ? `${y > 0 ? "+" : y < 0 ? "−" : ""}${fmt(Math.abs(y), lang, 1)} ${lang === "bg" ? "п.п." : "pp"}` : fmtPct(y, lang)}
-          </dd>
+          <dt className="t-small text-ink-muted">{formatPeriod(last.period, lang)}</dt>
+          <dd className="text-4xl font-extrabold tracking-tight">{fmt(last.value, lang, s.decimals ?? 0)}</dd>
+          <dd className="t-small text-ink-muted">{s.unit[lang]}</dd>
         </div>
-      )}
-      {f && end && (
-        <div className="col-span-2">
-          <dt className="t-small flex items-center gap-2 text-coral-text">
-            <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
-            {ui.forecast[lang]} {formatPeriod(end.period, lang)}
-          </dt>
-          <dd className="text-2xl font-extrabold tracking-tight">
-            {fmt(end.p50, lang, d)}
-            <span className="ml-2 text-sm font-semibold text-ink-muted">
-              {lang === "bg" ? "вероятно" : "likely"} {fmt(end.p10, lang, d)}–{fmt(end.p90, lang, d)}
-            </span>
-          </dd>
-        </div>
-      )}
-    </dl>
+        {changes.map((c) => (
+          <div key={c.label}>
+            <dt className="t-small text-ink-muted">{c.label}</dt>
+            <dd className={`text-xl font-extrabold tracking-tight ${toneText(c.v, good)}`}>{c.text}</dd>
+            <dd className="t-small">&nbsp;</dd>
+          </div>
+        ))}
+      </dl>
+      <NextYear s={s} lang={lang} />
+    </div>
   );
 }
 
