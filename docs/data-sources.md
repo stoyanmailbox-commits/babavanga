@@ -237,3 +237,7 @@ file lists what was tested and left without a forecast, and why.
 Poverty and living conditions (`living-*`) and family (`fam-*`) are in the same file. Savings and loans (`sav-*`) come
 from the BNB through the ECB, in `scripts/ingest/adapters/savings.ts`; its header explains the seams at January 2020
 and at the switch to the euro, and why total deposits have no forecast for now.
+
+Pensions (`pen-*`), science (`sci-*`) and districts and regions (`reg-*`) are also in `topics-more.ts`. Culture (`cul-*`)
+comes from NSI Infostat (tables 428, 728, 768, 731, 1476, 1469), in `scripts/ingest/adapters/culture.ts`. District GDP
+(`nama_10r_3gdp`) is published about a year later than the national figure.

@@ -463,6 +463,35 @@
  "ctx-sentiment-eu": null,
  "ctx-sentiment": null,
  "ctx-vacancies": null,
+ "cul-books-copies": null,
+ "cul-books": null,
+ "cul-cinema": null,
+ "cul-museums": null,
+ "cul-music": null,
+ "cul-papers-copies": null,
+ "cul-papers": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 153.661,
+    "p25": 160.904,
+    "p50": 161.818,
+    "p75": 165.981,
+    "p90": 170.034
+   }
+  ],
+  "probUp": 0.215,
+  "medianChangePct": -3.103,
+  "backtest": {
+   "origins": 9,
+   "mape": 2.321,
+   "coverage80": 0.889,
+   "mae": 4.766
+  }
+ },
+ "cul-theatre": null,
  "digi-ai-firms": null,
  "digi-bank": null,
  "digi-calls": null,
@@ -3286,6 +3315,77 @@
    "mae": 3096.182
   }
  },
+ "pen-old-ratio": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 38.569,
+    "p25": 38.99,
+    "p50": 39.246,
+    "p75": 39.45,
+    "p90": 40.047
+   }
+  ],
+  "probUp": 0.847,
+  "medianChangePct": 1.411,
+  "backtest": {
+   "origins": 12,
+   "mape": 0.767,
+   "coverage80": 1,
+   "mae": 0.265
+  }
+ },
+ "pen-pay-ratio": null,
+ "pen-recipients": null,
+ "pen-spending-gdp": null,
+ "pen-spending": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 10333.092,
+    "p25": 11023.52,
+    "p50": 11183.261,
+    "p75": 11772.298,
+    "p90": 12444.935
+   }
+  ],
+  "probUp": 0.95,
+  "medianChangePct": 10.706,
+  "backtest": {
+   "origins": 8,
+   "mape": 6.454,
+   "coverage80": 0.75,
+   "mae": 454.585
+  }
+ },
+ "pen-work-older": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 70.342,
+    "p25": 71.027,
+    "p50": 72.164,
+    "p75": 74.108,
+    "p90": 74.187
+   }
+  ],
+  "probUp": 0.747,
+  "medianChangePct": 1.354,
+  "backtest": {
+   "origins": 5,
+   "mape": 1.856,
+   "coverage80": 0.8,
+   "mae": 1.273
+  }
+ },
+ "pen-working-life": null,
+ "pen-years-left": null,
  "pop-births": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1",
   "horizon": 1,
@@ -4173,6 +4273,96 @@
    "mae": 326834.335
   }
  },
+ "reg-employment-bg31": null,
+ "reg-employment-bg32": null,
+ "reg-employment-bg33": null,
+ "reg-employment-bg34": null,
+ "reg-employment-bg41": null,
+ "reg-employment-bg42": null,
+ "reg-gdp-bg311": null,
+ "reg-gdp-bg312": null,
+ "reg-gdp-bg313": null,
+ "reg-gdp-bg314": null,
+ "reg-gdp-bg315": null,
+ "reg-gdp-bg321": null,
+ "reg-gdp-bg322": null,
+ "reg-gdp-bg323": null,
+ "reg-gdp-bg324": null,
+ "reg-gdp-bg325": null,
+ "reg-gdp-bg331": null,
+ "reg-gdp-bg332": null,
+ "reg-gdp-bg333": null,
+ "reg-gdp-bg334": null,
+ "reg-gdp-bg341": null,
+ "reg-gdp-bg342": null,
+ "reg-gdp-bg343": null,
+ "reg-gdp-bg344": null,
+ "reg-gdp-bg411": null,
+ "reg-gdp-bg412": null,
+ "reg-gdp-bg413": null,
+ "reg-gdp-bg414": null,
+ "reg-gdp-bg415": null,
+ "reg-gdp-bg421": null,
+ "reg-gdp-bg422": null,
+ "reg-gdp-bg423": null,
+ "reg-gdp-bg424": null,
+ "reg-gdp-bg425": null,
+ "reg-gdp-eu": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 67.195,
+    "p25": 68.771,
+    "p50": 69.803,
+    "p75": 70.675,
+    "p90": 72.583
+   }
+  ],
+  "probUp": 0.817,
+  "medianChangePct": 2.501,
+  "backtest": {
+   "origins": 12,
+   "mape": 1.254,
+   "coverage80": 1,
+   "mae": 0.72
+  }
+ },
+ "reg-gdp": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 17742.772,
+    "p25": 18340.481,
+    "p50": 19181.023,
+    "p75": 19870.262,
+    "p90": 20751.554
+   }
+  ],
+  "probUp": 0.779,
+  "medianChangePct": 5.856,
+  "backtest": {
+   "origins": 12,
+   "mape": 5.219,
+   "coverage80": 0.833,
+   "mae": 597.469
+  }
+ },
+ "reg-poverty-bg31": null,
+ "reg-poverty-bg32": null,
+ "reg-poverty-bg33": null,
+ "reg-poverty-bg34": null,
+ "reg-poverty-bg41": null,
+ "reg-poverty-bg42": null,
+ "reg-unemployment-bg31": null,
+ "reg-unemployment-bg32": null,
+ "reg-unemployment-bg33": null,
+ "reg-unemployment-bg34": null,
+ "reg-unemployment-bg41": null,
+ "reg-unemployment-bg42": null,
  "rent-index": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1; corrected by 28 other variables (weight 0.79)",
   "horizon": 12,
@@ -4588,6 +4778,58 @@
  "sav-overnight": null,
  "sav-term-rate": null,
  "sav-term": null,
+ "sci-hightech": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 5.014,
+    "p25": 5.231,
+    "p50": 5.473,
+    "p75": 5.579,
+    "p90": 5.834
+   }
+  ],
+  "probUp": 0.693,
+  "medianChangePct": 3.269,
+  "backtest": {
+   "origins": 6,
+   "mape": 2.611,
+   "coverage80": 1,
+   "mae": 0.124
+  }
+ },
+ "sci-ict": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.5",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 4.782,
+    "p25": 4.841,
+    "p50": 5.102,
+    "p75": 5.296,
+    "p90": 5.653
+   }
+  ],
+  "probUp": 0.804,
+  "medianChangePct": 6.282,
+  "backtest": {
+   "origins": 10,
+   "mape": 5.166,
+   "coverage80": 0.8,
+   "mae": 0.184
+  }
+ },
+ "sci-patents": null,
+ "sci-rd-eur": null,
+ "sci-rd-firms": null,
+ "sci-rd-state": null,
+ "sci-rd-universities": null,
+ "sci-rd": null,
+ "sci-researchers": null,
+ "sci-stem": null,
  "tour-arrivals": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1; 1 missing period(s) estimated for modelling; 2024-07 ignored as likely source error; 2020-03–2021-12 shock bridged for modelling",
   "horizon": 12,

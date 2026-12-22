@@ -1,0 +1,155 @@
+{
+ "id": "reg-gdp",
+ "title": {
+  "bg": "БВП на човек",
+  "en": "GDP per person"
+ },
+ "unit": {
+  "bg": "€ на човек",
+  "en": "€ per person"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "notes": {
+  "bg": "Стойността на всичко произведено за годината, разделена на броя на жителите. Не е доход.",
+  "en": "The value of everything produced in the year, divided by the number of residents. It is not income."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table",
+  "dataset": "nama_10_pc"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.658Z",
+ "sourceUpdated": "2026-12-18T11:00:00+0100",
+ "observations": [
+  {
+   "period": "1995",
+   "value": 1730
+  },
+  {
+   "period": "1996",
+   "value": 1180
+  },
+  {
+   "period": "1997",
+   "value": 1210
+  },
+  {
+   "period": "1998",
+   "value": 1630
+  },
+  {
+   "period": "1999",
+   "value": 1560
+  },
+  {
+   "period": "2000",
+   "value": 1770
+  },
+  {
+   "period": "2001",
+   "value": 2010
+  },
+  {
+   "period": "2002",
+   "value": 2220
+  },
+  {
+   "period": "2003",
+   "value": 2400
+  },
+  {
+   "period": "2004",
+   "value": 2710
+  },
+  {
+   "period": "2005",
+   "value": 3110
+  },
+  {
+   "period": "2006",
+   "value": 3560
+  },
+  {
+   "period": "2007",
+   "value": 4240
+  },
+  {
+   "period": "2008",
+   "value": 4890
+  },
+  {
+   "period": "2009",
+   "value": 4930
+  },
+  {
+   "period": "2010",
+   "value": 5080
+  },
+  {
+   "period": "2011",
+   "value": 5640
+  },
+  {
+   "period": "2012",
+   "value": 5820
+  },
+  {
+   "period": "2013",
+   "value": 5870
+  },
+  {
+   "period": "2014",
+   "value": 6080
+  },
+  {
+   "period": "2015",
+   "value": 6560
+  },
+  {
+   "period": "2016",
+   "value": 7070
+  },
+  {
+   "period": "2017",
+   "value": 7720
+  },
+  {
+   "period": "2018",
+   "value": 8360
+  },
+  {
+   "period": "2019",
+   "value": 9250
+  },
+  {
+   "period": "2020",
+   "value": 9470
+  },
+  {
+   "period": "2021",
+   "value": 10970
+  },
+  {
+   "period": "2022",
+   "value": 13350
+  },
+  {
+   "period": "2023",
+   "value": 14750
+  },
+  {
+   "period": "2024",
+   "value": 16340
+  },
+  {
+   "period": "2025",
+   "value": 18120
+  }
+ ]
+}

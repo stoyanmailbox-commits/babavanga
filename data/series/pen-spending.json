@@ -1,0 +1,107 @@
+{
+ "id": "pen-spending",
+ "title": {
+  "bg": "Разходи за пенсии",
+  "en": "Spending on pensions"
+ },
+ "unit": {
+  "bg": "млн. € годишно",
+  "en": "€ million a year"
+ },
+ "group": "pensions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table",
+  "dataset": "spr_exp_pens"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.431Z",
+ "sourceUpdated": "2026-12-15T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2005",
+   "value": 1759.63
+  },
+  {
+   "period": "2006",
+   "value": 1918.81
+  },
+  {
+   "period": "2007",
+   "value": 2109.08
+  },
+  {
+   "period": "2008",
+   "value": 2486.68
+  },
+  {
+   "period": "2009",
+   "value": 3075.13
+  },
+  {
+   "period": "2010",
+   "value": 3312.49
+  },
+  {
+   "period": "2011",
+   "value": 3364.47
+  },
+  {
+   "period": "2012",
+   "value": 3387.37
+  },
+  {
+   "period": "2013",
+   "value": 3609.49
+  },
+  {
+   "period": "2014",
+   "value": 3757.65
+  },
+  {
+   "period": "2015",
+   "value": 3904.99
+  },
+  {
+   "period": "2016",
+   "value": 4051.35
+  },
+  {
+   "period": "2017",
+   "value": 4195.9
+  },
+  {
+   "period": "2018",
+   "value": 4409.94
+  },
+  {
+   "period": "2019",
+   "value": 4599.59
+  },
+  {
+   "period": "2020",
+   "value": 4983.02
+  },
+  {
+   "period": "2021",
+   "value": 5527.41
+  },
+  {
+   "period": "2022",
+   "value": 7213.98
+  },
+  {
+   "period": "2023",
+   "value": 8959.44
+  },
+  {
+   "period": "2024",
+   "value": 10101.79
+  }
+ ]
+}

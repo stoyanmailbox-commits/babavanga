@@ -1,0 +1,96 @@
+{
+ "id": "pen-pay-ratio",
+ "title": {
+  "bg": "Пенсия спрямо заплата",
+  "en": "Pension against pay"
+ },
+ "unit": {
+  "bg": "€ пенсия на всяко 1 € заплата",
+  "en": "€ of pension per €1 of pay"
+ },
+ "group": "pensions",
+ "freq": "A",
+ "decimals": 2,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Типичната пенсия на хората на 65–74 г. спрямо типичното заплащане на хората на 50–59 г.",
+  "en": "The typical pension of people aged 65–74 against the typical pay of people aged 50–59."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pnp3/default/table",
+  "dataset": "ilc_pnp3"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.489Z",
+ "sourceUpdated": "2026-12-08T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2010",
+   "value": 0.45
+  },
+  {
+   "period": "2011",
+   "value": 0.42
+  },
+  {
+   "period": "2012",
+   "value": 0.43
+  },
+  {
+   "period": "2013",
+   "value": 0.43
+  },
+  {
+   "period": "2014",
+   "value": 0.48
+  },
+  {
+   "period": "2015",
+   "value": 0.42
+  },
+  {
+   "period": "2016",
+   "value": 0.47
+  },
+  {
+   "period": "2017",
+   "value": 0.38
+  },
+  {
+   "period": "2018",
+   "value": 0.41
+  },
+  {
+   "period": "2019",
+   "value": 0.37
+  },
+  {
+   "period": "2020",
+   "value": 0.35
+  },
+  {
+   "period": "2021",
+   "value": 0.37
+  },
+  {
+   "period": "2022",
+   "value": 0.38
+  },
+  {
+   "period": "2023",
+   "value": 0.46
+  },
+  {
+   "period": "2024",
+   "value": 0.44
+  },
+  {
+   "period": "2025",
+   "value": 0.46
+  }
+ ]
+}

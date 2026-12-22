@@ -1,0 +1,103 @@
+{
+ "id": "cul-museums",
+ "title": {
+  "bg": "Посещения в музеите",
+  "en": "Museum visits"
+ },
+ "unit": {
+  "bg": "посещения за годината",
+  "en": "visits in the year"
+ },
+ "noForecast": true,
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/768",
+  "dataset": "Infostat 768"
+ },
+ "fetchedAt": "2026-12-22T21:36:53.525Z",
+ "observations": [
+  {
+   "period": "2007",
+   "value": 4059799
+  },
+  {
+   "period": "2008",
+   "value": 4398738
+  },
+  {
+   "period": "2009",
+   "value": 4372665
+  },
+  {
+   "period": "2010",
+   "value": 4252993
+  },
+  {
+   "period": "2011",
+   "value": 4210660
+  },
+  {
+   "period": "2012",
+   "value": 4105948
+  },
+  {
+   "period": "2013",
+   "value": 4643600
+  },
+  {
+   "period": "2014",
+   "value": 4781368
+  },
+  {
+   "period": "2015",
+   "value": 4763472
+  },
+  {
+   "period": "2016",
+   "value": 5229606
+  },
+  {
+   "period": "2017",
+   "value": 5109135
+  },
+  {
+   "period": "2018",
+   "value": 5084387
+  },
+  {
+   "period": "2019",
+   "value": 5354794
+  },
+  {
+   "period": "2020",
+   "value": 2236031
+  },
+  {
+   "period": "2021",
+   "value": 2915125
+  },
+  {
+   "period": "2022",
+   "value": 4001306
+  },
+  {
+   "period": "2023",
+   "value": 4964948
+  },
+  {
+   "period": "2024",
+   "value": 5070401
+  },
+  {
+   "period": "2025",
+   "value": 6393829
+  }
+ ]
+}

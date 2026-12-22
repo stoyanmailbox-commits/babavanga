@@ -1,0 +1,102 @@
+{
+ "id": "reg-poverty-bg41",
+ "title": {
+  "bg": "Под прага на бедност: Югозападен (със София)",
+  "en": "Below the poverty line: South-West (with Sofia)"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li41/default/table",
+  "dataset": "ilc_li41"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.842Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 12.2
+  },
+  {
+   "period": "2009",
+   "value": 10.6
+  },
+  {
+   "period": "2010",
+   "value": 9
+  },
+  {
+   "period": "2011",
+   "value": 11.2
+  },
+  {
+   "period": "2012",
+   "value": 10.9
+  },
+  {
+   "period": "2013",
+   "value": 10.3
+  },
+  {
+   "period": "2014",
+   "value": 11.3
+  },
+  {
+   "period": "2015",
+   "value": 11.7
+  },
+  {
+   "period": "2016",
+   "value": 13.4
+  },
+  {
+   "period": "2017",
+   "value": 13.8
+  },
+  {
+   "period": "2018",
+   "value": 13.2
+  },
+  {
+   "period": "2019",
+   "value": 14.4
+  },
+  {
+   "period": "2020",
+   "value": 13.7
+  },
+  {
+   "period": "2021",
+   "value": 14.5
+  },
+  {
+   "period": "2022",
+   "value": 15.5
+  },
+  {
+   "period": "2023",
+   "value": 12.9
+  },
+  {
+   "period": "2024",
+   "value": 13.8
+  },
+  {
+   "period": "2025",
+   "value": 13.6
+  }
+ ]
+}

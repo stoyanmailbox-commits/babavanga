@@ -1,0 +1,104 @@
+{
+ "id": "sci-hightech",
+ "title": {
+  "bg": "Работещи във високи технологии",
+  "en": "People working in high technology"
+ },
+ "unit": {
+  "bg": "% от заетите",
+  "en": "% of people in work"
+ },
+ "group": "science",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Производство на лекарства, електроника и самолети, а също телекомуникации, софтуер и научни услуги.",
+  "en": "Making medicines, electronics and aircraft, and also telecoms, software and research services."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/htec_emp_nat2/default/table",
+  "dataset": "htec_emp_nat2"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.654Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 3.1
+  },
+  {
+   "period": "2009",
+   "value": 2.8
+  },
+  {
+   "period": "2010",
+   "value": 3
+  },
+  {
+   "period": "2011",
+   "value": 3.1
+  },
+  {
+   "period": "2012",
+   "value": 3.2
+  },
+  {
+   "period": "2013",
+   "value": 3.4
+  },
+  {
+   "period": "2014",
+   "value": 3.3
+  },
+  {
+   "period": "2015",
+   "value": 3.7
+  },
+  {
+   "period": "2016",
+   "value": 3.9
+  },
+  {
+   "period": "2017",
+   "value": 3.6
+  },
+  {
+   "period": "2018",
+   "value": 3.9
+  },
+  {
+   "period": "2019",
+   "value": 3.9
+  },
+  {
+   "period": "2020",
+   "value": 4.2
+  },
+  {
+   "period": "2021",
+   "value": 4.5
+  },
+  {
+   "period": "2022",
+   "value": 4.8
+  },
+  {
+   "period": "2023",
+   "value": 5.1
+  },
+  {
+   "period": "2024",
+   "value": 5.1
+  },
+  {
+   "period": "2025",
+   "value": 5.3
+  }
+ ]
+}

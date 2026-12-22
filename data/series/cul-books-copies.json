@@ -1,0 +1,111 @@
+{
+ "id": "cul-books-copies",
+ "title": {
+  "bg": "Отпечатани книги",
+  "en": "Books printed"
+ },
+ "unit": {
+  "bg": "хил. броя за годината",
+  "en": "thousand copies in the year"
+ },
+ "noForecast": true,
+ "notes": {
+  "bg": "Книги и брошури.",
+  "en": "Books and pamphlets."
+ },
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1476",
+  "dataset": "Infostat 1476"
+ },
+ "fetchedAt": "2026-12-22T21:36:54.415Z",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 4138
+  },
+  {
+   "period": "2007",
+   "value": 4797
+  },
+  {
+   "period": "2008",
+   "value": 4646
+  },
+  {
+   "period": "2009",
+   "value": 5971
+  },
+  {
+   "period": "2010",
+   "value": 3220
+  },
+  {
+   "period": "2011",
+   "value": 3213
+  },
+  {
+   "period": "2012",
+   "value": 4982
+  },
+  {
+   "period": "2013",
+   "value": 4445
+  },
+  {
+   "period": "2014",
+   "value": 4031
+  },
+  {
+   "period": "2015",
+   "value": 4904
+  },
+  {
+   "period": "2016",
+   "value": 4507
+  },
+  {
+   "period": "2017",
+   "value": 6710
+  },
+  {
+   "period": "2018",
+   "value": 11262
+  },
+  {
+   "period": "2019",
+   "value": 7628
+  },
+  {
+   "period": "2020",
+   "value": 5740.1
+  },
+  {
+   "period": "2021",
+   "value": 4989.64
+  },
+  {
+   "period": "2022",
+   "value": 5565.629
+  },
+  {
+   "period": "2023",
+   "value": 5356.784
+  },
+  {
+   "period": "2024",
+   "value": 6306.386
+  },
+  {
+   "period": "2025",
+   "value": 5312.526
+  }
+ ]
+}

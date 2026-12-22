@@ -1,0 +1,129 @@
+{
+ "id": "reg-gdp-bg313",
+ "title": {
+  "bg": "БВП на човек: Враца",
+  "en": "GDP per person: Vratsa"
+ },
+ "unit": {
+  "bg": "€ на човек",
+  "en": "€ per person"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table",
+  "dataset": "nama_10r_3gdp"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.175Z",
+ "sourceUpdated": "2026-02-10T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 2200
+  },
+  {
+   "period": "2001",
+   "value": 2400
+  },
+  {
+   "period": "2002",
+   "value": 2400
+  },
+  {
+   "period": "2003",
+   "value": 2500
+  },
+  {
+   "period": "2004",
+   "value": 2600
+  },
+  {
+   "period": "2005",
+   "value": 2900
+  },
+  {
+   "period": "2006",
+   "value": 3000
+  },
+  {
+   "period": "2007",
+   "value": 3300
+  },
+  {
+   "period": "2008",
+   "value": 3900
+  },
+  {
+   "period": "2009",
+   "value": 3800
+  },
+  {
+   "period": "2010",
+   "value": 4100
+  },
+  {
+   "period": "2011",
+   "value": 4600
+  },
+  {
+   "period": "2012",
+   "value": 4700
+  },
+  {
+   "period": "2013",
+   "value": 4200
+  },
+  {
+   "period": "2014",
+   "value": 4900
+  },
+  {
+   "period": "2015",
+   "value": 4800
+  },
+  {
+   "period": "2016",
+   "value": 5100
+  },
+  {
+   "period": "2017",
+   "value": 6100
+  },
+  {
+   "period": "2018",
+   "value": 7800
+  },
+  {
+   "period": "2019",
+   "value": 6900
+  },
+  {
+   "period": "2020",
+   "value": 8200
+  },
+  {
+   "period": "2021",
+   "value": 9200
+  },
+  {
+   "period": "2022",
+   "value": 13600
+  },
+  {
+   "period": "2023",
+   "value": 13900
+  },
+  {
+   "period": "2024",
+   "value": 14800
+  }
+ ]
+}

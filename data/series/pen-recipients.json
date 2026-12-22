@@ -1,0 +1,108 @@
+{
+ "id": "pen-recipients",
+ "title": {
+  "bg": "Хора, които получават пенсия",
+  "en": "People receiving a pension"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "group": "pensions",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Всички видове пенсии: за старост, инвалидност и наследствени. Всеки човек е броен веднъж.",
+  "en": "All kinds of pension: old-age, disability and survivors'. Each person is counted once."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_pns_ben/default/table",
+  "dataset": "spr_pns_ben"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.432Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 2273103
+  },
+  {
+   "period": "2007",
+   "value": 2262458
+  },
+  {
+   "period": "2008",
+   "value": 2229780
+  },
+  {
+   "period": "2009",
+   "value": 2218943
+  },
+  {
+   "period": "2010",
+   "value": 2224602
+  },
+  {
+   "period": "2011",
+   "value": 2230268
+  },
+  {
+   "period": "2012",
+   "value": 2211374
+  },
+  {
+   "period": "2013",
+   "value": 2188737
+  },
+  {
+   "period": "2014",
+   "value": 2181524
+  },
+  {
+   "period": "2015",
+   "value": 2179937
+  },
+  {
+   "period": "2016",
+   "value": 2183465
+  },
+  {
+   "period": "2017",
+   "value": 2171457
+  },
+  {
+   "period": "2018",
+   "value": 2160248
+  },
+  {
+   "period": "2019",
+   "value": 2137991
+  },
+  {
+   "period": "2020",
+   "value": 2114915
+  },
+  {
+   "period": "2021",
+   "value": 2058098
+  },
+  {
+   "period": "2022",
+   "value": 2032035
+  },
+  {
+   "period": "2023",
+   "value": 2039038
+  },
+  {
+   "period": "2024",
+   "value": 2054273
+  }
+ ]
+}

@@ -48,7 +48,8 @@ export function changeText(s: SeriesWithForecast, years: number, lang: Locale): 
     return { v, text: sign(v, 1, lang === "bg" ? " п.п." : " pp") };
   }
   if (from.value <= 0 || last.value <= 0) return { v: last.value - from.value, text: sign(last.value - from.value, s.decimals ?? 0, "") };
-  const pct = (last.value / from.value - 1) * 100;
+  const raw = (last.value / from.value - 1) * 100;
+  const pct = Math.abs(raw) < 0.05 ? 0 : raw; // shows as 0.0%, so it is no change
   return { v: pct, text: fmtPct(pct, lang, Math.abs(pct) >= 100 ? 0 : 1) };
 }
 
