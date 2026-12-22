@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { PageMap } from "@/components/PageMap";
 import { alternates, isLocale } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
@@ -133,6 +134,11 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
 
       <section className="space-y-4">
         <h2 className="t-h2">{bg ? "Данни" : "Data"}</h2>
+        <p className="measure">
+          {bg
+            ? "Когато един показател е публикуван и от НСИ, и от Евростат, показваме данните на НСИ. Сверяваме ги с Евростат при всяко обновяване. Ако НСИ не е достъпен, изостава или двете редици се разминават, показваме Евростат. Източникът под всяка графика винаги е този, от който са числата в нея."
+            : "When both NSI and Eurostat publish a figure, we show NSI's. We check it against Eurostat at every update. If NSI cannot be reached, falls behind, or the two disagree, we show Eurostat. The source under each chart is always the one its numbers came from."}
+        </p>
         <div>
           <table className="stack-table w-full text-left text-sm [--stack:1.6fr_1fr_1fr]">
             <thead className="text-ink-muted">
@@ -148,9 +154,7 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
                 <tr key={s.id} className="border-b border-line">
                   <td className="py-2.5 pr-4">{s.title[lang]}</td>
                   <td data-label={bg ? "Източник" : "Source"} className="py-2.5 pr-4">
-                    <a href={s.source.url} className="underline decoration-line underline-offset-2" target="_blank" rel="noreferrer">
-                      {s.source.name[lang]}
-                    </a>
+                    <Credit of={[s]} lang={lang} />
                   </td>
                   <td data-label={bg ? "От" : "From"} className="py-2.5 pr-4">{formatPeriod(s.observations[0].period, lang)}</td>
                   <td data-label={bg ? "Последно" : "Latest"} className="py-2.5">{formatPeriod(s.observations.at(-1)!.period, lang)}</td>

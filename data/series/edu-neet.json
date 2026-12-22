@@ -15,14 +15,13 @@
  "kind": "rate",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table",
-  "dataset": "edat_lfse_20"
+  "url": "https://www.nsi.bg/en/infostat/1530",
+  "dataset": "Infostat 1530"
  },
- "fetchedAt": "2026-12-22T19:12:03.527Z",
- "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:58.430Z",
  "observations": [
   {
    "period": "2001",
@@ -98,15 +97,15 @@
   },
   {
    "period": "2019",
-   "value": 16.6
+   "value": 16.7
   },
   {
    "period": "2020",
-   "value": 18
+   "value": 18.1
   },
   {
    "period": "2021",
-   "value": 17.4
+   "value": 17.6
   },
   {
    "period": "2022",
@@ -124,5 +123,16 @@
    "period": "2025",
    "value": 13.8
   }
- ]
+ ],
+ "earlier": {
+  "before": "2004",
+  "source": {
+   "name": {
+    "bg": "Евростат / НСИ",
+    "en": "Eurostat / NSI"
+   },
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_20/default/table",
+   "dataset": "edat_lfse_20"
+  }
+ }
 }

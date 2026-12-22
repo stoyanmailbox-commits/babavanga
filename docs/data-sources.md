@@ -241,3 +241,42 @@ and at the switch to the euro, and why total deposits have no forecast for now.
 Pensions (`pen-*`), science (`sci-*`) and districts and regions (`reg-*`) are also in `topics-more.ts`. Culture (`cul-*`)
 comes from NSI Infostat (tables 428, 728, 768, 731, 1476, 1469), in `scripts/ingest/adapters/culture.ts`. District GDP
 (`nama_10r_3gdp`) is published about a year later than the national figure.
+
+## NSI first, Eurostat as the backup (added 2026-12-22)
+
+Where NSI and Eurostat publish the same figure, the site shows NSI's. The list of series and tables is
+`scripts/lib/nsiFirst.ts`; `scripts/ingest/adapters/nsi-first.ts` runs after the Eurostat adapters.
+
+- **Eurostat's copy** of these series goes to `data/eurostat/`, not to `data/series/`. It is the check and the backup.
+- **NSI is used when** it answers, has a value for every period Eurostat has since NSI's start, reaches at least as far, and agrees with
+  Eurostat in 90% of shared periods (within 0.5% unless the series says otherwise).
+- **If NSI cannot be read,** the last good NSI data stays until Eurostat has a newer period. If NSI answers but fails a check, Eurostat is shown.
+  The run prints which series and why.
+- **Earlier years:** where NSI's table starts later, Eurostat's years come first in the line and the credit says so (`earlier` in the series file).
+  Causes of death are never joined, because the two count slightly differently.
+
+| Special case | What we do |
+|---|---|
+| Population (1062) | NSI from 2023 only. It did not revise the years before the 2021 census, which would show a false drop of 390,000 people. 31 December counts as 1 January of the next year |
+| Migration (120), hospital beds (2169), doctors (2170, 2235) | NSI from 2022, for the same reason |
+| House prices (860) | NSI's base is 2025 = 100, Eurostat's 2015 = 100; shown as NSI has it |
+| GDP growth (2756) | Calculated from NSI's constant-price GDP, because its own index is in whole percents |
+| Government revenue, spending, balance (2761 / 2751) | Share of GDP calculated from NSI's amounts |
+| Cancer deaths (1568, 1569, 1829) | NSI groups all neoplasms (C00–D48), about 0.7% more than malignant ones only |
+
+**Still from Eurostat, although NSI has a table on the subject:**
+
+| Series | Why |
+|---|---|
+| Hotel nights and guests by month | NSI's monthly table covers every kind of lodging, ours only hotels |
+| Life expectancy | NSI publishes three-year averages |
+| Fertility rate, median age, share over 65 | No matching national series found in Infostat |
+| Unemployment, employment rate | NSI's are quarterly or not seasonally adjusted |
+| Exports and imports | On 2026-12-22 NSI's table stopped at April 2026, Eurostat's reached October |
+| Electricity by source, renewables, energy dependence | NSI is a month to a year behind, and by source it only starts in 2026 |
+| Spending by function | NSI's readable table ends in 2023 |
+| Energy and services inflation | Eurostat's own groupings, not in NSI's table |
+| Food industry output | NSI splits it into three branches with no total |
+| Upper secondary pupils, nurses | Counted differently |
+| Permits index, quarterly government debt | NSI has permit counts (shown separately) and yearly debt |
+| Crime, road safety, livestock, harvests, air, cars, internet use | Not in Infostat in a matching form, or not checked yet |

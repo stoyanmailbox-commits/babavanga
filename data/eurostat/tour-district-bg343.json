@@ -1,0 +1,55 @@
+{
+ "id": "tour-district-bg343",
+ "title": {
+  "bg": "Нощувки: Ямбол",
+  "en": "Nights: Yambol"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district",
+ "dims": {
+  "nuts3": "BG343"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.348Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 22783
+  },
+  {
+   "period": "2021",
+   "value": 27695
+  },
+  {
+   "period": "2022",
+   "value": 47199
+  },
+  {
+   "period": "2023",
+   "value": 48300
+  },
+  {
+   "period": "2024",
+   "value": 41262
+  },
+  {
+   "period": "2025",
+   "value": 40439
+  }
+ ]
+}

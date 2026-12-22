@@ -14,18 +14,50 @@
   "nuts3": "BG334"
  },
  "unlisted": true,
+ "noForecast": true,
  "freq": "A",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
-  "dataset": "tour_occ_nin2"
+  "url": "https://www.nsi.bg/en/infostat/2673",
+  "dataset": "Infostat 2673"
  },
- "fetchedAt": "2026-12-19T22:09:45.639Z",
- "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "fetchedAt": "2026-12-22T21:34:12.285Z",
  "observations": [
+  {
+   "period": "2012",
+   "value": 37247
+  },
+  {
+   "period": "2013",
+   "value": 49351
+  },
+  {
+   "period": "2014",
+   "value": 65847
+  },
+  {
+   "period": "2015",
+   "value": 58689
+  },
+  {
+   "period": "2016",
+   "value": 48546
+  },
+  {
+   "period": "2017",
+   "value": 48027
+  },
+  {
+   "period": "2018",
+   "value": 41101
+  },
+  {
+   "period": "2019",
+   "value": 45740
+  },
   {
    "period": "2020",
    "value": 39724

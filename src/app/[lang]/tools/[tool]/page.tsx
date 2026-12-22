@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { GenerationTool } from "@/components/tools/GenerationTool";
 import { HouseholdTool } from "@/components/tools/HouseholdTool";
 import { PayTool } from "@/components/tools/PayTool";
@@ -94,11 +95,11 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
       body: <RaiseTool lang={lang} {...raiseData()} />,
       method: bg ? (
         <p>
-          Старата заплата се умножава по промяната в потребителските цени между двата месеца (<Ref set="prc_hicp_minr">Евростат / НСИ, ХИПЦ</Ref>). Това е средната кошница за страната. Ако харчите повече за храна или наем, вашата инфлация е друга.
+          Старата заплата се умножава по промяната в потребителските цени между двата месеца (<Credit of={["hicp-total"]} lang={lang} />). Това е средната кошница за страната. Ако харчите повече за храна или наем, вашата инфлация е друга.
         </p>
       ) : (
         <p>
-          Your old pay is multiplied by the change in consumer prices between the two months (<Ref set="prc_hicp_minr">Eurostat / NSI, HICP</Ref>). That is the average basket for the country. If you spend more on food or rent, your own inflation differs.
+          Your old pay is multiplied by the change in consumer prices between the two months (<Credit of={["hicp-total"]} lang={lang} />). That is the average basket for the country. If you spend more on food or rent, your own inflation differs.
         </p>
       ),
     };
@@ -134,11 +135,11 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
       body: <GenerationTool lang={lang} {...generationData()} />,
       method: bg ? (
         <p>
-          Населението по възраст е към 1 януари (<Ref set="demo_pjan">Евростат / НСИ</Ref>), родените са по години, а оставащите години живот са по таблицата за смъртност (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): средно за мъже и жени, ако смъртността остане като днешната.
+          Населението по възраст е към 1 януари (<Ref set="demo_pjan">Евростат / НСИ</Ref>), родените са по години (<Credit of={["pop-births"]} lang={lang} />), а оставащите години живот са по таблицата за смъртност (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): средно за мъже и жени, ако смъртността остане като днешната.
         </p>
       ) : (
         <p>
-          Population by age is for 1 January (<Ref set="demo_pjan">Eurostat / NSI</Ref>), births are by year, and remaining years of life come from the life table (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): the average for men and women if mortality stays as it is today.
+          Population by age is for 1 January (<Ref set="demo_pjan">Eurostat / NSI</Ref>), births are by year (<Credit of={["pop-births"]} lang={lang} />), and remaining years of life come from the life table (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): the average for men and women if mortality stays as it is today.
         </p>
       ),
     };

@@ -1,24 +1,37 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Series } from "../../src/lib/series";
+import { NSI_FIRST } from "./nsiFirst";
 
 const DIR = path.join("data", "series");
 
-export function readSeries(id: string): Series | null {
-  const f = path.join(DIR, `${id}.json`);
+/** Eurostat's copy of the series we take from NSI first (see adapters/nsi-first.ts). */
+const BACKUP = path.join("data", "eurostat");
+
+export const readSeries = (id: string) => read(DIR, id);
+export const readBackup = (id: string) => read(BACKUP, id);
+
+function read(dir: string, id: string): Series | null {
+  const f = path.join(dir, `${id}.json`);
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
 }
 
 /** Writes a series; returns true if its data or metadata changed. */
-export function writeSeries(s: Series): boolean {
+export const writeSeries = (s: Series) => write(DIR, s);
+
+/** For Eurostat adapters: a series that NSI publishes too is kept aside as the backup. */
+export const writeEurostat = (s: Series) => write(NSI_FIRST.has(s.id) ? BACKUP : DIR, s);
+export const hasEurostat = (id: string) => (NSI_FIRST.has(id) ? readBackup(id) : readSeries(id)) !== null;
+
+function write(dir: string, s: Series): boolean {
   s.observations = s.observations.map((o) => ({ period: o.period, value: Math.round(o.value * 1e4) / 1e4 }));
-  fs.mkdirSync(DIR, { recursive: true });
+  fs.mkdirSync(dir, { recursive: true });
   s.observations.sort((a, b) => a.period.localeCompare(b.period));
-  const prev = readSeries(s.id);
+  const prev = read(dir, s.id);
   // compare everything except the fetch timestamp: metadata changes count too
   const strip = (x: Series) => JSON.stringify({ ...x, fetchedAt: undefined });
   if (prev && strip(prev) === strip(s)) return false;
-  fs.writeFileSync(path.join(DIR, `${s.id}.json`), JSON.stringify(s, null, 1) + "\n");
+  fs.writeFileSync(path.join(dir, `${s.id}.json`), JSON.stringify(s, null, 1) + "\n");
   return true;
 }
 

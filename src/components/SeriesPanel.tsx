@@ -2,6 +2,7 @@ import type { SeriesWithForecast } from "@/lib/series";
 import { ui, type Locale } from "@/lib/i18n";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import { ForecastChart } from "./charts/ForecastChart";
+import { Credit } from "./Credit";
 import { polarity, toneText } from "./tone";
 import { IndicatorNote } from "./IndicatorNote";
 
@@ -14,10 +15,7 @@ export function SourceLine({ s, lang }: { s: SeriesWithForecast; lang: Locale })
   return (
     <p className="t-small text-ink-muted">
       {ui.source[lang]}:{" "}
-      <a href={s.source.url} className="underline decoration-line underline-offset-2 hover:text-ink" target="_blank" rel="noreferrer">
-        {s.source.name[lang]}
-      </a>
-      {s.source.dataset ? ` (${s.source.dataset})` : ""}. {lang === "bg" ? "Последен период" : "Latest period"}: {formatPeriod(last.period, lang)}.
+      <Credit of={[s]} lang={lang} />. {lang === "bg" ? "Последен период" : "Latest period"}: {formatPeriod(last.period, lang)}.
     </p>
   );
 }

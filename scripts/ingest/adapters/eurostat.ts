@@ -1,6 +1,6 @@
 import { fetchIfChanged, forget, FORCE } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
-import { readSeries, writeSeries } from "../../lib/store";
+import { hasEurostat, writeEurostat } from "../../lib/store";
 import type { Series } from "../../../src/lib/series";
 import type { Obs } from "../../../src/lib/forecast";
 import type { L10n } from "../../../src/lib/i18n";
@@ -163,7 +163,7 @@ export function yearsFromHalves(obs: Obs[]): Obs[] {
 async function runDef(d: Def): Promise<boolean> {
   const url = eurostatUrl(d.dataset, d.filters);
   try {
-    const buf = await fetchIfChanged(url, {}, FORCE || !readSeries(d.id)); // a missing file is always fetched again
+    const buf = await fetchIfChanged(url, {}, FORCE || !hasEurostat(d.id)); // a missing file is always fetched again
     if (!buf) return false;
     const js: JsonStat = JSON.parse(buf.toString("utf8"));
     const parts = decode(js);
@@ -171,7 +171,7 @@ async function runDef(d: Def): Promise<boolean> {
     const { dataset, filters: _f, halfYears, since, credit, ...meta } = d;
     void _f;
     const obs = parts[0].obs.map((o) => ({ ...o, period: normPeriod(o.period) })).filter((o) => !since || o.period >= since);
-    return writeSeries({
+    return writeEurostat({
       ...meta,
       source: { name: credit ?? (d.filters.geo === "BG" ? { bg: "Евростат / НСИ", en: "Eurostat / NSI" } : { bg: "Евростат", en: "Eurostat" }), url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table`, dataset },
       fetchedAt: new Date().toISOString(),

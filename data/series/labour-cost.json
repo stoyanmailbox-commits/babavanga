@@ -17,14 +17,13 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table",
-  "dataset": "lc_lci_r2_q"
+  "url": "https://www.nsi.bg/en/infostat/1153",
+  "dataset": "Infostat 1153"
  },
- "fetchedAt": "2026-12-19T21:41:35.906Z",
- "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:52.843Z",
  "observations": [
   {
    "period": "2000-Q1",

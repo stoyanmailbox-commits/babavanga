@@ -14,14 +14,13 @@
  "group": "context",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_inpr_m/default/table",
-  "dataset": "sts_inpr_m"
+  "url": "https://www.nsi.bg/en/infostat/2301",
+  "dataset": "Infostat 2301"
  },
- "fetchedAt": "2026-12-22T17:55:56.701Z",
- "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:30:51.993Z",
  "observations": [
   {
    "period": "2000-01",

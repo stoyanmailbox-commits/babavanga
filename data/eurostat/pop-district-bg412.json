@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg412",
+ "title": {
+  "bg": "Население: София (област)",
+  "en": "Population: Sofia (province)"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG412"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 300568
+  },
+  {
+   "period": "1991",
+   "value": 298137
+  },
+  {
+   "period": "1992",
+   "value": 292373
+  },
+  {
+   "period": "1993",
+   "value": 289672
+  },
+  {
+   "period": "1994",
+   "value": 285935
+  },
+  {
+   "period": "1995",
+   "value": 283138
+  },
+  {
+   "period": "2000",
+   "value": 262151
+  },
+  {
+   "period": "2001",
+   "value": 256270
+  },
+  {
+   "period": "2002",
+   "value": 269875
+  },
+  {
+   "period": "2003",
+   "value": 266547
+  },
+  {
+   "period": "2004",
+   "value": 263622
+  },
+  {
+   "period": "2005",
+   "value": 260936
+  },
+  {
+   "period": "2006",
+   "value": 258283
+  },
+  {
+   "period": "2007",
+   "value": 255954
+  },
+  {
+   "period": "2008",
+   "value": 253486
+  },
+  {
+   "period": "2009",
+   "value": 251462
+  },
+  {
+   "period": "2010",
+   "value": 249668
+  },
+  {
+   "period": "2011",
+   "value": 247625
+  },
+  {
+   "period": "2012",
+   "value": 245616
+  },
+  {
+   "period": "2013",
+   "value": 375793
+  },
+  {
+   "period": "2014",
+   "value": 357630
+  },
+  {
+   "period": "2015",
+   "value": 339729
+  },
+  {
+   "period": "2016",
+   "value": 322153
+  },
+  {
+   "period": "2017",
+   "value": 304532
+  },
+  {
+   "period": "2018",
+   "value": 287545
+  },
+  {
+   "period": "2019",
+   "value": 271302
+  },
+  {
+   "period": "2020",
+   "value": 254830
+  },
+  {
+   "period": "2021",
+   "value": 233785
+  },
+  {
+   "period": "2022",
+   "value": 230160
+  },
+  {
+   "period": "2023",
+   "value": 227610
+  },
+  {
+   "period": "2024",
+   "value": 226420
+  },
+  {
+   "period": "2025",
+   "value": 224701
+  }
+ ]
+}

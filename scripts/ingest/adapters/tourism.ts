@@ -1,6 +1,6 @@
 import { fetchIfChanged, forget } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
-import { writeSeries } from "../../lib/store";
+import { writeEurostat } from "../../lib/store";
 import type { Series } from "../../../src/lib/series";
 import { DISTRICTS } from "./population";
 
@@ -97,6 +97,7 @@ const JOBS: Job[] = [
         group: f ? "tour-district-for" : "tour-district",
         dims: { nuts3: k.geo },
         unlisted: true,
+        noForecast: true, // a dozen yearly values, two of them in the pandemic
       };
     },
   },
@@ -116,7 +117,7 @@ export async function run(): Promise<string[]> {
       for (const { key, obs } of parts) {
         const meta = j.map(key);
         if (!meta) continue;
-        const ok = writeSeries({ ...meta, freq: j.freq, source: j.bnb ? SRC_BNB(j.dataset) : SRC(j.dataset), fetchedAt: new Date().toISOString(), sourceUpdated: js.updated, observations: obs });
+        const ok = writeEurostat({ ...meta, freq: j.freq, source: j.bnb ? SRC_BNB(j.dataset) : SRC(j.dataset), fetchedAt: new Date().toISOString(), sourceUpdated: js.updated, observations: obs });
         if (ok) changed.push(meta.id);
       }
     } catch (e) {

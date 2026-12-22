@@ -19,70 +19,81 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
-  "dataset": "hlth_cd_aro"
+  "url": "https://www.nsi.bg/en/infostat/1829",
+  "dataset": "Infostat 1568, 1569, 1829"
  },
- "fetchedAt": "2026-12-22T20:48:21.455Z",
- "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "fetchedAt": "2026-12-22T21:32:05.407Z",
  "observations": [
   {
+   "period": "2010",
+   "value": 5897
+  },
+  {
    "period": "2011",
-   "value": 5857
+   "value": 5907
   },
   {
    "period": "2012",
-   "value": 6034
+   "value": 6070
   },
   {
    "period": "2013",
-   "value": 5828
+   "value": 5889
   },
   {
    "period": "2014",
-   "value": 5762
+   "value": 5790
   },
   {
    "period": "2015",
-   "value": 5655
+   "value": 5676
   },
   {
    "period": "2016",
-   "value": 5308
+   "value": 5321
   },
   {
    "period": "2017",
-   "value": 5105
+   "value": 5123
   },
   {
    "period": "2018",
-   "value": 0
+   "value": 5143
   },
   {
    "period": "2019",
-   "value": 5153
+   "value": 5197
   },
   {
    "period": "2020",
-   "value": 4994
+   "value": 5015
   },
   {
    "period": "2021",
-   "value": 4681
+   "value": 4720
   },
   {
    "period": "2022",
-   "value": 4295
+   "value": 4313
   },
   {
    "period": "2023",
-   "value": 4329
+   "value": 4356
   },
   {
    "period": "2024",
-   "value": 4409
+   "value": 4438
+  },
+  {
+   "period": "2025",
+   "value": 4386
   }
- ]
+ ],
+ "notes": {
+  "bg": "По класификацията на НСИ: всички новообразувания (C00–D48). Почти всички са злокачествени.",
+  "en": "As classified by NSI: all neoplasms (C00–D48). Nearly all are malignant."
+ }
 }

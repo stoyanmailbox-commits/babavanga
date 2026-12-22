@@ -1,6 +1,6 @@
 import { fetchIfChanged, forget } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
-import { writeSeries } from "../../lib/store";
+import { writeEurostat } from "../../lib/store";
 import { DISTRICTS } from "../../../src/lib/regions";
 import type { Series } from "../../../src/lib/series";
 
@@ -92,7 +92,7 @@ export async function run(): Promise<string[]> {
       for (const { key, obs } of parts) {
         const meta = j.map(key);
         if (!meta) continue;
-        const ok = writeSeries({
+        const ok = writeEurostat({
           ...meta,
           freq: "A",
           source: j.dataset === "proj_23np" ? SRC(j.dataset, "Eurostat", "Евростат") : SRC(j.dataset),

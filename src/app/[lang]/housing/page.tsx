@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Credit } from "@/components/Credit";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
@@ -112,7 +113,8 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
         <div className="border-t border-line py-10">
           <CompareChart lang={lang} lines={lines} years={years} defaultBase={years.includes("2015") ? "2015" : years[0]} />
           <p className="t-small mt-3 text-ink-muted">
-            {bg ? "Средногодишни стойности. Източници: Евростат / НСИ (цени, наеми, разходи), Евростат (заплати)." : "Annual averages. Sources: Eurostat / NSI (prices, rents, costs), Eurostat (wages)."}
+            {bg ? "Средногодишни стойности. Източници: " : "Annual averages. Sources: "}
+            <Credit of={[hpi, rent, cost, wage]} lang={lang} />.
           </p>
         </div>
       </Section>
@@ -283,7 +285,10 @@ function CityBlock({ lang }: { lang: Locale }) {
         <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1423" target="_blank" rel="noreferrer">1423</a>,{" "}
         <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1943" target="_blank" rel="noreferrer">1943</a>,{" "}
         <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1939" target="_blank" rel="noreferrer">1939</a>
-        {bg ? "; за страната: Евростат / НСИ (prc_hpi_q); инфлация: Евростат (ХИПЦ)." : "; country: Eurostat / NSI (prc_hpi_q); inflation: Eurostat (HICP)."}{" "}
+        {bg ? "; за страната: " : "; country: "}
+        <Credit of={["hpi-total"]} lang={lang} />
+        {bg ? "; инфлация: " : "; inflation: "}
+        <Credit of={["hicp-total"]} lang={lang} />.{" "}
         {bg
           ? "Прогнозите за градовете съчетават собствената им тенденция с това, което е следвало при подобен ръст и подобни продажби в Европа. Прогнозата за страната отчита и лихви, кредити и доходи."
           : "City forecasts combine each city's own trend with what followed similar growth and similar sales across Europe. The country forecast also weighs rates, lending and incomes."}

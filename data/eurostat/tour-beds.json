@@ -1,0 +1,178 @@
+{
+ "id": "tour-beds",
+ "shock": {
+  "from": "2020",
+  "to": "2021",
+  "label": {
+   "bg": "COVID-19",
+   "en": "COVID-19"
+  }
+ },
+ "title": {
+  "bg": "Легла в места за настаняване",
+  "en": "Bed places in tourist accommodation"
+ },
+ "unit": {
+  "bg": "легла",
+  "en": "bed places"
+ },
+ "decimals": 0,
+ "group": "tourism",
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_cap_nat/default/table",
+  "dataset": "tour_cap_nat"
+ },
+ "fetchedAt": "2026-12-19T22:15:44.465Z",
+ "sourceUpdated": "2026-10-12T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 303912
+  },
+  {
+   "period": "1991",
+   "value": 190379
+  },
+  {
+   "period": "1992",
+   "value": 158156
+  },
+  {
+   "period": "1993",
+   "value": 155506
+  },
+  {
+   "period": "1994",
+   "value": 138907
+  },
+  {
+   "period": "1995",
+   "value": 140501
+  },
+  {
+   "period": "1996",
+   "value": 126113
+  },
+  {
+   "period": "1997",
+   "value": 121567
+  },
+  {
+   "period": "1998",
+   "value": 132709
+  },
+  {
+   "period": "1999",
+   "value": 117740
+  },
+  {
+   "period": "2000",
+   "value": 136026
+  },
+  {
+   "period": "2001",
+   "value": 132988
+  },
+  {
+   "period": "2002",
+   "value": 143707
+  },
+  {
+   "period": "2003",
+   "value": 158865
+  },
+  {
+   "period": "2004",
+   "value": 190040
+  },
+  {
+   "period": "2005",
+   "value": 221144
+  },
+  {
+   "period": "2006",
+   "value": 247016
+  },
+  {
+   "period": "2007",
+   "value": 266613
+  },
+  {
+   "period": "2008",
+   "value": 271672
+  },
+  {
+   "period": "2009",
+   "value": 281353
+  },
+  {
+   "period": "2010",
+   "value": 276621
+  },
+  {
+   "period": "2011",
+   "value": 274733
+  },
+  {
+   "period": "2012",
+   "value": 301140
+  },
+  {
+   "period": "2013",
+   "value": 302433
+  },
+  {
+   "period": "2014",
+   "value": 314257
+  },
+  {
+   "period": "2015",
+   "value": 322465
+  },
+  {
+   "period": "2016",
+   "value": 328264
+  },
+  {
+   "period": "2017",
+   "value": 348724
+  },
+  {
+   "period": "2018",
+   "value": 335597
+  },
+  {
+   "period": "2019",
+   "value": 341506
+  },
+  {
+   "period": "2020",
+   "value": 281666
+  },
+  {
+   "period": "2021",
+   "value": 304209
+  },
+  {
+   "period": "2022",
+   "value": 354755
+  },
+  {
+   "period": "2023",
+   "value": 359853
+  },
+  {
+   "period": "2024",
+   "value": 360565
+  },
+  {
+   "period": "2025",
+   "value": 374665
+  }
+ ]
+}

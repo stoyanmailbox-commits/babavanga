@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg341",
+ "title": {
+  "bg": "Население: Бургас",
+  "en": "Population: Burgas"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG341"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 444969
+  },
+  {
+   "period": "1991",
+   "value": 443897
+  },
+  {
+   "period": "1992",
+   "value": 442760
+  },
+  {
+   "period": "1993",
+   "value": 440380
+  },
+  {
+   "period": "1994",
+   "value": 440180
+  },
+  {
+   "period": "1995",
+   "value": 439637
+  },
+  {
+   "period": "2000",
+   "value": 427152
+  },
+  {
+   "period": "2001",
+   "value": 425366
+  },
+  {
+   "period": "2002",
+   "value": 422575
+  },
+  {
+   "period": "2003",
+   "value": 421288
+  },
+  {
+   "period": "2004",
+   "value": 420360
+  },
+  {
+   "period": "2005",
+   "value": 419631
+  },
+  {
+   "period": "2006",
+   "value": 418884
+  },
+  {
+   "period": "2007",
+   "value": 418229
+  },
+  {
+   "period": "2008",
+   "value": 417668
+  },
+  {
+   "period": "2009",
+   "value": 417082
+  },
+  {
+   "period": "2010",
+   "value": 416880
+  },
+  {
+   "period": "2011",
+   "value": 415909
+  },
+  {
+   "period": "2012",
+   "value": 414947
+  },
+  {
+   "period": "2013",
+   "value": 408621
+  },
+  {
+   "period": "2014",
+   "value": 404524
+  },
+  {
+   "period": "2015",
+   "value": 400440
+  },
+  {
+   "period": "2016",
+   "value": 396236
+  },
+  {
+   "period": "2017",
+   "value": 391912
+  },
+  {
+   "period": "2018",
+   "value": 387376
+  },
+  {
+   "period": "2019",
+   "value": 382724
+  },
+  {
+   "period": "2020",
+   "value": 377968
+  },
+  {
+   "period": "2021",
+   "value": 378405
+  },
+  {
+   "period": "2022",
+   "value": 379023
+  },
+  {
+   "period": "2023",
+   "value": 378596
+  },
+  {
+   "period": "2024",
+   "value": 384446
+  },
+  {
+   "period": "2025",
+   "value": 388919
+  }
+ ]
+}

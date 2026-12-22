@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg414",
+ "title": {
+  "bg": "Население: Перник",
+  "en": "Population: Pernik"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG414"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.418Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 175213
+  },
+  {
+   "period": "1991",
+   "value": 175614
+  },
+  {
+   "period": "1992",
+   "value": 166310
+  },
+  {
+   "period": "1993",
+   "value": 163252
+  },
+  {
+   "period": "1994",
+   "value": 162612
+  },
+  {
+   "period": "1995",
+   "value": 160525
+  },
+  {
+   "period": "2000",
+   "value": 153321
+  },
+  {
+   "period": "2001",
+   "value": 151769
+  },
+  {
+   "period": "2002",
+   "value": 147964
+  },
+  {
+   "period": "2003",
+   "value": 145969
+  },
+  {
+   "period": "2004",
+   "value": 144124
+  },
+  {
+   "period": "2005",
+   "value": 142347
+  },
+  {
+   "period": "2006",
+   "value": 140789
+  },
+  {
+   "period": "2007",
+   "value": 139201
+  },
+  {
+   "period": "2008",
+   "value": 137728
+  },
+  {
+   "period": "2009",
+   "value": 136272
+  },
+  {
+   "period": "2010",
+   "value": 135055
+  },
+  {
+   "period": "2011",
+   "value": 133696
+  },
+  {
+   "period": "2012",
+   "value": 131987
+  },
+  {
+   "period": "2013",
+   "value": 129475
+  },
+  {
+   "period": "2014",
+   "value": 127255
+  },
+  {
+   "period": "2015",
+   "value": 125115
+  },
+  {
+   "period": "2016",
+   "value": 122772
+  },
+  {
+   "period": "2017",
+   "value": 120542
+  },
+  {
+   "period": "2018",
+   "value": 118343
+  },
+  {
+   "period": "2019",
+   "value": 116107
+  },
+  {
+   "period": "2020",
+   "value": 113756
+  },
+  {
+   "period": "2021",
+   "value": 115045
+  },
+  {
+   "period": "2022",
+   "value": 113283
+  },
+  {
+   "period": "2023",
+   "value": 111746
+  },
+  {
+   "period": "2024",
+   "value": 111032
+  },
+  {
+   "period": "2025",
+   "value": 109886
+  }
+ ]
+}

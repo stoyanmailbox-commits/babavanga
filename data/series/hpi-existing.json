@@ -5,8 +5,8 @@
   "en": "House price index: existing dwellings"
  },
  "unit": {
-  "bg": "индекс, 2015 = 100",
-  "en": "index, 2015 = 100"
+  "bg": "индекс, 2025 = 100",
+  "en": "index, 2025 = 100"
  },
  "freq": "Q",
  "decimals": 1,
@@ -16,358 +16,357 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table",
-  "dataset": "prc_hpi_q"
+  "url": "https://www.nsi.bg/en/infostat/860",
+  "dataset": "Infostat 860"
  },
- "fetchedAt": "2026-12-19T21:29:55.140Z",
- "sourceUpdated": "2026-10-01T11:00:00+0200",
+ "fetchedAt": "2026-12-22T21:30:50.961Z",
  "observations": [
   {
    "period": "2005-Q1",
-   "value": 78.73
+   "value": 29.91
   },
   {
    "period": "2005-Q2",
-   "value": 82.1
+   "value": 31.18
   },
   {
    "period": "2005-Q3",
-   "value": 84.47
+   "value": 32.09
   },
   {
    "period": "2005-Q4",
-   "value": 86.51
+   "value": 32.86
   },
   {
    "period": "2006-Q1",
-   "value": 90.6
+   "value": 34.41
   },
   {
    "period": "2006-Q2",
-   "value": 92.09
+   "value": 34.98
   },
   {
    "period": "2006-Q3",
-   "value": 96.29
+   "value": 36.58
   },
   {
    "period": "2006-Q4",
-   "value": 101.6
+   "value": 38.59
   },
   {
    "period": "2007-Q1",
-   "value": 111.07
+   "value": 42.19
   },
   {
    "period": "2007-Q2",
-   "value": 117.02
+   "value": 44.45
   },
   {
    "period": "2007-Q3",
-   "value": 125.77
+   "value": 47.77
   },
   {
    "period": "2007-Q4",
-   "value": 136.79
+   "value": 51.96
   },
   {
    "period": "2008-Q1",
-   "value": 146.13
+   "value": 55.51
   },
   {
    "period": "2008-Q2",
-   "value": 154.71
+   "value": 58.77
   },
   {
    "period": "2008-Q3",
-   "value": 159.43
+   "value": 60.56
   },
   {
    "period": "2008-Q4",
-   "value": 152.82
+   "value": 58.05
   },
   {
    "period": "2009-Q1",
-   "value": 133.85
+   "value": 50.84
   },
   {
    "period": "2009-Q2",
-   "value": 120.84
+   "value": 45.9
   },
   {
    "period": "2009-Q3",
-   "value": 114.82
+   "value": 43.62
   },
   {
    "period": "2009-Q4",
-   "value": 112.61
+   "value": 42.77
   },
   {
    "period": "2010-Q1",
-   "value": 110.01
+   "value": 41.79
   },
   {
    "period": "2010-Q2",
-   "value": 109.18
+   "value": 41.47
   },
   {
    "period": "2010-Q3",
-   "value": 107.89
+   "value": 40.98
   },
   {
    "period": "2010-Q4",
-   "value": 106.32
+   "value": 40.39
   },
   {
    "period": "2011-Q1",
-   "value": 103.84
+   "value": 39.44
   },
   {
    "period": "2011-Q2",
-   "value": 102.18
+   "value": 38.81
   },
   {
    "period": "2011-Q3",
-   "value": 101.32
+   "value": 38.49
   },
   {
    "period": "2011-Q4",
-   "value": 99.77
+   "value": 37.9
   },
   {
    "period": "2012-Q1",
-   "value": 99.37
+   "value": 37.75
   },
   {
    "period": "2012-Q2",
-   "value": 99.53
+   "value": 37.81
   },
   {
    "period": "2012-Q3",
-   "value": 99.05
+   "value": 37.62
   },
   {
    "period": "2012-Q4",
-   "value": 98.36
+   "value": 37.36
   },
   {
    "period": "2013-Q1",
-   "value": 97.43
+   "value": 37.01
   },
   {
    "period": "2013-Q2",
-   "value": 97.37
+   "value": 36.99
   },
   {
    "period": "2013-Q3",
-   "value": 97.23
+   "value": 36.93
   },
   {
    "period": "2013-Q4",
-   "value": 97.17
+   "value": 36.91
   },
   {
    "period": "2014-Q1",
-   "value": 97.39
+   "value": 36.99
   },
   {
    "period": "2014-Q2",
-   "value": 97.71
+   "value": 37.12
   },
   {
    "period": "2014-Q3",
-   "value": 97.65
+   "value": 37.09
   },
   {
    "period": "2014-Q4",
-   "value": 98.3
+   "value": 37.34
   },
   {
    "period": "2015-Q1",
-   "value": 99.73
+   "value": 37.88
   },
   {
    "period": "2015-Q2",
-   "value": 99.88
+   "value": 37.94
   },
   {
    "period": "2015-Q3",
-   "value": 98.55
+   "value": 37.43
   },
   {
    "period": "2015-Q4",
-   "value": 101.85
+   "value": 38.69
   },
   {
    "period": "2016-Q1",
-   "value": 103.5
+   "value": 39.31
   },
   {
    "period": "2016-Q2",
-   "value": 107.35
+   "value": 40.78
   },
   {
    "period": "2016-Q3",
-   "value": 107.75
+   "value": 40.93
   },
   {
    "period": "2016-Q4",
-   "value": 110.77
+   "value": 42.08
   },
   {
    "period": "2017-Q1",
-   "value": 112.55
+   "value": 42.75
   },
   {
    "period": "2017-Q2",
-   "value": 117.23
+   "value": 44.53
   },
   {
    "period": "2017-Q3",
-   "value": 119.47
+   "value": 45.38
   },
   {
    "period": "2017-Q4",
-   "value": 121.84
+   "value": 46.28
   },
   {
    "period": "2018-Q1",
-   "value": 123.43
+   "value": 46.89
   },
   {
    "period": "2018-Q2",
-   "value": 126.21
+   "value": 47.94
   },
   {
    "period": "2018-Q3",
-   "value": 126.41
+   "value": 48.02
   },
   {
    "period": "2018-Q4",
-   "value": 128.24
+   "value": 48.71
   },
   {
    "period": "2019-Q1",
-   "value": 129.6
+   "value": 49.23
   },
   {
    "period": "2019-Q2",
-   "value": 130.96
+   "value": 49.75
   },
   {
    "period": "2019-Q3",
-   "value": 133.31
+   "value": 50.64
   },
   {
    "period": "2019-Q4",
-   "value": 134.55
+   "value": 51.11
   },
   {
    "period": "2020-Q1",
-   "value": 137.72
+   "value": 52.31
   },
   {
    "period": "2020-Q2",
-   "value": 136.43
+   "value": 51.82
   },
   {
    "period": "2020-Q3",
-   "value": 141.6
+   "value": 53.79
   },
   {
    "period": "2020-Q4",
-   "value": 144.28
+   "value": 54.81
   },
   {
    "period": "2021-Q1",
-   "value": 148.67
+   "value": 56.48
   },
   {
    "period": "2021-Q2",
-   "value": 150.31
+   "value": 57.1
   },
   {
    "period": "2021-Q3",
-   "value": 154.12
+   "value": 58.54
   },
   {
    "period": "2021-Q4",
-   "value": 158.64
+   "value": 60.26
   },
   {
    "period": "2022-Q1",
-   "value": 168.44
+   "value": 63.98
   },
   {
    "period": "2022-Q2",
-   "value": 174.41
+   "value": 66.25
   },
   {
    "period": "2022-Q3",
-   "value": 180.95
+   "value": 68.74
   },
   {
    "period": "2022-Q4",
-   "value": 183.36
+   "value": 69.65
   },
   {
    "period": "2023-Q1",
-   "value": 189.17
+   "value": 71.86
   },
   {
    "period": "2023-Q2",
-   "value": 194.34
+   "value": 73.82
   },
   {
    "period": "2023-Q3",
-   "value": 197.21
+   "value": 74.91
   },
   {
    "period": "2023-Q4",
-   "value": 201.32
+   "value": 76.47
   },
   {
    "period": "2024-Q1",
-   "value": 215.78
+   "value": 81.97
   },
   {
    "period": "2024-Q2",
-   "value": 223.12
+   "value": 84.76
   },
   {
    "period": "2024-Q3",
-   "value": 229.71
+   "value": 87.26
   },
   {
    "period": "2024-Q4",
-   "value": 236.43
+   "value": 89.81
   },
   {
    "period": "2025-Q1",
-   "value": 250.81
+   "value": 95.27
   },
   {
    "period": "2025-Q2",
-   "value": 258.85
+   "value": 98.33
   },
   {
    "period": "2025-Q3",
-   "value": 271.54
+   "value": 103.15
   },
   {
    "period": "2025-Q4",
-   "value": 271.83
+   "value": 103.26
   },
   {
    "period": "2026-Q1",
-   "value": 291.71
+   "value": 110.81
   },
   {
    "period": "2026-Q2",
-   "value": 304.39
+   "value": 115.63
   }
  ]
 }

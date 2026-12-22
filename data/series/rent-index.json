@@ -13,14 +13,13 @@
  "group": "rent",
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
-  "dataset": "prc_hicp_minr"
+  "url": "https://www.nsi.bg/en/infostat/2791",
+  "dataset": "Infostat 2791"
  },
- "fetchedAt": "2026-12-19T21:48:51.916Z",
- "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "fetchedAt": "2026-12-22T21:31:44.044Z",
  "observations": [
   {
    "period": "1996-12",

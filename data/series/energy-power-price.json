@@ -18,14 +18,13 @@
  },
  "source": {
   "name": {
-   "bg": "Евростат / НСИ",
-   "en": "Eurostat / NSI"
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
   },
-  "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
-  "dataset": "nrg_pc_204"
+  "url": "https://www.nsi.bg/en/infostat/518",
+  "dataset": "Infostat 518"
  },
- "fetchedAt": "2026-12-22T19:12:03.985Z",
- "sourceUpdated": "2026-10-19T23:00:00+0200",
+ "fetchedAt": "2026-12-22T21:30:55.785Z",
  "observations": [
   {
    "period": "2008",
@@ -37,11 +36,11 @@
   },
   {
    "period": "2010",
-   "value": 0.0822
+   "value": 0.0826
   },
   {
    "period": "2011",
-   "value": 0.085
+   "value": 0.0851
   },
   {
    "period": "2012",
@@ -49,7 +48,7 @@
   },
   {
    "period": "2013",
-   "value": 0.0903
+   "value": 0.0905
   },
   {
    "period": "2014",
@@ -57,15 +56,15 @@
   },
   {
    "period": "2015",
-   "value": 0.095
+   "value": 0.0949
   },
   {
    "period": "2016",
-   "value": 0.0947
+   "value": 0.0946
   },
   {
    "period": "2017",
-   "value": 0.0969
+   "value": 0.097
   },
   {
    "period": "2018",

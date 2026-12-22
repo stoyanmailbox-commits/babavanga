@@ -1,0 +1,51 @@
+{
+ "id": "tour-district-for-bg414",
+ "title": {
+  "bg": "Нощувки на чужденци: Перник",
+  "en": "Foreign nights: Pernik"
+ },
+ "unit": {
+  "bg": "нощувки",
+  "en": "nights"
+ },
+ "decimals": 0,
+ "group": "tour-district-for",
+ "dims": {
+  "nuts3": "BG414"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
+  "dataset": "tour_occ_nin2"
+ },
+ "fetchedAt": "2026-12-22T21:33:40.344Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2021",
+   "value": 2597
+  },
+  {
+   "period": "2022",
+   "value": 6520
+  },
+  {
+   "period": "2023",
+   "value": 10891
+  },
+  {
+   "period": "2024",
+   "value": 8138
+  },
+  {
+   "period": "2025",
+   "value": 8654
+  }
+ ]
+}

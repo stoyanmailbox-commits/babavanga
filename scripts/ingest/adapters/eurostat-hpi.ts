@@ -1,6 +1,6 @@
 import { fetchIfChanged } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
-import { writeSeries } from "../../lib/store";
+import { writeEurostat } from "../../lib/store";
 
 /** Eurostat house price index for Bulgaria (2015 = 100), quarterly, from 2005. Source data: NSI. */
 const KINDS = {
@@ -18,7 +18,7 @@ export async function run(): Promise<string[]> {
   for (const { key, obs } of decode(js)) {
     const k = KINDS[key.purchase as keyof typeof KINDS];
     if (!k) continue;
-    const ok = writeSeries({
+    const ok = writeEurostat({
       id: k.id,
       title: { bg: k.bg, en: k.en },
       unit: { bg: "индекс, 2015 = 100", en: "index, 2015 = 100" },

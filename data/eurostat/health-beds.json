@@ -1,0 +1,128 @@
+{
+ "id": "health-beds",
+ "title": {
+  "bg": "Болнични легла",
+  "en": "Hospital beds"
+ },
+ "unit": {
+  "bg": "легла на 100 хил. души",
+  "en": "beds per 100,000 people"
+ },
+ "group": "health",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bds1/default/table",
+  "dataset": "hlth_rs_bds1"
+ },
+ "fetchedAt": "2026-12-22T19:12:03.436Z",
+ "sourceUpdated": "2026-07-13T11:00:00+0200",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 741.13
+  },
+  {
+   "period": "2001",
+   "value": 711.49
+  },
+  {
+   "period": "2002",
+   "value": 651.13
+  },
+  {
+   "period": "2003",
+   "value": 632.4
+  },
+  {
+   "period": "2004",
+   "value": 618.24
+  },
+  {
+   "period": "2005",
+   "value": 647.95
+  },
+  {
+   "period": "2006",
+   "value": 627.8
+  },
+  {
+   "period": "2007",
+   "value": 646.08
+  },
+  {
+   "period": "2008",
+   "value": 660.75
+  },
+  {
+   "period": "2009",
+   "value": 672.19
+  },
+  {
+   "period": "2010",
+   "value": 661.66
+  },
+  {
+   "period": "2011",
+   "value": 644.92
+  },
+  {
+   "period": "2012",
+   "value": 664.95
+  },
+  {
+   "period": "2013",
+   "value": 691.65
+  },
+  {
+   "period": "2014",
+   "value": 728.13
+  },
+  {
+   "period": "2015",
+   "value": 743.58
+  },
+  {
+   "period": "2016",
+   "value": 751.59
+  },
+  {
+   "period": "2017",
+   "value": 775.25
+  },
+  {
+   "period": "2018",
+   "value": 792.35
+  },
+  {
+   "period": "2019",
+   "value": 816.07
+  },
+  {
+   "period": "2020",
+   "value": 827.64
+  },
+  {
+   "period": "2021",
+   "value": 837.38
+  },
+  {
+   "period": "2022",
+   "value": 846.19
+  },
+  {
+   "period": "2023",
+   "value": 864.39
+  },
+  {
+   "period": "2024",
+   "value": 870.32
+  }
+ ]
+}

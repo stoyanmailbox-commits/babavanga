@@ -1,0 +1,88 @@
+{
+ "id": "health-d-digestive-0-14",
+ "title": {
+  "bg": "Болести на храносмилателната система, до 14 г.",
+  "en": "Digestive disease, under 15"
+ },
+ "unit": {
+  "bg": "починали",
+  "en": "deaths"
+ },
+ "group": "health-age",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "dims": {
+  "age": "0-14"
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
+  "dataset": "hlth_cd_aro"
+ },
+ "fetchedAt": "2026-12-22T20:48:19.994Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 13
+  },
+  {
+   "period": "2012",
+   "value": 7
+  },
+  {
+   "period": "2013",
+   "value": 17
+  },
+  {
+   "period": "2014",
+   "value": 12
+  },
+  {
+   "period": "2015",
+   "value": 6
+  },
+  {
+   "period": "2016",
+   "value": 7
+  },
+  {
+   "period": "2017",
+   "value": 5
+  },
+  {
+   "period": "2018",
+   "value": 6
+  },
+  {
+   "period": "2019",
+   "value": 6
+  },
+  {
+   "period": "2020",
+   "value": 7
+  },
+  {
+   "period": "2021",
+   "value": 6
+  },
+  {
+   "period": "2022",
+   "value": 5
+  },
+  {
+   "period": "2023",
+   "value": 9
+  },
+  {
+   "period": "2024",
+   "value": 7
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg332",
+ "title": {
+  "bg": "Население: Добрич",
+  "en": "Population: Dobrich"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG332"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.417Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 246649
+  },
+  {
+   "period": "1991",
+   "value": 241915
+  },
+  {
+   "period": "1992",
+   "value": 238516
+  },
+  {
+   "period": "1993",
+   "value": 232712
+  },
+  {
+   "period": "1994",
+   "value": 231856
+  },
+  {
+   "period": "1995",
+   "value": 230248
+  },
+  {
+   "period": "2000",
+   "value": 225978
+  },
+  {
+   "period": "2001",
+   "value": 224636
+  },
+  {
+   "period": "2002",
+   "value": 212386
+  },
+  {
+   "period": "2003",
+   "value": 209380
+  },
+  {
+   "period": "2004",
+   "value": 206487
+  },
+  {
+   "period": "2005",
+   "value": 204037
+  },
+  {
+   "period": "2006",
+   "value": 201622
+  },
+  {
+   "period": "2007",
+   "value": 199138
+  },
+  {
+   "period": "2008",
+   "value": 196852
+  },
+  {
+   "period": "2009",
+   "value": 194519
+  },
+  {
+   "period": "2010",
+   "value": 192296
+  },
+  {
+   "period": "2011",
+   "value": 189862
+  },
+  {
+   "period": "2012",
+   "value": 188088
+  },
+  {
+   "period": "2013",
+   "value": 181595
+  },
+  {
+   "period": "2014",
+   "value": 177676
+  },
+  {
+   "period": "2015",
+   "value": 173667
+  },
+  {
+   "period": "2016",
+   "value": 169418
+  },
+  {
+   "period": "2017",
+   "value": 165427
+  },
+  {
+   "period": "2018",
+   "value": 161262
+  },
+  {
+   "period": "2019",
+   "value": 156954
+  },
+  {
+   "period": "2020",
+   "value": 152665
+  },
+  {
+   "period": "2021",
+   "value": 151085
+  },
+  {
+   "period": "2022",
+   "value": 149003
+  },
+  {
+   "period": "2023",
+   "value": 147208
+  },
+  {
+   "period": "2024",
+   "value": 146635
+  },
+  {
+   "period": "2025",
+   "value": 145207
+  }
+ ]
+}

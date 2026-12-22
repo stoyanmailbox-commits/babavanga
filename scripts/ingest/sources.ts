@@ -11,6 +11,7 @@ import * as topics from "./adapters/topics";
 import * as topicsMore from "./adapters/topics-more";
 import * as savings from "./adapters/savings";
 import * as culture from "./adapters/culture";
+import * as nsiFirst from "./adapters/nsi-first";
 import * as tools from "./adapters/tools";
 import * as panel from "./adapters/panel";
 
@@ -29,6 +30,8 @@ export const sources: Source[] = [
   { id: "topics-more", run: topicsMore.run },
   { id: "savings", run: savings.run },
   { id: "culture", run: culture.run },
+  // after every Eurostat adapter: it needs their copy to compare with and to fall back on
+  { id: "nsi-first", run: nsiFirst.run },
   { id: "tools", run: tools.run },
   { id: "panel", run: panel.run },
 ];

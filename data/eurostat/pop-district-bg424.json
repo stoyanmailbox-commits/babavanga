@@ -1,0 +1,158 @@
+{
+ "id": "pop-district-bg424",
+ "title": {
+  "bg": "Население: Смолян",
+  "en": "Population: Smolyan"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "decimals": 0,
+ "group": "pop-district",
+ "dims": {
+  "nuts3": "BG424"
+ },
+ "unlisted": true,
+ "freq": "A",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "dataset": "demo_r_pjanaggr3"
+ },
+ "fetchedAt": "2026-12-19T22:00:28.419Z",
+ "sourceUpdated": "2026-12-10T23:00:00+0100",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 164277
+  },
+  {
+   "period": "1991",
+   "value": 162959
+  },
+  {
+   "period": "1992",
+   "value": 161826
+  },
+  {
+   "period": "1993",
+   "value": 159809
+  },
+  {
+   "period": "1994",
+   "value": 159308
+  },
+  {
+   "period": "1995",
+   "value": 157813
+  },
+  {
+   "period": "2000",
+   "value": 145940
+  },
+  {
+   "period": "2001",
+   "value": 144558
+  },
+  {
+   "period": "2002",
+   "value": 137703
+  },
+  {
+   "period": "2003",
+   "value": 135776
+  },
+  {
+   "period": "2004",
+   "value": 133809
+  },
+  {
+   "period": "2005",
+   "value": 131907
+  },
+  {
+   "period": "2006",
+   "value": 130034
+  },
+  {
+   "period": "2007",
+   "value": 128362
+  },
+  {
+   "period": "2008",
+   "value": 126657
+  },
+  {
+   "period": "2009",
+   "value": 124988
+  },
+  {
+   "period": "2010",
+   "value": 123446
+  },
+  {
+   "period": "2011",
+   "value": 121887
+  },
+  {
+   "period": "2012",
+   "value": 120456
+  },
+  {
+   "period": "2013",
+   "value": 117203
+  },
+  {
+   "period": "2014",
+   "value": 114738
+  },
+  {
+   "period": "2015",
+   "value": 112159
+  },
+  {
+   "period": "2016",
+   "value": 109549
+  },
+  {
+   "period": "2017",
+   "value": 106992
+  },
+  {
+   "period": "2018",
+   "value": 104267
+  },
+  {
+   "period": "2019",
+   "value": 101572
+  },
+  {
+   "period": "2020",
+   "value": 98880
+  },
+  {
+   "period": "2021",
+   "value": 97217
+  },
+  {
+   "period": "2022",
+   "value": 95152
+  },
+  {
+   "period": "2023",
+   "value": 93354
+  },
+  {
+   "period": "2024",
+   "value": 92107
+  },
+  {
+   "period": "2025",
+   "value": 90534
+  }
+ ]
+}
