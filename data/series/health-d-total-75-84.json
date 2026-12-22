@@ -1,0 +1,88 @@
+{
+ "id": "health-d-total-75-84",
+ "title": {
+  "bg": "Починали от всички причини, 75–84 г.",
+  "en": "Deaths from all causes, 75–84"
+ },
+ "unit": {
+  "bg": "починали",
+  "en": "deaths"
+ },
+ "group": "health-age",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "dims": {
+  "age": "75-84"
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
+  "dataset": "hlth_cd_aro"
+ },
+ "fetchedAt": "2026-12-22T20:48:22.544Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 38640
+  },
+  {
+   "period": "2012",
+   "value": 38477
+  },
+  {
+   "period": "2013",
+   "value": 35958
+  },
+  {
+   "period": "2014",
+   "value": 36764
+  },
+  {
+   "period": "2015",
+   "value": 36500
+  },
+  {
+   "period": "2016",
+   "value": 34643
+  },
+  {
+   "period": "2017",
+   "value": 35005
+  },
+  {
+   "period": "2018",
+   "value": 33863
+  },
+  {
+   "period": "2019",
+   "value": 32962
+  },
+  {
+   "period": "2020",
+   "value": 37770
+  },
+  {
+   "period": "2021",
+   "value": 46133
+  },
+  {
+   "period": "2022",
+   "value": 36732
+  },
+  {
+   "period": "2023",
+   "value": 30995
+  },
+  {
+   "period": "2024",
+   "value": 31407
+  }
+ ]
+}

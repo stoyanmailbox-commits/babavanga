@@ -1,0 +1,88 @@
+{
+ "id": "health-d-cancer-0-14",
+ "title": {
+  "bg": "Рак, до 14 г.",
+  "en": "Cancer, under 15"
+ },
+ "unit": {
+  "bg": "починали",
+  "en": "deaths"
+ },
+ "group": "health-age",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "dims": {
+  "age": "0-14"
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
+  "dataset": "hlth_cd_aro"
+ },
+ "fetchedAt": "2026-12-22T20:48:19.645Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 28
+  },
+  {
+   "period": "2012",
+   "value": 36
+  },
+  {
+   "period": "2013",
+   "value": 28
+  },
+  {
+   "period": "2014",
+   "value": 34
+  },
+  {
+   "period": "2015",
+   "value": 29
+  },
+  {
+   "period": "2016",
+   "value": 28
+  },
+  {
+   "period": "2017",
+   "value": 28
+  },
+  {
+   "period": "2018",
+   "value": 28
+  },
+  {
+   "period": "2019",
+   "value": 30
+  },
+  {
+   "period": "2020",
+   "value": 22
+  },
+  {
+   "period": "2021",
+   "value": 34
+  },
+  {
+   "period": "2022",
+   "value": 24
+  },
+  {
+   "period": "2023",
+   "value": 26
+  },
+  {
+   "period": "2024",
+   "value": 21
+  }
+ ]
+}
