@@ -122,6 +122,11 @@ export function mountCrosshair(chart: echarts.ECharts, root: HTMLElement) {
         dots.set(i, dot);
       }
       const [px, py] = chart.convertToPixel({ seriesIndex: i }, [index, v]) as number[];
+      // the reader may have stretched the values (axes.ts) until this one is out of view
+      if (py < parseFloat(line.style.top) - 2 || py > root.clientHeight - parseFloat(line.style.bottom) + 2) {
+        dot.style.opacity = "0";
+        return;
+      }
       // a dot that was hidden appears in place instead of flying in from its old spot
       place(dot, px, py, shown && dot.style.opacity === "1");
       dot.style.background = s.itemStyle?.color ?? s.lineStyle?.color ?? "currentColor";

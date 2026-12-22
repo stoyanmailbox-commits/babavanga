@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
@@ -173,6 +174,7 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
           return s ? <SeriesPanel key={id} s={s} lang={lang} /> : null;
         })}
       </section>
+      <ForecastDrivers lang={lang} slug="population" ids={["pop-total", "pop-births", "pop-deaths", "pop-fertility", "pop-life-expectancy", "pop-median-age", "pop-share-65"]} />
       <PageMap lang={lang} />
     </main>
   );

@@ -1,0 +1,130 @@
+import type { L10n } from "./i18n";
+
+/**
+ * What stands behind each topic's forecast, in words, with measured series to show which way
+ * each force is moving now. Context for the reader, not model input: whether a statistic had
+ * a say in a forecast is decided by past error (indicators.ts) and stated per forecast.
+ * Housing has its own, fuller section (ModelExplainer).
+ */
+export type Forces = {
+  lead: L10n;
+  forces: { id: string; why: L10n }[];
+  /** why other figures on the page have no forecast */
+  without?: L10n;
+};
+
+const l = (bg: string, en: string): L10n => ({ bg, en });
+
+export const FORCES: Record<string, Forces> = {
+  prices: {
+    lead: l("Общата инфлация е сбор от много цени. Най-често я обръщат енергията и храните, а услугите я задържат, защото в тях най-много тежат заплатите.", "Overall inflation is the sum of many prices. Energy and food most often turn it, while services keep it going, because pay weighs most in them."),
+    forces: [
+      { id: "hicp-energy", why: l("Горивата и токът влизат в цената на почти всичко, което се произвежда и превозва.", "Fuel and power are part of the price of nearly everything made or moved.") },
+      { id: "hicp-food", why: l("Храната е сред най-големите разходи на домакинствата.", "Food is among the largest household costs.") },
+      { id: "labour-cost", why: l("По-скъпият труд оскъпява най-вече услугите.", "Dearer labour raises the price of services above all.") },
+    ],
+  },
+  wages: {
+    lead: l("Заплатите растат, когато работници не достигат и когато цените натискат хората да искат повече.", "Pay rises when workers are scarce, and when prices push people to ask for more."),
+    forces: [
+      { id: "unemployment", why: l("При ниска безработица фирмите се надпреварват за хора.", "When unemployment is low, firms compete for people.") },
+      { id: "hicp-total", why: l("По-високите цени водят до искания за по-високи заплати.", "Higher prices lead to demands for higher pay.") },
+      { id: "gdp-growth", why: l("Когато икономиката расте, фирмите могат да плащат повече.", "When the economy grows, firms can afford to pay more.") },
+    ],
+  },
+  finance: {
+    lead: l("Дългът се мери спрямо икономиката. Дефицитът го увеличава, а растежът и инфлацията го правят по-малък като дял.", "Debt is measured against the economy. Deficits add to it, while growth and inflation shrink it as a share."),
+    forces: [
+      { id: "fin-balance", why: l("Когато държавата харчи повече, отколкото събира, взима разликата назаем.", "When the state spends more than it collects, it borrows the difference.") },
+      { id: "gdp-growth", why: l("По-голяма икономика значи по-малък дълг като процент от нея.", "A bigger economy makes the same debt a smaller share.") },
+      { id: "hicp-total", why: l("Инфлацията увеличава БВП в пари, но не и вече взетия дълг.", "Inflation raises GDP in money terms, but not debt already taken on.") },
+    ],
+    without: l("Бюджетното салдо, приходите и разходите нямат прогноза: те зависят от решения на правителството и парламента, а не от тенденция.", "The balance, revenue and spending have no forecast: they depend on decisions by government and parliament, not on a trend."),
+  },
+  population: {
+    lead: l("Населението се променя само по три начина: раждания, смърт и миграция. Първите две се менят бавно, затова прогнозата е сравнително сигурна. Миграцията може да се обърне бързо.", "A population changes in only three ways: births, deaths and migration. The first two move slowly, which makes the forecast fairly safe. Migration can turn quickly."),
+    forces: [
+      { id: "pop-births", why: l("Жените в детеродна възраст намаляват, а с тях и ражданията.", "There are fewer women of childbearing age, and so fewer births.") },
+      { id: "pop-deaths", why: l("Застаряващото население държи броя на починалите висок, дори когато за година намалее.", "An ageing population keeps deaths high, even in a year when they fall.") },
+      { id: "pop-migration", why: l("Заселилите се минус напусналите. Най-несигурната част от прогнозата.", "Arrivals minus departures. The least certain part of the forecast.") },
+    ],
+  },
+  health: {
+    lead: l("Продължителността на живота расте бавно и постоянно, освен при сътресение като COVID-19. Прогнозата продължава това движение.", "Life expectancy rises slowly and steadily, except in a shock such as COVID-19. The forecast continues that movement."),
+    forces: [
+      { id: "health-d-circulatory", why: l("Най-честата причина за смърт у нас. Тук е най-големият резерв за по-дълъг живот.", "The most common cause of death in Bulgaria, and so the largest room for longer lives.") },
+      { id: "health-infant", why: l("Всяко спасено дете добавя много години към средното.", "Every child saved adds many years to the average.") },
+      { id: "health-doctors", why: l("Достъпът до лекар влияе на това колко рано се открива болестта.", "Access to a doctor affects how early illness is found.") },
+    ],
+    without: l("Лекарите, сестрите, леглата и причините за смърт нямат прогноза: те се променят с решения и събития, които тенденцията не вижда.", "Doctors, nurses, beds and causes of death have no forecast: they change with decisions and events a trend cannot see."),
+  },
+  education: {
+    lead: l("Делът на висшистите се променя бавно, защото всяка година в групата на 25–34 г. влиза само един нов випуск.", "The share of graduates changes slowly, because only one new year group enters the 25–34 band each year."),
+    forces: [
+      { id: "edu-secondary", why: l("Днешните гимназисти са утрешните студенти.", "Today's upper secondary pupils are tomorrow's students.") },
+      { id: "edu-leavers", why: l("Който напусне училище рано, рядко стига до диплома.", "Those who leave school early rarely reach a degree.") },
+      { id: "unemployment", why: l("Когато работа се намира лесно, повече млади започват веднага, вместо да учат.", "When jobs are easy to find, more young people may start work instead of studying.") },
+    ],
+    without: l("Броят на децата в училище и ранното отпадане нямат прогноза: в проверките назад простото „без промяна“ познаваше по-добре от модела.", "Pupil numbers and early leaving have no forecast: in past tests, simply assuming \"no change\" did better than the model."),
+  },
+  safety: {
+    lead: l("Взломовете намаляват от години и моделът е хващал това движение по-добре от предположението, че нищо няма да се промени. Проверките обаче са само пет. За пътя това не е така.", "Burglaries have been falling for years, and the model has caught that better than assuming nothing changes. There were only five such tests, though. For the roads it has not."),
+    forces: [
+      { id: "safe-theft", why: l("Кражбите и взломовете често се движат заедно.", "Thefts and burglaries often move together.") },
+      { id: "unemployment", why: l("Често се свързва с имуществените престъпления, но връзката е спорна.", "Often linked to property crime, though the link is disputed.") },
+    ],
+    without: l("Загиналите и ранените на пътя и кражбите нямат прогноза: „без промяна“ познаваше по-добре от модела. При грабежите моделът беше само малко по-точен, а убийствата и измамите са с твърде малко случаи или години.", "Road deaths, road injuries and thefts have no forecast: \"no change\" did better than the model. For robberies the model was only slightly better, and murders and frauds have too few cases or years."),
+  },
+  labour: {
+    lead: l("Заетостта следва икономиката със закъснение: фирмите първо усещат по-малко поръчки, после спират да наемат и чак накрая съкращават.", "Jobs follow the economy with a delay: firms first see fewer orders, then stop hiring, and only then let people go."),
+    forces: [
+      { id: "gdp-growth", why: l("Расте ли икономиката, фирмите търсят хора.", "When the economy grows, firms look for people.") },
+      { id: "ctx-vacancies", why: l("Свободните места показват колко работници не достигат.", "Vacancies show how many workers are missing.") },
+      { id: "ctx-sentiment", why: l("Нагласите обикновено се обръщат преди наемането.", "Mood usually turns before hiring does.") },
+    ],
+    without: l("Нагласите и свободните места са показани без прогноза: те са по-полезни като ранен знак за останалите.", "Mood and vacancies are shown without a forecast: they are more useful as an early sign for the rest."),
+  },
+  trade: {
+    lead: l("Износът зависи най-вече от това как вървят купувачите ни в Европа и от цените на суровините.", "Exports depend mostly on how our customers in Europe are doing, and on the price of raw materials."),
+    forces: [
+      { id: "ctx-gdp-eu", why: l("По-голямата част от износа отива в ЕС.", "Most exports go to the EU.") },
+      { id: "ctx-industry", why: l("Повечето изнесени стоки идват от заводите.", "Most exported goods come from factories.") },
+      { id: "ind-producer-prices", why: l("Износът се мери в пари, затова цените го вдигат и свалят и при същите количества.", "Exports are measured in money, so prices move them even when quantities do not change.") },
+    ],
+    without: l("Салдото и отделните направления нямат прогноза: те са разлики и части от общото и грешката в тях расте.", "The balance and individual destinations have no forecast: they are differences and parts of the total, where errors grow."),
+  },
+  industry: {
+    lead: l("Заводите произвеждат според поръчките, а голяма част от тях идва от чужбина. Затова европейската икономика тежи толкова, колкото и българската.", "Factories produce to order, and many orders come from abroad. So the European economy matters as much as Bulgaria's."),
+    forces: [
+      { id: "ctx-gdp-eu", why: l("Европа е най-големият пазар за българските заводи.", "Europe is the largest market for Bulgarian factories.") },
+      { id: "ind-capacity", why: l("Свободният капацитет показва, че поръчките не достигат.", "Idle capacity shows that orders are short.") },
+      { id: "hicp-energy", why: l("Скъпата енергия спира първо най-енергоемките производства.", "Dear energy stops the most energy-hungry plants first.") },
+    ],
+    without: l("Отделните отрасли нямат прогноза: един голям завод може да обърне цялото число.", "Individual industries have no forecast: one large plant can turn the whole figure."),
+  },
+  energy: {
+    lead: l("Цената на тока за дома се определя от регулатора, затова се движи на стъпки и по-бавно от пазара. Прогнозата не може да предвиди едно решение, само посоката досега.", "The household power price is set by the regulator, so it moves in steps and more slowly than the market. The forecast cannot foresee a decision, only the direction so far."),
+    forces: [
+      { id: "energy-gas-price", why: l("Газът често определя цената на тока на пазара в Европа.", "Gas often sets the market price of power in Europe.") },
+      { id: "energy-gen-solar", why: l("Слънцето сваля цената през деня, но не и вечер.", "Solar lowers the price by day, but not in the evening.") },
+      { id: "energy-gen-coal", why: l("Токът от въглища поскъпва с цената на въглеродните емисии.", "Coal power gets dearer with the price of carbon emissions.") },
+    ],
+    without: l("Останалите показатели нямат прогноза: или „без промяна“ беше поне толкова точно, или вероятният диапазон излизаше твърде широк, за да е полезен.", "The other figures have no forecast: either \"no change\" was at least as accurate, or the likely range came out too wide to be useful."),
+  },
+  agriculture: {
+    lead: l("Реколтата зависи най-вече от времето, а него никой не знае година напред. Затова прогнозата е широк диапазон около обичайното, а не точно число.", "The harvest depends mostly on the weather, which no one knows a year ahead. So the forecast is a wide range around the usual, not an exact number."),
+    forces: [
+      { id: "agri-wheat-yield", why: l("Колко ражда един хектар: тук най-силно личат дъждът и сушата.", "How much a hectare yields: this is where rain and drought show most.") },
+      { id: "agri-sunflower", why: l("Слънчогледът се редува с пшеницата на същите ниви.", "Sunflower alternates with wheat on the same fields.") },
+    ],
+    without: l("Царевицата, слънчогледът и животните нямат прогноза: „без промяна“ беше почти толкова точно или по-точно. За цената на земята годините са твърде малко за проверка.", "Maize, sunflower and livestock have no forecast: \"no change\" was about as accurate or better. For land prices there are too few years to test."),
+  },
+  tourism: {
+    lead: l("Туризмът се движи по сезони, затова прогнозата първо взима формата на годината и после добавя посоката. Чужденците се менят по-рязко от българите.", "Tourism moves with the seasons, so the forecast first takes the shape of the year and then adds the direction. Foreign guests change more sharply than Bulgarians."),
+    forces: [
+      { id: "tour-nights-foreign", why: l("Чужденците решават дали лятото е рекордно.", "Foreign guests decide whether a summer breaks the record.") },
+      { id: "ctx-gdp-eu", why: l("Когато в Европа се живее по-добре, се пътува повече.", "When Europe does better, it travels more.") },
+      { id: "tour-beds", why: l("Броят на леглата е таванът в силните месеци.", "The number of beds is the ceiling in peak months.") },
+    ],
+  },
+};

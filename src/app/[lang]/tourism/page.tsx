@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
@@ -172,6 +173,7 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
           return s ? <SeriesPanel key={id} s={s} lang={lang} /> : null;
         })}
       </section>
+      <ForecastDrivers lang={lang} slug="tourism" ids={["tour-nights", "tour-nights-foreign", "tour-nights-domestic", "tour-occupancy", "tour-arrivals", "tour-beds", "tour-receipts", "tour-spending"]} />
       <PageMap lang={lang} />
     </main>
   );
