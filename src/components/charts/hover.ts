@@ -163,3 +163,21 @@ export function mountCrosshair(chart: echarts.ECharts, root: HTMLElement) {
     dispose: () => layer.remove(),
   };
 }
+
+/**
+ * A finger never "leaves" a chart the way a mouse does, so after a tap the tooltip would stay.
+ * Touching anywhere outside the plot (the page, another chart, an axis) puts it away.
+ */
+export function mountTapAway(chart: echarts.ECharts, root: HTMLElement) {
+  const onDown = (e: PointerEvent) => {
+    if (root.contains(e.target as Node)) {
+      const box = root.getBoundingClientRect();
+      const onAxis = (e.target as Element).closest(".chart-axis");
+      if (!onAxis && chart.containPixel({ gridIndex: 0 }, [e.clientX - box.left, e.clientY - box.top])) return;
+    }
+    chart.dispatchAction({ type: "hideTip" });
+    chart.dispatchAction({ type: "updateAxisPointer", currTrigger: "leave" }); // crosshair or column
+  };
+  document.addEventListener("pointerdown", onDown, { capture: true, passive: true });
+  return () => document.removeEventListener("pointerdown", onDown, { capture: true });
+}
