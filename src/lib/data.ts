@@ -5,15 +5,10 @@ import path from "node:path";
 import type { Forecast } from "./forecast";
 import type { Series, SeriesWithForecast } from "./series";
 import type { DriverForecast } from "./drivers";
+import type { Outlook } from "./outlook";
+import type { HousingPanel, RatesPanel } from "./panel";
 
-export type Model = Omit<DriverForecast, "samples"> & {
-  weightDriver: number;
-  trendBacktest: Forecast["backtest"];
-  /** probabilities of the final (blended) forecast */
-  blendProbs: DriverForecast["probs"];
-  trendChangePct: number;
-  blendRealPct: { p10: number; p50: number; p90: number };
-};
+export type Model = Omit<DriverForecast, "samples">;
 
 const root = process.cwd();
 let cache: Map<string, SeriesWithForecast> | null = null;
@@ -50,6 +45,20 @@ export function getModel(id: string): Model | null {
     models = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   }
   return models![id] ?? null;
+}
+
+/** Pooled forecast cut into scenarios (house prices, mortgage rate). */
+export function getOutlook(id: string): Outlook | null {
+  const f = path.join(root, "data", "outlooks.json");
+  return fs.existsSync(f) ? ((JSON.parse(fs.readFileSync(f, "utf8")) as Record<string, Outlook>)[id] ?? null) : null;
+}
+
+/** Other countries' data behind the pooled forecasts. */
+export function getPanel(name: "housing"): HousingPanel | null;
+export function getPanel(name: "rates"): RatesPanel | null;
+export function getPanel(name: string) {
+  const f = path.join(root, "data", "panel", `${name}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
 }
 
 /** Next season's total (e.g. summer nights), summed over simulated forecast paths. */

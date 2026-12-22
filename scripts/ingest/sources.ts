@@ -9,6 +9,7 @@ import * as infostat from "./adapters/infostat";
 import * as wages from "./adapters/wages";
 import * as topics from "./adapters/topics";
 import * as tools from "./adapters/tools";
+import * as panel from "./adapters/panel";
 
 export type Source = { id: string; run: () => Promise<string[]> };
 
@@ -23,4 +24,5 @@ export const sources: Source[] = [
   { id: "wages", run: wages.run },
   { id: "topics", run: topics.run },
   { id: "tools", run: tools.run },
+  { id: "panel", run: panel.run },
 ];

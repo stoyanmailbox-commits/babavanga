@@ -74,24 +74,9 @@
    "mape": 8.031,
    "coverage80": 0.75
   },
-  "weightDriver": 0.333,
-  "trendBacktest": {
-   "origins": 12,
-   "mape": 4.004,
-   "coverage80": 0.833,
-   "mae": 8.129
-  },
-  "blendProbs": {
-   "fall": 0.114,
-   "stagnate": 0.062,
-   "rise": 0.825,
-   "beatsInflation": 0.804
-  },
-  "trendChangePct": 11.954,
-  "blendRealPct": {
-   "p10": -5.631,
-   "p50": 6.82,
-   "p90": 15.315
+  "tuning": {
+   "lambda": 80,
+   "scale": 2
   }
  },
  "hpi-new": {
@@ -169,24 +154,9 @@
    "mape": 5.987,
    "coverage80": 0.833
   },
-  "weightDriver": 0.427,
-  "trendBacktest": {
-   "origins": 12,
-   "mape": 4.465,
-   "coverage80": 0.917,
-   "mae": 8.141
-  },
-  "blendProbs": {
-   "fall": 0.125,
-   "stagnate": 0.118,
-   "rise": 0.758,
-   "beatsInflation": 0.717
-  },
-  "trendChangePct": 10.686,
-  "blendRealPct": {
-   "p10": -6.03,
-   "p50": 4.381,
-   "p90": 13.948
+  "tuning": {
+   "lambda": 80,
+   "scale": 1.5
   }
  },
  "hpi-existing": {
@@ -264,24 +234,9 @@
    "mape": 8.931,
    "coverage80": 0.75
   },
-  "weightDriver": 0.343,
-  "trendBacktest": {
-   "origins": 12,
-   "mape": 4.662,
-   "coverage80": 0.833,
-   "mae": 10.009
-  },
-  "blendProbs": {
-   "fall": 0.125,
-   "stagnate": 0.058,
-   "rise": 0.818,
-   "beatsInflation": 0.8
-  },
-  "trendChangePct": 12.304,
-  "blendRealPct": {
-   "p10": -6.42,
-   "p50": 7.201,
-   "p90": 17.094
+  "tuning": {
+   "lambda": 80,
+   "scale": 2
   }
  }
 }

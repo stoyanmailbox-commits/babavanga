@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale, type Locale } from "@/lib/i18n";
-import { getGroup, getSeries, getModel } from "@/lib/data";
+import { getGroup, getSeries, getModel, getOutlook, getPanel } from "@/lib/data";
+import { housingEpisodes } from "@/lib/panel";
+import { RateOutlook } from "@/components/RateOutlook";
 import { annualMean } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import type { SeriesWithForecast } from "@/lib/series";
@@ -47,6 +49,13 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
   const last = hpi.observations.at(-1)!;
   const pct = (v: number) => ((v - last.value) / last.value) * 100;
 
+  const model = getModel("hpi-total"), outlook = getOutlook("hpi-total"), rateOutlook = getOutlook("mortgage-rate");
+  const housingPanel = getPanel("housing"), ratesPanel = getPanel("rates");
+  const likely = outlook?.scenarios.find((x) => x.id === outlook.likely);
+  const falls = outlook?.scenarios.find((x) => x.id === "fall");
+  const cpi = need("hicp-total").observations;
+  const inflationNow = (cpi.at(-1)!.value / cpi.at(-13)!.value - 1) * 100;
+
   // prices vs wages vs rents vs build costs, as calendar-year averages
   const lines = [
     { id: "hpi", name: bg ? "Цени на жилищата" : "House prices", obs: annualMean(hpi.observations, 4) },
@@ -63,8 +72,11 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
         <TopicHero t={topicBySlug("housing")!} lang={lang}>
           <p className="measure text-ink-muted">
             {bg
-              ? `Индекс на цените на жилищата за цялата страна. Към ${formatPeriod(end.period, lang)} моделът ни очаква ${fmtPct(pct(end.p50), lang, 0)} спрямо днес, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. `
-              : `National house price index. By ${formatPeriod(end.period, lang)} our model expects ${fmtPct(pct(end.p50), lang, 0)} from today, likely between ${fmtPct(pct(end.p10), lang, 0)} and ${fmtPct(pct(end.p90), lang, 0)}. `}
+              ? `Индекс на цените на жилищата за цялата страна. Към ${formatPeriod(end.period, lang)} моделите ни очакват ${fmtPct(pct(end.p50), lang, 0)} спрямо днес, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. `
+              : `National house price index. By ${formatPeriod(end.period, lang)} our models expect ${fmtPct(pct(end.p50), lang, 0)} from today, likely between ${fmtPct(pct(end.p10), lang, 0)} and ${fmtPct(pct(end.p90), lang, 0)}. `}
+            {outlook && likely?.id === "slower" && falls && (bg
+              ? `Най-вероятно е цените да растат по-бавно от миналата година (${fmt(likely.p * 100, lang)}%). Шанс за спад над 2%: ${fmt(falls.p * 100, lang)}%. `
+              : `Most likely, prices rise more slowly than last year (${fmt(likely.p * 100, lang)}%). Chance of a fall of over 2%: ${fmt(falls.p * 100, lang)}%. `)}
             <a href="#drivers" className="underline underline-offset-2">
               {bg ? "Как стигаме до това" : "How we get there"}
             </a>
@@ -109,6 +121,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
           <MortgageCalculator lang={lang} rate={rate.observations.at(-1)!.value} ratePeriod={rate.observations.at(-1)!.period} end={rate.forecast?.points.at(-1)} />
         </div>
         <SeriesPanel s={rate} lang={lang} window={96} />
+        {rateOutlook && ratesPanel && <RateOutlook lang={lang} outlook={rateOutlook} panel={ratesPanel} rate={rate.observations} />}
         <SeriesPanel s={volume} lang={lang} window={96} intro={bg ? "Обем на новоотпуснатите жилищни кредити за месеца." : "Value of new housing loans granted in the month."} />
         <SeriesPanel s={stock} lang={lang} window={96} intro={bg ? "Общият дълг на домакинствата по жилищни кредити." : "Total household debt on housing loans."} />
       </Section>
@@ -120,17 +133,17 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
         <SeriesPanel s={rent} lang={lang} window={120} intro={bg ? "Наемите като част от потребителските цени." : "Rents as part of consumer prices."} />
       </Section>
 
-      {getModel("hpi-total") && (
+      {model && outlook && (
         <Section
           id="drivers"
           title={bg ? "Какво движи прогнозата" : "What drives the forecast"}
           lead={
             bg
-              ? "Прогнозата не просто продължава линията. Тя гледа цените без инфлацията и пита какво ги тласка нагоре или ги задържа: кредитите, лихвите, новото строителство, заплатите и това колко далеч са избягали цените от доходите."
-              : "The forecast does not just extend the line. It looks at prices net of inflation and asks what is pushing them up or holding them back: lending, rates, new construction, wages, and how far prices have run ahead of incomes."
+              ? "Прогнозата не просто продължава линията. Тя събира три различни погледа: досегашния път на цените, силите зад тях и това, което се е случвало на други европейски пазари в подобен момент."
+              : "The forecast does not just extend the line. It combines three different views: the path prices have been on, the forces behind them, and what happened in other European markets at a similar moment."
           }
         >
-          <ModelExplainer lang={lang} model={getModel("hpi-total")!} />
+          <ModelExplainer lang={lang} model={model} outlook={outlook} latest={last.value} episodes={housingPanel && housingEpisodes(housingPanel, 8, 10)} inflationNow={inflationNow} />
           <p className="t-small pb-10 text-ink-muted">
             <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">
               {bg ? "Как работят моделите и колко са точни" : "How the models work and how accurate they are"}
@@ -270,8 +283,8 @@ function CityBlock({ lang }: { lang: Locale }) {
         <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1939" target="_blank" rel="noreferrer">1939</a>
         {bg ? "; за страната: Евростат / НСИ (prc_hpi_q); инфлация: Евростат (ХИПЦ)." : "; country: Eurostat / NSI (prc_hpi_q); inflation: Eurostat (HICP)."}{" "}
         {bg
-          ? "Прогнозите за градовете продължават само собствената им тенденция. Прогнозата за страната отчита и лихви, кредити и доходи."
-          : "City forecasts extend each city's own trend only. The country forecast also weighs rates, lending and incomes."}
+          ? "Прогнозите за градовете съчетават собствената им тенденция с това, което е следвало при подобен ръст и подобни продажби в Европа. Прогнозата за страната отчита и лихви, кредити и доходи."
+          : "City forecasts combine each city's own trend with what followed similar growth and similar sales across Europe. The country forecast also weighs rates, lending and incomes."}
       </p>
     </article>
   );
