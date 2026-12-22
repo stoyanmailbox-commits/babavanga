@@ -19,7 +19,7 @@ export function ForecastDrivers({ lang, slug, ids }: { lang: Locale; slug: strin
     const s = getSeries(id);
     return s?.forecast ? [s as Forecasted] : [];
   });
-  const own = all.filter((s) => !s.forecast.indicators);
+  const own = all.filter((s) => s.forecast.indicators?.kind !== "variables");
   const forces = f.forces.flatMap(({ id, why }) => {
     const s = getSeries(id);
     const c = s && changeText(s, 1, lang);
@@ -110,7 +110,7 @@ function Basis({ s, lang }: { s: Forecasted; lang: Locale }) {
           : `We expect ${fmt(end.p50, lang, d)} (${formatPeriod(end.period, lang)}), likely between ${fmt(end.p10, lang, d)} and ${fmt(end.p90, lang, d)}. `}
         {miss && (bg ? `Типична грешка в миналото: ±${miss}` : `Typical past miss: ±${miss}`) + (miss.endsWith(".") ? "" : ".")}
       </p>
-      {s.forecast.indicators && <IndicatorNote s={s} lang={lang} />}
+      <IndicatorNote s={s} lang={lang} />
     </li>
   );
 }
