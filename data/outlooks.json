@@ -1,0 +1,267 @@
+{
+ "hpi-total": {
+  "measure": "pct",
+  "period": "2027-Q2",
+  "scenarios": [
+   {
+    "id": "fall",
+    "to": -2,
+    "p": 0.121,
+    "median": -6.224
+   },
+   {
+    "id": "still",
+    "from": -2,
+    "to": 2,
+    "p": 0.09,
+    "median": 0.262
+   },
+   {
+    "id": "slower",
+    "from": 2,
+    "to": 15.467,
+    "p": 0.635,
+    "median": 9.871
+   },
+   {
+    "id": "pace",
+    "from": 15.467,
+    "p": 0.153,
+    "median": 18.906
+   }
+  ],
+  "likely": "slower",
+  "change": {
+   "p10": -3.268,
+   "p50": 9.357,
+   "p90": 17.614
+  },
+  "members": [
+   {
+    "id": "trend",
+    "change": 11.95,
+    "p10": 5.623,
+    "p90": 19.567,
+    "mae": 4.591
+   },
+   {
+    "id": "drivers",
+    "change": 2.366,
+    "p10": -8.785,
+    "p90": 14.424,
+    "mae": 8.985
+   },
+   {
+    "id": "europe",
+    "change": 10.331,
+    "p10": 0.91,
+    "p90": 15.938,
+    "mae": 4.545
+   }
+  ],
+  "origins": 12,
+  "score": {
+   "mae": 5.194,
+   "coverage80": 0.833,
+   "crps": 3.719
+  },
+  "naiveMae": 3.867
+ },
+ "hpi-new": {
+  "measure": "pct",
+  "period": "2027-Q2",
+  "scenarios": [
+   {
+    "id": "fall",
+    "to": -2,
+    "p": 0.122,
+    "median": -5.62
+   },
+   {
+    "id": "still",
+    "from": -2,
+    "to": 2,
+    "p": 0.108,
+    "median": 0.12
+   },
+   {
+    "id": "slower",
+    "from": 2,
+    "to": 12.27,
+    "p": 0.538,
+    "median": 7.843
+   },
+   {
+    "id": "pace",
+    "from": 12.27,
+    "p": 0.232,
+    "median": 15.831
+   }
+  ],
+  "likely": "slower",
+  "change": {
+   "p10": -3.067,
+   "p50": 7.853,
+   "p90": 16.478
+  },
+  "members": [
+   {
+    "id": "trend",
+    "change": 10.685,
+    "p10": 2.68,
+    "p90": 19.403,
+    "mae": 5.13
+   },
+   {
+    "id": "drivers",
+    "change": 2.446,
+    "p10": -7.521,
+    "p90": 12.089,
+    "mae": 6.759
+   },
+   {
+    "id": "europe",
+    "change": 8.787,
+    "p10": -0.443,
+    "p90": 14.335,
+    "mae": 4.78
+   }
+  ],
+  "origins": 12,
+  "score": {
+   "mae": 4.936,
+   "coverage80": 0.917,
+   "crps": 3.531
+  },
+  "naiveMae": 4.863
+ },
+ "hpi-existing": {
+  "measure": "pct",
+  "period": "2027-Q2",
+  "scenarios": [
+   {
+    "id": "fall",
+    "to": -2,
+    "p": 0.123,
+    "median": -6.576
+   },
+   {
+    "id": "still",
+    "from": -2,
+    "to": 2,
+    "p": 0.087,
+    "median": 0.47
+   },
+   {
+    "id": "slower",
+    "from": 2,
+    "to": 17.593,
+    "p": 0.664,
+    "median": 10.84
+   },
+   {
+    "id": "pace",
+    "from": 17.593,
+    "p": 0.126,
+    "median": 21.128
+   }
+  ],
+  "likely": "slower",
+  "change": {
+   "p10": -3.438,
+   "p50": 10.158,
+   "p90": 18.972
+  },
+  "members": [
+   {
+    "id": "trend",
+    "change": 12.304,
+    "p10": 6.157,
+    "p90": 21.582,
+    "mae": 5.324
+   },
+   {
+    "id": "drivers",
+    "change": 2.207,
+    "p10": -9.139,
+    "p90": 15.088,
+    "mae": 10.086
+   },
+   {
+    "id": "europe",
+    "change": 11.42,
+    "p10": 1.854,
+    "p90": 17.005,
+    "mae": 5.223
+   }
+  ],
+  "origins": 12,
+  "score": {
+   "mae": 5.935,
+   "coverage80": 0.75,
+   "crps": 4.204
+  },
+  "naiveMae": 4.099
+ },
+ "mortgage-rate": {
+  "measure": "pp",
+  "period": "2027-10",
+  "scenarios": [
+   {
+    "id": "lower",
+    "to": -0.15,
+    "p": 0.157,
+    "median": -0.263
+   },
+   {
+    "id": "same",
+    "from": -0.15,
+    "to": 0.15,
+    "p": 0.375,
+    "median": -0.004
+   },
+   {
+    "id": "higher",
+    "from": 0.15,
+    "to": 0.75,
+    "p": 0.335,
+    "median": 0.405
+   },
+   {
+    "id": "sharp",
+    "from": 0.75,
+    "p": 0.134,
+    "median": 1.028
+   }
+  ],
+  "likely": "same",
+  "change": {
+   "p10": -0.218,
+   "p50": 0.122,
+   "p90": 0.874
+  },
+  "members": [
+   {
+    "id": "trend",
+    "change": -0.013,
+    "p10": -0.221,
+    "p90": 0.211,
+    "mae": 0.074
+   },
+   {
+    "id": "euroarea",
+    "change": 0.492,
+    "p10": -0.206,
+    "p90": 1.128,
+    "mae": 0.314
+   }
+  ],
+  "origins": 12,
+  "score": {
+   "mae": 0.11,
+   "coverage80": 1,
+   "crps": 0.124
+  },
+  "naiveMae": 0.095
+ }
+}

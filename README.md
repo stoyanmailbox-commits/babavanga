@@ -30,6 +30,10 @@ Next.js static export (src/) ◄────────────────
 - **Forecasts** (`src/lib/forecast.ts`): log damped-trend Holt + drift ensemble,
   bootstrap uncertainty bands, calibrated and scored by a rolling-origin backtest
   that the site publishes.
+- **Outlooks** (`src/lib/outlook.ts`, `src/lib/panel.ts`): house prices and the
+  mortgage rate pool several models with equal weight, including evidence from
+  some twenty other European markets, and are cut into scenarios with
+  probabilities. The pool is scored as a pool, next to a naive benchmark.
 - **Site**: Next.js 16 static export, Tailwind 4, ECharts (SVG renderer),
   Bulgarian `/bg/` and English `/en/`, light/dark themes.
 

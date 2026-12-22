@@ -89,16 +89,34 @@ export default async function Methodology({ params }: PageProps<"/[lang]/methodo
       </section>
 
       <section className="space-y-4">
-        <h2 className="t-h2">{bg ? "3. Модел с фактори (цени на жилищата)" : "3. Driver model (house prices)"}</h2>
+        <h2 className="t-h2">{bg ? "3. Няколко модела и сценарии (цени на жилищата и лихви)" : "3. Several models and scenarios (house prices and mortgage rates)"}</h2>
         <P>
           {bg
-            ? "Тримесечното изменение на реалните цени (след инфлацията) се обяснява с шест фактора от предходното тримесечие: инерция на цените, годишно изменение на новите ипотечни кредити (реално), изменение на лихвата, изменение на разрешенията за строеж, реален ръст на разходите за труд и разрив в достъпността (цени спрямо заплати, сравнено с дългосрочната им връзка). Коефициентите са от ridge регресия, а силата на регуляризацията е избрана по историческата грешка. Бъдещите стойности на факторите и инфлацията идват от трендовия модел и се симулират заедно с грешките на модела."
-            : "The quarterly change in real prices (after inflation) is explained by six drivers from the previous quarter: price momentum, year-on-year change in new mortgage lending (real), change in the interest rate, change in building permits, real growth in labour costs, and an affordability gap (prices relative to wages, compared with their long-run relation). Coefficients come from ridge regression, with the regularisation strength chosen by historical error. Future driver values and inflation come from the trend model and are simulated together with the model's errors."}
+            ? "Тук един модел не стига, затова смесваме няколко с еднаква тежест. Простата средна трудно се побеждава: тежести, изчислени от десетина минали момента, са повече шум, отколкото знание. От общите симулирани пътища броим колко завършват във всеки сценарий и така получаваме вероятностите. Точността се мери за сместа, не за най-добрия ѝ участник."
+            : "One model is not enough here, so we mix several with equal weight. The simple average is hard to beat: weights fitted to a dozen past dates are more noise than knowledge. We count how many of the pooled simulated paths end in each scenario, and that gives the probabilities. Accuracy is measured for the mix, not for its best member."}
+        </P>
+        <P>
+          <b className="text-ink">{bg ? "Модел с фактори (цени за страната). " : "Driver model (national prices). "}</b>
+          {bg
+            ? "Тримесечното изменение на реалните цени се обяснява с инерцията им, новите ипотечни кредити, лихвата, разрешенията за строеж, реалния ръст на разходите за труд и разрива в достъпността (цени спрямо заплати, сравнено с дългосрочната им връзка). Коефициентите са от ridge регресия. Бъдещите стойности на факторите и инфлацията идват от трендовия модел."
+            : "The quarterly change in real prices is explained by their momentum, new mortgage lending, the interest rate, building permits, real growth in labour costs and an affordability gap (prices relative to wages, against their long-run relation). Coefficients come from ridge regression. Future driver values and inflation come from the trend model."}
+        </P>
+        <P>
+          <b className="text-ink">{bg ? "Модел „Европа“ (цени за страната и градовете). " : "Europe model (national and city prices). "}</b>
+          {bg
+            ? "Учи се от около двадесет европейски пазара, за които има и цени, и брой сделки. Средният път идва от досегашния ръст на цените. Сделките определят риска: най-голяма тежест получават моментите, в които продажбите са се движили като сегашните. Проверихме и по-простото „по-малко сделки, значи по-ниски цени“. То не направи прогнозата по-точна, а този подход намали общата грешка с около 5% и грешката при лошите сценарии с около 13%. Идеята е близка до „цени на жилищата под риск“ на МВФ. За старите и новите жилища в градовете се ползват общите сделки в града."
+            : "It learns from some twenty European markets that publish both prices and the number of sales. The central path comes from recent price growth. Sales shape the risk: moments when sales were moving as they are now count most. We also tried the simpler \"fewer sales, so lower prices\". It did not make the forecast more accurate, while this approach cut the overall error by about 5% and the error in bad scenarios by about 13%. The idea is close to the IMF's \"house prices at risk\". For new and existing homes in cities, total sales in the city are used."}
+        </P>
+        <P>
+          <b className="text-ink">{bg ? "Модел „Еврозона“ (лихви по жилищни кредити). " : "Euro-area model (mortgage rates). "}</b>
+          {bg
+            ? "Показва каква част от очакваната от пазарите промяна в краткосрочните лихви (по кривата на доходност на ЕЦБ) стига до новите жилищни кредити и колко бързо се възстановява необичайно малка надбавка над Euribor. Оценен е върху 21 държави. В тях сместа „без промяна“ и „като еврозоната“ е грешила по-малко от всеки от двата подхода поотделно."
+            : "It shows how much of the change in short-term rates that markets expect (from the ECB yield curve) reaches new housing loans, and how fast an unusually thin margin over Euribor is rebuilt. It is estimated on 21 countries. Across them, a mix of \"no change\" and \"like the euro area\" missed by less than either on its own."}
         </P>
         <P>
           {bg
-            ? "Застой означава годишно изменение в рамките на ±2%. Двата модела се смесват по симулирани пътища, като всеки получава тежест обратно пропорционална на средната си грешка в миналото."
-            : "Stagnation means a yearly change within ±2%. The two models are mixed by simulated paths, each weighted in inverse proportion to its average past error."}
+            ? "Какво не могат: данните за сделките в България започват от 2017 г., а проверките назад попадат в период, в който цените само са растели. Затова тренд моделът почти не допуска спад. Вероятността за него идва главно от модела с фактори, който помни спада след 2008 г., и по-малко от опита на другите държави. Тя е по-несигурна от останалите числа. Съседните тримесечия и държави си приличат, така че случаите са по-малко независими, отколкото изглеждат."
+            : "What they cannot do: Bulgarian sales data start in 2017, and the past tests fall in a period when prices only rose. So the trend model barely allows for a fall. Its probability comes mainly from the driver model, which remembers the slump after 2008, and less from other countries' experience. It is less certain than the other figures. Neighbouring quarters and countries resemble each other, so the cases are less independent than they look."}
         </P>
       </section>
 

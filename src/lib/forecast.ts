@@ -60,6 +60,8 @@ export type Forecast = {
   ignored?: string[];
   /** simulated value paths (only with keepPaths; never written to disk) */
   samples?: number[][];
+  /** band width chosen by calibration (only with keepPaths; never written to disk) */
+  scale?: number;
 };
 
 export const periodsPerYear = (f: Freq) => (f === "M" ? 12 : f === "Q" ? 4 : 1);
@@ -297,7 +299,7 @@ export function forecast(
     probUp,
     medianChangePct,
     backtest: opts.backtest === false ? null : backtest(obs, freq, h, opts.scale ?? 1, opts.tilt?.at),
-    ...(opts.keepPaths ? { samples: paths.map((path) => path.map((v, k) => reseason(v, k))) } : {}),
+    ...(opts.keepPaths ? { samples: paths.map((path) => path.map((v, k) => reseason(v, k))), scale: opts.scale ?? 1 } : {}),
   };
 }
 

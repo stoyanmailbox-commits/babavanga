@@ -209,3 +209,18 @@ Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Eu
 
 - **Pay percentile** (`src/lib/pay.ts`): survey points moved forward with the average wage, lowest pay held above the minimum wage. Applied from 2018 to 2022 it gives 420 / 695 / 1,735 against 372 / 684 / 1,672 measured.
 - **Update by hand:** `PAYROLL` in `src/lib/pay.ts` (contributions, cap, tax) whenever the rules change. The next pay survey is for October 2026.
+
+### Panel for the pooled outlooks (`scripts/ingest/adapters/panel.ts`, added 2026-12-22)
+
+Inputs to `src/lib/panel.ts`, stored in `data/panel/` and not shown as series.
+
+| File | Source | What |
+|---|---|---|
+| `housing.json` | Eurostat `prc_hpi_q`, `prc_hpi_hsnq` (`RCH_A`) | House price index and home sales (% on a year earlier) for every country that publishes both, about 20 |
+| `rates.json` | ECB `MIR/M..B.A2C.A.R.A.2250.EUR.N` | Rate on new housing loans, 21 euro-area countries |
+| | Eurostat `irt_st_m` | Three-month Euribor |
+| | ECB `YC` `SR_3M`, `IF_1Y` | Expected change in short rates over the next year: 1-year forward minus 3-month spot, monthly averages |
+| | ECB `FM/B.U2.EUR.4F.KR.DFR.LEV` | Deposit facility rate, by effective date |
+
+Not used yet: the Registry Agency publishes the number of property sales about two months before NSI
+(Q3 2026: 45,312, down 22.1% on the year, as reported by the press), but we found no keyless data feed.

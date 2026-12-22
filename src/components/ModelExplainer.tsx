@@ -1,8 +1,10 @@
 import type { Model } from "@/lib/data";
 import type { DriverId } from "@/lib/drivers";
-import { STAGNATION_BAND } from "@/lib/drivers";
+import type { MemberId, Outlook } from "@/lib/outlook";
+import type { Episodes } from "@/lib/panel";
 import type { Locale } from "@/lib/i18n";
 import { fmt, fmtPct } from "@/lib/format";
+import { Scenarios } from "./Scenarios";
 import { toneBar, toneText } from "./tone";
 
 const DRIVER_TEXT: Record<DriverId, { bg: string; en: string; up: { bg: string; en: string }; down: { bg: string; en: string } }> = {
@@ -44,57 +46,78 @@ const DRIVER_TEXT: Record<DriverId, { bg: string; en: string; up: { bg: string; 
   },
 };
 
-export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) {
+const MEMBER_TEXT: Record<MemberId, { bg: string; en: string }> = {
+  trend: { bg: "Тренд: цените продължават по досегашния си път", en: "Trend: prices keep to their recent path" },
+  drivers: { bg: "Фактори: кредити, лихви, строителство, заплати и достъпност", en: "Drivers: lending, rates, construction, wages and affordability" },
+  europe: { bg: "Европа: какво е следвало при подобен ръст и подобни продажби", en: "Europe: what followed similar growth and similar sales" },
+  euroarea: { bg: "Еврозона: лихвите следват ЕЦБ", en: "Euro area: rates follow the ECB" },
+};
+
+export function ModelExplainer({ lang, model, outlook, latest, episodes, inflationNow }: { lang: Locale; model: Model; outlook: Outlook; latest: number; episodes: Episodes | null; /** consumer price growth over the past year, % */ inflationNow: number }) {
   const bg = lang === "bg";
-  const p = model.blendProbs;
   const drivers = (Object.keys(model.contributions) as DriverId[]).sort((a, b) => Math.abs(model.contributions[b]) - Math.abs(model.contributions[a]));
   const max = Math.max(...drivers.map((d) => Math.abs(model.contributions[d])), 0.5);
-  const seg = [
-    { k: "fall", v: p.fall, label: bg ? `Спад над ${STAGNATION_BAND}%` : `Fall of more than ${STAGNATION_BAND}%`, cls: "bg-bad" },
-    { k: "stagnate", v: p.stagnate, label: bg ? `Застой (±${STAGNATION_BAND}%)` : `Stagnation (±${STAGNATION_BAND}%)`, cls: "bg-mist" },
-    { k: "rise", v: p.rise, label: bg ? `Ръст над ${STAGNATION_BAND}%` : `Rise of more than ${STAGNATION_BAND}%`, cls: "bg-good" },
-  ];
+  const real = (inflation: number) => fmtPct(((1 + outlook.change.p50 / 100) / (1 + inflation / 100) - 1) * 100, lang);
+  const beaten = outlook.naiveMae < outlook.score.mae;
   return (
     <div className="grid gap-10 border-t border-line py-10 lg:grid-cols-2 lg:gap-14">
       <div className="space-y-8">
         <div className="space-y-3">
-          <h3 className="t-h2">{bg ? "Три възможни години" : "Three possible years"}</h3>
-          <div className="flex h-4 w-full overflow-hidden rounded-full" role="img" aria-label={seg.map((x) => `${x.label}: ${fmt(x.v * 100, lang)}%`).join("; ")}>
-            {seg.map((x) => (
-              <div key={x.k} className={x.cls} style={{ width: `${x.v * 100}%` }} />
-            ))}
-          </div>
-          <dl className="grid grid-cols-3 gap-3">
-            {seg.map((x) => (
-              <div key={x.k}>
-                <dt className="t-small text-ink-muted">{x.label}</dt>
-                <dd className="text-2xl font-extrabold">{fmt(x.v * 100, lang)}%</dd>
-              </div>
-            ))}
-          </dl>
+          <h3 className="t-h2">{bg ? "Какво може да се случи" : "What could happen"}</h3>
+          <Scenarios lang={lang} o={outlook} latest={latest} />
         </div>
+
+        {episodes && episodes.n >= 20 && (
+          <div className="space-y-2">
+            <h3 className="t-h2">{bg ? "Сделките падат, цените растат. А после?" : "Sales fall while prices rise. Then what?"}</h3>
+            <p className="measure text-ink-muted">
+              {bg
+                ? `Намерихме ${episodes.n} такива тримесечия в ${episodes.countries} европейски държави: цените растат с поне 8% за година, а сделките са намалели с поне 10%. През следващата година поскъпването се е забавило в ${fmt(episodes.slowed * 100, lang)}% от случаите, но цените са паднали само в ${fmt(episodes.fell * 100, lang)}%. По средата стои ръст от ${fmtPct(episodes.median, lang, 0)}. По-малко сделки обичайно значат по-бавен ръст и по-голям риск, не непременно спад: продавачите често предпочитат да чакат, вместо да свалят цената.`
+                : `We found ${episodes.n} such quarters in ${episodes.countries} European countries: prices up at least 8% on the year, sales down at least 10%. Over the following year price growth slowed in ${fmt(episodes.slowed * 100, lang)}% of cases, but prices fell in only ${fmt(episodes.fell * 100, lang)}%. The middle outcome was ${fmtPct(episodes.median, lang, 0)}. Fewer sales usually mean slower growth and more risk, not necessarily a fall: sellers often prefer to wait rather than cut the price.`}
+            </p>
+          </div>
+        )}
 
         <div className="space-y-2">
           <h3 className="t-h2">{bg ? "След инфлацията" : "After inflation"}</h3>
           <p className="measure text-ink-muted">
             {bg
-              ? `Очакваната инфлация за годината е около ${fmt(model.inflationPct, lang, 1)}%. Без нея крайната прогноза е ${fmtPct(model.blendRealPct.p50, lang)}, вероятно между ${fmtPct(model.blendRealPct.p10, lang, 0)} и ${fmtPct(model.blendRealPct.p90, lang, 0)}. Шанс жилищата да поскъпнат повече от общите цени: ${fmt(p.beatsInflation * 100, lang)}%. Само моделът с фактори е по-мрачен: ${fmtPct(model.realChangePct.p50, lang)} в реално изражение.`
-              : `Inflation over the year is expected at about ${fmt(model.inflationPct, lang, 1)}%. Net of it, the final forecast is ${fmtPct(model.blendRealPct.p50, lang)}, likely between ${fmtPct(model.blendRealPct.p10, lang, 0)} and ${fmtPct(model.blendRealPct.p90, lang, 0)}. Chance homes rise faster than prices in general: ${fmt(p.beatsInflation * 100, lang)}%. The driver model on its own is gloomier: ${fmtPct(model.realChangePct.p50, lang)} in real terms.`}
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <h3 className="t-h2">{bg ? "Два модела, една прогноза" : "Two models, one forecast"}</h3>
-          <p className="measure text-ink-muted">
-            {bg
-              ? `Само по тренда цените биха поскъпнали с ${fmtPct(model.trendChangePct, lang)}. Моделът с фактори е по-предпазлив. Крайната прогноза ги смесва: ${fmt(model.weightDriver * 100, lang)}% модел с фактори и ${fmt((1 - model.weightDriver) * 100, lang)}% тренд, защото досега трендът е грешал по-малко (±${fmt(model.trendBacktest?.mape ?? 0, lang, 1)}% срещу ±${fmt(model.backtest?.mape ?? 0, lang, 1)}%).`
-              : `On trend alone prices would rise ${fmtPct(model.trendChangePct, lang)}. The driver model is more cautious. The final forecast mixes them: ${fmt(model.weightDriver * 100, lang)}% driver model and ${fmt((1 - model.weightDriver) * 100, lang)}% trend, because the trend has missed by less so far (±${fmt(model.trendBacktest?.mape ?? 0, lang, 1)}% vs ±${fmt(model.backtest?.mape ?? 0, lang, 1)}%).`}
+              ? `Средната прогноза е ${fmtPct(outlook.change.p50, lang)}. Ако инфлацията се забави до ${fmt(model.inflationPct, lang, 1)}%, както очаква моделът ни, това е ${real(model.inflationPct)} реално. Ако остане ${fmt(inflationNow, lang, 1)}%, колкото е сега, остават ${real(inflationNow)}.`
+              : `The middle forecast is ${fmtPct(outlook.change.p50, lang)}. If inflation slows to ${fmt(model.inflationPct, lang, 1)}%, as our model expects, that is ${real(model.inflationPct)} in real terms. If it stays at today's ${fmt(inflationNow, lang, 1)}%, ${real(inflationNow)} is left.`}
           </p>
         </div>
       </div>
 
+      <div className="space-y-10">
       <div className="space-y-4">
-        <h3 className="t-h2">{bg ? "Кое натиска нагоре и кое надолу" : "What pushes up, what holds back"}</h3>
+        <h3 className="t-h2">{bg ? "Три модела, една прогноза" : "Three models, one forecast"}</h3>
+        <dl className="divide-y divide-line border-y border-line">
+          {outlook.members.map((m) => (
+            <div key={m.id} className="flex items-baseline justify-between gap-4 py-3">
+              <dt>{MEMBER_TEXT[m.id][lang]}</dt>
+              <dd className="whitespace-nowrap text-right">
+                <b className="text-lg">{fmtPct(m.change, lang, 0)}</b>
+                <span className="t-small block text-ink-muted">{bg ? "грешка" : "miss"} ±{fmt(m.mae, lang, 1)} {bg ? "п.п." : "pp"}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="t-small measure text-ink-muted">
+          {bg
+            ? `Всеки модел има еднаква тежест. Заедно са грешили средно с ${fmt(outlook.score.mae, lang, 1)} п.п. в ${outlook.origins} проверки назад.`
+            : `Each model has equal weight. Together they missed by ${fmt(outlook.score.mae, lang, 1)} pp on average in ${outlook.origins} past tests.`}{" "}
+          {beaten
+            ? bg
+              ? `Простото „като миналата година“ е грешило по-малко (${fmt(outlook.naiveMae, lang, 1)} п.п.), защото през целия този период цените само са растели. Затова не разчитаме само на него: то не може да предвиди обрат.`
+              : `Simply assuming "same as last year" missed by less (${fmt(outlook.naiveMae, lang, 1)} pp), because prices only rose throughout that period. We do not rely on it alone for that reason: it can never see a turn coming.`
+            : bg
+              ? `Простото „като миналата година“ е грешило с ${fmt(outlook.naiveMae, lang, 1)} п.п.`
+              : `Simply assuming "same as last year" missed by ${fmt(outlook.naiveMae, lang, 1)} pp.`}
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <h3 className="t-h2">{bg ? "Модел с фактори: кое натиска нагоре и кое надолу" : "Driver model: what pushes up, what holds back"}</h3>
         <p className="t-small measure text-ink-muted">
           {bg
             ? "Принос към реалното изменение през следващата година, в процентни пунктове, спрямо обичайния темп."
@@ -128,6 +151,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
             );
           })}
         </ul>
+      </div>
       </div>
     </div>
   );

@@ -50,6 +50,8 @@ export type DriverForecast = {
   sample: { from: string; to: string; n: number };
   backtest: { origins: number; mape: number; coverage80: number } | null;
   samples?: number[][];
+  /** tuning chosen by backtest, so past forecasts can be rebuilt the same way */
+  tuning: { lambda: number; scale: number };
 };
 
 export const STAGNATION_BAND = 2; // ±2% nominal over a year counts as "stagnation"
@@ -291,8 +293,15 @@ export function driverForecast(
     fitR2: m.r2,
     sample: { from: m.from, to: m.to, n: m.n },
     backtest: opts.backtest === false ? null : driverBacktest(inp, lambda, scale),
+    tuning: { lambda, scale },
     ...(opts.keepPaths ? { samples: paths } : {}),
   };
+}
+
+/** The inputs as they stood at the end of quarter `o`. */
+export function inputsAsOf(inp: DriverInputs, o: string): DriverInputs {
+  const cut = (x: Obs[]) => x.filter((v) => toQuarter(v.period) <= o);
+  return { price: cut(inp.price), cpi: cut(inp.cpi), credit: cut(inp.credit), rate: cut(inp.rate), permits: cut(inp.permits), wages: cut(inp.wages) };
 }
 
 /** Rolling-origin backtest using only data available at each origin. */
@@ -302,8 +311,7 @@ function driverBacktest(inp: DriverInputs, lambda: number, scale: number) {
   for (let i = pr.length - 5; i > pr.length - 5 - 24 && origins.length < 12; i -= 2) origins.push(pr[i].period);
   let ape = 0, inside = 0, n = 0;
   for (const o of origins) {
-    const cut = (x: Obs[]) => x.filter((v) => toQuarter(v.period) <= o);
-    const f = driverForecast({ price: cut(inp.price), cpi: cut(inp.cpi), credit: cut(inp.credit), rate: cut(inp.rate), permits: cut(inp.permits), wages: cut(inp.wages) }, { sims: 300, backtest: false, lambda, scale });
+    const f = driverForecast(inputsAsOf(inp, o), { sims: 300, backtest: false, lambda, scale });
     const actual = pr.find((v) => v.period === nextPeriod(o, "Q", 4))?.value;
     if (!f || actual === undefined) continue;
     const pt = f.points[3];
@@ -312,34 +320,4 @@ function driverBacktest(inp: DriverInputs, lambda: number, scale: number) {
     n++;
   }
   return n >= 3 ? { origins: n, mape: (ape / n) * 100, coverage80: inside / n } : null;
-}
-
-/**
- * Blend the trend model and the driver model by simulated paths, weighting each
- * by inverse backtest error (the model that has been less wrong gets more say).
- */
-export function blend(trend: Forecast, drv: DriverForecast, base: number, seed = 11): { points: ForecastPoint[]; weightDriver: number; probUp: number; probs: DriverForecast["probs"] } {
-  const a = trend.backtest?.mape ?? 10, b = drv.backtest?.mape ?? 10;
-  const w = 1 / b / (1 / a + 1 / b);
-  const r = rng(seed);
-  const T = trend.samples!, D = drv.samples!;
-  const n = Math.min(T.length, D.length);
-  const mix = Array.from({ length: n }, () => (r() < w ? D[Math.floor(r() * D.length)] : T[Math.floor(r() * T.length)]));
-  const points = drv.points.map((pt, k) => {
-    const col = mix.map((x) => x[k]).sort((x, y) => x - y);
-    return { period: pt.period, p10: quantile(col, 0.1), p25: quantile(col, 0.25), p50: quantile(col, 0.5), p75: quantile(col, 0.75), p90: quantile(col, 0.9) };
-  });
-  const chg = mix.map((x) => (x[x.length - 1] / base - 1) * 100);
-  const share = (f: (v: number) => boolean) => chg.filter(f).length / chg.length;
-  return {
-    points,
-    weightDriver: w,
-    probUp: share((v) => v > 0),
-    probs: {
-      fall: share((v) => v < -STAGNATION_BAND),
-      stagnate: share((v) => Math.abs(v) <= STAGNATION_BAND),
-      rise: share((v) => v > STAGNATION_BAND),
-      beatsInflation: share((v) => v > drv.inflationPct),
-    },
-  };
 }

@@ -8,9 +8,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { saveHttpMeta } from "../lib/http";
 import { listSeries } from "../lib/store";
-import { bridgeShock, dropSpikes, fillGaps, forecast, type Forecast } from "../../src/lib/forecast";
-import { forecastWithIndicators, type Indicator } from "../../src/lib/indicators";
-import { blend, driverForecast } from "../../src/lib/drivers";
+import { backtestOrigins, bridgeShock, dropSpikes, fillGaps, forecast, type Forecast, type Freq, type Obs } from "../../src/lib/forecast";
+import { forecastWithIndicators, indicatorTilt, type Indicator } from "../../src/lib/indicators";
+import { driverForecast, inputsAsOf, type DriverInputs } from "../../src/lib/drivers";
+import { housingPaths, ratePaths, type HousingPanel, type RatesPanel } from "../../src/lib/panel";
+import { houseScenarios, RATE_SCENARIOS, pool as poolModels, type Member, type Outlook } from "../../src/lib/outlook";
 import type { Model, SeasonOutlook } from "../../src/lib/data";
 import { readSeries } from "../lib/store";
 import { sources } from "./sources";
@@ -39,6 +41,11 @@ function modelSeries(s: Series) {
   const gapFree = fillGaps(spikes.obs, s.freq);
   const shock = s.shock ? bridgeShock(gapFree.obs, s.freq, s.shock.from, s.shock.to) : { obs: gapFree.obs, bridged: 0 };
   return { series: shock.obs, filled: gapFree.filled - spikes.dropped.length, bridged: shock.bridged, dropped: spikes.dropped };
+}
+
+function readPanel<T>(name: string): T | null {
+  const f = path.join("data", "panel", `${name}.json`);
+  return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")) as T) : null;
 }
 
 async function main() {
@@ -135,43 +142,69 @@ async function main() {
     };
   }
 
-  // Driver model for house prices: blend with the trend model, weighted by backtest accuracy.
+  // House prices and the mortgage rate: several models pooled with equal weight, cut into scenarios.
   const models: Record<string, Model> = {};
+  const outlooks: Record<string, Outlook> = {};
   const obs = (id: string) => readSeries(id)?.observations ?? [];
-  for (const id of ["hpi-total", "hpi-new", "hpi-existing"]) {
-    const price = obs(id);
-    if (!price.length) continue;
-    const drv = driverForecast(
-      { price, cpi: obs("hicp-total"), credit: obs("mortgage-new-volume"), rate: obs("mortgage-rate"), permits: obs("building-permits-index"), wages: obs("labour-cost") },
-      { keepPaths: true },
-    );
-    if (!drv) {
-      console.warn(`driver model unavailable for ${id}`);
+
+  /** The site's usual trend model as a pool member, rebuilt at past dates exactly as it runs today. */
+  const trendMember = (id: string, o: Obs[], freq: Freq): Member => {
+    const now = forecastWithIndicators({ id, obs: o, freq }, pool, { keepPaths: true });
+    const tilt = now.indicators ? indicatorTilt({ id, obs: o, freq }, pool)?.tilt : undefined;
+    return {
+      id: "trend",
+      now: now.samples!,
+      at: (end) => forecast(o.slice(0, end), freq, { backtest: false, sims: 600, scale: now.scale, keepPaths: true, tilt: tilt ? { now: tilt.at(end), at: tilt.at } : undefined }).samples!,
+    };
+  };
+
+  const housing = readPanel<HousingPanel>("housing");
+  const housePrices = [
+    ...(["total", "new", "existing"] as const).map((k) => ({ id: `hpi-${k}`, sales: `sales-city-country-${k}`, national: true })),
+    // city sales by type are small and jumpy, so every type uses the city's total
+    ...listSeries().filter((s) => s.group === "hpi-city" && out[s.id]).map((s) => ({ id: s.id, sales: s.id.replace(/^hpi-(city-.+)-(total|new|existing)$/, "sales-$1-total"), national: false })),
+  ];
+  for (const { id, sales, national } of housePrices) {
+    const price = obs(id), sold = obs(sales);
+    if (!price.length || !out[id]) continue;
+    const members: Member[] = [trendMember(id, price, "Q")];
+    if (national) {
+      const inp: DriverInputs = { price, cpi: obs("hicp-total"), credit: obs("mortgage-new-volume"), rate: obs("mortgage-rate"), permits: obs("building-permits-index"), wages: obs("labour-cost") };
+      const drv = driverForecast(inp, { keepPaths: true });
+      if (drv) {
+        const { samples, ...rest } = drv;
+        models[id] = rest;
+        members.push({ id: "drivers", now: samples!, at: (end) => driverForecast(inputsAsOf(inp, price[end - 1].period), { ...drv.tuning, backtest: false, sims: 600, keepPaths: true })?.samples ?? null });
+      } else console.warn(`driver model unavailable for ${id}`);
+    }
+    if (housing) members.push({ id: "europe", now: housingPaths(housing, price, sold), at: (end) => housingPaths(housing, price.slice(0, end), sold) });
+    const result = poolModels(price, "Q", members, {
+      measure: "pct",
+      scenarios: houseScenarios((price.at(-1)!.value / price.at(-5)!.value - 1) * 100),
+      origins: backtestOrigins(price.length, "Q", 4),
+      naive: (end) => price[end - 1].value ** 2 / price[end - 5].value, // last year's growth again
+    });
+    if (!result) {
+      console.warn(`no pooled outlook for ${id}; keeping the trend forecast`);
       continue;
     }
-    const trend = forecastWithIndicators({ id, obs: price, freq: "Q" }, pool, { keepPaths: true });
-    const ind = trend.indicators;
-    const base = price.at(-1)!.value;
-    const b = blend(trend, drv, base);
-    const { samples: _d, ...drvOut } = drv;
-    void _d;
-    models[id] = { ...drvOut, weightDriver: b.weightDriver, trendBacktest: trend.backtest, blendProbs: b.probs,
-      trendChangePct: trend.medianChangePct,
-      // final forecast in today's money: deflate the blended band by expected inflation
-      blendRealPct: (["p10", "p50", "p90"] as const).reduce(
-        (o, q) => ({ ...o, [q]: ((b.points.at(-1)![q] / base) / (1 + drv.inflationPct / 100) - 1) * 100 }),
-        {} as { p10: number; p50: number; p90: number },
-      ),
-    };
-    out[id] = {
-      method: `blend: driver model ${Math.round(b.weightDriver * 100)}% + trend ${Math.round((1 - b.weightDriver) * 100)}%`,
-      horizon: b.points.length,
-      ...(ind ? { indicators: { ...ind, weight: ind.weight * (1 - b.weightDriver), effect: ind.effect * (1 - b.weightDriver), top: ind.top.map((t) => ({ ...t, effect: t.effect * (1 - b.weightDriver) })) } } : {}),
-      points: b.points,
-      probUp: b.probUp,
-      medianChangePct: (b.points.at(-1)!.p50 / base - 1) * 100,
-      backtest: (drv.backtest?.mape ?? 99) < (trend.backtest?.mape ?? 99) ? drv.backtest : trend.backtest,
-    };
+    out[id] = result.forecast;
+    if (national) outlooks[id] = result.outlook;
+  }
+
+  const rates = readPanel<RatesPanel>("rates");
+  const mortgage = obs("mortgage-rate");
+  if (rates && mortgage.length) {
+    const result = poolModels(mortgage, "M", [trendMember("mortgage-rate", mortgage, "M"), { id: "euroarea", now: ratePaths(rates, mortgage), at: (end) => ratePaths(rates, mortgage.slice(0, end)) }], {
+      measure: "pp",
+      scenarios: RATE_SCENARIOS,
+      origins: backtestOrigins(mortgage.length, "M", 12),
+      naive: (end) => mortgage[end - 1].value, // no change
+    });
+    if (result) {
+      out["mortgage-rate"] = result.forecast;
+      outlooks["mortgage-rate"] = result.outlook;
+    } else console.warn("no pooled outlook for mortgage-rate; keeping the trend forecast");
   }
 
   const round = (_: string, v: unknown) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v);
@@ -180,9 +213,13 @@ async function main() {
     const next = JSON.stringify(data, round, 1) + "\n";
     if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== next) fs.writeFileSync(f, next);
   };
-  for (const f of Object.values(out)) if (f) delete f.samples;
+  for (const f of Object.values(out)) if (f) {
+    delete f.samples;
+    delete f.scale;
+  }
   write("forecasts.json", out);
   write("models.json", models);
+  write("outlooks.json", outlooks);
   write("insights.json", insights);
 
   console.log(`\n${changed.length} series changed; ${failures.length} source(s) failed${failures.length ? ": " + failures.join(", ") : ""}.`);
