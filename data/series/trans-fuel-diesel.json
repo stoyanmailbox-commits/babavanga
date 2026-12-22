@@ -1,0 +1,68 @@
+{
+ "id": "trans-fuel-diesel",
+ "title": {
+  "bg": "Дизел",
+  "en": "Diesel"
+ },
+ "unit": {
+  "bg": "автомобила",
+  "en": "cars"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqs_carpda/default/table",
+  "dataset": "road_eqs_carpda"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.885Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2016",
+   "value": 1237910
+  },
+  {
+   "period": "2017",
+   "value": 1168083
+  },
+  {
+   "period": "2018",
+   "value": 1218434
+  },
+  {
+   "period": "2019",
+   "value": 1289077
+  },
+  {
+   "period": "2020",
+   "value": 1333446
+  },
+  {
+   "period": "2021",
+   "value": 1355862
+  },
+  {
+   "period": "2022",
+   "value": 1404607
+  },
+  {
+   "period": "2023",
+   "value": 1464587
+  },
+  {
+   "period": "2024",
+   "value": 1529021
+  },
+  {
+   "period": "2025",
+   "value": 1604366
+  }
+ ]
+}

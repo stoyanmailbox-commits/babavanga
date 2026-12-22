@@ -13,9 +13,10 @@ const RISE_IS_BAD: (string | RegExp)[] = [
   "energy-power-price", "energy-gas-price", "energy-cold-homes", "energy-dependence", "energy-emissions",
   "fin-debt", "fin-debt-eur",
   /^safe-/,
+  /^env-(pm25|sox|nox|waste)/, "trans-road-ghg",
 ];
 /** Neither direction is good or bad in itself: spending shares, for one, are choices. */
-const NEUTRAL: (string | RegExp)[] = [/^fin-spend/, "fin-revenue", "energy-gen-coal", "energy-gen-total", "trade-imports", "mortgage-outstanding", "health-beds", "agri-land-price", "agri-pasture-price"];
+const NEUTRAL: (string | RegExp)[] = [/^fin-spend/, "fin-revenue", "energy-gen-coal", "energy-gen-total", "trade-imports", "mortgage-outstanding", "health-beds", "agri-land-price", "agri-pasture-price", "trans-cars", "trans-new-cars", /^trans-fuel-/, "digi-social"];
 
 const has = (list: (string | RegExp)[], id: string) => list.some((x) => (typeof x === "string" ? x === id : x.test(id)));
 

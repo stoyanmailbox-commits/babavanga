@@ -1,0 +1,84 @@
+{
+ "id": "trans-new-cars",
+ "title": {
+  "bg": "Нови автомобили за годината",
+  "en": "New cars in the year"
+ },
+ "unit": {
+  "bg": "автомобила",
+  "en": "cars"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Редът започва от 2013 г.: преди това източникът брои и колите втора употреба от чужбина.",
+  "en": "The series starts in 2013: before that the source also counted used cars from abroad."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/road_eqr_carmot/default/table",
+  "dataset": "road_eqr_carmot"
+ },
+ "fetchedAt": "2026-12-22T21:21:14.155Z",
+ "sourceUpdated": "2026-12-13T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 15114
+  },
+  {
+   "period": "2014",
+   "value": 16626
+  },
+  {
+   "period": "2015",
+   "value": 17271
+  },
+  {
+   "period": "2016",
+   "value": 20386
+  },
+  {
+   "period": "2017",
+   "value": 25995
+  },
+  {
+   "period": "2018",
+   "value": 28584
+  },
+  {
+   "period": "2019",
+   "value": 32885
+  },
+  {
+   "period": "2020",
+   "value": 20429
+  },
+  {
+   "period": "2021",
+   "value": 24467
+  },
+  {
+   "period": "2022",
+   "value": 28568
+  },
+  {
+   "period": "2023",
+   "value": 37476
+  },
+  {
+   "period": "2024",
+   "value": 42799
+  },
+  {
+   "period": "2025",
+   "value": 49182
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "id": "env-waste",
+ "title": {
+  "bg": "Битови отпадъци",
+  "en": "Household waste"
+ },
+ "unit": {
+  "bg": "кг на човек",
+  "en": "kg per person"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table",
+  "dataset": "env_wasmun"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.497Z",
+ "sourceUpdated": "2026-10-15T11:00:00+0200",
+ "observations": [
+  {
+   "period": "1995",
+   "value": 694
+  },
+  {
+   "period": "1996",
+   "value": 618
+  },
+  {
+   "period": "1997",
+   "value": 579
+  },
+  {
+   "period": "1998",
+   "value": 591
+  },
+  {
+   "period": "1999",
+   "value": 598
+  },
+  {
+   "period": "2000",
+   "value": 612
+  },
+  {
+   "period": "2001",
+   "value": 596
+  },
+  {
+   "period": "2002",
+   "value": 602
+  },
+  {
+   "period": "2003",
+   "value": 603
+  },
+  {
+   "period": "2004",
+   "value": 599
+  },
+  {
+   "period": "2005",
+   "value": 588
+  },
+  {
+   "period": "2006",
+   "value": 577
+  },
+  {
+   "period": "2007",
+   "value": 553
+  },
+  {
+   "period": "2008",
+   "value": 599
+  },
+  {
+   "period": "2009",
+   "value": 598
+  },
+  {
+   "period": "2010",
+   "value": 554
+  },
+  {
+   "period": "2011",
+   "value": 508
+  },
+  {
+   "period": "2012",
+   "value": 460
+  },
+  {
+   "period": "2013",
+   "value": 438
+  },
+  {
+   "period": "2014",
+   "value": 451
+  },
+  {
+   "period": "2015",
+   "value": 431
+  },
+  {
+   "period": "2016",
+   "value": 418
+  },
+  {
+   "period": "2017",
+   "value": 453
+  },
+  {
+   "period": "2018",
+   "value": 426
+  },
+  {
+   "period": "2019",
+   "value": 465
+  },
+  {
+   "period": "2020",
+   "value": 432
+  },
+  {
+   "period": "2021",
+   "value": 470
+  },
+  {
+   "period": "2022",
+   "value": 488
+  },
+  {
+   "period": "2023",
+   "value": 490
+  },
+  {
+   "period": "2024",
+   "value": 496
+  }
+ ]
+}

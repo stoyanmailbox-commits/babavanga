@@ -1,6 +1,6 @@
 # babavanga.
 
-Official statistics on Bulgaria, laid out clearly: fourteen topics from housing to
+Official statistics on Bulgaria, laid out clearly: seventeen topics from housing to
 health, plus tools that show readers where they stand (pay percentile, raise against
 inflation, household income, birth year). Measured figures lead; a forecast with
 honest error bars supports them where one makes sense. The name is a wink at Баба Ванга.

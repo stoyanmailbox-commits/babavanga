@@ -1,0 +1,168 @@
+{
+ "id": "trans-road-ghg",
+ "title": {
+  "bg": "Парникови газове от автомобилния транспорт",
+  "en": "Greenhouse gases from road transport"
+ },
+ "unit": {
+  "bg": "млн. тона CO₂ еквивалент",
+  "en": "million tonnes of CO₂ equivalent"
+ },
+ "group": "transport",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_air_gge/default/table",
+  "dataset": "env_air_gge"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.818Z",
+ "sourceUpdated": "2026-06-02T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 5.9182
+  },
+  {
+   "period": "1991",
+   "value": 3.2489
+  },
+  {
+   "period": "1992",
+   "value": 3.5223
+  },
+  {
+   "period": "1993",
+   "value": 3.9963
+  },
+  {
+   "period": "1994",
+   "value": 3.7118
+  },
+  {
+   "period": "1995",
+   "value": 4.0296
+  },
+  {
+   "period": "1996",
+   "value": 4.0407
+  },
+  {
+   "period": "1997",
+   "value": 4.0977
+  },
+  {
+   "period": "1998",
+   "value": 5.0919
+  },
+  {
+   "period": "1999",
+   "value": 5.258
+  },
+  {
+   "period": "2000",
+   "value": 4.9333
+  },
+  {
+   "period": "2001",
+   "value": 5.1011
+  },
+  {
+   "period": "2002",
+   "value": 5.3919
+  },
+  {
+   "period": "2003",
+   "value": 6.1215
+  },
+  {
+   "period": "2004",
+   "value": 6.5603
+  },
+  {
+   "period": "2005",
+   "value": 7.197
+  },
+  {
+   "period": "2006",
+   "value": 7.6323
+  },
+  {
+   "period": "2007",
+   "value": 7.3428
+  },
+  {
+   "period": "2008",
+   "value": 7.8136
+  },
+  {
+   "period": "2009",
+   "value": 7.775
+  },
+  {
+   "period": "2010",
+   "value": 7.5695
+  },
+  {
+   "period": "2011",
+   "value": 7.5896
+  },
+  {
+   "period": "2012",
+   "value": 7.9337
+  },
+  {
+   "period": "2013",
+   "value": 6.9383
+  },
+  {
+   "period": "2014",
+   "value": 7.9695
+  },
+  {
+   "period": "2015",
+   "value": 8.7913
+  },
+  {
+   "period": "2016",
+   "value": 8.9199
+  },
+  {
+   "period": "2017",
+   "value": 9.0003
+  },
+  {
+   "period": "2018",
+   "value": 9.3107
+  },
+  {
+   "period": "2019",
+   "value": 9.6723
+  },
+  {
+   "period": "2020",
+   "value": 9.1432
+  },
+  {
+   "period": "2021",
+   "value": 9.793
+  },
+  {
+   "period": "2022",
+   "value": 9.744
+  },
+  {
+   "period": "2023",
+   "value": 9.9409
+  },
+  {
+   "period": "2024",
+   "value": 10.5321
+  }
+ ]
+}

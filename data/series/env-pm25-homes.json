@@ -1,0 +1,168 @@
+{
+ "id": "env-pm25-homes",
+ "title": {
+  "bg": "Фин прах от отоплението на домовете",
+  "en": "Fine dust from heating homes"
+ },
+ "unit": {
+  "bg": "тона",
+  "en": "tonnes"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат",
+   "en": "Eurostat"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/env_air_emis/default/table",
+  "dataset": "env_air_emis"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.435Z",
+ "sourceUpdated": "2026-09-07T23:00:00+0200",
+ "observations": [
+  {
+   "period": "1990",
+   "value": 7650
+  },
+  {
+   "period": "1991",
+   "value": 12410
+  },
+  {
+   "period": "1992",
+   "value": 14430
+  },
+  {
+   "period": "1993",
+   "value": 14920
+  },
+  {
+   "period": "1994",
+   "value": 12100
+  },
+  {
+   "period": "1995",
+   "value": 11450
+  },
+  {
+   "period": "1996",
+   "value": 14430
+  },
+  {
+   "period": "1997",
+   "value": 12690
+  },
+  {
+   "period": "1998",
+   "value": 17730
+  },
+  {
+   "period": "1999",
+   "value": 15330
+  },
+  {
+   "period": "2000",
+   "value": 18300
+  },
+  {
+   "period": "2001",
+   "value": 16760
+  },
+  {
+   "period": "2002",
+   "value": 21550
+  },
+  {
+   "period": "2003",
+   "value": 23050
+  },
+  {
+   "period": "2004",
+   "value": 22850
+  },
+  {
+   "period": "2005",
+   "value": 21840
+  },
+  {
+   "period": "2006",
+   "value": 23170
+  },
+  {
+   "period": "2007",
+   "value": 21590
+  },
+  {
+   "period": "2008",
+   "value": 21780
+  },
+  {
+   "period": "2009",
+   "value": 22160
+  },
+  {
+   "period": "2010",
+   "value": 23820
+  },
+  {
+   "period": "2011",
+   "value": 24860
+  },
+  {
+   "period": "2012",
+   "value": 25080
+  },
+  {
+   "period": "2013",
+   "value": 24160
+  },
+  {
+   "period": "2014",
+   "value": 22440
+  },
+  {
+   "period": "2015",
+   "value": 21920
+  },
+  {
+   "period": "2016",
+   "value": 22990
+  },
+  {
+   "period": "2017",
+   "value": 22190
+  },
+  {
+   "period": "2018",
+   "value": 21540
+  },
+  {
+   "period": "2019",
+   "value": 20410
+  },
+  {
+   "period": "2020",
+   "value": 24350
+  },
+  {
+   "period": "2021",
+   "value": 22050
+  },
+  {
+   "period": "2022",
+   "value": 17980
+  },
+  {
+   "period": "2023",
+   "value": 15540
+  },
+  {
+   "period": "2024",
+   "value": 11500
+  }
+ ]
+}

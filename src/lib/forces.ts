@@ -75,6 +75,33 @@ export const FORCES: Record<string, Forces> = {
     ],
     without: l("Загиналите и ранените на пътя и кражбите нямат прогноза: „без промяна“ познаваше по-добре от модела. При грабежите моделът беше само малко по-точен, а убийствата и измамите са с твърде малко случаи или години.", "Road deaths, road injuries and thefts have no forecast: \"no change\" did better than the model. For robberies the model was only slightly better, and murders and frauds have too few cases or years."),
   },
+  environment: {
+    lead: l("Финият прах идва най-вече от отоплението с дърва и въглища у дома. Намалява бавно, когато домовете сменят печките, и по-рязко в топла зима.", "Fine dust comes mostly from heating homes with wood and coal. It falls slowly as homes replace their stoves, and faster in a warm winter."),
+    forces: [
+      { id: "env-pm25-homes", why: l("Повече от половината от целия фин прах в страната.", "More than half of all fine dust in the country.") },
+      { id: "env-sox", why: l("Показват колко въглища се горят и колко добре се чистят газовете.", "They show how much coal is burned and how well the gases are cleaned.") },
+      { id: "env-nox", why: l("Идват от двигателите, а те изпускат и прах.", "They come from engines, which release dust as well.") },
+    ],
+    without: l("Останалите показатели нямат прогноза: в проверките назад моделът беше само малко по-точен от „без промяна“ или по-лош. За плажовете проверките са твърде малко.", "The other figures have no forecast: in past tests the model was only slightly better than \"no change\", or worse. For beaches there are too few tests."),
+  },
+  transport: {
+    lead: l("Колите на човек растат, когато доходите растат. Помага и това, че хората намаляват: същите коли се делят на по-малко души.", "Cars per person rise when incomes rise. A shrinking population adds to it: the same cars are shared among fewer people."),
+    forces: [
+      { id: "wage-month", why: l("С по-висока заплата втора кола в дома става по-достъпна.", "Higher pay makes a second car at home more affordable.") },
+      { id: "trans-new-cars", why: l("Новите коли са малка част, повечето идват употребявани от чужбина.", "New cars are a small part; most arrive used from abroad.") },
+      { id: "pop-total", why: l("По-малко хора значи повече коли на човек дори при същия брой коли.", "Fewer people means more cars per person even if the number of cars stays the same.") },
+    ],
+    without: l("Останалите нямат прогноза: при пътниците по летищата моделът беше само малко по-точен от „без промяна“, а при влаковете и магистралите беше по-лош. За новите коли и електромобилите годините са твърде малко за проверка.", "The rest have no forecast: for airport passengers the model was only slightly better than \"no change\", and for trains and motorways it was worse. For new cars and electric cars there are too few years to test."),
+  },
+  digital: {
+    lead: l("Почти всички, които искат интернет, вече го имат. Затова растежът се забавя: остават най-вече по-възрастните.", "Nearly everyone who wants the internet already has it. So growth is slowing: those left are mostly older people."),
+    forces: [
+      { id: "digi-homes", why: l("Повече домове с връзка значи повече хора онлайн.", "More connected homes means more people online.") },
+      { id: "digi-skills", why: l("Който не се чувства уверен, ползва интернет по-рядко.", "People who do not feel confident use the internet less.") },
+      { id: "pop-share-65", why: l("По-възрастните ползват интернет по-рядко, а делът им расте.", "Older people use the internet less, and their share is growing.") },
+    ],
+    without: l("За домовете с интернет моделът беше точен, но вероятният диапазон минаваше 100%, което е невъзможно. При банкирането, разговорите и здравната информация диапазонът беше твърде широк. За останалите годините са твърде малко или резултатът не беше ясно по-добър от „без промяна“.", "For homes with internet the model was accurate, but its likely range went past 100%, which is impossible. For banking, calls and health information the range was too wide. The rest have too few years, or did not clearly beat \"no change\"."),
+  },
   labour: {
     lead: l("Заетостта следва икономиката със закъснение: фирмите първо усещат по-малко поръчки, после спират да наемат и чак накрая съкращават.", "Jobs follow the economy with a delay: firms first see fewer orders, then stop hiring, and only then let people go."),
     forces: [

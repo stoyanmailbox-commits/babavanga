@@ -224,3 +224,12 @@ Inputs to `src/lib/panel.ts`, stored in `data/panel/` and not shown as series.
 
 Not used yet: the Registry Agency publishes the number of property sales about two months before NSI
 (Q3 2026: 45,312, down 22.1% on the year, as reported by the press), but we found no keyless data feed.
+
+### More topics (`scripts/ingest/adapters/topics-more.ts`, added 2026-12-22)
+
+Air and nature (`env-*`), cars and travel (`trans-*`), internet and technology (`digi-*`). The header of the
+file lists what was tested and left without a forecast, and why.
+
+- **Break in `road_eqr_carmot`:** until 2012 "new" cars include used imports (196,614 in 2012, 15,114 in 2013), so `trans-new-cars` starts in 2013.
+- **Break in online shopping:** the 2002–2019 and 2020+ surveys are separate datasets with a changed question; only the second is used.
+- **`sdg_11_52` deaths are modelled** by the European Environment Agency, not counted.

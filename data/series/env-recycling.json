@@ -1,0 +1,129 @@
+{
+ "id": "env-recycling",
+ "title": {
+  "bg": "Рециклирани битови отпадъци",
+  "en": "Household waste recycled"
+ },
+ "unit": {
+  "bg": "% от битовите отпадъци",
+  "en": "% of household waste"
+ },
+ "group": "environment",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/cei_wm011/default/table",
+  "dataset": "cei_wm011"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.507Z",
+ "sourceUpdated": "2026-10-15T11:00:00+0200",
+ "observations": [
+  {
+   "period": "2000",
+   "value": 15.5
+  },
+  {
+   "period": "2001",
+   "value": 16.1
+  },
+  {
+   "period": "2002",
+   "value": 16.3
+  },
+  {
+   "period": "2003",
+   "value": 16.5
+  },
+  {
+   "period": "2004",
+   "value": 17.2
+  },
+  {
+   "period": "2005",
+   "value": 18.3
+  },
+  {
+   "period": "2006",
+   "value": 19.1
+  },
+  {
+   "period": "2007",
+   "value": 20.6
+  },
+  {
+   "period": "2008",
+   "value": 19.4
+  },
+  {
+   "period": "2009",
+   "value": 19.9
+  },
+  {
+   "period": "2010",
+   "value": 24.5
+  },
+  {
+   "period": "2011",
+   "value": 26.2
+  },
+  {
+   "period": "2012",
+   "value": 25
+  },
+  {
+   "period": "2013",
+   "value": 28.5
+  },
+  {
+   "period": "2014",
+   "value": 23.1
+  },
+  {
+   "period": "2015",
+   "value": 29.4
+  },
+  {
+   "period": "2016",
+   "value": 31.8
+  },
+  {
+   "period": "2017",
+   "value": 34.6
+  },
+  {
+   "period": "2018",
+   "value": 31.5
+  },
+  {
+   "period": "2019",
+   "value": 34.6
+  },
+  {
+   "period": "2020",
+   "value": 35.2
+  },
+  {
+   "period": "2021",
+   "value": 28.2
+  },
+  {
+   "period": "2022",
+   "value": 24.6
+  },
+  {
+   "period": "2023",
+   "value": 16.7
+  },
+  {
+   "period": "2024",
+   "value": 21.8
+  }
+ ]
+}

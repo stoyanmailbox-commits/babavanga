@@ -190,6 +190,80 @@ export const topics: Topic[] = [
     ],
   },
   {
+    slug: "environment",
+    group: "people",
+    title: { bg: "Въздух и природа", en: "Air and nature" },
+    question: { bg: "Колко чист е въздухът?", en: "How clean is the air?" },
+    lead: {
+      bg: "Какво изпускаме във въздуха, колко живота струва и какво правим с отпадъците си.",
+      en: "What we release into the air, how many lives it costs, and what we do with our waste.",
+    },
+    headline: { series: "env-pm25-deaths", mode: "level", label: { bg: "преждевременни смъртни случая заради фин прах, оценка", en: "early deaths from fine dust, estimated" } },
+    sections: [
+      {
+        title: { bg: "Въздухът", en: "The air" },
+        lead: { bg: "Над половината фин прах идва от печките и камините в домовете, не от колите.", en: "More than half of the fine dust comes from stoves and fireplaces at home, not from cars." },
+        series: ["env-pm25", "env-pm25-homes", "env-sox", "env-nox"],
+      },
+      {
+        title: { bg: "Отпадъците", en: "Waste" },
+        lead: { bg: "Изхвърляме повече, а рециклираме по-малко, отколкото преди пет години.", en: "We throw away more and recycle less than five years ago." },
+        series: ["env-waste", "env-recycling"],
+      },
+      { title: { bg: "Морето", en: "The sea" }, series: ["env-bathing"] },
+    ],
+  },
+  {
+    slug: "transport",
+    group: "people",
+    title: { bg: "Коли и пътувания", en: "Cars and travel" },
+    question: { bg: "Колко коли караме?", en: "How many cars do we drive?" },
+    lead: {
+      bg: "Колко са колите и с какво се движат, колко хора летят и колко се возят с влак.",
+      en: "How many cars there are and what they run on, how many people fly and how many take the train.",
+    },
+    headline: { series: "trans-cars", mode: "level", label: { bg: "леки автомобила на 1000 души", en: "passenger cars per 1,000 people" } },
+    sections: [
+      { title: { bg: "Колите", en: "Cars" }, series: ["trans-cars", "trans-new-cars", "trans-electric"] },
+      {
+        title: { bg: "С какво се движат", en: "What they run on" },
+        lead: { bg: "Дизелът изпревари бензина. Електромобилите растат бързо, но още са под 1% от колите.", en: "Diesel has overtaken petrol. Electric cars are growing fast, but are still under 1% of all cars." },
+        bars: {
+          series: ["trans-fuel-diesel", "trans-fuel-petrol", "trans-fuel-lpg", "trans-electric"],
+          then: "2018",
+          note: { bg: "Хибридите се броят към бензина или дизела.", en: "Hybrids are counted under petrol or diesel." },
+        },
+      },
+      { title: { bg: "Самолет, влак и магистрала", en: "Plane, train and motorway" }, series: ["trans-air", "trans-rail", "trans-motorways"] },
+      { title: { bg: "Следата във въздуха", en: "The trace in the air" }, series: ["trans-road-ghg"] },
+    ],
+  },
+  {
+    slug: "digital",
+    group: "people",
+    title: { bg: "Интернет и технологии", en: "Internet and technology" },
+    question: { bg: "Колко от нас са онлайн?", en: "How many of us are online?" },
+    lead: {
+      bg: "Кой ползва интернет, какво прави там и колко уверено се справя.",
+      en: "Who uses the internet, what they do there, and how well they manage.",
+    },
+    headline: { series: "digi-online", mode: "level", decimals: 1, suffix: PCT, label: { bg: "от хората на 16–74 г. ползват интернет", en: "of people aged 16–74 use the internet" } },
+    sections: [
+      { title: { bg: "Кой е онлайн", en: "Who is online" }, series: ["digi-online", "digi-homes", "digi-skills"] },
+      {
+        title: { bg: "Какво правим онлайн", en: "What we do online" },
+        lead: { bg: "Най-много говорим и общуваме.", en: "Mostly we talk and keep in touch." },
+        bars: { series: ["digi-calls", "digi-social", "digi-news", "digi-health", "digi-bank", "digi-sell"], then: "2016" },
+      },
+      {
+        title: { bg: "Пари и услуги", en: "Money and services" },
+        lead: { bg: "Онлайн банкирането тръгна късно, но за десет години порасна многократно.", en: "Online banking started late, but has multiplied in ten years." },
+        series: ["digi-shop", "digi-bank", "digi-gov"],
+      },
+      { title: { bg: "Във фирмите", en: "In firms" }, series: ["digi-ai-firms"] },
+    ],
+  },
+  {
     slug: "labour",
     group: "economy",
     title: { bg: "Труд и икономика", en: "Work and the economy" },

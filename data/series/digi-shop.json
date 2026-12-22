@@ -1,0 +1,61 @@
+{
+ "id": "digi-shop",
+ "title": {
+  "bg": "Пазаруват онлайн",
+  "en": "Shop online"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "notes": {
+  "bg": "Поне една покупка през последната година. Въпросът е променен през 2020 г., затова редът започва оттогава.",
+  "en": "At least one purchase in the past year. The question changed in 2020, so the series starts then."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table",
+  "dataset": "isoc_ec_ib20"
+ },
+ "fetchedAt": "2026-12-22T21:18:42.962Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2020",
+   "value": 30.95
+  },
+  {
+   "period": "2021",
+   "value": 33.04
+  },
+  {
+   "period": "2022",
+   "value": 40.54
+  },
+  {
+   "period": "2023",
+   "value": 45.19
+  },
+  {
+   "period": "2024",
+   "value": 49.78
+  },
+  {
+   "period": "2025",
+   "value": 51.2
+  },
+  {
+   "period": "2026",
+   "value": 58.64
+  }
+ ]
+}

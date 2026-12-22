@@ -1,0 +1,117 @@
+{
+ "id": "digi-sell",
+ "title": {
+  "bg": "Продават стоки или услуги",
+  "en": "Sell goods or services"
+ },
+ "unit": {
+  "bg": "% от хората на 16–74 г.",
+  "en": "% of people aged 16–74"
+ },
+ "group": "digital",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table",
+  "dataset": "isoc_ci_ac_i"
+ },
+ "fetchedAt": "2026-12-22T21:18:43.067Z",
+ "sourceUpdated": "2026-12-17T11:00:00+0100",
+ "observations": [
+  {
+   "period": "2004",
+   "value": 0.4
+  },
+  {
+   "period": "2006",
+   "value": 0.82
+  },
+  {
+   "period": "2007",
+   "value": 0.78
+  },
+  {
+   "period": "2008",
+   "value": 1.18
+  },
+  {
+   "period": "2009",
+   "value": 0.68
+  },
+  {
+   "period": "2010",
+   "value": 1.02
+  },
+  {
+   "period": "2011",
+   "value": 5.22
+  },
+  {
+   "period": "2012",
+   "value": 6.59
+  },
+  {
+   "period": "2013",
+   "value": 10.15
+  },
+  {
+   "period": "2014",
+   "value": 6.67
+  },
+  {
+   "period": "2015",
+   "value": 8.97
+  },
+  {
+   "period": "2016",
+   "value": 6.39
+  },
+  {
+   "period": "2017",
+   "value": 4.93
+  },
+  {
+   "period": "2018",
+   "value": 8.2
+  },
+  {
+   "period": "2019",
+   "value": 6.34
+  },
+  {
+   "period": "2020",
+   "value": 6.9
+  },
+  {
+   "period": "2021",
+   "value": 6.19
+  },
+  {
+   "period": "2022",
+   "value": 9.87
+  },
+  {
+   "period": "2023",
+   "value": 8.64
+  },
+  {
+   "period": "2024",
+   "value": 12.68
+  },
+  {
+   "period": "2025",
+   "value": 14.69
+  },
+  {
+   "period": "2026",
+   "value": 17.45
+  }
+ ]
+}
