@@ -86,16 +86,23 @@ function TopicCard({ c, span, lang }: { c: Card; span: number; lang: Locale }) {
           onPointerMove={(e) => {
             if (e.pointerType !== "mouse") return;
             const r = e.currentTarget.getBoundingClientRect();
-            setOver(Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1)));
+            setOver(Math.max(0, Math.min(pts.length - 1, Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1)))));
           }}
           onPointerLeave={() => setOver(null)}
           aria-hidden
         >
+          <div className="relative">
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-20 w-full">
             <path d={`${line}L${W} ${H}L0 ${H}Z`} fill="var(--surface-2)" />
             <path d={line} fill="none" stroke="var(--ink)" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            {hover && <path d={`M${x(over!)} 0V${H}`} stroke="var(--ink-muted)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
           </svg>
+          {hover && (
+            <span className="hover-in pointer-events-none absolute inset-0">
+              <i className="glide absolute inset-y-0 w-px bg-ink-muted/45" style={{ left: `${(x(over!) / W) * 100}%` }} />
+              <i className="glide absolute size-[11px] -translate-1/2 rounded-full border-2 border-surface bg-ink" style={{ left: `${(x(over!) / W) * 100}%`, top: `${(y(hover[1]) / H) * 100}%` }} />
+            </span>
+          )}
+          </div>
           <p className="t-small flex min-h-9 items-center gap-2 bg-surface-2 px-5 pb-3 text-ink-muted">
             {hoverText ? (
               <b className="text-ink">{hoverText}</b>

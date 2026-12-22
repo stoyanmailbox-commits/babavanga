@@ -83,7 +83,7 @@ export function CityPrices({ lang, cities, cpi, labels }: { lang: Locale; cities
             <span className="text-right">{bg ? "Цени за\u00a01\u00a0г." : "Prices, 1\u00a0yr"}</span>
             <label className="text-right">
               <span className="block">{bg ? "Цени от" : "Prices since"}</span>
-              <select value={since} onChange={(e) => setSince(e.target.value)} className="rounded border border-line bg-surface px-1 py-0.5 font-bold text-ink">
+              <select value={since} onChange={(e) => setSince(e.target.value)} className="field rounded px-1 py-0.5 font-bold">
                 {sinceYears.map((y) => (
                   <option key={y}>{y}</option>
                 ))}

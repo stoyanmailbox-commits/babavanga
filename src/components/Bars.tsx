@@ -27,12 +27,16 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
     return Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width) * n)));
   };
   const shown = over ?? you;
-  const side = (i: number) => (i / n < 0.5 ? { left: `${(((i + 0.5) / n) * 100).toFixed(2)}%` } : { right: `${((1 - (i + 0.5) / n) * 100).toFixed(2)}%` });
+  // shifted back by the same share of its own width, so the label slides from edge to edge and never hangs off
+  const side = (i: number) => {
+    const p = (((i + 0.5) / n) * 100).toFixed(2);
+    return { left: `${p}%`, transform: `translateX(-${p}%)` };
+  };
   return (
     <div className="select-none">
       <div className="relative h-6 text-sm font-bold" aria-hidden>
         {shown !== null && (
-          <span className={`absolute whitespace-nowrap ${over !== null && over !== you ? "text-ink-muted" : ""}`} style={side(shown)}>
+          <span className={`glide absolute whitespace-nowrap ${over !== null && over !== you ? "text-ink-muted" : ""}`} style={side(shown)}>
             {read(shown)}
           </span>
         )}
@@ -48,12 +52,16 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
           if (onPick && e.buttons === 1) onPick(i);
         }}
         onPointerLeave={() => setOver(null)}
-        onPointerDown={(e) => onPick?.(at(e))}
+        onPointerDown={(e) => {
+          if (!onPick) return;
+          if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId); // keep dragging past the edge
+          onPick(at(e));
+        }}
       >
         {values.map((v, i) => (
           <span
             key={i}
-            className={`min-w-0 flex-1 rounded-t-[2px] transition-[background-color] duration-200 ${i === you ? "bg-ink" : i === over ? "bg-ink-muted" : dim === "above" && you !== null && i > you ? "bg-surface-2" : "bg-mist"}`}
+            className={`min-w-0 flex-1 rounded-t-[2px] transition-[background-color] ${i === over ? "duration-0" : "duration-300"} ${i === you ? "bg-ink" : i === over ? "bg-ink-muted" : dim === "above" && you !== null && i > you ? "bg-surface-2" : "bg-mist"}`}
             style={{ height: `${Math.max(1.5, (v / max) * 100).toFixed(2)}%` }}
           />
         ))}

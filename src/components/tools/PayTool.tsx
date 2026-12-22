@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
@@ -15,6 +15,7 @@ const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)
 export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
   const bg = lang === "bg";
   const { text, setText, mode, switchTo, amount, setGross } = usePay(data.average);
+  const payId = useId();
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
   const share = amount === null ? null : shareBelow(data.points, amount);
   const you = share === null ? null : rank(share);
@@ -43,25 +44,25 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
     <div className="space-y-8">
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
         <div className="space-y-3">
-          <div className="flex items-end gap-3">
-            <label className="min-w-0 flex-1 space-y-1.5">
-              <span className="block text-sm font-semibold">{bg ? "Месечната ви заплата" : "Your monthly pay"}</span>
-              <span className="flex items-center rounded-xl border-2 border-ink bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
+          <div className="space-y-1.5">
+            <label htmlFor={payId} className="block text-sm font-semibold">{bg ? "Месечната ви заплата" : "Your monthly pay"}</label>
+            <div className="flex items-stretch gap-3">
+              <label className="field field-strong flex min-w-0 flex-1 cursor-text items-center rounded-xl px-4">
                 <span className="text-2xl font-extrabold text-ink-muted" aria-hidden>€</span>
-                <input inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value.replace(/[^\d.,]/g, ""))} className="w-full min-w-0 bg-transparent px-2 py-2.5 text-3xl font-extrabold tracking-tight outline-none" />
-              </span>
-            </label>
-            <div className="flex shrink-0 flex-col gap-1" role="group" aria-label={bg ? "Бруто или нето" : "Gross or take-home"}>
-              {(["gross", "net"] as const).map((m) => (
-                <button key={m} type="button" aria-pressed={mode === m} onClick={() => switchTo(m)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-ink text-bg" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`}>
-                  {m === "gross" ? (bg ? "Бруто" : "Gross") : bg ? "На ръка" : "Take-home"}
-                </button>
-              ))}
+                <input id={payId} inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value.replace(/[^\d.,]/g, ""))} className="w-full min-w-0 bg-transparent px-2 py-2.5 text-3xl font-extrabold tracking-tight outline-none" />
+              </label>
+              <div className="flex shrink-0 flex-col gap-0.5 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Бруто или нето" : "Gross or take-home"}>
+                {(["gross", "net"] as const).map((m) => (
+                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => switchTo(m)} className={`flex-1 rounded-lg px-3 text-sm font-semibold transition-colors ${mode === m ? "bg-ink text-bg" : "text-ink-muted hover:text-ink"}`}>
+                    {m === "gross" ? (bg ? "Бруто" : "Gross") : bg ? "На ръка" : "Take-home"}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
             {presets.map((p) => (
-              <button key={p.name} type="button" onClick={() => setGross(p.v)} className="underline decoration-line underline-offset-4 hover:text-ink">
+              <button key={p.name} type="button" onClick={() => setGross(p.v)} className="rounded-sm underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">
                 {p.name}: {eur(p.v)}
               </button>
             ))}
@@ -118,13 +119,13 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
       <div className="space-y-2">
         <label className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="w-28 text-sm text-ink-muted">{label}</span>
-          <select value={value} onChange={(e) => set(e.target.value)} className="min-w-0 max-w-full flex-1 rounded-lg border border-line bg-surface px-3 py-2 font-bold text-ink">
+          <select value={value} onChange={(e) => set(e.target.value)} className="min-w-0 max-w-full flex-1 field rounded-lg px-3 py-2 font-bold">
             {list.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
           </select>
         </label>
         <div className="relative h-3 rounded-full bg-surface-2" aria-hidden>
-          <span className="absolute inset-y-0 left-0 rounded-full bg-mist" style={{ width: `${((g.value / max) * 100).toFixed(2)}%` }} />
-          {amount !== null && <span className="absolute -inset-y-1 w-1 rounded bg-ink" style={{ left: `calc(${((amount / max) * 100).toFixed(2)}% - 4px)` }} />}
+          <span className="absolute inset-y-0 left-0 rounded-full bg-mist transition-[width] duration-300" style={{ width: `${((g.value / max) * 100).toFixed(2)}%` }} />
+          {amount !== null && <span className="absolute -inset-y-1 w-1 rounded bg-ink transition-[left] duration-300" style={{ left: `calc(${((amount / max) * 100).toFixed(2)}% - 4px)` }} />}
         </div>
         <p className="flex justify-between gap-4 text-sm">
           <span className="text-ink-muted">{bg ? "средно" : "average"} {eur(g.value)}</span>

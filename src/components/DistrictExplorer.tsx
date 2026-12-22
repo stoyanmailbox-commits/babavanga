@@ -76,7 +76,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <label className="flex items-center gap-3 text-sm">
           <span className="text-ink-muted">{bg ? "Промяна от" : "Change since"}</span>
-          <select value={base} onChange={(e) => setBase(e.target.value)} className="rounded-lg border border-line bg-surface px-2 py-1.5 font-bold text-ink">
+          <select value={base} onChange={(e) => setBase(e.target.value)} className="field rounded-lg px-2 py-1.5 font-bold">
             {years.slice(0, -1).map((y) => (
               <option key={y} value={y}>
                 {y}
@@ -108,7 +108,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={bg ? "Търсене по име…" : "Search by name…"}
-            className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted"
+            className="field w-full rounded-lg px-3 py-2 placeholder:text-ink-muted"
           />
         </label>
       )}
@@ -145,7 +145,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
             <span className="relative h-3 rounded-full bg-surface-2" aria-hidden>
               <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
               <span
-                className={`absolute inset-y-0 rounded-full ${toneBar(r.change)}`}
+                className={`absolute inset-y-0 rounded-full transition-[width] duration-300 ${toneBar(r.change)}`}
                 style={r.change >= 0 ? { left: "50%", width: `${(r.change / maxAbs) * 50}%` } : { right: "50%", width: `${(-r.change / maxAbs) * 50}%` }}
               />
             </span>
@@ -155,7 +155,7 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
       </ol>
       {q && !matched.length && <p className="text-ink-muted">{bg ? "Няма съвпадения. Опитайте с друго име." : "No matches. Try another name."}</p>}
       {initialLimit && !q && matched.length > initialLimit && (
-        <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2">
+        <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-2">
           {showAll ? (bg ? "Покажи по-малко" : "Show fewer") : bg ? `Покажи всички ${matched.length}` : `Show all ${matched.length}`}
         </button>
       )}

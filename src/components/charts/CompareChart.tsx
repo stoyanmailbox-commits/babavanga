@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import type { Obs } from "@/lib/forecast";
 import { numberLocale, type Locale } from "@/lib/i18n";
+import { axisTip, tipHtml } from "./hover";
 import { useEcharts, usePalette } from "./useEcharts";
 
 export type CompareLine = { id: string; name: string; obs: Obs[] };
@@ -26,13 +27,15 @@ export function CompareChart({ lang, lines, years, defaultBase }: { lang: Locale
     return {
       animationDuration: 400,
       grid: { left: 8, right: 64, top: 16, bottom: 24, containLabel: true },
-      tooltip: {
-        trigger: "axis",
-        backgroundColor: pal.surface,
-        borderColor: pal.line,
-        textStyle: { color: pal.ink },
-        valueFormatter: (v: number) => (v == null ? "–" : nf.format(v)),
-      },
+      tooltip: axisTip(pal, "line", (i) =>
+        tipHtml(
+          cats[i],
+          rebased.map((l, k) => {
+            const v = l.obs.find((o) => o.period === cats[i])?.value;
+            return { color: colors[k % colors.length], label: l.name, value: v === undefined ? "–" : nf.format(v) };
+          }),
+        ),
+      ),
       xAxis: { type: "category", data: cats, boundaryGap: false, axisLine: { lineStyle: { color: pal.line } }, axisTick: { show: false }, axisLabel: { color: pal.inkMuted, hideOverlap: true } },
       yAxis: { type: "value", scale: true, splitLine: { lineStyle: { color: pal.line } }, axisLabel: { color: pal.inkMuted } },
       series: rebased.map((l, i) => {
@@ -46,6 +49,7 @@ export function CompareChart({ lang, lines, years, defaultBase }: { lang: Locale
           symbol: "none",
           lineStyle: { width: i === 0 ? 3 : 2, color: colors[i % colors.length] },
           itemStyle: { color: colors[i % colors.length] },
+          labelLayout: { moveOverlap: "shiftY" },
           endLabel: { show: true, color: colors[i % colors.length], fontWeight: 700, formatter: (p: { value: number }) => nf.format(p.value) },
         };
       }),

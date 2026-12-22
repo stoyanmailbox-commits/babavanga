@@ -26,9 +26,9 @@ export function HouseholdTool({ lang, points }: { lang: Locale; points: Points }
     <div className="flex items-center justify-between gap-4">
       <span className="text-sm font-semibold">{label}</span>
       <span className="flex items-center gap-2">
-        <button type="button" disabled={v <= min} onClick={() => set(v - 1)} aria-label={`${label}: ${bg ? "по-малко" : "fewer"}`} className="grid size-10 place-items-center rounded-full border border-line text-xl font-bold hover:bg-surface-2 disabled:opacity-35">−</button>
+        <button type="button" disabled={v <= min} onClick={() => set(v - 1)} aria-label={`${label}: ${bg ? "по-малко" : "fewer"}`} className="grid size-10 place-items-center rounded-full border border-line text-xl font-bold transition-colors hover:bg-surface-2 disabled:opacity-35">−</button>
         <output className="w-6 text-center text-xl font-extrabold">{v}</output>
-        <button type="button" disabled={v >= 10} onClick={() => set(v + 1)} aria-label={`${label}: ${bg ? "повече" : "more"}`} className="grid size-10 place-items-center rounded-full border border-line text-xl font-bold hover:bg-surface-2 disabled:opacity-35">+</button>
+        <button type="button" disabled={v >= 10} onClick={() => set(v + 1)} aria-label={`${label}: ${bg ? "повече" : "more"}`} className="grid size-10 place-items-center rounded-full border border-line text-xl font-bold transition-colors hover:bg-surface-2 disabled:opacity-35">+</button>
       </span>
     </div>
   );

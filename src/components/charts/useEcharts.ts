@@ -10,7 +10,9 @@ import {
   DataZoomComponent,
   LegendComponent,
 } from "echarts/components";
+import { LabelLayout } from "echarts/features";
 import { SVGRenderer } from "echarts/renderers";
+import { mountCrosshair, tipPosition } from "./hover";
 
 echarts.use([
   LineChart,
@@ -21,6 +23,7 @@ echarts.use([
   MarkAreaComponent,
   DataZoomComponent,
   LegendComponent,
+  LabelLayout,
   SVGRenderer,
 ]);
 
@@ -60,26 +63,56 @@ export function usePalette() {
   return p;
 }
 
-/** Mounts an ECharts instance (SVG renderer: crisp on mobile, small) and keeps it sized. */
+type SeriesOption = { id?: string; name?: string; type?: string; emphasis?: object };
+
+/**
+ * Mounts an ECharts instance (SVG renderer: crisp on mobile, small), keeps it sized and
+ * gives it the shared hover. Series keep their identity between options, so a new
+ * filter, year or salary moves the lines instead of drawing the chart again.
+ */
 export function useEcharts(option: echarts.EChartsCoreOption | null) {
   const ref = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
+  const cross = useRef<ReturnType<typeof mountCrosshair> | null>(null);
   useEffect(() => {
     if (!ref.current) return;
-    chart.current = echarts.init(ref.current, null, { renderer: "svg" });
-    const ro = new ResizeObserver(() => chart.current?.resize());
+    const c = echarts.init(ref.current, null, { renderer: "svg" });
+    chart.current = c;
+    cross.current = mountCrosshair(c, ref.current);
+    const ro = new ResizeObserver(() => {
+      cross.current?.hide();
+      c.resize();
+    });
     ro.observe(ref.current);
     return () => {
       ro.disconnect();
-      chart.current?.dispose();
+      cross.current?.dispose();
+      cross.current = null;
+      c.dispose();
       chart.current = null;
     };
   }, []);
   useEffect(() => {
-    if (!option || !chart.current) return;
-    // keep tooltips inside the chart so they never hang off a phone screen
-    const tip = (option as { tooltip?: object }).tooltip;
-    chart.current.setOption(tip ? { ...option, tooltip: { confine: true, ...tip } } : option, { notMerge: true });
+    const c = chart.current;
+    if (!option || !c) return;
+    const series = ((option.series ?? []) as SeriesOption[]).map((s, i) => ({
+      id: s.name ?? String(i),
+      cursor: "default",
+      ...s,
+      emphasis: { disabled: true }, // the crosshair or column marks the period; lines must not flicker
+    }));
+    c.setOption(
+      {
+        animation: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        animationDurationUpdate: 300,
+        animationEasingUpdate: "cubicOut",
+        ...option,
+        series,
+        tooltip: { ...(option.tooltip as object | undefined), position: tipPosition(c) },
+      },
+      { replaceMerge: ["series"] },
+    );
+    cross.current?.update(option);
   }, [option]);
   return ref;
 }
