@@ -12,7 +12,6 @@
  "freq": "A",
  "decimals": 1,
  "noIndicator": true,
- "noForecast": true,
  "kind": "rate",
  "source": {
   "name": {

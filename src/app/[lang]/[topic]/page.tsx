@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { alternates, isLocale, locales } from "@/lib/i18n";
 import { getSeries } from "@/lib/data";
@@ -52,6 +53,7 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">
           </div>
         </section>
       ))}
+      <ForecastDrivers lang={lang} slug={t.slug} ids={[t.headline.series, ...(t.sections ?? []).flatMap((sec) => sec.series ?? [])]} />
       <PageMap lang={lang} />
     </main>
   );

@@ -6,9 +6,10 @@ import type { L10n } from "../../../src/lib/i18n";
  * All from Eurostat, which republishes what Bulgarian authorities report (NSI, the
  * agriculture, interior and finance ministries, the energy regulator).
  *
- * None of these feed other forecasts (`noIndicator`), and only smooth monthly or
- * quarterly series get a forecast of their own: harvests, crime or deaths do not
- * follow a trend one can honestly extend.
+ * None of these feed other forecasts (`noIndicator`). Smooth monthly or quarterly
+ * series get a forecast of their own. A yearly one gets it only where the trend model
+ * clearly beat "no change" in past tests (about 15% smaller misses or better, over at least 5 tests):
+ * road deaths, school rolls, livestock and most crime did not.
  */
 const l = (bg: string, en: string): L10n => ({ bg, en });
 const PCT = l("%", "%");
@@ -56,7 +57,7 @@ const INDUSTRY = make("industry", { freq: "M" }, [
 
 const THT = l("хил. тона", "thousand tonnes"), HEADS = l("хил. животни", "thousand animals"), HA = l("€ за хектар", "€ per hectare");
 const AGRI = make("agriculture", { decimals: 0 }, [
-  ["agri-wheat", "apro_cpnh1", { crops: "C1100", strucpro: "HPRD_THS_T" }, l("Реколта от пшеница", "Wheat harvest"), THT],
+  ["agri-wheat", "apro_cpnh1", { crops: "C1100", strucpro: "HPRD_THS_T" }, l("Реколта от пшеница", "Wheat harvest"), THT, FC],
   ["agri-maize", "apro_cpnh1", { crops: "C1500", strucpro: "HPRD_THS_T" }, l("Реколта от царевица", "Maize harvest"), THT],
   ["agri-sunflower", "apro_cpnh1", { crops: "I1120", strucpro: "HPRD_THS_T" }, l("Реколта от слънчоглед", "Sunflower harvest"), THT],
   ["agri-wheat-yield", "apro_cpnh1", { crops: "C1100", strucpro: "YLD_T_HA" }, l("Добив от пшеница", "Wheat yield"), l("тона от хектар", "tonnes per hectare"), { decimals: 2 }],
@@ -73,9 +74,9 @@ const EDU = make("education", {}, [
   ["edu-kindergarten", "educ_uoe_enra01", enrol("ED0"), l("В детска градина и ясла", "In nursery and kindergarten"), l("деца", "children"), { decimals: 0 }],
   ["edu-primary", "educ_uoe_enra01", enrol("ED1"), l("В начален етап (1.–4. клас)", "In primary school (years 1–4)"), l("деца", "children"), { decimals: 0 }],
   ["edu-secondary", "educ_uoe_enra01", enrol("ED3"), l("В гимназия", "In upper secondary school"), l("ученици", "pupils"), { decimals: 0 }],
-  ["edu-degree", "edat_lfse_03", { sex: "T", isced11: "ED5-8", age: "Y25-34" }, l("Висшисти сред хората на 25–34 г.", "People aged 25–34 with a degree"), PCT, rate],
+  ["edu-degree", "edat_lfse_03", { sex: "T", isced11: "ED5-8", age: "Y25-34" }, l("Висшисти сред хората на 25–34 г.", "People aged 25–34 with a degree"), PCT, { ...rate, ...FC }],
   ["edu-leavers", "edat_lfse_14", { sex: "T", wstatus: "POP" }, l("Отпаднали рано от училище", "Early school leavers"), l("% от хората на 18–24 г.", "% of people aged 18–24"), rate],
-  ["edu-neet", "edat_lfse_20", { sex: "T", age: "Y15-29", wstatus: "NEMP" }, l("Млади, които нито учат, нито работят", "Young people neither working nor studying"), l("% от хората на 15–29 г.", "% of people aged 15–29"), rate],
+  ["edu-neet", "edat_lfse_20", { sex: "T", age: "Y15-29", wstatus: "NEMP" }, l("Млади, които нито учат, нито работят", "Young people neither working nor studying"), l("% от хората на 15–29 г.", "% of people aged 15–29"), { ...rate, ...FC }],
 ]);
 
 const cause = (icd10: string) => ({ age: "TOTAL", sex: "T", unit: "NR", resid: "TOT_IN", icd10 });
@@ -100,9 +101,9 @@ const fuel = (siec: string) => ({ unit: "GWH", siec });
 const EURKWH = l("€ за киловатчас, с данъците", "€ per kilowatt-hour, taxes included");
 const HALF = l("Средно от двете полугодия.", "Average of the two half-years.");
 const ENERGY = make("energy", { freq: "M", decimals: 0 }, [
-  ["energy-power-price", "nrg_pc_204", { currency: "EUR", tax: "I_TAX", nrg_cons: "KWH2500-4999", unit: "KWH" }, l("Цена на тока за дома", "Household electricity price"), EURKWH, { freq: "A", decimals: 3, halfYears: true, notes: HALF }],
+  ["energy-power-price", "nrg_pc_204", { currency: "EUR", tax: "I_TAX", nrg_cons: "KWH2500-4999", unit: "KWH" }, l("Цена на тока за дома", "Household electricity price"), EURKWH, { freq: "A", decimals: 3, halfYears: true, notes: HALF, ...FC }],
   ["energy-gas-price", "nrg_pc_202", { currency: "EUR", tax: "I_TAX", nrg_cons: "GJ20-199", unit: "KWH" }, l("Цена на газа за дома", "Household gas price"), EURKWH, { freq: "A", decimals: 3, halfYears: true, notes: HALF }],
-  ["energy-cold-homes", "ilc_mdes01", { hhcomp: "TOTAL", rskpovth: "TOTAL" }, l("Не могат да си топлят дома", "Cannot keep their home warm"), l("% от хората", "% of people"), { freq: "A", decimals: 1, ...rate }],
+  ["energy-cold-homes", "ilc_mdes01", { hhcomp: "TOTAL", rskpovth: "TOTAL" }, l("Не могат да си топлят дома", "Cannot keep their home warm"), l("% от хората", "% of people"), { freq: "A", decimals: 1, ...rate, ...FC }],
   ["energy-renewable", "nrg_ind_ren", { nrg_bal: "REN", unit: "PC" }, l("Дял на възобновяемата енергия", "Share of renewable energy"), l("% от потреблението", "% of consumption"), { freq: "A", decimals: 1, ...rate }],
   ["energy-dependence", "nrg_ind_id", { siec: "TOTAL", unit: "PC" }, l("Зависимост от внос на енергия", "Dependence on imported energy"), PCT, { freq: "A", decimals: 1, ...rate }],
   ["energy-emissions", "sdg_13_10", { src_crf: "TOTX4_MEMO", unit: "T_HAB" }, l("Парникови газове на човек", "Greenhouse gases per person"), l("тона CO₂ еквивалент", "tonnes of CO₂ equivalent"), { freq: "A", decimals: 1 }],
@@ -140,7 +141,7 @@ const REG = l("регистрирани на 100 хил. души", "recorded pe
 const SAFETY = make("safety", {}, [
   ["safe-homicide", "crim_off_cat", crime("ICCS0101"), l("Убийства", "Murders"), REG, { decimals: 2 }],
   ["safe-robbery", "crim_off_cat", crime("ICCS0401"), l("Грабежи", "Robberies"), REG],
-  ["safe-burglary", "crim_off_cat", crime("ICCS0501"), l("Взломове", "Burglaries"), REG],
+  ["safe-burglary", "crim_off_cat", crime("ICCS0501"), l("Взломове", "Burglaries"), REG, FC],
   ["safe-theft", "crim_off_cat", crime("ICCS0502"), l("Кражби", "Thefts"), REG],
   ["safe-fraud", "crim_off_cat", crime("ICCS0701"), l("Измами", "Frauds"), REG],
   ["safe-road-deaths", "tran_r_acci", { victim: "KIL", unit: "NR" }, l("Загинали на пътя", "Road deaths"), PEOPLE, { decimals: 0 }],

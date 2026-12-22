@@ -12,7 +12,6 @@
  "freq": "A",
  "decimals": 3,
  "noIndicator": true,
- "noForecast": true,
  "notes": {
   "bg": "Средно от двете полугодия.",
   "en": "Average of the two half-years."

@@ -7,7 +7,28 @@
  "agri-sheep": null,
  "agri-sunflower": null,
  "agri-wheat-yield": null,
- "agri-wheat": null,
+ "agri-wheat": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2027",
+    "p10": 5580.3,
+    "p25": 7241.615,
+    "p50": 7653.398,
+    "p75": 8046.881,
+    "p90": 9109.609
+   }
+  ],
+  "probUp": 0.648,
+  "medianChangePct": 2.045,
+  "backtest": {
+   "origins": 12,
+   "mape": 9.145,
+   "coverage80": 0.917,
+   "mae": 531.162
+  }
+ },
  "building-permits-index": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1; corrected by 31 other variables (weight 0.81)",
   "horizon": 4,
@@ -442,14 +463,77 @@
  "ctx-sentiment-eu": null,
  "ctx-sentiment": null,
  "ctx-vacancies": null,
- "edu-degree": null,
+ "edu-degree": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 39.802,
+    "p25": 41.087,
+    "p50": 41.732,
+    "p75": 42.515,
+    "p90": 44.778
+   }
+  ],
+  "probUp": 0.717,
+  "medianChangePct": 1.291,
+  "backtest": {
+   "origins": 12,
+   "mape": 2.636,
+   "coverage80": 0.75,
+   "mae": 0.941
+  }
+ },
  "edu-enrolled": null,
  "edu-kindergarten": null,
  "edu-leavers": null,
- "edu-neet": null,
+ "edu-neet": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 11.884,
+    "p25": 12.633,
+    "p50": 13.14,
+    "p75": 13.96,
+    "p90": 14.9
+   }
+  ],
+  "probUp": 0.361,
+  "medianChangePct": -4.781,
+  "backtest": {
+   "origins": 12,
+   "mape": 6.994,
+   "coverage80": 0.833,
+   "mae": 1.212
+  }
+ },
  "edu-primary": null,
  "edu-secondary": null,
- "energy-cold-homes": null,
+ "energy-cold-homes": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.2",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 13.339,
+    "p25": 14.292,
+    "p50": 15.364,
+    "p75": 16.207,
+    "p90": 17.598
+   }
+  ],
+  "probUp": 0.355,
+  "medianChangePct": -4.573,
+  "backtest": {
+   "origins": 9,
+   "mape": 7.094,
+   "coverage80": 1,
+   "mae": 1.777
+  }
+ },
  "energy-dependence": null,
  "energy-emissions": null,
  "energy-gas-price": null,
@@ -459,7 +543,28 @@
  "energy-gen-solar": null,
  "energy-gen-total": null,
  "energy-gen-wind": null,
- "energy-power-price": null,
+ "energy-power-price": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.8",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2026",
+    "p10": 0.123,
+    "p25": 0.132,
+    "p50": 0.136,
+    "p75": 0.142,
+    "p90": 0.153
+   }
+  ],
+  "probUp": 0.649,
+  "medianChangePct": 2.181,
+  "backtest": {
+   "origins": 6,
+   "mape": 3.988,
+   "coverage80": 0.833,
+   "mae": 0.005
+  }
+ },
  "energy-renewable": null,
  "fin-balance": null,
  "fin-debt-eur": null,
@@ -3956,7 +4061,28 @@
    ]
   }
  },
- "safe-burglary": null,
+ "safe-burglary": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1.5",
+  "horizon": 1,
+  "points": [
+   {
+    "period": "2025",
+    "p10": 34.788,
+    "p25": 38.075,
+    "p50": 41.395,
+    "p75": 44.316,
+    "p90": 52.127
+   }
+  ],
+  "probUp": 0.177,
+  "medianChangePct": -10.167,
+  "backtest": {
+   "origins": 5,
+   "mape": 10.736,
+   "coverage80": 0.8,
+   "mae": 6.527
+  }
+ },
  "safe-fraud": null,
  "safe-homicide": null,
  "safe-road-deaths": null,

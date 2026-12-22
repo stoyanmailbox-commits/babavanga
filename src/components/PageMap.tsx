@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
 type Stop = { el: HTMLElement; label: string; kind: "top" | "section" | "forecast" };
-type Mark = { label: string; forecast: boolean };
+type Mark = { label: string; forecast: boolean; drivers: boolean };
 
 /**
  * Reads the page as it stands: headings and forecasts, in order. Called again before every
@@ -36,7 +36,7 @@ function go(stop: Stop) {
   stop.el.focus({ preventScroll: true });
 }
 
-/** Where you are on a long page, a list of everything on it, and one tap to the next forecast. */
+/** Where you are on a long page, a list of everything on it, and one tap to what drives the forecast. */
 export function PageMap({ lang }: { lang: Locale }) {
   const bg = lang === "bg";
   const top = bg ? "Начало" : "Top";
@@ -57,7 +57,7 @@ export function PageMap({ lang }: { lang: Locale }) {
         continue;
       }
       if (s.el.getBoundingClientRect().top <= line) now = next.length;
-      next.push({ label: s.label, forecast: false });
+      next.push({ label: s.label, forecast: false, drivers: !!s.el.closest("#drivers") });
     }
     setAt(now);
     setMarks((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
@@ -99,14 +99,9 @@ export function PageMap({ lang }: { lang: Locale }) {
     };
   }, [open]);
 
-  const nextForecast = () => {
+  const toDrivers = () => {
     setMenu(null);
-    const all = readStops(top).filter((s) => s.kind === "forecast");
-    const vh = window.innerHeight;
-    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-    // 60px of slack: scroll margins leave the forecast we just jumped to a little below the middle
-    const ahead = all.find((s) => s.el.getBoundingClientRect().top + Math.min(s.el.offsetHeight, vh * 0.7) / 2 > vh / 2 + 60);
-    const target = (atEnd ? undefined : ahead) ?? all[0];
+    const target = readStops(top).find((s) => s.el.closest("#drivers"));
     if (target) go(target);
   };
 
@@ -152,8 +147,8 @@ export function PageMap({ lang }: { lang: Locale }) {
             ))}
           </span>
         </button>
-        {marks.some((m) => m.forecast) && (
-          <button type="button" onClick={nextForecast} aria-label={bg ? "Към следващата прогноза" : "Go to the next forecast"} className="flex shrink-0 items-center gap-2 rounded-r-full border-l border-line pl-3.5 pr-5 font-bold text-gold-text -outline-offset-2 hover:bg-surface-2">
+        {marks.some((m) => m.drivers) && (
+          <button type="button" onClick={toDrivers} aria-label={bg ? "Прогноза: какво я движи" : "Forecast: what drives it"} className="flex shrink-0 items-center gap-2 rounded-r-full border-l border-line pl-3.5 pr-5 font-bold text-gold-text -outline-offset-2 hover:bg-surface-2">
             <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
             {bg ? "Прогноза" : "Forecast"}
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" /></svg>

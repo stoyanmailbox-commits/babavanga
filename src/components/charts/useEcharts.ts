@@ -12,6 +12,7 @@ import {
 } from "echarts/components";
 import { LabelLayout } from "echarts/features";
 import { SVGRenderer } from "echarts/renderers";
+import { mountAxes } from "./axes";
 import { mountCrosshair, tipPosition } from "./hover";
 
 echarts.use([
@@ -74,11 +75,13 @@ export function useEcharts(option: echarts.EChartsCoreOption | null) {
   const ref = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
   const cross = useRef<ReturnType<typeof mountCrosshair> | null>(null);
+  const axes = useRef<ReturnType<typeof mountAxes> | null>(null);
   useEffect(() => {
     if (!ref.current) return;
     const c = echarts.init(ref.current, null, { renderer: "svg" });
     chart.current = c;
     cross.current = mountCrosshair(c, ref.current);
+    axes.current = mountAxes(c, ref.current);
     const ro = new ResizeObserver(() => {
       cross.current?.hide();
       c.resize();
@@ -88,6 +91,8 @@ export function useEcharts(option: echarts.EChartsCoreOption | null) {
       ro.disconnect();
       cross.current?.dispose();
       cross.current = null;
+      axes.current?.dispose();
+      axes.current = null;
       c.dispose();
       chart.current = null;
     };
@@ -101,18 +106,22 @@ export function useEcharts(option: echarts.EChartsCoreOption | null) {
       ...s,
       emphasis: { disabled: true }, // the crosshair or column marks the period; lines must not flicker
     }));
+    const view = axes.current!.zoom(option);
     c.setOption(
       {
         animation: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         animationDurationUpdate: 300,
         animationEasingUpdate: "cubicOut",
         ...option,
+        dataZoom: view.dataZoom,
+        yAxis: { ...(option.yAxis as object | undefined), ...view.y },
         series,
         tooltip: { ...(option.tooltip as object | undefined), position: tipPosition(c) },
       },
       { replaceMerge: ["series"] },
     );
     cross.current?.update(option);
+    axes.current?.update();
   }, [option]);
   return ref;
 }

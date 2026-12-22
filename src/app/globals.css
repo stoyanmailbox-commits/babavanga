@@ -231,6 +231,63 @@ body {
   text-align: right;
   color: var(--ink-muted);
 }
+/* Pullable axes (src/components/charts/axes.ts): the strip takes the gesture, the pill shows it is there. */
+.chart-axis {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  border-radius: 8px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.chart-axis-x {
+  height: 34px;
+  justify-items: center;
+  align-items: start;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.chart-axis-y {
+  left: 0;
+  justify-items: end;
+  align-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.chart-axis i {
+  border: 1px solid var(--ink-muted);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: background 150ms, transform 150ms;
+}
+.chart-axis-x i {
+  width: 32px;
+  height: 8px;
+  margin-top: 2px;
+}
+.chart-axis-y i {
+  width: 8px;
+  height: 32px;
+  margin-right: 2px;
+}
+.chart-axis:is(:hover, [data-pulling]) i {
+  background: var(--ink-muted);
+}
+.chart-axis[data-pulling] i {
+  transform: scale(1.2);
+}
+.chart-axis-reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 6;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 .glide {
   transition-property: left, top, transform;
   transition-duration: 140ms;

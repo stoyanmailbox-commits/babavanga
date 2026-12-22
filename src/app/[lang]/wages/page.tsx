@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ForecastDrivers } from "@/components/ForecastDrivers";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
@@ -338,6 +339,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           }
         />
       </section>
+      <ForecastDrivers lang={lang} slug="wages" ids={["wage-month", "wage-public", "wage-private", "wage-gap", "income-quarter"]} />
       <PageMap lang={lang} />
     </main>
   );

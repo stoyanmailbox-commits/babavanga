@@ -97,8 +97,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
         splitLine: { lineStyle: { color: pal.line } },
         axisLabel: { color: pal.inkMuted, formatter: (v: number) => nf.format(v) },
       },
-      // fixed view window, no drag/zoom gestures: the page must scroll freely on phones
-      dataZoom: [{ type: "inside", startValue: shownFrom, endValue: cats.length - 1, zoomLock: true, zoomOnMouseWheel: false, moveOnMouseMove: false, moveOnMouseWheel: false, preventDefaultMouseMove: false }],
+      dataZoom: [{ startValue: shownFrom }], // where the view opens; readers stretch it from the axes (axes.ts)
       series: [
         ...(fc.length
           ? [
@@ -191,7 +190,7 @@ export function ForecastChart({ lang, history, forecast, unit, decimals = 0, win
           )}
         </div>
       )}
-      <div ref={ref} style={{ height }} className="w-full" role="img" aria-label={has && ahead ? `${labels.measured} / ${labels.forecast}` : labels.measured} />
+      <div ref={ref} style={{ height }} className="w-full" role="group" aria-label={has && ahead ? `${labels.measured} / ${labels.forecast}` : labels.measured} />
     </div>
   );
 }

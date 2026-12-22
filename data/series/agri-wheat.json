@@ -12,7 +12,6 @@
  "freq": "A",
  "decimals": 0,
  "noIndicator": true,
- "noForecast": true,
  "source": {
   "name": {
    "bg": "Евростат / НСИ",
