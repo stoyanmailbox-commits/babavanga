@@ -1,5 +1,6 @@
 import { runDefs, type Def } from "./eurostat";
 import type { L10n } from "../../../src/lib/i18n";
+import { DEATH_AGES } from "../../../src/lib/topics";
 
 /**
  * Trade, industry, farming, education, health, energy, public finances and safety.
@@ -81,6 +82,19 @@ const EDU = make("education", {}, [
 
 const cause = (icd10: string) => ({ age: "TOTAL", sex: "T", unit: "NR", resid: "TOT_IN", icd10 });
 const DEATHS = l("починали", "deaths");
+/** Deaths by age and cause: one series per pair, `health-d-<cause>-<age>` (see DEATH_AGES in src/lib/topics.ts). */
+const CAUSES: [id: string, icd10: string, title: L10n][] = [
+  ["total", "TOTAL", l("Починали от всички причини", "Deaths from all causes")],
+  ["circulatory", "I", l("Сърдечносъдови болести", "Heart and circulatory disease")],
+  ["cancer", "C", l("Рак", "Cancer")],
+  ["respiratory", "J", l("Болести на дихателната система", "Respiratory disease")],
+  ["digestive", "K", l("Болести на храносмилателната система", "Digestive disease")],
+  ["external", "V01-Y89", l("Злополуки, самоубийства и насилие", "Accidents, suicide and violence")],
+  ["covid", "U071", l("COVID-19", "COVID-19")],
+];
+const DEATHS_BY_AGE = make("health-age", { decimals: 0, unlisted: true }, DEATH_AGES.flatMap((a) =>
+  CAUSES.map(([id, icd10, t]): Row => [`health-d-${id}-${a.id}`, "hlth_cd_aro", { ...cause(icd10), age: a.eurostat }, l(`${t.bg}, ${a.label.bg}`, `${t.en}, ${a.label.en}`), DEATHS, { dims: { age: a.id } }]),
+));
 const HEALTH = make("health", {}, [
   ["health-healthy-years", "hlth_hlye", { sex: "T", unit: "YR", hlth_hle: "HLY_Y0" }, l("Години в добро здраве", "Years in good health"), l("години при раждане", "years at birth"), { notes: l("Колко години може да очаква новороденото да живее без сериозни ограничения.", "How many years a newborn can expect to live without serious limitations.") }],
   ["health-infant", "demo_minfind", { indic_de: "INFMORRT" }, l("Детска смъртност", "Infant mortality"), l("починали до 1 г. на 1000 родени", "deaths under age 1 per 1,000 births")],
@@ -148,5 +162,5 @@ const SAFETY = make("safety", {}, [
   ["safe-road-injured", "tran_r_acci", { victim: "INJ", unit: "NR" }, l("Ранени на пътя", "Road injuries"), PEOPLE, { decimals: 0 }],
 ]);
 
-export const TOPIC_DEFS: Def[] = [...TRADE, ...INDUSTRY, ...AGRI, ...EDU, ...HEALTH, ...ENERGY, ...FINANCE, ...SAFETY];
+export const TOPIC_DEFS: Def[] = [...TRADE, ...INDUSTRY, ...AGRI, ...EDU, ...HEALTH, ...DEATHS_BY_AGE, ...ENERGY, ...FINANCE, ...SAFETY];
 export const run = () => runDefs(TOPIC_DEFS);

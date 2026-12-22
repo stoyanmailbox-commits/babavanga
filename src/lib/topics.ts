@@ -35,7 +35,22 @@ export type Section = {
   lead?: L10n;
   series?: string[];
   /** latest values side by side as bars, with an earlier year for comparison */
-  bars?: { series: string[]; then: string; total?: string; note?: L10n };
+  bars?: {
+    series: string[];
+    /** row names in the order of `series`, when the series' own titles are too long */
+    labels?: L10n[];
+    then: string;
+    total?: string;
+    note?: L10n;
+    /** the total is the full width of the bar and gets its own row, so a bar shows its true share */
+    whole?: boolean;
+    /** what is left of the total after `series`, as a last row */
+    rest?: L10n;
+    /** keep the order of `series` (e.g. ages) instead of largest first */
+    ordered?: boolean;
+    /** the same bars per group, picked with buttons; series ids get `-<id>` appended */
+    groups?: { all: L10n; label: L10n; items: { id: string; label: L10n }[] };
+  };
 };
 
 export type Topic = {
@@ -49,6 +64,17 @@ export type Topic = {
   custom?: boolean;
   sections?: Section[];
 };
+
+/** Age groups for deaths; together they cover everyone once. */
+export const DEATH_AGES: { id: string; eurostat: string; label: L10n }[] = [
+  { id: "0-14", eurostat: "Y_LT15", label: { bg: "до 14 г.", en: "under 15" } },
+  { id: "15-29", eurostat: "Y15-29", label: { bg: "15–29 г.", en: "15–29" } },
+  { id: "30-44", eurostat: "Y30-44", label: { bg: "30–44 г.", en: "30–44" } },
+  { id: "45-64", eurostat: "Y45-64", label: { bg: "45–64 г.", en: "45–64" } },
+  { id: "65-74", eurostat: "Y65-74", label: { bg: "65–74 г.", en: "65–74" } },
+  { id: "75-84", eurostat: "Y75-84", label: { bg: "75–84 г.", en: "75–84" } },
+  { id: "85", eurostat: "Y_GE85", label: { bg: "85 и повече г.", en: "85 and over" } },
+];
 
 const PCT = { bg: "%", en: "%" };
 const MLN = { bg: " млн.", en: " million" };
@@ -136,12 +162,31 @@ export const topics: Topic[] = [
       { title: { bg: "Колко живеем", en: "How long we live" }, series: ["pop-life-expectancy", "health-healthy-years", "health-infant"] },
       {
         title: { bg: "От какво умираме", en: "What we die of" },
-        lead: { bg: "Починали за годината според основната причина.", en: "Deaths in the year by main cause." },
+        lead: { bg: "Починали за годината според основната причина. Осем от десет са на 65 или повече години.", en: "Deaths in the year by main cause. Eight in ten are people aged 65 or over." },
         bars: {
           series: ["health-d-circulatory", "health-d-cancer", "health-d-respiratory", "health-d-digestive", "health-d-external", "health-d-covid"],
           then: "2019",
           total: "health-d-total",
-          note: { bg: "Процентите са от всички починали. По-редките причини не са показани.", en: "Percentages are of all deaths. Less common causes are not shown." },
+          whole: true,
+          rest: { bg: "Всички други причини", en: "All other causes" },
+          groups: { all: { bg: "Всички възрасти", en: "All ages" }, label: { bg: "Възраст", en: "Age" }, items: DEATH_AGES },
+          note: {
+            bg: "„Старост“ не е отделна причина в тази графика. Когато много възрастен човек почине, обикновено се записва болест, най-често на сърцето. 86% от починалите от сърдечносъдови болести са на 65 или повече години. Процентите в графиката са от всички починали в избраната възраст.",
+            en: "“Old age” is not a separate cause in this chart. When a very old person dies, a disease is usually recorded, most often of the heart. 86% of those who die of heart and circulatory disease are 65 or over. Percentages in the chart are of all deaths at the chosen age.",
+          },
+        },
+      },
+      {
+        title: { bg: "На каква възраст умираме", en: "How old we are when we die" },
+        lead: { bg: "Починали за годината от всички причини, по възраст.", en: "Deaths in the year from all causes, by age." },
+        bars: {
+          series: DEATH_AGES.map((a) => `health-d-total-${a.id}`),
+          labels: DEATH_AGES.map((a) => a.label),
+          then: "2019",
+          total: "health-d-total",
+          whole: true,
+          ordered: true,
+          note: { bg: "Процентите са от всички починали.", en: "Percentages are of all deaths." },
         },
       },
       {

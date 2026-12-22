@@ -51,39 +51,39 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apri_lprc?geo=BG&unit=EUR_HA&agriprod=ARA&lang=EN": {
     "hash": "d92c69cf81dd1b0a",
-    "checkedAt": "2026-12-22T19:12:02.562Z"
+    "checkedAt": "2026-12-22T20:48:18.928Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apri_lprc?geo=BG&unit=EUR_HA&agriprod=J0000&lang=EN": {
     "hash": "56ac40d2799584c8",
-    "checkedAt": "2026-12-22T19:12:03.149Z"
+    "checkedAt": "2026-12-22T20:48:18.916Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_cpnh1?geo=BG&crops=C1100&strucpro=HPRD_THS_T&lang=EN": {
     "hash": "c89edd667fe3f75e",
-    "checkedAt": "2026-12-22T19:12:02.468Z"
+    "checkedAt": "2026-12-22T20:48:18.828Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_cpnh1?geo=BG&crops=C1100&strucpro=YLD_T_HA&lang=EN": {
     "hash": "7884da96b71176fc",
-    "checkedAt": "2026-12-22T19:12:02.711Z"
+    "checkedAt": "2026-12-22T20:48:18.883Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_cpnh1?geo=BG&crops=C1500&strucpro=HPRD_THS_T&lang=EN": {
     "hash": "91c677fd956786f6",
-    "checkedAt": "2026-12-22T19:12:02.456Z"
+    "checkedAt": "2026-12-22T20:48:18.828Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_cpnh1?geo=BG&crops=I1120&strucpro=HPRD_THS_T&lang=EN": {
     "hash": "3efc4635196f30f3",
-    "checkedAt": "2026-12-22T19:12:02.463Z"
+    "checkedAt": "2026-12-22T20:48:18.857Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?geo=BG&month=M11_M12&animals=A2000&lang=EN": {
     "hash": "c89f3f0440407416",
-    "checkedAt": "2026-12-22T19:12:02.866Z"
+    "checkedAt": "2026-12-22T20:48:18.911Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?geo=BG&month=M11_M12&animals=A3100&lang=EN": {
     "hash": "63d4fbdeec5ae733",
-    "checkedAt": "2026-12-22T19:12:02.629Z"
+    "checkedAt": "2026-12-22T20:48:18.942Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lssheep?geo=BG&month=M11_M12&animals=A4100&lang=EN": {
     "hash": "3548820dc535a55d",
-    "checkedAt": "2026-12-22T19:12:02.686Z"
+    "checkedAt": "2026-12-22T20:48:18.970Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_its6_det?geo=BG&currency=MIO_EUR&bop_item=SD&stk_flow=CRE&stk_flow=DEB&partner=WRL_REST&lang=EN": {
     "hash": "e9270fe32377b43f",
@@ -91,23 +91,23 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?geo=BG&unit=P_HTHAB&iccs=ICCS0101&lang=EN": {
     "hash": "16173fbd86e37ed4",
-    "checkedAt": "2026-12-22T19:12:05.541Z"
+    "checkedAt": "2026-12-22T20:48:24.110Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?geo=BG&unit=P_HTHAB&iccs=ICCS0401&lang=EN": {
     "hash": "6ecd34d5e0f9617b",
-    "checkedAt": "2026-12-22T19:12:05.737Z"
+    "checkedAt": "2026-12-22T20:48:24.121Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?geo=BG&unit=P_HTHAB&iccs=ICCS0501&lang=EN": {
     "hash": "18f5b84e4ecb0819",
-    "checkedAt": "2026-12-22T19:12:05.599Z"
+    "checkedAt": "2026-12-22T20:48:24.127Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?geo=BG&unit=P_HTHAB&iccs=ICCS0502&lang=EN": {
     "hash": "ec3bd7ffbcf51920",
-    "checkedAt": "2026-12-22T19:12:05.958Z"
+    "checkedAt": "2026-12-22T20:48:24.158Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?geo=BG&unit=P_HTHAB&iccs=ICCS0701&lang=EN": {
     "hash": "2b6591941d8543f6",
-    "checkedAt": "2026-12-22T19:12:06.012Z"
+    "checkedAt": "2026-12-22T20:48:24.165Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?geo=BG&indic_de=TOTFERRT&lang=EN": {
     "hash": "26c5b008c3ba7640",
@@ -119,7 +119,7 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_minfind?geo=BG&indic_de=INFMORRT&lang=EN": {
     "hash": "ad80d953961cfc7e",
-    "checkedAt": "2026-12-22T19:12:03.302Z"
+    "checkedAt": "2026-12-22T20:48:19.106Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?geo=BG&age=Y_LT1&sex=T&unit=YR&lang=EN": {
     "hash": "e5506db84ef597f7",
@@ -167,31 +167,31 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?geo=BG&sex=T&isced11=ED5-8&age=Y25-34&lang=EN": {
     "hash": "d04845f5845d1509",
-    "checkedAt": "2026-12-22T19:12:03.111Z"
+    "checkedAt": "2026-12-22T20:48:19.047Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?geo=BG&sex=T&wstatus=POP&lang=EN": {
     "hash": "11203d1bbfdd7838",
-    "checkedAt": "2026-12-22T19:12:03.167Z"
+    "checkedAt": "2026-12-22T20:48:19.054Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?geo=BG&sex=T&age=Y15-29&wstatus=NEMP&lang=EN": {
     "hash": "d000632553a89621",
-    "checkedAt": "2026-12-22T19:12:03.526Z"
+    "checkedAt": "2026-12-22T20:48:19.055Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_enra01?geo=BG&sex=T&worktime=TOTAL&sector=TOT_SEC&isced11=ED0-8&unit=NR&lang=EN": {
     "hash": "5f777c61036b6082",
-    "checkedAt": "2026-12-22T19:12:03.053Z"
+    "checkedAt": "2026-12-22T20:48:18.968Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_enra01?geo=BG&sex=T&worktime=TOTAL&sector=TOT_SEC&isced11=ED0&unit=NR&lang=EN": {
     "hash": "43704ca45817d9b6",
-    "checkedAt": "2026-12-22T19:12:03.051Z"
+    "checkedAt": "2026-12-22T20:48:18.990Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_enra01?geo=BG&sex=T&worktime=TOTAL&sector=TOT_SEC&isced11=ED1&unit=NR&lang=EN": {
     "hash": "8f6dfc778f9f7323",
-    "checkedAt": "2026-12-22T19:12:03.236Z"
+    "checkedAt": "2026-12-22T20:48:18.992Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_enra01?geo=BG&sex=T&worktime=TOTAL&sector=TOT_SEC&isced11=ED3&unit=NR&lang=EN": {
     "hash": "ebcfb1737e561fca",
-    "checkedAt": "2026-12-22T19:12:03.398Z"
+    "checkedAt": "2026-12-22T20:48:19.038Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsbu_m_r2?geo=BG&indic=BS-CCI-BAL&s_adj=SA&lang=EN": {
     "hash": "684392a5f8c81483",
@@ -203,7 +203,7 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsin_q_r2?geo=BG&indic=BS-ICU-PC&s_adj=SA&lang=EN": {
     "hash": "05ad25dc9f2f1235",
-    "checkedAt": "2026-12-22T19:12:01.029Z"
+    "checkedAt": "2026-12-22T20:48:18.634Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bssi_m_r2?geo=BG&indic=BS-ESI-I&s_adj=SA&lang=EN": {
     "hash": "1bf29d6047c030b1",
@@ -215,143 +215,339 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=CAP&partner=WORLD&stk_flow=EXP&lang=EN": {
     "hash": "60f426d936e48b9c",
-    "checkedAt": "2026-12-22T19:12:01.112Z"
+    "checkedAt": "2026-12-22T20:48:18.580Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=CONS&partner=WORLD&stk_flow=EXP&lang=EN": {
     "hash": "e3fb111c12ba30e7",
-    "checkedAt": "2026-12-22T19:12:01.146Z"
+    "checkedAt": "2026-12-22T20:48:18.618Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=INT&partner=WORLD&stk_flow=EXP&lang=EN": {
     "hash": "09c84fe8803f6ba3",
-    "checkedAt": "2026-12-22T19:12:01.099Z"
+    "checkedAt": "2026-12-22T20:48:18.570Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=TOTAL&partner=EU27_2020&stk_flow=EXP&lang=EN": {
     "hash": "db85a3f173c1735b",
-    "checkedAt": "2026-12-22T19:12:00.746Z"
+    "checkedAt": "2026-12-22T20:48:18.504Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=TOTAL&partner=EXT_EU27_2020&stk_flow=EXP&lang=EN": {
     "hash": "942a904bcd5cef53",
-    "checkedAt": "2026-12-22T19:12:00.819Z"
+    "checkedAt": "2026-12-22T20:48:18.550Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=TOTAL&partner=WORLD&stk_flow=BAL_RT&lang=EN": {
     "hash": "8d5cc7a9742c7f5d",
-    "checkedAt": "2026-12-22T19:12:00.744Z"
+    "checkedAt": "2026-12-22T20:48:18.490Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=TOTAL&partner=WORLD&stk_flow=EXP&lang=EN": {
     "hash": "648722661aa66e10",
-    "checkedAt": "2026-12-22T19:12:00.447Z"
+    "checkedAt": "2026-12-22T20:48:18.488Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_27_2020msbec?geo=BG&indic_et=TRD_VAL&bclas_bec=TOTAL&partner=WORLD&stk_flow=IMP&lang=EN": {
     "hash": "6d1e11d170078ee1",
-    "checkedAt": "2026-12-22T19:12:00.743Z"
+    "checkedAt": "2026-12-22T20:48:18.533Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF01&lang=EN": {
     "hash": "42e5a095db4aafd9",
-    "checkedAt": "2026-12-22T19:12:05.268Z"
+    "checkedAt": "2026-12-22T20:48:24.005Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF02&lang=EN": {
     "hash": "42613c26451e0a37",
-    "checkedAt": "2026-12-22T19:12:05.414Z"
+    "checkedAt": "2026-12-22T20:48:24.058Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF03&lang=EN": {
     "hash": "8adecc5796d6cdf1",
-    "checkedAt": "2026-12-22T19:12:05.329Z"
+    "checkedAt": "2026-12-22T20:48:24.027Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF04&lang=EN": {
     "hash": "0587e6e8b3ac6390",
-    "checkedAt": "2026-12-22T19:12:05.094Z"
+    "checkedAt": "2026-12-22T20:48:24.000Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF05&lang=EN": {
     "hash": "3c3a93c5d48825cd",
-    "checkedAt": "2026-12-22T19:12:05.786Z"
+    "checkedAt": "2026-12-22T20:48:24.089Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF06&lang=EN": {
     "hash": "3dbb9c446c1715b3",
-    "checkedAt": "2026-12-22T19:12:05.467Z"
+    "checkedAt": "2026-12-22T20:48:24.069Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF07&lang=EN": {
     "hash": "a41ca2681a4d6e0f",
-    "checkedAt": "2026-12-22T19:12:04.929Z"
+    "checkedAt": "2026-12-22T20:48:23.973Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF08&lang=EN": {
     "hash": "0c6d2c8141d957f8",
-    "checkedAt": "2026-12-22T19:12:05.636Z"
+    "checkedAt": "2026-12-22T20:48:24.067Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF09&lang=EN": {
     "hash": "031a318adc97920b",
-    "checkedAt": "2026-12-22T19:12:05.072Z"
+    "checkedAt": "2026-12-22T20:48:24.005Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=BG&unit=PC_TOT&sector=S13&na_item=TE&cofog99=GF10&lang=EN": {
     "hash": "836ff9b7390bb196",
-    "checkedAt": "2026-12-22T19:12:04.892Z"
+    "checkedAt": "2026-12-22T20:48:23.948Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=BG&sector=S13&na_item=TE&unit=PC_GDP&lang=EN": {
     "hash": "bde10e5828a0ccbe",
-    "checkedAt": "2026-12-22T19:12:04.574Z"
+    "checkedAt": "2026-12-22T20:48:23.942Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=BG&sector=S13&na_item=TR&unit=PC_GDP&lang=EN": {
     "hash": "143b605014048d55",
-    "checkedAt": "2026-12-22T19:12:04.536Z"
+    "checkedAt": "2026-12-22T20:48:23.945Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=BG&sector=S13&na_item=B9&unit=PC_GDP&lang=EN": {
     "hash": "045d22b4f0513a11",
-    "checkedAt": "2026-12-22T19:12:04.514Z"
+    "checkedAt": "2026-12-22T20:48:23.890Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?geo=BG&sector=S13&na_item=GD&unit=MIO_EUR&lang=EN": {
     "hash": "a5cd29dd578f6575",
-    "checkedAt": "2026-12-22T19:12:04.454Z"
+    "checkedAt": "2026-12-22T20:48:23.885Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?geo=BG&sector=S13&na_item=GD&unit=PC_GDP&lang=EN": {
     "hash": "46f357c27571a501",
-    "checkedAt": "2026-12-22T19:12:04.462Z"
+    "checkedAt": "2026-12-22T20:48:23.917Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
     "hash": "00ad53f4244648ac",
-    "checkedAt": "2026-12-22T19:12:03.920Z"
+    "checkedAt": "2026-12-22T20:48:19.189Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
     "hash": "6339e7a2a52d9e48",
-    "checkedAt": "2026-12-22T19:12:03.493Z"
+    "checkedAt": "2026-12-22T20:48:19.195Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
     "hash": "9e3cccd25fc4cb66",
-    "checkedAt": "2026-12-22T19:12:03.919Z"
+    "checkedAt": "2026-12-22T20:48:19.219Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
     "hash": "7a19e55917bfa212",
-    "checkedAt": "2026-12-22T19:12:03.921Z"
+    "checkedAt": "2026-12-22T20:48:19.232Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
     "hash": "9879386c7e147166",
-    "checkedAt": "2026-12-22T19:12:04.313Z"
+    "checkedAt": "2026-12-22T20:48:19.278Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
     "hash": "af99d1a77978992f",
-    "checkedAt": "2026-12-22T19:12:03.922Z"
+    "checkedAt": "2026-12-22T20:48:19.249Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=TOTAL&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
     "hash": "e51c697c652587a9",
-    "checkedAt": "2026-12-22T19:12:04.328Z"
+    "checkedAt": "2026-12-22T20:48:19.267Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "6aeb5394c8ca6a41",
+    "checkedAt": "2026-12-22T20:48:23.473Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "1259c5ae22c80e13",
+    "checkedAt": "2026-12-22T20:48:23.296Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "1d58415c1141ef55",
+    "checkedAt": "2026-12-22T20:48:23.595Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "87a0322865dbfe95",
+    "checkedAt": "2026-12-22T20:48:23.596Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "993edace09d719b5",
+    "checkedAt": "2026-12-22T20:48:23.253Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "34db15b6b1a94a7c",
+    "checkedAt": "2026-12-22T20:48:23.818Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_GE85&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "9354668e4f239fc0",
+    "checkedAt": "2026-12-22T20:48:23.640Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "016bbb54acb2dfcb",
+    "checkedAt": "2026-12-22T20:48:19.645Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "028b2f8fc6a9b640",
+    "checkedAt": "2026-12-22T20:48:19.643Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "741106b268f15556",
+    "checkedAt": "2026-12-22T20:48:19.610Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "c8e1c91227c62bc0",
+    "checkedAt": "2026-12-22T20:48:19.994Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "508a7d608cf56a16",
+    "checkedAt": "2026-12-22T20:48:19.610Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "2cccbd83a5973e21",
+    "checkedAt": "2026-12-22T20:48:20.003Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y_LT15&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "6eff0e2d87650f7e",
+    "checkedAt": "2026-12-22T20:48:20.009Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "23ff86cefefe9c2c",
+    "checkedAt": "2026-12-22T20:48:20.400Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "a6ae8b51185a3a76",
+    "checkedAt": "2026-12-22T20:48:20.322Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "280826cf01c255fa",
+    "checkedAt": "2026-12-22T20:48:20.350Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "f0950e4934719098",
+    "checkedAt": "2026-12-22T20:48:20.358Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "ba2f2c2291bfe522",
+    "checkedAt": "2026-12-22T20:48:20.026Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "e816212a5ab5a9d7",
+    "checkedAt": "2026-12-22T20:48:20.687Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y15-29&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "d9251407b67c8aca",
+    "checkedAt": "2026-12-22T20:48:20.699Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "8bb8a9ba52d0c139",
+    "checkedAt": "2026-12-22T20:48:21.055Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "91292e2b48d16900",
+    "checkedAt": "2026-12-22T20:48:20.768Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "0cfad654dfefd5bb",
+    "checkedAt": "2026-12-22T20:48:21.052Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "3673dfe7dc5a4bd8",
+    "checkedAt": "2026-12-22T20:48:21.090Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "b07dc3a17a0d94bb",
+    "checkedAt": "2026-12-22T20:48:20.741Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "60b4095b308de7af",
+    "checkedAt": "2026-12-22T20:48:21.404Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y30-44&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "1463064faa2cc5ad",
+    "checkedAt": "2026-12-22T20:48:21.090Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "50854c5b14308d78",
+    "checkedAt": "2026-12-22T20:48:21.454Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "3eb0d20ce4a008e9",
+    "checkedAt": "2026-12-22T20:48:21.443Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "8752f73ed5590ef8",
+    "checkedAt": "2026-12-22T20:48:21.777Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "2b3f584b8a2285c2",
+    "checkedAt": "2026-12-22T20:48:21.832Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "762839f9c299712c",
+    "checkedAt": "2026-12-22T20:48:21.424Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "8559ec05810de952",
+    "checkedAt": "2026-12-22T20:48:21.844Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y45-64&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "83cb8324356f1d40",
+    "checkedAt": "2026-12-22T20:48:21.819Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "524e56fed1ff2036",
+    "checkedAt": "2026-12-22T20:48:22.181Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "cfd28aef16a9525b",
+    "checkedAt": "2026-12-22T20:48:22.168Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "805bd5a3dc2af877",
+    "checkedAt": "2026-12-22T20:48:22.181Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "4c7005c56616cbe9",
+    "checkedAt": "2026-12-22T20:48:22.435Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "58bb21cddf16ea3f",
+    "checkedAt": "2026-12-22T20:48:22.130Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "ac9957602ff1929b",
+    "checkedAt": "2026-12-22T20:48:22.538Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y65-74&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "f147b51d816b8ea6",
+    "checkedAt": "2026-12-22T20:48:22.616Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=C&lang=EN": {
+    "hash": "5436c6f20fa64cdf",
+    "checkedAt": "2026-12-22T20:48:22.881Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=I&lang=EN": {
+    "hash": "b67c7f168a49267a",
+    "checkedAt": "2026-12-22T20:48:22.785Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=J&lang=EN": {
+    "hash": "49fa85dd081a8fd3",
+    "checkedAt": "2026-12-22T20:48:22.889Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=K&lang=EN": {
+    "hash": "9bd892165c6f0823",
+    "checkedAt": "2026-12-22T20:48:22.981Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=TOTAL&lang=EN": {
+    "hash": "9628c0c1bd87563b",
+    "checkedAt": "2026-12-22T20:48:22.543Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=U071&lang=EN": {
+    "hash": "9424471f36f9ad8d",
+    "checkedAt": "2026-12-22T20:48:23.251Z"
+  },
+  "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=BG&age=Y75-84&sex=T&unit=NR&resid=TOT_IN&icd10=V01-Y89&lang=EN": {
+    "hash": "afbc69ac207e7321",
+    "checkedAt": "2026-12-22T20:48:23.113Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_hlye?geo=BG&sex=T&unit=YR&hlth_hle=HLY_Y0&lang=EN": {
     "hash": "991be3644afb29db",
-    "checkedAt": "2026-12-22T19:12:03.330Z"
+    "checkedAt": "2026-12-22T20:48:19.105Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_bds1?geo=BG&unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL&lang=EN": {
     "hash": "510a3b68e55d7768",
-    "checkedAt": "2026-12-22T19:12:03.436Z"
+    "checkedAt": "2026-12-22T20:48:19.161Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?geo=BG&unit=P_HTHAB&wstatus=PRACT&med_spec=NRS&lang=EN": {
     "hash": "b0ea7978ba026c56",
-    "checkedAt": "2026-12-22T19:12:03.456Z"
+    "checkedAt": "2026-12-22T20:48:19.137Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?geo=BG&unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS&lang=EN": {
     "hash": "36e8d86f14fcb759",
-    "checkedAt": "2026-12-22T19:12:03.356Z"
+    "checkedAt": "2026-12-22T20:48:19.137Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?geo=BG&unit=PC_CHE&icha11_hf=HF3&lang=EN": {
     "hash": "e13601e528cec591",
-    "checkedAt": "2026-12-22T19:12:03.454Z"
+    "checkedAt": "2026-12-22T20:48:19.167Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di01?geo=BG&statinfo=TC&unit=EUR&lang=EN": {
     "hash": "03affaa07f2697b9",
@@ -359,7 +555,7 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes01?geo=BG&hhcomp=TOTAL&rskpovth=TOTAL&lang=EN": {
     "hash": "f0a1d1c77fe02d3a",
-    "checkedAt": "2026-12-22T19:12:04.372Z"
+    "checkedAt": "2026-12-22T20:48:23.700Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_st_m?geo=EA&int_rt=IRT_M3&lang=EN": {
     "hash": "743fdfcf4e2a38ad",
@@ -391,43 +587,43 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=C0000&lang=EN": {
     "hash": "11f58060db12429d",
-    "checkedAt": "2026-12-22T19:12:04.393Z"
+    "checkedAt": "2026-12-22T20:48:23.827Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=N9000&lang=EN": {
     "hash": "d9f3b4c542e29933",
-    "checkedAt": "2026-12-22T19:12:04.372Z"
+    "checkedAt": "2026-12-22T20:48:23.775Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=RA100&lang=EN": {
     "hash": "99386d26e4f88a9d",
-    "checkedAt": "2026-12-22T19:12:04.651Z"
+    "checkedAt": "2026-12-22T20:48:23.838Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=RA300&lang=EN": {
     "hash": "c864918256cc1337",
-    "checkedAt": "2026-12-22T19:12:04.657Z"
+    "checkedAt": "2026-12-22T20:48:23.879Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=RA400&lang=EN": {
     "hash": "07e873d5eeee090b",
-    "checkedAt": "2026-12-22T19:12:04.393Z"
+    "checkedAt": "2026-12-22T20:48:23.827Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?geo=BG&unit=GWH&siec=TOTAL&lang=EN": {
     "hash": "49bd650b5897dce2",
-    "checkedAt": "2026-12-22T19:12:04.324Z"
+    "checkedAt": "2026-12-22T20:48:23.768Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?geo=BG&siec=TOTAL&unit=PC&lang=EN": {
     "hash": "878f91cc63c0e86b",
-    "checkedAt": "2026-12-22T19:12:04.186Z"
+    "checkedAt": "2026-12-22T20:48:23.721Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?geo=BG&nrg_bal=REN&unit=PC&lang=EN": {
     "hash": "827204b3b980d673",
-    "checkedAt": "2026-12-22T19:12:04.040Z"
+    "checkedAt": "2026-12-22T20:48:23.711Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?geo=BG&currency=EUR&tax=I_TAX&nrg_cons=GJ20-199&unit=KWH&lang=EN": {
     "hash": "98c3e6bcc4d08fa1",
-    "checkedAt": "2026-12-22T19:12:03.976Z"
+    "checkedAt": "2026-12-22T20:48:23.669Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?geo=BG&currency=EUR&tax=I_TAX&nrg_cons=KWH2500-4999&unit=KWH&lang=EN": {
     "hash": "3dc3c8584082bdf1",
-    "checkedAt": "2026-12-22T19:12:03.980Z"
+    "checkedAt": "2026-12-22T20:48:23.652Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=BG&coicop18=CP01&unit=I25&lang=EN": {
     "hash": "5024d0bb818354b3",
@@ -475,7 +671,7 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_10?geo=BG&src_crf=TOTX4_MEMO&unit=T_HAB&lang=EN": {
     "hash": "8e64ce1e78be6ae7",
-    "checkedAt": "2026-12-22T19:12:04.257Z"
+    "checkedAt": "2026-12-22T20:48:23.768Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_q?geo=BG&s_adj=NSA&unit=I21&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&lang=EN": {
     "hash": "a480127afa5a2151",
@@ -491,11 +687,11 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_copr_m?geo=BG&nace_r2=F&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "0f3358bcb037d9a6",
-    "checkedAt": "2026-12-22T19:12:00.961Z"
+    "checkedAt": "2026-12-22T20:48:18.628Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpp_m?geo=BG&nace_r2=B-E36&s_adj=NSA&unit=I21&lang=EN": {
     "hash": "7bb8c96ba7e57889",
-    "checkedAt": "2026-12-22T19:12:00.898Z"
+    "checkedAt": "2026-12-22T20:48:18.683Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=B-D&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "8fd40cac4d007129",
@@ -503,31 +699,31 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C10-C12&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "b4f1518a1555adb2",
-    "checkedAt": "2026-12-22T19:12:01.562Z"
+    "checkedAt": "2026-12-22T20:48:18.672Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C14&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "555e526cda366b48",
-    "checkedAt": "2026-12-22T19:12:01.586Z"
+    "checkedAt": "2026-12-22T20:48:18.693Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C20&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "92a14f50d502ed8a",
-    "checkedAt": "2026-12-22T19:12:01.569Z"
+    "checkedAt": "2026-12-22T20:48:18.711Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C24&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "539dc18dc3bbad4a",
-    "checkedAt": "2026-12-22T19:12:02.065Z"
+    "checkedAt": "2026-12-22T20:48:18.757Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C27&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "06ee242fa5b09d1a",
-    "checkedAt": "2026-12-22T19:12:02.350Z"
+    "checkedAt": "2026-12-22T20:48:18.772Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C28&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "a1ea29096dfb59c3",
-    "checkedAt": "2026-12-22T19:12:02.095Z"
+    "checkedAt": "2026-12-22T20:48:18.772Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=BG&nace_r2=C29&s_adj=SCA&unit=I21&lang=EN": {
     "hash": "b26e49cabe0854bd",
-    "checkedAt": "2026-12-22T19:12:02.087Z"
+    "checkedAt": "2026-12-22T20:48:18.795Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?geo=BG&nace_r2=G47&s_adj=SCA&unit=I21&indic_bt=VOL_SLS&lang=EN": {
     "hash": "8d04e6c0709ddb8e",
@@ -563,11 +759,11 @@
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_r_acci?geo=BG&victim=INJ&unit=NR&lang=EN": {
     "hash": "bd17c93f30467715",
-    "checkedAt": "2026-12-22T19:12:06.577Z"
+    "checkedAt": "2026-12-22T20:48:24.211Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_r_acci?geo=BG&victim=KIL&unit=NR&lang=EN": {
     "hash": "75f39a0d8dcc0324",
-    "checkedAt": "2026-12-22T19:12:05.786Z"
+    "checkedAt": "2026-12-22T20:48:24.183Z"
   },
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=BG&unit=PC_ACT&s_adj=SA&age=TOTAL&sex=T&lang=EN": {
     "hash": "2c90f6a1571ebf34",
