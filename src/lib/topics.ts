@@ -1,4 +1,5 @@
 import type { L10n } from "./i18n";
+import { DISTRICTS, REGIONS } from "./regions";
 
 /**
  * The site is a hub for Bulgarian official statistics. Each topic is one page.
@@ -80,6 +81,8 @@ export const DEATH_AGES: { id: string; eurostat: string; label: L10n }[] = [
 
 const PCT = { bg: "%", en: "%" };
 const MLN = { bg: " млн.", en: " million" };
+/** The same figure for every district or region, as rows for the bars. */
+const places = (id: string, names: Record<string, L10n>) => ({ series: Object.keys(names).map((c) => `${id}-${c.toLowerCase()}`), labels: Object.values(names) });
 const BLN = { bg: " млрд.", en: " billion" };
 
 export const topics: Topic[] = [
@@ -140,6 +143,31 @@ export const topics: Topic[] = [
         lead: { bg: "Без жилищните: те са на страницата за жилища.", en: "Without housing loans, which are on the housing page." },
         series: ["sav-consumer-loans", "sav-consumer-rate"],
       },
+    ],
+  },
+  {
+    slug: "pensions",
+    group: "money",
+    title: { bg: "Пенсии", en: "Pensions" },
+    question: { bg: "Кой ще плаща пенсиите?", en: "Who will pay the pensions?" },
+    lead: {
+      bg: "Колко са възрастните спрямо хората в трудоспособна възраст, колко струват пенсиите и докога работим.",
+      en: "How many older people there are for those of working age, what pensions cost, and how long we work.",
+    },
+    headline: { series: "pen-old-ratio", mode: "level", decimals: 1, label: { bg: "души над 65 г. на всеки 100 в трудоспособна възраст", en: "people aged 65+ for every 100 of working age" } },
+    sections: [
+      {
+        title: { bg: "Колко са пенсионерите", en: "How many pensioners" },
+        lead: { bg: "Възрастните стават повече, но хората с пенсия са по-малко, отколкото преди десет години.", en: "There are more older people, yet fewer people receive a pension than ten years ago." },
+        series: ["pen-old-ratio", "pen-recipients"],
+      },
+      {
+        title: { bg: "Колко струват", en: "What they cost" },
+        lead: { bg: "За десет години разходите в евро са се увеличили над два пъти. Спрямо икономиката растат много по-малко.", en: "In ten years spending in euro has more than doubled. Against the economy it has grown far less." },
+        series: ["pen-spending", "pen-spending-gdp"],
+      },
+      { title: { bg: "Стига ли пенсията", en: "Is the pension enough" }, series: ["pen-pay-ratio", "living-poverty-old"] },
+      { title: { bg: "Докога работим", en: "How long we work" }, series: ["pen-work-older", "pen-working-life", "pen-years-left"] },
     ],
   },
   {
@@ -390,6 +418,29 @@ export const topics: Topic[] = [
     ],
   },
   {
+    slug: "culture",
+    group: "people",
+    title: { bg: "Култура", en: "Culture" },
+    question: { bg: "Ходим ли на кино, театър и музей?", en: "Do we go to the cinema, theatre and museums?" },
+    lead: {
+      bg: "Колко са посещенията в кината, театрите, музеите и на концертите и колко книги и вестници излизат.",
+      en: "How many visits cinemas, theatres, museums and concerts get, and how many books and newspapers come out.",
+    },
+    headline: { series: "cul-museums", mode: "level", divide: 1e6, decimals: 1, suffix: MLN, label: { bg: "посещения в музеите за годината", en: "museum visits in the year" } },
+    sections: [
+      {
+        title: { bg: "Посещения", en: "Visits" },
+        lead: { bg: "През 2020 г. залите се изпразниха заради COVID-19. Музеите вече са над нивото отпреди, а кината още не са го стигнали.", en: "COVID-19 emptied the halls in 2020. Museums are now above their earlier level, and cinemas have not reached it yet." },
+        series: ["cul-cinema", "cul-theatre", "cul-museums", "cul-music"],
+      },
+      {
+        title: { bg: "Книги и вестници", en: "Books and newspapers" },
+        lead: { bg: "Излизат повече книги, отколкото преди двайсет години, а вестниците са под половината.", en: "More books come out than twenty years ago, while fewer than half of the newspapers remain." },
+        series: ["cul-books", "cul-books-copies", "cul-papers", "cul-papers-copies"],
+      },
+    ],
+  },
+  {
     slug: "labour",
     group: "economy",
     title: { bg: "Труд и икономика", en: "Work and the economy" },
@@ -406,6 +457,43 @@ export const topics: Topic[] = [
         title: { bg: "Нагласи", en: "Mood" },
         lead: { bg: "Анкети сред фирми и домакинства. Обикновено се обръщат преди самата икономика.", en: "Surveys of firms and households. They tend to turn before the economy does." },
         series: ["ctx-sentiment", "ctx-consumer", "ctx-builders"],
+      },
+    ],
+  },
+  {
+    slug: "regions",
+    group: "economy",
+    title: { bg: "Области и райони", en: "Districts and regions" },
+    question: { bg: "Догонваме ли Европа и кой изостава?", en: "Are we catching up with Europe, and who is behind?" },
+    lead: {
+      bg: "Колко произвежда страната на човек спрямо ЕС и колко различни са областите и районите в нея.",
+      en: "What the country produces per person against the EU, and how much its districts and regions differ.",
+    },
+    headline: { series: "reg-gdp-eu", mode: "level", decimals: 0, suffix: PCT, label: { bg: "от средния за ЕС БВП на човек", en: "of the EU's average GDP per person" } },
+    sections: [
+      { title: { bg: "България и ЕС", en: "Bulgaria and the EU" }, series: ["reg-gdp-eu", "reg-gdp"] },
+      {
+        title: { bg: "БВП на човек по области", en: "GDP per person by district" },
+        lead: { bg: "Столицата е далеч пред всички останали.", en: "The capital is far ahead of everyone else." },
+        bars: {
+          ...places("reg-gdp", DISTRICTS),
+          then: "2014",
+          note: {
+            bg: "Стойността се брои там, където е произведена, и не е доход на хората. Големите електроцентрали вдигат Стара Загора и Враца, а в столицата работят и хора от съседните области.",
+            en: "Value is counted where it is produced and is not people's income. Large power plants lift Stara Zagora and Vratsa, and people from neighbouring districts also work in the capital.",
+          },
+        },
+      },
+      {
+        title: { bg: "Безработица по райони", en: "Unemployment by region" },
+        lead: { bg: "Най-висока е в Северозападния район, но и там е много по-ниска, отколкото преди десет години.", en: "It is highest in the North-West, but even there it is far lower than ten years ago." },
+        bars: { ...places("reg-unemployment", REGIONS), then: "2015" },
+      },
+      { title: { bg: "Заетост по райони", en: "Employment by region" }, bars: { ...places("reg-employment", REGIONS), then: "2015", outOf: 100 } },
+      {
+        title: { bg: "Бедност по райони", en: "Poverty by region" },
+        lead: { bg: "Дял от хората под прага на бедност. Прагът е един за цялата страна.", en: "Share of people below the poverty line. The line is the same for the whole country." },
+        bars: { ...places("reg-poverty", REGIONS), then: "2015", outOf: 100 },
       },
     ],
   },
@@ -446,6 +534,31 @@ export const topics: Topic[] = [
         lead: { bg: "Обем на производството, 2021 = 100, изчистен от сезонността.", en: "Volume of output, 2021 = 100, seasonally adjusted." },
         series: ["ind-electrical", "ind-vehicles", "ind-machinery", "ind-food", "ind-chemicals", "ind-metals", "ind-clothes"],
       },
+    ],
+  },
+  {
+    slug: "science",
+    group: "economy",
+    title: { bg: "Наука и технологии", en: "Science and technology" },
+    question: { bg: "Колко влагаме в наука?", en: "How much do we invest in science?" },
+    lead: {
+      bg: "Парите за наука, хората, които се занимават с нея, и колко души работят във високи технологии.",
+      en: "Money for science, the people who do it, and how many work in high technology.",
+    },
+    headline: { series: "sci-rd", mode: "level", decimals: 2, suffix: PCT, label: { bg: "от БВП отива за наука и развойна дейност", en: "of GDP goes to research and development" } },
+    sections: [
+      {
+        title: { bg: "Пари за наука", en: "Money for science" },
+        lead: { bg: "В евро сумата расте, но като дял от икономиката стои под нивото отпреди десет години.", en: "In euro the sum is growing, but as a share of the economy it is below its level ten years ago." },
+        series: ["sci-rd", "sci-rd-eur"],
+      },
+      {
+        title: { bg: "Кой прави науката", en: "Who does the research" },
+        lead: { bg: "Повече от половината е работа на фирмите.", en: "Firms do more than half of it." },
+        bars: { series: ["sci-rd-firms", "sci-rd-state", "sci-rd-universities"], then: "2015", total: "sci-rd", whole: true, note: { bg: "Процентите в скоби са от всички пари за наука.", en: "Percentages in brackets are of all research spending." } },
+      },
+      { title: { bg: "Хора и идеи", en: "People and ideas" }, series: ["sci-researchers", "sci-stem", "sci-patents"] },
+      { title: { bg: "Работа с технологии", en: "Working with technology" }, series: ["sci-ict", "sci-hightech", "digi-ai-firms"] },
     ],
   },
   {

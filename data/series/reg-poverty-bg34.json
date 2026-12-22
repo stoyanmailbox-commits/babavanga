@@ -1,0 +1,102 @@
+{
+ "id": "reg-poverty-bg34",
+ "title": {
+  "bg": "Под прага на бедност: Югоизточен",
+  "en": "Below the poverty line: South-East"
+ },
+ "unit": {
+  "bg": "% от хората",
+  "en": "% of people"
+ },
+ "group": "regions",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li41/default/table",
+  "dataset": "ilc_li41"
+ },
+ "fetchedAt": "2026-12-22T21:39:59.803Z",
+ "sourceUpdated": "2026-10-20T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 22.5
+  },
+  {
+   "period": "2009",
+   "value": 22.8
+  },
+  {
+   "period": "2010",
+   "value": 25.1
+  },
+  {
+   "period": "2011",
+   "value": 23.9
+  },
+  {
+   "period": "2012",
+   "value": 24
+  },
+  {
+   "period": "2013",
+   "value": 25
+  },
+  {
+   "period": "2014",
+   "value": 23.9
+  },
+  {
+   "period": "2015",
+   "value": 22.8
+  },
+  {
+   "period": "2016",
+   "value": 22.6
+  },
+  {
+   "period": "2017",
+   "value": 26.2
+  },
+  {
+   "period": "2018",
+   "value": 22.5
+  },
+  {
+   "period": "2019",
+   "value": 24.9
+  },
+  {
+   "period": "2020",
+   "value": 30.1
+  },
+  {
+   "period": "2021",
+   "value": 27
+  },
+  {
+   "period": "2022",
+   "value": 25.3
+  },
+  {
+   "period": "2023",
+   "value": 22.4
+  },
+  {
+   "period": "2024",
+   "value": 25.1
+  },
+  {
+   "period": "2025",
+   "value": 27
+  }
+ ]
+}

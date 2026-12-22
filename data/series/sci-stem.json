@@ -1,0 +1,84 @@
+{
+ "id": "sci-stem",
+ "title": {
+  "bg": "Завършили наука и техника",
+  "en": "Science and technology graduates"
+ },
+ "unit": {
+  "bg": "на 1000 души на 20–29 г.",
+  "en": "per 1,000 people aged 20–29"
+ },
+ "group": "science",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "notes": {
+  "bg": "Природни науки, математика, информатика, инженерство и строителство.",
+  "en": "Natural sciences, mathematics, computing, engineering and construction."
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_grad04/default/table",
+  "dataset": "educ_uoe_grad04"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.595Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2013",
+   "value": 14.6
+  },
+  {
+   "period": "2014",
+   "value": 14.2
+  },
+  {
+   "period": "2015",
+   "value": 15.8
+  },
+  {
+   "period": "2016",
+   "value": 15.2
+  },
+  {
+   "period": "2017",
+   "value": 15.8
+  },
+  {
+   "period": "2018",
+   "value": 15.2
+  },
+  {
+   "period": "2019",
+   "value": 15.8
+  },
+  {
+   "period": "2020",
+   "value": 15
+  },
+  {
+   "period": "2021",
+   "value": 16.5
+  },
+  {
+   "period": "2022",
+   "value": 16.8
+  },
+  {
+   "period": "2023",
+   "value": 16.4
+  },
+  {
+   "period": "2024",
+   "value": 17
+  },
+  {
+   "period": "2025",
+   "value": 18.4
+  }
+ ]
+}

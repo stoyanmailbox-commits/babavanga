@@ -1,0 +1,103 @@
+{
+ "id": "cul-theatre",
+ "title": {
+  "bg": "Посещения в театрите",
+  "en": "Theatre visits"
+ },
+ "unit": {
+  "bg": "посещения за годината",
+  "en": "visits in the year"
+ },
+ "noForecast": true,
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/728",
+  "dataset": "Infostat 728"
+ },
+ "fetchedAt": "2026-12-22T21:36:52.884Z",
+ "observations": [
+  {
+   "period": "2007",
+   "value": 1636016
+  },
+  {
+   "period": "2008",
+   "value": 1678891
+  },
+  {
+   "period": "2009",
+   "value": 1611217
+  },
+  {
+   "period": "2010",
+   "value": 1677405
+  },
+  {
+   "period": "2011",
+   "value": 1929702
+  },
+  {
+   "period": "2012",
+   "value": 1921978
+  },
+  {
+   "period": "2013",
+   "value": 2178249
+  },
+  {
+   "period": "2014",
+   "value": 2302217
+  },
+  {
+   "period": "2015",
+   "value": 2168625
+  },
+  {
+   "period": "2016",
+   "value": 2295343
+  },
+  {
+   "period": "2017",
+   "value": 2221693
+  },
+  {
+   "period": "2018",
+   "value": 2388823
+  },
+  {
+   "period": "2019",
+   "value": 2516121
+  },
+  {
+   "period": "2020",
+   "value": 768521
+  },
+  {
+   "period": "2021",
+   "value": 885408
+  },
+  {
+   "period": "2022",
+   "value": 1711639
+  },
+  {
+   "period": "2023",
+   "value": 2248774
+  },
+  {
+   "period": "2024",
+   "value": 2303635
+  },
+  {
+   "period": "2025",
+   "value": 2303435
+  }
+ ]
+}

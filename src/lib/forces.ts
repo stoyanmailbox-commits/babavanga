@@ -129,6 +129,40 @@ export const FORCES: Record<string, Forces> = {
     ],
     without: l("Сватбите, разводите, децата извън брак, напускането на дома и големината на домакинството нямат прогноза: „без промяна“ познаваше поне толкова добре.", "Weddings, divorces, births outside marriage, leaving home and household size have no forecast: \"no change\" did at least as well."),
   },
+  pensions: {
+    lead: l("Хората, които ще навършат 65 в близките години, са вече родени и преброени. Затова делът на възрастните се предвижда сравнително точно. Разходите за пенсии са по-несигурни, защото зависят и от решенията на държавата.", "The people who will turn 65 in the coming years are already born and counted. So the share of older people can be foreseen fairly accurately. Spending on pensions is less certain, because it also depends on government decisions."),
+    forces: [
+      { id: "pop-share-65", why: l("Колкото повече са възрастните, толкова повече пенсии се плащат.", "The more older people there are, the more pensions are paid.") },
+      { id: "wage-annual", why: l("Осигуровките се плащат от заплатите, а по-високите заплати вдигат и пенсиите.", "Contributions are paid out of wages, and higher wages raise pensions too.") },
+      { id: "hicp-total", why: l("Пенсиите се увеличават всяка година и според цените.", "Pensions are raised every year partly in line with prices.") },
+    ],
+    without: l("Останалите нямат прогноза: „без промяна“ беше почти толкова точно или по-точно.", "The rest have no forecast: \"no change\" was nearly as accurate or better."),
+  },
+  science: {
+    lead: l("Делът на хората в ИТ и високите технологии расте бавно, но устойчиво, затова посоката му се предвижда. Парите за наука се движат на скокове, според отделни проекти и бюджети.", "The share of people in IT and high technology grows slowly but steadily, so its direction can be foreseen. Money for science moves in jumps, with individual projects and budgets."),
+    forces: [
+      { id: "sci-stem", why: l("Повече завършили означават повече хора, които могат да поемат тази работа.", "More graduates mean more people able to take these jobs.") },
+      { id: "digi-ai-firms", why: l("Фирмите, които въвеждат нови технологии, търсят хора за тях.", "Firms that adopt new technology look for people to run it.") },
+    ],
+    without: l("Делът на парите за наука, учените и патентите нямат прогноза: „без промяна“ беше почти толкова точно или по-точно. При сумата в евро вероятният диапазон беше твърде широк. За завършилите и изкуствения интелект годините са твърде малко за проверка.", "Research spending as a share, researchers and patents have no forecast: \"no change\" was nearly as accurate or better. For the sum in euro the likely range was too wide. For graduates and artificial intelligence there are too few years to test."),
+  },
+  regions: {
+    lead: l("България догонва Европа от години и това става постепенно, затова прогнозата е сравнително точна. БВП на човек в евро расте и заради цените, не само заради по-голямото производство.", "Bulgaria has been catching up with Europe for years, and it happens gradually, so the forecast is fairly accurate. GDP per person in euro also grows because of prices, not only because more is produced."),
+    forces: [
+      { id: "gdp-growth", why: l("Колко повече произвежда страната, след като се махне поскъпването.", "How much more the country produces, with price rises taken out.") },
+      { id: "ctx-employment", why: l("Колкото повече хора работят, толкова повече се произвежда.", "The more people work, the more is produced.") },
+      { id: "pop-total", why: l("Произведеното се дели на броя на жителите.", "What is produced is divided by the number of residents.") },
+    ],
+    without: l("Областите и районите са показани без прогноза: една голяма централа или завод може да премести числото на цяла област за година.", "Districts and regions are shown without a forecast: a single large power plant or factory can move a whole district's figure within a year."),
+  },
+  culture: {
+    lead: l("Вестниците намаляват година след година, затова броят им се предвижда сравнително точно. Посещенията зависят от заглавията и събитията през годината и не следват такава посока.", "Newspapers have been disappearing year after year, so their number can be foreseen fairly accurately. Visits depend on the year's titles and events and follow no such direction."),
+    forces: [
+      { id: "digi-news", why: l("Колко хора четат новините в интернет.", "How many people read the news online.") },
+      { id: "pop-total", why: l("По-малко хора означават и по-малко читатели.", "Fewer people also mean fewer readers.") },
+    ],
+    without: l("Останалите нямат прогноза. За кината, театрите, музеите и книгите „без промяна“ познаваше поне толкова добре, дори когато годините на COVID-19 се изгладят. При концертите и тиража на вестниците вероятният диапазон беше твърде широк.", "The rest have no forecast. For cinemas, theatres, museums and books \"no change\" did at least as well, even with the COVID-19 years smoothed over. For concerts and newspaper copies the likely range was too wide."),
+  },
   labour: {
     lead: l("Заетостта следва икономиката със закъснение: фирмите първо усещат по-малко поръчки, после спират да наемат и чак накрая съкращават.", "Jobs follow the economy with a delay: firms first see fewer orders, then stop hiring, and only then let people go."),
     forces: [

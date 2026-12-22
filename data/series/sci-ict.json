@@ -1,0 +1,116 @@
+{
+ "id": "sci-ict",
+ "title": {
+  "bg": "ИТ специалисти",
+  "en": "IT specialists"
+ },
+ "unit": {
+  "bg": "% от заетите",
+  "en": "% of people in work"
+ },
+ "group": "science",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspt/default/table",
+  "dataset": "isoc_sks_itspt"
+ },
+ "fetchedAt": "2026-12-22T21:36:24.744Z",
+ "sourceUpdated": "2026-04-17T23:00:00+0200",
+ "observations": [
+  {
+   "period": "2004",
+   "value": 2.2
+  },
+  {
+   "period": "2005",
+   "value": 2.2
+  },
+  {
+   "period": "2006",
+   "value": 2.4
+  },
+  {
+   "period": "2007",
+   "value": 2.4
+  },
+  {
+   "period": "2008",
+   "value": 2.4
+  },
+  {
+   "period": "2009",
+   "value": 2.4
+  },
+  {
+   "period": "2010",
+   "value": 2.5
+  },
+  {
+   "period": "2011",
+   "value": 2.2
+  },
+  {
+   "period": "2012",
+   "value": 2.5
+  },
+  {
+   "period": "2013",
+   "value": 2.5
+  },
+  {
+   "period": "2014",
+   "value": 2.5
+  },
+  {
+   "period": "2015",
+   "value": 2.9
+  },
+  {
+   "period": "2016",
+   "value": 3
+  },
+  {
+   "period": "2017",
+   "value": 3.1
+  },
+  {
+   "period": "2018",
+   "value": 3.3
+  },
+  {
+   "period": "2019",
+   "value": 3
+  },
+  {
+   "period": "2020",
+   "value": 3.3
+  },
+  {
+   "period": "2021",
+   "value": 3.5
+  },
+  {
+   "period": "2022",
+   "value": 3.8
+  },
+  {
+   "period": "2023",
+   "value": 4.3
+  },
+  {
+   "period": "2024",
+   "value": 4.6
+  },
+  {
+   "period": "2025",
+   "value": 4.8
+  }
+ ]
+}

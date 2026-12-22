@@ -1,0 +1,111 @@
+{
+ "id": "cul-papers-copies",
+ "title": {
+  "bg": "Отпечатани вестници",
+  "en": "Newspapers printed"
+ },
+ "unit": {
+  "bg": "хил. броя за годината",
+  "en": "thousand copies in the year"
+ },
+ "noForecast": true,
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1469",
+  "dataset": "Infostat 1469"
+ },
+ "fetchedAt": "2026-12-22T21:36:53.562Z",
+ "observations": [
+  {
+   "period": "2005",
+   "value": 310023
+  },
+  {
+   "period": "2006",
+   "value": 325733
+  },
+  {
+   "period": "2007",
+   "value": 338590
+  },
+  {
+   "period": "2008",
+   "value": 370789
+  },
+  {
+   "period": "2009",
+   "value": 355600
+  },
+  {
+   "period": "2010",
+   "value": 340812
+  },
+  {
+   "period": "2011",
+   "value": 373111
+  },
+  {
+   "period": "2012",
+   "value": 374660
+  },
+  {
+   "period": "2013",
+   "value": 324310
+  },
+  {
+   "period": "2014",
+   "value": 315712
+  },
+  {
+   "period": "2015",
+   "value": 267346
+  },
+  {
+   "period": "2016",
+   "value": 229008
+  },
+  {
+   "period": "2017",
+   "value": 196288
+  },
+  {
+   "period": "2018",
+   "value": 216037
+  },
+  {
+   "period": "2019",
+   "value": 169261
+  },
+  {
+   "period": "2020",
+   "value": 123286.5
+  },
+  {
+   "period": "2021",
+   "value": 119588.06
+  },
+  {
+   "period": "2022",
+   "value": 102819.139
+  },
+  {
+   "period": "2023",
+   "value": 87243.12
+  },
+  {
+   "period": "2024",
+   "value": 95622.768
+  },
+  {
+   "period": "2025",
+   "value": 88500.917
+  }
+ ]
+}

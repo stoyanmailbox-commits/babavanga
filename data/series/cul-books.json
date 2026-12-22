@@ -1,0 +1,111 @@
+{
+ "id": "cul-books",
+ "title": {
+  "bg": "Издадени книги",
+  "en": "Books published"
+ },
+ "unit": {
+  "bg": "заглавия за годината",
+  "en": "titles in the year"
+ },
+ "noForecast": true,
+ "notes": {
+  "bg": "Книги и брошури.",
+  "en": "Books and pamphlets."
+ },
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1476",
+  "dataset": "Infostat 1476"
+ },
+ "fetchedAt": "2026-12-22T21:36:54.414Z",
+ "observations": [
+  {
+   "period": "2006",
+   "value": 6562
+  },
+  {
+   "period": "2007",
+   "value": 6648
+  },
+  {
+   "period": "2008",
+   "value": 6767
+  },
+  {
+   "period": "2009",
+   "value": 6491
+  },
+  {
+   "period": "2010",
+   "value": 4614
+  },
+  {
+   "period": "2011",
+   "value": 5078
+  },
+  {
+   "period": "2012",
+   "value": 8263
+  },
+  {
+   "period": "2013",
+   "value": 6853
+  },
+  {
+   "period": "2014",
+   "value": 7515
+  },
+  {
+   "period": "2015",
+   "value": 9320
+  },
+  {
+   "period": "2016",
+   "value": 8530
+  },
+  {
+   "period": "2017",
+   "value": 10068
+  },
+  {
+   "period": "2018",
+   "value": 9842
+  },
+  {
+   "period": "2019",
+   "value": 9516
+  },
+  {
+   "period": "2020",
+   "value": 10769
+  },
+  {
+   "period": "2021",
+   "value": 11700
+  },
+  {
+   "period": "2022",
+   "value": 11828
+  },
+  {
+   "period": "2023",
+   "value": 10361
+  },
+  {
+   "period": "2024",
+   "value": 10143
+  },
+  {
+   "period": "2025",
+   "value": 10267
+  }
+ ]
+}

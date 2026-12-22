@@ -1,3 +1,4 @@
+import { DISTRICTS, REGIONS } from "../../../src/lib/regions";
 import { runDefs, type Def } from "./eurostat";
 import { FC, l, make, rate } from "./topics";
 
@@ -13,6 +14,9 @@ import { FC, l, make, rate } from "./topics";
  * emissions and dust deaths did no better than "no change". Housing over 40% of income (16%, range
  * 4 to 11%); making ends meet (11%), old-age poverty (2%), weddings, divorces, births outside marriage,
  * leaving home, household size, unexpected bills, holidays and meat: little or no better. The rest have too few years to test.
+ * Pension spending against GDP, working life, years left at 65 and research spending against GDP did worse than
+ * "no change"; pensioners (4%), pensions against pay (10%), researchers (5%) and patents (11%) little better.
+ * Research spending in euro passed (23%), but with a likely range of 628 to 1,137 million.
  */
 // reported by environment, transport and aviation authorities rather than the statistics office
 const EUROSTAT = { credit: l("Евростат", "Eurostat") };
@@ -92,5 +96,47 @@ const FAMILY = make("family", {}, [
   ["fam-household", "ilc_lvph01", {}, l("Хора в едно домакинство", "People in a household"), l("средно", "on average")],
 ]);
 
-export const MORE_DEFS: Def[] = [...ENVIRONMENT, ...TRANSPORT, ...DIGITAL, ...LIVING, ...FAMILY];
+const PENSIONS = make("pensions", {}, [
+  ["pen-old-ratio", "demo_pjanind", { indic_de: "OLDDEP1" }, l("Възрастни на 100 души в трудоспособна възраст", "Older people per 100 of working age"), l("души над 65 г. на 100 души на 15–64 г.", "people aged 65+ per 100 aged 15–64"), FC],
+  ["pen-recipients", "spr_pns_ben", { sex: "T", spdepb: "TOTAL", spdepm: "TOTAL" }, l("Хора, които получават пенсия", "People receiving a pension"), l("души", "people"), { decimals: 0, notes: l("Всички видове пенсии: за старост, инвалидност и наследствени. Всеки човек е броен веднъж.", "All kinds of pension: old-age, disability and survivors'. Each person is counted once.") }],
+  ["pen-spending", "spr_exp_pens", { spdepb: "TOTAL", spdepm: "TOTAL", unit: "MIO_EUR" }, l("Разходи за пенсии", "Spending on pensions"), l("млн. € годишно", "€ million a year"), { decimals: 0, ...FC }],
+  ["pen-spending-gdp", "spr_exp_pens", { spdepb: "TOTAL", spdepm: "TOTAL", unit: "PC_GDP" }, l("Разходи за пенсии спрямо икономиката", "Spending on pensions against the economy"), l("% от БВП", "% of GDP"), rate],
+  ["pen-pay-ratio", "ilc_pnp3", { sex: "T" }, l("Пенсия спрямо заплата", "Pension against pay"), l("€ пенсия на всяко 1 € заплата", "€ of pension per €1 of pay"), { decimals: 2, notes: l("Типичната пенсия на хората на 65–74 г. спрямо типичното заплащане на хората на 50–59 г.", "The typical pension of people aged 65–74 against the typical pay of people aged 50–59.") }],
+  ["pen-work-older", "lfsi_emp_a", { indic_em: "EMP_LFS", sex: "T", age: "Y55-64", unit: "PC_POP" }, l("Работещи на 55–64 г.", "People aged 55–64 in work"), l("% от хората на тази възраст", "% of people that age"), { ...rate, ...FC }],
+  ["pen-working-life", "lfsi_dwl_a", { sex: "T" }, l("Очакван трудов живот", "Expected working life"), l("години", "years"), { notes: l("Колко години се очаква да работи човек, който днес е на 15.", "How many years a person who is 15 today is expected to work.") }],
+  ["pen-years-left", "demo_mlexpec", { sex: "T", age: "Y65" }, l("Години живот след 65", "Years of life after 65"), l("години", "years"), { notes: l("Колко още живее средно човек, навършил 65 години.", "How much longer a person who has turned 65 lives on average.") }],
+]);
+
+const rd = (sectperf: string, unit = "PC_GDP") => ({ sectperf, unit });
+const GDP = l("% от БВП", "% of GDP");
+const WORKERS = l("% от заетите", "% of people in work");
+const SCIENCE = make("science", { ...rate }, [
+  ["sci-rd", "rd_e_gerdtot", rd("TOTAL"), l("Пари за наука и развойна дейност", "Spending on research and development"), GDP, { decimals: 2 }],
+  ["sci-rd-eur", "rd_e_gerdtot", rd("TOTAL", "MIO_EUR"), l("Пари за наука и развойна дейност, в евро", "Spending on research and development, in euro"), l("млн. €", "€ million"), { decimals: 0, kind: undefined, since: "2000" }],
+  ["sci-rd-firms", "rd_e_gerdtot", rd("BES"), l("Фирми", "Firms"), GDP, { decimals: 2, unlisted: true }],
+  ["sci-rd-state", "rd_e_gerdtot", rd("GOV"), l("Държавни институти", "State institutes"), GDP, { decimals: 2, unlisted: true }],
+  ["sci-rd-universities", "rd_e_gerdtot", rd("HES"), l("Университети", "Universities"), GDP, { decimals: 2, unlisted: true }],
+  ["sci-researchers", "rd_p_persocc", { sectperf: "TOTAL", sex: "T", prof_pos: "RSE", unit: "FTE" }, l("Учени и изследователи", "Researchers"), l("души на пълно работно време", "full-time equivalents"), { decimals: 0, kind: undefined, since: "2000" }],
+  ["sci-stem", "educ_uoe_grad04", { isced11: "ED5-8", sex: "T" }, l("Завършили наука и техника", "Science and technology graduates"), l("на 1000 души на 20–29 г.", "per 1,000 people aged 20–29"), { kind: undefined, notes: l("Природни науки, математика, информатика, инженерство и строителство.", "Natural sciences, mathematics, computing, engineering and construction.") }],
+  ["sci-patents", "pat_ep_tot", { coop_ptn: "APPL", unit: "NR" }, l("Заявки за европейски патенти", "European patent applications"), l("за годината", "in the year"), { decimals: 0, kind: undefined, ...EUROSTAT }],
+  ["sci-ict", "isoc_sks_itspt", { unit: "PC_EMP" }, l("ИТ специалисти", "IT specialists"), WORKERS, FC],
+  ["sci-hightech", "htec_emp_nat2", { nace_r2: "HTC", sex: "T", unit: "PC_EMP" }, l("Работещи във високи технологии", "People working in high technology"), WORKERS, { ...FC, notes: l("Производство на лекарства, електроника и самолети, а също телекомуникации, софтуер и научни услуги.", "Making medicines, electronics and aircraft, and also telecoms, software and research services.") }],
+]);
+
+const perPerson = l("€ на човек", "€ per person");
+const each = (names: Record<string, { bg: string; en: string }>, id: string, dataset: string, filters: Record<string, string>, bg: string, en: string, unit: { bg: string; en: string }, extra: Partial<Def>) =>
+  make("regions", { unlisted: true, credit: l("Евростат / НСИ", "Eurostat / NSI"), ...extra }, Object.entries(names).map(([geo, n]) => [`${id}-${geo.toLowerCase()}`, dataset, { geo, ...filters }, l(`${bg}: ${n.bg}`, `${en}: ${n.en}`), unit]));
+const PRODUCED = l("Стойността на всичко произведено за годината, разделена на броя на жителите. Не е доход.", "The value of everything produced in the year, divided by the number of residents. It is not income.");
+const COMPARED: Def[] = [
+  ...make("regions", {}, [
+    ["reg-gdp", "nama_10_pc", { unit: "CP_EUR_HAB", na_item: "B1GQ" }, l("БВП на човек", "GDP per person"), perPerson, { decimals: 0, ...FC, notes: PRODUCED }],
+    ["reg-gdp-eu", "nama_10_pc", { unit: "PC_EU27_2020_HAB_MPPS_CP", na_item: "B1GQ" }, l("БВП на човек спрямо ЕС", "GDP per person against the EU"), l("% от средния за ЕС", "% of the EU average"), { decimals: 0, ...FC, ...rate, notes: l("Изчистено от разликите в цените между страните.", "Adjusted for price differences between countries.") }],
+  ]),
+  ...each(DISTRICTS, "reg-gdp", "nama_10r_3gdp", { unit: "EUR_HAB" }, "БВП на човек", "GDP per person", perPerson, { decimals: 0 }),
+  ...each(REGIONS, "reg-unemployment", "lfst_r_lfu3rt", { unit: "PC", sex: "T", age: "Y15-74", isced11: "TOTAL" }, "Безработица", "Unemployment", l("% от работната сила", "% of the labour force"), rate),
+  ...each(REGIONS, "reg-employment", "lfst_r_lfe2emprt", { unit: "PC", sex: "T", age: "Y20-64" }, "Заетост", "Employment", l("% от хората на 20–64 г.", "% of people aged 20–64"), rate),
+  ...each(REGIONS, "reg-poverty", "ilc_li41", {}, "Под прага на бедност", "Below the poverty line", OFPEOPLE, rate),
+];
+
+export const MORE_DEFS: Def[] = [...ENVIRONMENT, ...TRANSPORT, ...DIGITAL, ...LIVING, ...FAMILY, ...PENSIONS, ...SCIENCE, ...COMPARED];
 export const run = () => runDefs(MORE_DEFS);

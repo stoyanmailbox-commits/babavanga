@@ -14,10 +14,10 @@ const RISE_IS_BAD: (string | RegExp)[] = [
   "fin-debt", "fin-debt-eur",
   /^safe-/,
   /^env-(pm25|sox|nox|waste)/, "trans-road-ghg",
-  "sav-consumer-rate", /^living-(?!satisfaction)/,
+  "sav-consumer-rate", /^living-(?!satisfaction)/, "pen-old-ratio",
 ];
 /** Neither direction is good or bad in itself: spending shares, for one, are choices. */
-const NEUTRAL: (string | RegExp)[] = [/^fin-spend/, "fin-revenue", "energy-gen-coal", "energy-gen-total", "trade-imports", "mortgage-outstanding", "health-beds", "agri-land-price", "agri-pasture-price", "trans-cars", "trans-new-cars", /^trans-fuel-/, "digi-social", /^fam-/, "sav-overnight", "sav-term", "sav-consumer-loans"];
+const NEUTRAL: (string | RegExp)[] = [/^fin-spend/, "fin-revenue", "energy-gen-coal", "energy-gen-total", "trade-imports", "mortgage-outstanding", "health-beds", "agri-land-price", "agri-pasture-price", "trans-cars", "trans-new-cars", /^trans-fuel-/, "digi-social", /^fam-/, "sav-overnight", "sav-term", "sav-consumer-loans", "pen-recipients", /^pen-spending/, /^cul-papers/];
 
 const has = (list: (string | RegExp)[], id: string) => list.some((x) => (typeof x === "string" ? x === id : x.test(id)));
 

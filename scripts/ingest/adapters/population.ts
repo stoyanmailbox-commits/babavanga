@@ -1,6 +1,7 @@
 import { fetchIfChanged, forget } from "../../lib/http";
 import { decode, eurostatUrl, type JsonStat } from "../../lib/jsonstat";
 import { writeSeries } from "../../lib/store";
+import { DISTRICTS } from "../../../src/lib/regions";
 import type { Series } from "../../../src/lib/series";
 
 /**
@@ -14,36 +15,7 @@ const SRC = (dataset: string, en = "Eurostat / NSI", bg = "Евростат / Н
   dataset,
 });
 
-export const DISTRICTS: Record<string, { bg: string; en: string }> = {
-  BG311: { bg: "Видин", en: "Vidin" },
-  BG312: { bg: "Монтана", en: "Montana" },
-  BG313: { bg: "Враца", en: "Vratsa" },
-  BG314: { bg: "Плевен", en: "Pleven" },
-  BG315: { bg: "Ловеч", en: "Lovech" },
-  BG321: { bg: "Велико Търново", en: "Veliko Tarnovo" },
-  BG322: { bg: "Габрово", en: "Gabrovo" },
-  BG323: { bg: "Русе", en: "Ruse" },
-  BG324: { bg: "Разград", en: "Razgrad" },
-  BG325: { bg: "Силистра", en: "Silistra" },
-  BG331: { bg: "Варна", en: "Varna" },
-  BG332: { bg: "Добрич", en: "Dobrich" },
-  BG333: { bg: "Шумен", en: "Shumen" },
-  BG334: { bg: "Търговище", en: "Targovishte" },
-  BG341: { bg: "Бургас", en: "Burgas" },
-  BG342: { bg: "Сливен", en: "Sliven" },
-  BG343: { bg: "Ямбол", en: "Yambol" },
-  BG344: { bg: "Стара Загора", en: "Stara Zagora" },
-  BG411: { bg: "София (столица)", en: "Sofia (capital)" },
-  BG412: { bg: "София (област)", en: "Sofia (province)" },
-  BG413: { bg: "Благоевград", en: "Blagoevgrad" },
-  BG414: { bg: "Перник", en: "Pernik" },
-  BG415: { bg: "Кюстендил", en: "Kyustendil" },
-  BG421: { bg: "Пловдив", en: "Plovdiv" },
-  BG422: { bg: "Хасково", en: "Haskovo" },
-  BG423: { bg: "Пазарджик", en: "Pazardzhik" },
-  BG424: { bg: "Смолян", en: "Smolyan" },
-  BG425: { bg: "Кърджали", en: "Kardzhali" },
-};
+export { DISTRICTS };
 
 type Job = {
   dataset: string;

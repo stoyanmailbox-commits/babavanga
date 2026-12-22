@@ -22,11 +22,12 @@ const TYPES: { key: string; match: RegExp; name: L10n }[] = [
   { key: "existing", match: /^Existing/, name: { bg: "съществуващи жилища", en: "existing dwellings" } },
 ];
 
-const src = (id: number): Series["source"] => ({
+export const infostatSource = (id: number): Series["source"] => ({
   name: { bg: "НСИ, Инфостат", en: "NSI Infostat" },
   url: `https://www.nsi.bg/en/infostat/${id}`,
   dataset: `Infostat ${id}`,
 });
+const src = infostatSource;
 const toObs = (rows: InfostatRecord[]) => rows.map((r) => ({ period: infostatPeriod(r.dims), value: r.value })).sort((a, b) => a.period.localeCompare(b.period));
 const now = () => new Date().toISOString();
 

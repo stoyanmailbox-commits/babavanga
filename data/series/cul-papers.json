@@ -1,0 +1,110 @@
+{
+ "id": "cul-papers",
+ "title": {
+  "bg": "Вестници",
+  "en": "Newspapers"
+ },
+ "unit": {
+  "bg": "различни вестника",
+  "en": "different newspapers"
+ },
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1469",
+  "dataset": "Infostat 1469"
+ },
+ "fetchedAt": "2026-12-22T21:36:53.562Z",
+ "observations": [
+  {
+   "period": "2005",
+   "value": 423
+  },
+  {
+   "period": "2006",
+   "value": 446
+  },
+  {
+   "period": "2007",
+   "value": 448
+  },
+  {
+   "period": "2008",
+   "value": 438
+  },
+  {
+   "period": "2009",
+   "value": 436
+  },
+  {
+   "period": "2010",
+   "value": 359
+  },
+  {
+   "period": "2011",
+   "value": 369
+  },
+  {
+   "period": "2012",
+   "value": 354
+  },
+  {
+   "period": "2013",
+   "value": 307
+  },
+  {
+   "period": "2014",
+   "value": 295
+  },
+  {
+   "period": "2015",
+   "value": 283
+  },
+  {
+   "period": "2016",
+   "value": 262
+  },
+  {
+   "period": "2017",
+   "value": 245
+  },
+  {
+   "period": "2018",
+   "value": 239
+  },
+  {
+   "period": "2019",
+   "value": 223
+  },
+  {
+   "period": "2020",
+   "value": 209
+  },
+  {
+   "period": "2021",
+   "value": 201
+  },
+  {
+   "period": "2022",
+   "value": 191
+  },
+  {
+   "period": "2023",
+   "value": 180
+  },
+  {
+   "period": "2024",
+   "value": 178
+  },
+  {
+   "period": "2025",
+   "value": 167
+  }
+ ]
+}

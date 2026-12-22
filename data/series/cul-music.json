@@ -1,0 +1,107 @@
+{
+ "id": "cul-music",
+ "title": {
+  "bg": "Посещения на концерти и танцови спектакли",
+  "en": "Visits to concerts and dance shows"
+ },
+ "unit": {
+  "bg": "посещения за годината",
+  "en": "visits in the year"
+ },
+ "noForecast": true,
+ "notes": {
+  "bg": "Само на професионалните музикални и танцови състави.",
+  "en": "Shows by professional music and dance companies only."
+ },
+ "freq": "A",
+ "decimals": 0,
+ "group": "culture",
+ "noIndicator": true,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/731",
+  "dataset": "Infostat 731"
+ },
+ "fetchedAt": "2026-12-22T21:36:53.136Z",
+ "observations": [
+  {
+   "period": "2007",
+   "value": 783411
+  },
+  {
+   "period": "2008",
+   "value": 841737
+  },
+  {
+   "period": "2009",
+   "value": 575899
+  },
+  {
+   "period": "2010",
+   "value": 808809
+  },
+  {
+   "period": "2011",
+   "value": 641685
+  },
+  {
+   "period": "2012",
+   "value": 979044
+  },
+  {
+   "period": "2013",
+   "value": 671263
+  },
+  {
+   "period": "2014",
+   "value": 735110
+  },
+  {
+   "period": "2015",
+   "value": 782310
+  },
+  {
+   "period": "2016",
+   "value": 756109
+  },
+  {
+   "period": "2017",
+   "value": 781513
+  },
+  {
+   "period": "2018",
+   "value": 780847
+  },
+  {
+   "period": "2019",
+   "value": 698343
+  },
+  {
+   "period": "2020",
+   "value": 232592
+  },
+  {
+   "period": "2021",
+   "value": 292540
+  },
+  {
+   "period": "2022",
+   "value": 744266
+  },
+  {
+   "period": "2023",
+   "value": 899545
+  },
+  {
+   "period": "2024",
+   "value": 540372
+  },
+  {
+   "period": "2025",
+   "value": 830519
+  }
+ ]
+}
