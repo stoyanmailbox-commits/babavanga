@@ -1,0 +1,88 @@
+{
+ "id": "health-d-circulatory-85",
+ "title": {
+  "bg": "Сърдечносъдови болести, 85 и повече г.",
+  "en": "Heart and circulatory disease, 85 and over"
+ },
+ "unit": {
+  "bg": "починали",
+  "en": "deaths"
+ },
+ "group": "health-age",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "unlisted": true,
+ "dims": {
+  "age": "85"
+ },
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table",
+  "dataset": "hlth_cd_aro"
+ },
+ "fetchedAt": "2026-12-22T20:48:23.296Z",
+ "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 18097
+  },
+  {
+   "period": "2012",
+   "value": 19140
+  },
+  {
+   "period": "2013",
+   "value": 18614
+  },
+  {
+   "period": "2014",
+   "value": 20184
+  },
+  {
+   "period": "2015",
+   "value": 21205
+  },
+  {
+   "period": "2016",
+   "value": 20879
+  },
+  {
+   "period": "2017",
+   "value": 21874
+  },
+  {
+   "period": "2018",
+   "value": 21959
+  },
+  {
+   "period": "2019",
+   "value": 22440
+  },
+  {
+   "period": "2020",
+   "value": 24076
+  },
+  {
+   "period": "2021",
+   "value": 25659
+  },
+  {
+   "period": "2022",
+   "value": 22952
+  },
+  {
+   "period": "2023",
+   "value": 19496
+  },
+  {
+   "period": "2024",
+   "value": 19038
+  }
+ ]
+}
