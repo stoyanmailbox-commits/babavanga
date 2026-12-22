@@ -166,7 +166,7 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
               initialLimit={20}
             />
             <p className="t-small mt-3 text-ink-muted">
-              {bg ? "Население към 31 декември. Източник: НСИ, отворени данни (набор 1169)." : "Population on 31 December. Source: NSI open data (dataset 1169)."} {municipalities.notes}
+              {bg ? "Източник: НСИ, отворени данни (набор 1169)." : "Source: NSI open data (dataset 1169)."} {municipalities.notes}
             </p>
           </div>
         </section>

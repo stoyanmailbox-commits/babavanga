@@ -152,5 +152,26 @@ curl "https://data-api.ecb.europa.eu/service/data/MIR/M.BG.B.A2C.A.R.A.2250.EUR.
 
 - **While nsi.bg is down:** the job reports HTTP 503 and keeps the last good data.
 - **Fallback:** set `NSI_OPENDATA_BASE` to another URL, or to a local folder (`file:///path`) containing `<id>-data.csv` and `<id>-codes.csv` as downloaded from NSI. Series then say in their notes that they come from a copy.
-- **Current data** came from the Internet Archive copies: permits to Q3 2023, municipalities to 2015. The municipality section of the population page stays hidden until the table is within two years of the district data.
+- **Current data** is live from nsi.bg since 2026-12-22: permits to Q3 2026, municipalities to 2025. It was first seeded from Internet Archive copies.
 - **No forecasts** for district permits (lumpy counts), nor for any series whose latest value is too old: more than 18 months for monthly and quarterly data, 30 months for yearly data.
+
+## Update 2026-12-22: NSI is back, and Infostat is readable
+
+nsi.bg, its open data and a rebuilt Infostat (`https://www.nsi.bg/en/infostat`, about 1,900 datasets) are all online. data.egov.bg still returns 403.
+
+### Infostat connector (`scripts/lib/infostat.ts`, `scripts/ingest/adapters/infostat.ts`)
+
+- **How it works:** GET `/en/infostat/<id>` for the filter options, then POST them all back as JSON in `filters[__dataJSON]`. The answer is the whole dataset as one HTML pivot table. No login or cookie needed.
+- **Datasets read:**
+
+  | id | Content | Stored as |
+  |---|---|---|
+  | 1423 | House price index, six cities, total/new/existing, from 2015 | `hpi-city-<city>-<type>` |
+  | 1943, 1939 | Number of home sales, % on a year earlier, six cities (from 2022) and country | `sales-city-<city>-<type>`, `sales-city-country-<type>` |
+  | 1939, 1933 | Number and value of home sales, national, from 2017 | `sales-count`, `sales-value` (index we chain from quarterly changes) |
+
+- **Safeguards:** the job fails, keeping the last good data, if a table's width does not match its header, if base years are mixed, or if the chained sales index drifts more than 1 point from the yearly change NSI publishes.
+- **Withheld data:** NSI has not published new-build prices for Ruse since Q4 2022 (low reliability).
+- **Next house price release:** 23 December 2026 (Q3 2026), then 26 March, 24 June and 23 September 2027.
+- **Not used:** 1434/1439, average prices per square metre by district centre. NSI stopped them in 2014.
+- **Worth adding later:** 549 (completed dwellings by district and rooms), 534 (housing stock by district), 2140 (income by district).

@@ -1,0 +1,104 @@
+{
+ "id": "sales-city-ruse-new",
+ "title": {
+  "bg": "Брой сделки с жилища, Русе: нови жилища",
+  "en": "Home sales, Ruse: new dwellings"
+ },
+ "unit": {
+  "bg": "% спрямо същото тримесечие на предходната година",
+  "en": "% on the same quarter a year earlier"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1943",
+  "dataset": "Infostat 1943"
+ },
+ "fetchedAt": "2026-12-22T17:38:28.351Z",
+ "group": "sales-city",
+ "dims": {
+  "city": "ruse",
+  "type": "new"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2022-Q1",
+   "value": 6.5
+  },
+  {
+   "period": "2022-Q2",
+   "value": -19.5
+  },
+  {
+   "period": "2022-Q3",
+   "value": -65.1
+  },
+  {
+   "period": "2022-Q4",
+   "value": -48.7
+  },
+  {
+   "period": "2023-Q1",
+   "value": -51
+  },
+  {
+   "period": "2023-Q2",
+   "value": -63.6
+  },
+  {
+   "period": "2023-Q3",
+   "value": -21.7
+  },
+  {
+   "period": "2023-Q4",
+   "value": 10.3
+  },
+  {
+   "period": "2024-Q1",
+   "value": 62.5
+  },
+  {
+   "period": "2024-Q2",
+   "value": -12.5
+  },
+  {
+   "period": "2024-Q3",
+   "value": 77.8
+  },
+  {
+   "period": "2024-Q4",
+   "value": -27.9
+  },
+  {
+   "period": "2025-Q1",
+   "value": 23.1
+  },
+  {
+   "period": "2025-Q2",
+   "value": 228.6
+  },
+  {
+   "period": "2025-Q3",
+   "value": 62.5
+  },
+  {
+   "period": "2025-Q4",
+   "value": 151.6
+  },
+  {
+   "period": "2026-Q1",
+   "value": 66.7
+  },
+  {
+   "period": "2026-Q2",
+   "value": 53.6
+  }
+ ]
+}

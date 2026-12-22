@@ -1,0 +1,214 @@
+{
+ "id": "hpi-city-sofia-existing",
+ "title": {
+  "bg": "Цени на жилищата, София: съществуващи жилища",
+  "en": "House prices, Sofia: existing dwellings"
+ },
+ "unit": {
+  "bg": "индекс, 2025 = 100",
+  "en": "index, 2025 = 100"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1423",
+  "dataset": "Infostat 1423"
+ },
+ "fetchedAt": "2026-12-22T17:38:26.335Z",
+ "group": "hpi-city",
+ "dims": {
+  "city": "sofia",
+  "type": "existing"
+ },
+ "unlisted": true,
+ "observations": [
+  {
+   "period": "2015-Q1",
+   "value": 33.53
+  },
+  {
+   "period": "2015-Q2",
+   "value": 33.69
+  },
+  {
+   "period": "2015-Q3",
+   "value": 32.91
+  },
+  {
+   "period": "2015-Q4",
+   "value": 34.8
+  },
+  {
+   "period": "2016-Q1",
+   "value": 35.38
+  },
+  {
+   "period": "2016-Q2",
+   "value": 38.43
+  },
+  {
+   "period": "2016-Q3",
+   "value": 38.24
+  },
+  {
+   "period": "2016-Q4",
+   "value": 40.03
+  },
+  {
+   "period": "2017-Q1",
+   "value": 39.73
+  },
+  {
+   "period": "2017-Q2",
+   "value": 42.03
+  },
+  {
+   "period": "2017-Q3",
+   "value": 43.34
+  },
+  {
+   "period": "2017-Q4",
+   "value": 44.55
+  },
+  {
+   "period": "2018-Q1",
+   "value": 45.11
+  },
+  {
+   "period": "2018-Q2",
+   "value": 46.26
+  },
+  {
+   "period": "2018-Q3",
+   "value": 46.15
+  },
+  {
+   "period": "2018-Q4",
+   "value": 47.34
+  },
+  {
+   "period": "2019-Q1",
+   "value": 47.49
+  },
+  {
+   "period": "2019-Q2",
+   "value": 47.71
+  },
+  {
+   "period": "2019-Q3",
+   "value": 48.91
+  },
+  {
+   "period": "2019-Q4",
+   "value": 49.08
+  },
+  {
+   "period": "2020-Q1",
+   "value": 50.82
+  },
+  {
+   "period": "2020-Q2",
+   "value": 50.02
+  },
+  {
+   "period": "2020-Q3",
+   "value": 53.49
+  },
+  {
+   "period": "2020-Q4",
+   "value": 54.62
+  },
+  {
+   "period": "2021-Q1",
+   "value": 56.6
+  },
+  {
+   "period": "2021-Q2",
+   "value": 56.09
+  },
+  {
+   "period": "2021-Q3",
+   "value": 58.23
+  },
+  {
+   "period": "2021-Q4",
+   "value": 59.23
+  },
+  {
+   "period": "2022-Q1",
+   "value": 64.59
+  },
+  {
+   "period": "2022-Q2",
+   "value": 66.98
+  },
+  {
+   "period": "2022-Q3",
+   "value": 70.84
+  },
+  {
+   "period": "2022-Q4",
+   "value": 70.4
+  },
+  {
+   "period": "2023-Q1",
+   "value": 71.96
+  },
+  {
+   "period": "2023-Q2",
+   "value": 74.5
+  },
+  {
+   "period": "2023-Q3",
+   "value": 76.05
+  },
+  {
+   "period": "2023-Q4",
+   "value": 75.92
+  },
+  {
+   "period": "2024-Q1",
+   "value": 81.53
+  },
+  {
+   "period": "2024-Q2",
+   "value": 84.23
+  },
+  {
+   "period": "2024-Q3",
+   "value": 87.16
+  },
+  {
+   "period": "2024-Q4",
+   "value": 90.29
+  },
+  {
+   "period": "2025-Q1",
+   "value": 94.95
+  },
+  {
+   "period": "2025-Q2",
+   "value": 97.72
+  },
+  {
+   "period": "2025-Q3",
+   "value": 104.39
+  },
+  {
+   "period": "2025-Q4",
+   "value": 102.93
+  },
+  {
+   "period": "2026-Q1",
+   "value": 109.98
+  },
+  {
+   "period": "2026-Q2",
+   "value": 111.06
+  }
+ ]
+}

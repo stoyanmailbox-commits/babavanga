@@ -1,0 +1,111 @@
+import { UA } from "./http";
+
+/**
+ * Reader for NSI's Infostat (https://www.nsi.bg/en/infostat), ~1,900 datasets.
+ *
+ * Each dataset page is a form of checkboxes, one group per dimension. Posting
+ * every option back as JSON returns the whole dataset as one HTML pivot table,
+ * whose header cells name their dimension in `data-field`.
+ */
+export type InfostatRecord = { dims: Record<string, string>; value: number };
+
+const text = (h: string) =>
+  h
+    .replace(/<sup[\s\S]*?<\/sup>/g, "") // footnote numbers
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const attr = (tag: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
+
+/** Every selectable option of every filter group: { HPI_Cities: ["124505", …], … }. */
+export function parseFilters(page: string): Record<string, string[]> {
+  const form = /<form id="formDetail"[\s\S]*?<\/form>/.exec(page)?.[0];
+  if (!form) throw new Error("no Infostat form on the page (site down or layout changed?)");
+  const out: Record<string, string[]> = {};
+  for (const [tag] of form.matchAll(/<input[^>]*>/g)) {
+    const field = /name="filters\[([^\]]+)\]\[\]"/.exec(tag)?.[1];
+    if (!field || attr(tag, "type") !== "checkbox" || /\bdisabled\b/.test(tag)) continue;
+    (out[field] ??= []).push(attr(tag, "value") ?? "");
+  }
+  if (!Object.keys(out).length) throw new Error("Infostat form has no filters");
+  return out;
+}
+
+/** Flattens the pivot table, honouring row and column spans. Non-numeric cells ("..", "/", blank) are skipped. */
+export function parsePivot(page: string): InfostatRecord[] {
+  const table = /<table[^>]*class="pivot"[\s\S]*?<\/table>/.exec(page)?.[0];
+  if (!table) throw new Error("no Infostat result table");
+  const colDims: Record<string, string>[] = [];
+  const spans: { field: string; label: string; left: number }[] = []; // row headers still in force
+  const out: InfostatRecord[] = [];
+  for (const [row] of table.matchAll(/<tr[\s\S]*?<\/tr>/g)) {
+    const cells = [...row.matchAll(/<(t[hd])([^>]*)>([\s\S]*?)<\/t[hd]>/g)].map((m) => ({ attrs: m[2], label: text(m[3]) }));
+    if (cells.some((c) => /pivot-col-header/.test(c.attrs))) {
+      let at = 0;
+      for (const c of cells) {
+        if (!/pivot-col-header/.test(c.attrs)) continue; // corner
+        const field = attr(c.attrs, "data-field")!;
+        for (let k = Number(attr(c.attrs, "colspan") ?? 1); k > 0; k--) (colDims[at++] ??= {})[field] = c.label;
+      }
+      continue;
+    }
+    const rowDims: Record<string, string> = {};
+    for (const s of spans) if (s.left > 0) { rowDims[s.field] = s.label; s.left--; }
+    let col = 0;
+    for (const c of cells) {
+      const field = attr(c.attrs, "data-field");
+      if (field) {
+        rowDims[field] = c.label;
+        const left = Number(attr(c.attrs, "rowspan") ?? 1) - 1;
+        if (left > 0) spans.push({ field, label: c.label, left });
+        continue;
+      }
+      const dims = colDims[col++];
+      const v = c.label.replace(/\s/g, "");
+      if (dims && /^-?\d+(\.\d+)?$/.test(v)) out.push({ dims: { ...dims, ...rowDims }, value: Number(v) });
+    }
+    if (col && col !== colDims.length) throw new Error(`Infostat row has ${col} values, expected ${colDims.length}`);
+  }
+  return out;
+}
+
+const QUARTER: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4 };
+
+/** Quarterly datasets split time into a year (`periods1`) and a Roman quarter (`periods`). */
+export function infostatPeriod(dims: Record<string, string>): string {
+  const q = QUARTER[dims.periods];
+  return dims.periods1 && q ? `${dims.periods1}-Q${q}` : dims.periods;
+}
+
+async function request(url: string, init: RequestInit = {}): Promise<string> {
+  let last = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, { ...init, headers: { "user-agent": UA, ...(init.headers as Record<string, string>) }, signal: AbortSignal.timeout(60_000) });
+      if (res.ok) return await res.text();
+      last = `HTTP ${res.status}`;
+      if (res.status < 500) break;
+    } catch (e) {
+      last = (e as Error).message;
+    }
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
+  }
+  throw new Error(`${last} for ${url}`);
+}
+
+/** Downloads a whole dataset (English labels). */
+export async function fetchInfostat(id: number): Promise<InfostatRecord[]> {
+  const url = `https://www.nsi.bg/en/infostat/${id}`;
+  const filters = parseFilters(await request(url));
+  const body = new URLSearchParams({ filter: "1", "filters[__dataJSON]": JSON.stringify({ ...filters, filter: "filter", post: "1" }) });
+  const rows = parsePivot(await request(url, { method: "POST", body }));
+  if (!rows.length) throw new Error(`Infostat ${id}: no values`);
+  return rows;
+}

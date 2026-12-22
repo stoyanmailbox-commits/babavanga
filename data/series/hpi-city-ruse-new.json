@@ -1,0 +1,158 @@
+{
+ "id": "hpi-city-ruse-new",
+ "title": {
+  "bg": "Цени на жилищата, Русе: нови жилища",
+  "en": "House prices, Ruse: new dwellings"
+ },
+ "unit": {
+  "bg": "индекс, 2025 = 100",
+  "en": "index, 2025 = 100"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1423",
+  "dataset": "Infostat 1423"
+ },
+ "fetchedAt": "2026-12-22T17:38:49.235Z",
+ "group": "hpi-city",
+ "dims": {
+  "city": "ruse",
+  "type": "new"
+ },
+ "unlisted": true,
+ "observations": [
+  {
+   "period": "2015-Q1",
+   "value": 46.46
+  },
+  {
+   "period": "2015-Q2",
+   "value": 49.19
+  },
+  {
+   "period": "2015-Q3",
+   "value": 48.15
+  },
+  {
+   "period": "2015-Q4",
+   "value": 49.89
+  },
+  {
+   "period": "2016-Q1",
+   "value": 50.19
+  },
+  {
+   "period": "2016-Q2",
+   "value": 52.13
+  },
+  {
+   "period": "2016-Q3",
+   "value": 50.82
+  },
+  {
+   "period": "2016-Q4",
+   "value": 51.03
+  },
+  {
+   "period": "2017-Q1",
+   "value": 52.27
+  },
+  {
+   "period": "2017-Q2",
+   "value": 51.95
+  },
+  {
+   "period": "2017-Q3",
+   "value": 52.93
+  },
+  {
+   "period": "2017-Q4",
+   "value": 54.48
+  },
+  {
+   "period": "2018-Q1",
+   "value": 55.2
+  },
+  {
+   "period": "2018-Q2",
+   "value": 56.63
+  },
+  {
+   "period": "2018-Q3",
+   "value": 56.38
+  },
+  {
+   "period": "2018-Q4",
+   "value": 57.19
+  },
+  {
+   "period": "2019-Q1",
+   "value": 57.73
+  },
+  {
+   "period": "2019-Q2",
+   "value": 58.75
+  },
+  {
+   "period": "2019-Q3",
+   "value": 58.27
+  },
+  {
+   "period": "2019-Q4",
+   "value": 58.37
+  },
+  {
+   "period": "2020-Q1",
+   "value": 58.69
+  },
+  {
+   "period": "2020-Q2",
+   "value": 58.08
+  },
+  {
+   "period": "2020-Q3",
+   "value": 58.8
+  },
+  {
+   "period": "2020-Q4",
+   "value": 59.86
+  },
+  {
+   "period": "2021-Q1",
+   "value": 58.18
+  },
+  {
+   "period": "2021-Q2",
+   "value": 59.01
+  },
+  {
+   "period": "2021-Q3",
+   "value": 60.88
+  },
+  {
+   "period": "2021-Q4",
+   "value": 62.97
+  },
+  {
+   "period": "2022-Q1",
+   "value": 71.68
+  },
+  {
+   "period": "2022-Q2",
+   "value": 75.89
+  },
+  {
+   "period": "2022-Q3",
+   "value": 72.33
+  },
+  {
+   "period": "2022-Q4",
+   "value": 67.97
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "hpi-city-plovdiv-total",
+ "title": {
+  "bg": "Цени на жилищата, Пловдив: всички жилища",
+  "en": "House prices, Plovdiv: all dwellings"
+ },
+ "unit": {
+  "bg": "индекс, 2025 = 100",
+  "en": "index, 2025 = 100"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1423",
+  "dataset": "Infostat 1423"
+ },
+ "fetchedAt": "2026-12-22T17:38:26.335Z",
+ "group": "hpi-city",
+ "dims": {
+  "city": "plovdiv",
+  "type": "total"
+ },
+ "unlisted": false,
+ "observations": [
+  {
+   "period": "2015-Q1",
+   "value": 39.93
+  },
+  {
+   "period": "2015-Q2",
+   "value": 40.65
+  },
+  {
+   "period": "2015-Q3",
+   "value": 39.84
+  },
+  {
+   "period": "2015-Q4",
+   "value": 41.46
+  },
+  {
+   "period": "2016-Q1",
+   "value": 43.29
+  },
+  {
+   "period": "2016-Q2",
+   "value": 44.25
+  },
+  {
+   "period": "2016-Q3",
+   "value": 43.06
+  },
+  {
+   "period": "2016-Q4",
+   "value": 44.24
+  },
+  {
+   "period": "2017-Q1",
+   "value": 46.16
+  },
+  {
+   "period": "2017-Q2",
+   "value": 47.2
+  },
+  {
+   "period": "2017-Q3",
+   "value": 48.67
+  },
+  {
+   "period": "2017-Q4",
+   "value": 49.81
+  },
+  {
+   "period": "2018-Q1",
+   "value": 51.8
+  },
+  {
+   "period": "2018-Q2",
+   "value": 53.29
+  },
+  {
+   "period": "2018-Q3",
+   "value": 53.36
+  },
+  {
+   "period": "2018-Q4",
+   "value": 54.6
+  },
+  {
+   "period": "2019-Q1",
+   "value": 55.47
+  },
+  {
+   "period": "2019-Q2",
+   "value": 58.09
+  },
+  {
+   "period": "2019-Q3",
+   "value": 59.93
+  },
+  {
+   "period": "2019-Q4",
+   "value": 59.82
+  },
+  {
+   "period": "2020-Q1",
+   "value": 60.08
+  },
+  {
+   "period": "2020-Q2",
+   "value": 59.24
+  },
+  {
+   "period": "2020-Q3",
+   "value": 60
+  },
+  {
+   "period": "2020-Q4",
+   "value": 61.75
+  },
+  {
+   "period": "2021-Q1",
+   "value": 62.67
+  },
+  {
+   "period": "2021-Q2",
+   "value": 64.05
+  },
+  {
+   "period": "2021-Q3",
+   "value": 65.52
+  },
+  {
+   "period": "2021-Q4",
+   "value": 67.59
+  },
+  {
+   "period": "2022-Q1",
+   "value": 69.86
+  },
+  {
+   "period": "2022-Q2",
+   "value": 69.54
+  },
+  {
+   "period": "2022-Q3",
+   "value": 73.47
+  },
+  {
+   "period": "2022-Q4",
+   "value": 73.66
+  },
+  {
+   "period": "2023-Q1",
+   "value": 76.54
+  },
+  {
+   "period": "2023-Q2",
+   "value": 81.77
+  },
+  {
+   "period": "2023-Q3",
+   "value": 79.42
+  },
+  {
+   "period": "2023-Q4",
+   "value": 79.04
+  },
+  {
+   "period": "2024-Q1",
+   "value": 82.46
+  },
+  {
+   "period": "2024-Q2",
+   "value": 86.86
+  },
+  {
+   "period": "2024-Q3",
+   "value": 88.47
+  },
+  {
+   "period": "2024-Q4",
+   "value": 93.74
+  },
+  {
+   "period": "2025-Q1",
+   "value": 97.25
+  },
+  {
+   "period": "2025-Q2",
+   "value": 100.54
+  },
+  {
+   "period": "2025-Q3",
+   "value": 100.41
+  },
+  {
+   "period": "2025-Q4",
+   "value": 101.81
+  },
+  {
+   "period": "2026-Q1",
+   "value": 105.83
+  },
+  {
+   "period": "2026-Q2",
+   "value": 111.93
+  }
+ ]
+}

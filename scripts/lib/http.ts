@@ -23,7 +23,7 @@ export function forget(url: string) {
 }
 
 export const FORCE = process.argv.includes("--force");
-const UA = process.env.INGEST_USER_AGENT ?? "babavanga-ingest/0.1 (+https://github.com/stoyanmailbox-commits/babavanga)";
+export const UA = process.env.INGEST_USER_AGENT ?? "stats-ingest/0.1";
 
 async function hash(buf: ArrayBuffer) {
   const d = await crypto.subtle.digest("SHA-256", buf);

@@ -1,0 +1,104 @@
+{
+ "id": "sales-city-plovdiv-total",
+ "title": {
+  "bg": "Брой сделки с жилища, Пловдив: всички жилища",
+  "en": "Home sales, Plovdiv: all dwellings"
+ },
+ "unit": {
+  "bg": "% спрямо същото тримесечие на предходната година",
+  "en": "% on the same quarter a year earlier"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1943",
+  "dataset": "Infostat 1943"
+ },
+ "fetchedAt": "2026-12-22T17:38:28.349Z",
+ "group": "sales-city",
+ "dims": {
+  "city": "plovdiv",
+  "type": "total"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2022-Q1",
+   "value": -6
+  },
+  {
+   "period": "2022-Q2",
+   "value": 2.9
+  },
+  {
+   "period": "2022-Q3",
+   "value": -2.9
+  },
+  {
+   "period": "2022-Q4",
+   "value": -26.1
+  },
+  {
+   "period": "2023-Q1",
+   "value": -11.4
+  },
+  {
+   "period": "2023-Q2",
+   "value": -17.3
+  },
+  {
+   "period": "2023-Q3",
+   "value": -16.4
+  },
+  {
+   "period": "2023-Q4",
+   "value": 27.1
+  },
+  {
+   "period": "2024-Q1",
+   "value": 19.9
+  },
+  {
+   "period": "2024-Q2",
+   "value": 3.4
+  },
+  {
+   "period": "2024-Q3",
+   "value": 21.3
+  },
+  {
+   "period": "2024-Q4",
+   "value": -12
+  },
+  {
+   "period": "2025-Q1",
+   "value": -0.9
+  },
+  {
+   "period": "2025-Q2",
+   "value": 3.7
+  },
+  {
+   "period": "2025-Q3",
+   "value": 9.1
+  },
+  {
+   "period": "2025-Q4",
+   "value": 12
+  },
+  {
+   "period": "2026-Q1",
+   "value": -0.6
+  },
+  {
+   "period": "2026-Q2",
+   "value": -3.3
+  }
+ ]
+}

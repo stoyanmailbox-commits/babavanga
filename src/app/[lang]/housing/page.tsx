@@ -10,6 +10,7 @@ import { CompareChart } from "@/components/charts/CompareChart";
 import { MortgageCalculator } from "@/components/MortgageCalculator";
 import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
 import { ModelExplainer } from "@/components/ModelExplainer";
+import { CityPrices, type City } from "@/components/CityPrices";
 import { DistrictExplorer, type District } from "@/components/DistrictExplorer";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -110,9 +111,15 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
         </Section>
       )}
 
-      <Section id="prices" title={bg ? "Цени" : "Prices"} lead={bg ? "Новото строителство и старите жилища поскъпват с различна скорост." : "New builds and existing homes are rising at different speeds."}>
+      <Section id="prices" title={bg ? "Цени" : "Prices"} lead={bg ? "Къде поскъпва най-бързо, и как се движат новото строителство и старите жилища." : "Where prices are rising fastest, and how new builds and existing homes compare."}>
+        <CityBlock lang={lang} />
         <SeriesPanel s={hpiOld} lang={lang} window={44} intro={<Rise s={hpiOld} lang={lang} />} />
         <SeriesPanel s={hpiNew} lang={lang} window={44} intro={<Rise s={hpiNew} lang={lang} />} />
+      </Section>
+
+      <Section id="sales" title={bg ? "Сделки" : "Sales"} lead={salesLead(lang)}>
+        <SeriesPanel s={need("sales-count")} lang={lang} window={44} />
+        <SeriesPanel s={need("sales-value")} lang={lang} window={44} />
       </Section>
 
       <Section
@@ -232,4 +239,76 @@ function PermitsByDistrict({ lang }: { lang: Locale }) {
       </p>
     </article>
   );
+}
+
+/** NSI Infostat: price index and sales in the six largest cities, next to the country as a whole. */
+function CityBlock({ lang }: { lang: Locale }) {
+  const bg = lang === "bg";
+  const prices = getGroup("hpi-city");
+  if (!prices.length) return null;
+  const types = ["total", "new", "existing"] as const;
+  const national = { total: "hpi-total", new: "hpi-new", existing: "hpi-existing" };
+  const ids = ["sofia", "plovdiv", "varna", "burgas", "ruse", "stara-zagora"];
+  const pack = (price: string, sales: string) => {
+    const p = need(price);
+    return { obs: p.observations, forecast: p.forecast, unit: p.unit[lang], sales: getSeries(sales)?.observations.at(-1) ?? null };
+  };
+  const city = (id: string, name: string, price: (t: (typeof types)[number]) => string): City => ({
+    id,
+    name,
+    total: pack(price("total"), `sales-city-${id}-total`),
+    new: pack(price("new"), `sales-city-${id}-new`),
+    existing: pack(price("existing"), `sales-city-${id}-existing`),
+  });
+  const cities = [
+    ...ids.map((id) => city(id, need(`hpi-city-${id}-total`).title[lang].replace(/^[^,]+, ([^:]+):.*$/, "$1"), (t) => `hpi-city-${id}-${t}`)),
+    city("country", bg ? "Цялата страна" : "Whole country", (t) => national[t]),
+  ];
+  // consumer prices by quarter, to take inflation out
+  const cpi = new Map<string, number[]>();
+  for (const o of need("hicp-total").observations) {
+    const k = `${o.period.slice(0, 4)}-Q${Math.ceil(Number(o.period.slice(5)) / 3)}`;
+    cpi.set(k, [...(cpi.get(k) ?? []), o.value]);
+  }
+  const cpiQ = Object.fromEntries([...cpi].filter(([, v]) => v.length === 3).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / 3]));
+  return (
+    <article className="space-y-6 border-t border-line py-10">
+      <h3 className="t-h2">{bg ? "Шестте най-големи града" : "The six largest cities"}</h3>
+      <p className="measure text-ink-muted">
+        {bg
+          ? "НСИ измерва цените отделно в градовете с над 120 000 жители. Изберете град, за да видите историята и прогнозата му."
+          : "NSI measures prices separately in cities of more than 120,000 people. Pick a city to see its history and forecast."}
+      </p>
+      <CityPrices lang={lang} cities={cities} cpi={cpiQ} labels={chartLabels(lang)} />
+      <p className="t-small measure text-ink-muted">
+        {bg ? "Източници: НСИ, Инфостат " : "Sources: NSI Infostat "}
+        <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1423" target="_blank" rel="noreferrer">1423</a>,{" "}
+        <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1943" target="_blank" rel="noreferrer">1943</a>,{" "}
+        <a className="underline underline-offset-2" href="https://www.nsi.bg/en/infostat/1939" target="_blank" rel="noreferrer">1939</a>
+        {bg ? "; за страната: Евростат / НСИ (prc_hpi_q); инфлация: Евростат (ХИПЦ)." : "; country: Eurostat / NSI (prc_hpi_q); inflation: Eurostat (HICP)."}{" "}
+        {bg
+          ? "Прогнозите за градовете продължават само собствената им тенденция. Прогнозата за страната отчита и лихви, кредити и доходи."
+          : "City forecasts extend each city's own trend only. The country forecast also weighs rates, lending and incomes."}
+      </p>
+    </article>
+  );
+}
+
+/** One sentence on where sales are heading, set against prices. */
+function salesLead(lang: Locale) {
+  const bg = lang === "bg";
+  const change = (id: string) => {
+    const o = need(id).observations;
+    return { period: o.at(-1)!.period, pct: (o.at(-1)!.value / o.at(-5)!.value - 1) * 100 };
+  };
+  const n = change("sales-count"), p = change("hpi-total");
+  const when = formatPeriod(n.period, lang);
+  const by = (v: number, d: number) => `${fmt(Math.abs(v), lang, d)}%`;
+  const sales = bg
+    ? `През ${when} сделките с жилища са с ${by(n.pct, 0)} ${n.pct < 0 ? "по-малко" : "повече"} от година по-рано`
+    : `In ${when} there were ${by(n.pct, 0)} ${n.pct < 0 ? "fewer" : "more"} home sales than a year earlier`;
+  if (n.period !== p.period) return `${sales}.`;
+  const against = Math.sign(n.pct) !== Math.sign(p.pct);
+  const prices = bg ? `цените са с ${by(p.pct, 1)} ${p.pct < 0 ? "по-ниски" : "по-високи"}` : `prices were ${by(p.pct, 1)} ${p.pct < 0 ? "lower" : "higher"}`;
+  return `${sales}${bg ? (against ? ", а " : " и ") : against ? ", yet " : ", and "}${prices}.`;
 }

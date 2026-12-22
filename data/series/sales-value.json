@@ -1,0 +1,180 @@
+{
+ "id": "sales-value",
+ "title": {
+  "bg": "Стойност на сделките с жилища",
+  "en": "Value of home sales"
+ },
+ "unit": {
+  "bg": "индекс, 2025 = 100",
+  "en": "index, 2025 = 100"
+ },
+ "freq": "Q",
+ "decimals": 0,
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1933",
+  "dataset": "Infostat 1933"
+ },
+ "fetchedAt": "2026-12-22T17:38:31.806Z",
+ "notes": {
+  "bg": "НСИ публикува само процентни изменения. Индексът е изчислен от нас, като изменения по тримесечия са свързани в редица. Обхваща пазарни покупки от домакинства.",
+  "en": "NSI publishes only percentage changes. We calculated this index by chaining the quarterly changes. Covers market purchases by households."
+ },
+ "observations": [
+  {
+   "period": "2017-Q1",
+   "value": 21.7417
+  },
+  {
+   "period": "2017-Q2",
+   "value": 31.9169
+  },
+  {
+   "period": "2017-Q3",
+   "value": 31.4381
+  },
+  {
+   "period": "2017-Q4",
+   "value": 40.3037
+  },
+  {
+   "period": "2018-Q1",
+   "value": 26.6004
+  },
+  {
+   "period": "2018-Q2",
+   "value": 33.8623
+  },
+  {
+   "period": "2018-Q3",
+   "value": 35.5555
+  },
+  {
+   "period": "2018-Q4",
+   "value": 40.4977
+  },
+  {
+   "period": "2019-Q1",
+   "value": 28.7128
+  },
+  {
+   "period": "2019-Q2",
+   "value": 38.6188
+  },
+  {
+   "period": "2019-Q3",
+   "value": 39.5456
+  },
+  {
+   "period": "2019-Q4",
+   "value": 49.0761
+  },
+  {
+   "period": "2020-Q1",
+   "value": 30.1818
+  },
+  {
+   "period": "2020-Q2",
+   "value": 29.9404
+  },
+  {
+   "period": "2020-Q3",
+   "value": 38.8027
+  },
+  {
+   "period": "2020-Q4",
+   "value": 48.4646
+  },
+  {
+   "period": "2021-Q1",
+   "value": 36.7361
+  },
+  {
+   "period": "2021-Q2",
+   "value": 53.3776
+  },
+  {
+   "period": "2021-Q3",
+   "value": 57.5945
+  },
+  {
+   "period": "2021-Q4",
+   "value": 75.8519
+  },
+  {
+   "period": "2022-Q1",
+   "value": 52.4137
+  },
+  {
+   "period": "2022-Q2",
+   "value": 73.6412
+  },
+  {
+   "period": "2022-Q3",
+   "value": 67.8972
+  },
+  {
+   "period": "2022-Q4",
+   "value": 66.9466
+  },
+  {
+   "period": "2023-Q1",
+   "value": 49.6074
+  },
+  {
+   "period": "2023-Q2",
+   "value": 69.0536
+  },
+  {
+   "period": "2023-Q3",
+   "value": 66.8439
+  },
+  {
+   "period": "2023-Q4",
+   "value": 84.6912
+  },
+  {
+   "period": "2024-Q1",
+   "value": 69.9549
+  },
+  {
+   "period": "2024-Q2",
+   "value": 89.892
+  },
+  {
+   "period": "2024-Q3",
+   "value": 89.8022
+  },
+  {
+   "period": "2024-Q4",
+   "value": 101.9254
+  },
+  {
+   "period": "2025-Q1",
+   "value": 85.0058
+  },
+  {
+   "period": "2025-Q2",
+   "value": 110.5926
+  },
+  {
+   "period": "2025-Q3",
+   "value": 112.8044
+  },
+  {
+   "period": "2025-Q4",
+   "value": 91.5972
+  },
+  {
+   "period": "2026-Q1",
+   "value": 80.7887
+  },
+  {
+   "period": "2026-Q2",
+   "value": 104.2175
+  }
+ ]
+}

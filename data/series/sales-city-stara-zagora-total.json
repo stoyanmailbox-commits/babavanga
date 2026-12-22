@@ -1,0 +1,104 @@
+{
+ "id": "sales-city-stara-zagora-total",
+ "title": {
+  "bg": "Брой сделки с жилища, Стара Загора: всички жилища",
+  "en": "Home sales, Stara Zagora: all dwellings"
+ },
+ "unit": {
+  "bg": "% спрямо същото тримесечие на предходната година",
+  "en": "% on the same quarter a year earlier"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1943",
+  "dataset": "Infostat 1943"
+ },
+ "fetchedAt": "2026-12-22T17:38:28.351Z",
+ "group": "sales-city",
+ "dims": {
+  "city": "stara-zagora",
+  "type": "total"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2022-Q1",
+   "value": 38.7
+  },
+  {
+   "period": "2022-Q2",
+   "value": -5.8
+  },
+  {
+   "period": "2022-Q3",
+   "value": -21.7
+  },
+  {
+   "period": "2022-Q4",
+   "value": -40.9
+  },
+  {
+   "period": "2023-Q1",
+   "value": -32.9
+  },
+  {
+   "period": "2023-Q2",
+   "value": -19.3
+  },
+  {
+   "period": "2023-Q3",
+   "value": -15.8
+  },
+  {
+   "period": "2023-Q4",
+   "value": 12.6
+  },
+  {
+   "period": "2024-Q1",
+   "value": 1.6
+  },
+  {
+   "period": "2024-Q2",
+   "value": 15.2
+  },
+  {
+   "period": "2024-Q3",
+   "value": 20
+  },
+  {
+   "period": "2024-Q4",
+   "value": 3.6
+  },
+  {
+   "period": "2025-Q1",
+   "value": 12.8
+  },
+  {
+   "period": "2025-Q2",
+   "value": 2.1
+  },
+  {
+   "period": "2025-Q3",
+   "value": 19.2
+  },
+  {
+   "period": "2025-Q4",
+   "value": -32.8
+  },
+  {
+   "period": "2026-Q1",
+   "value": -24.9
+  },
+  {
+   "period": "2026-Q2",
+   "value": -15
+  }
+ ]
+}

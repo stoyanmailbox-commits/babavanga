@@ -1,0 +1,104 @@
+{
+ "id": "sales-city-varna-existing",
+ "title": {
+  "bg": "Брой сделки с жилища, Варна: съществуващи жилища",
+  "en": "Home sales, Varna: existing dwellings"
+ },
+ "unit": {
+  "bg": "% спрямо същото тримесечие на предходната година",
+  "en": "% on the same quarter a year earlier"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1943",
+  "dataset": "Infostat 1943"
+ },
+ "fetchedAt": "2026-12-22T17:38:28.351Z",
+ "group": "sales-city",
+ "dims": {
+  "city": "varna",
+  "type": "existing"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2022-Q1",
+   "value": 33.5
+  },
+  {
+   "period": "2022-Q2",
+   "value": 17.8
+  },
+  {
+   "period": "2022-Q3",
+   "value": -8.1
+  },
+  {
+   "period": "2022-Q4",
+   "value": -26.6
+  },
+  {
+   "period": "2023-Q1",
+   "value": -25
+  },
+  {
+   "period": "2023-Q2",
+   "value": -17.4
+  },
+  {
+   "period": "2023-Q3",
+   "value": -11.8
+  },
+  {
+   "period": "2023-Q4",
+   "value": 9.8
+  },
+  {
+   "period": "2024-Q1",
+   "value": 5.6
+  },
+  {
+   "period": "2024-Q2",
+   "value": -1.4
+  },
+  {
+   "period": "2024-Q3",
+   "value": 3.9
+  },
+  {
+   "period": "2024-Q4",
+   "value": -1.3
+  },
+  {
+   "period": "2025-Q1",
+   "value": 10.4
+  },
+  {
+   "period": "2025-Q2",
+   "value": 0.5
+  },
+  {
+   "period": "2025-Q3",
+   "value": 0.8
+  },
+  {
+   "period": "2025-Q4",
+   "value": -29.6
+  },
+  {
+   "period": "2026-Q1",
+   "value": -30
+  },
+  {
+   "period": "2026-Q2",
+   "value": -22.2
+  }
+ ]
+}

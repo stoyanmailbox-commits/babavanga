@@ -111,6 +111,9 @@ async function permits(): Promise<string[]> {
   return changed;
 }
 
+/** Knezha moved from Vratsa to Pleven district in 2001 and got a new code. */
+const RECODED: Record<string, string> = { VRC19: "PVN39" };
+
 /** 1169: population by municipality (all residents, both sexes), as one table. */
 async function municipalities(): Promise<string[]> {
   const got = await load(1169);
@@ -118,7 +121,7 @@ async function municipalities(): Promise<string[]> {
   const names = got.codes.get("EKATTE") ?? new Map();
   const rows = new Map<string, Table["rows"][number]>();
   for (const r of got.data) {
-    const code = r.dims.EKATTE;
+    const code = RECODED[r.dims.EKATTE] ?? r.dims.EKATTE;
     if (!code || code.length !== 5 || r.dims.Residence !== "0" || r.dims.GenderID !== "0") continue;
     const nm = names.get(code);
     if (!rows.has(code))

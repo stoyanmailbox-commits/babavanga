@@ -1,0 +1,104 @@
+{
+ "id": "sales-city-burgas-new",
+ "title": {
+  "bg": "Брой сделки с жилища, Бургас: нови жилища",
+  "en": "Home sales, Burgas: new dwellings"
+ },
+ "unit": {
+  "bg": "% спрямо същото тримесечие на предходната година",
+  "en": "% on the same quarter a year earlier"
+ },
+ "freq": "Q",
+ "decimals": 1,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "НСИ, Инфостат",
+   "en": "NSI Infostat"
+  },
+  "url": "https://www.nsi.bg/en/infostat/1943",
+  "dataset": "Infostat 1943"
+ },
+ "fetchedAt": "2026-12-22T17:38:28.351Z",
+ "group": "sales-city",
+ "dims": {
+  "city": "burgas",
+  "type": "new"
+ },
+ "unlisted": true,
+ "noForecast": true,
+ "observations": [
+  {
+   "period": "2022-Q1",
+   "value": 21.5
+  },
+  {
+   "period": "2022-Q2",
+   "value": 20.6
+  },
+  {
+   "period": "2022-Q3",
+   "value": -10.6
+  },
+  {
+   "period": "2022-Q4",
+   "value": 15.8
+  },
+  {
+   "period": "2023-Q1",
+   "value": -8.8
+  },
+  {
+   "period": "2023-Q2",
+   "value": -37
+  },
+  {
+   "period": "2023-Q3",
+   "value": -5.6
+  },
+  {
+   "period": "2023-Q4",
+   "value": 6.8
+  },
+  {
+   "period": "2024-Q1",
+   "value": 36.4
+  },
+  {
+   "period": "2024-Q2",
+   "value": 269.3
+  },
+  {
+   "period": "2024-Q3",
+   "value": 41.2
+  },
+  {
+   "period": "2024-Q4",
+   "value": 16
+  },
+  {
+   "period": "2025-Q1",
+   "value": 37.4
+  },
+  {
+   "period": "2025-Q2",
+   "value": -47.3
+  },
+  {
+   "period": "2025-Q3",
+   "value": 4.2
+  },
+  {
+   "period": "2025-Q4",
+   "value": -19.6
+  },
+  {
+   "period": "2026-Q1",
+   "value": -35
+  },
+  {
+   "period": "2026-Q2",
+   "value": -25.3
+  }
+ ]
+}
