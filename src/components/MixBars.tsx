@@ -70,7 +70,7 @@ function Rows({ bars, lang, group }: { bars: Bars; lang: Locale; group?: string 
     rows.push({ id: "rest", name: bars.rest[lang], now: total.now.value - sum((r) => r.now), then: total.then === undefined ? undefined : total.then - sum((r) => r.then) });
   }
   const whole = bars.whole && total ? total : null;
-  const max = whole ? Math.max(whole.now.value, whole.then ?? 0) : Math.max(...rows.flatMap((r) => [r.now, r.then ?? 0]));
+  const max = bars.outOf ? bars.outOf : whole ? Math.max(whole.now.value, whole.then ?? 0) : Math.max(...rows.flatMap((r) => [r.now, r.then ?? 0]));
   if (whole) rows.unshift({ id: "total", name: bg ? "Общо" : "Total", now: whole.now.value, then: whole.then });
   const period = formatPeriod(latest.period, lang);
   return (

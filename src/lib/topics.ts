@@ -44,6 +44,8 @@ export type Section = {
     note?: L10n;
     /** the total is the full width of the bar and gets its own row, so a bar shows its true share */
     whole?: boolean;
+    /** the full width of a bar, e.g. 100 when each figure is a separate share of all people */
+    outOf?: number;
     /** what is left of the total after `series`, as a last row */
     rest?: L10n;
     /** keep the order of `series` (e.g. ages) instead of largest first */
@@ -298,7 +300,7 @@ export const topics: Topic[] = [
       {
         title: { bg: "Какво правим онлайн", en: "What we do online" },
         lead: { bg: "Най-много говорим и общуваме.", en: "Mostly we talk and keep in touch." },
-        bars: { series: ["digi-calls", "digi-social", "digi-news", "digi-health", "digi-bank", "digi-sell"], then: "2016" },
+        bars: { series: ["digi-calls", "digi-social", "digi-news", "digi-health", "digi-bank", "digi-sell"], then: "2016", outOf: 100 },
       },
       {
         title: { bg: "Пари и услуги", en: "Money and services" },
