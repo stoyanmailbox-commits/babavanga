@@ -208,8 +208,10 @@ Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Eu
   | `price-groups` | Consumer prices for 22 groups that together make up the whole basket, last 61 months | NSI Infostat 2791 first, Eurostat `prc_hicp_minr` as the backup |
   | `price-weights` | Weights of the same groups, latest year | Eurostat `prc_hicp_iw`; must add up to 1,000 |
   | `age-structure`, `life-table` | People by age; years of life left | |
+  | `life-table-sex` | Years of life left at 60 to 80, by sex | For the retirement tool |
 
 - **Pay percentile** (`src/lib/pay.ts`): survey points moved forward with the average wage, lowest pay held above the minimum wage. Applied from 2018 to 2022 it gives 420 / 695 / 1,735 against 372 / 684 / 1,672 measured.
+- **Update by hand:** `LIMITS` in `src/lib/loan.ts` when the central bank changes its home-loan limits (80% / 45% from February 2027 is already in), and `src/lib/retire.ts` if article 68 changes.
 - **Update by hand:** `RULES` in `src/lib/pay.ts` (contributions, cap, tax): add a line with the month new rules start, and builds from that month on use it. The 2,400 € cap from January 2027 is already in. `src/lib/tax.ts` holds the VAT rate and fuel excise (363.02 € petrol, 330.29 € diesel per 1,000 l, August 2026). The next pay survey is for October 2026.
 
 ### Panel for the pooled outlooks (`scripts/ingest/adapters/panel.ts`, added 2026-12-22)

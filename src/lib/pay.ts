@@ -22,7 +22,9 @@ const RULES = [
 export type Payroll = (typeof RULES)[number];
 /** The rules in force in a month (YYYY-MM). */
 export const payrollIn = (month: string): Payroll => RULES.findLast((r) => r.from <= month) ?? RULES[0];
-export const PAYROLL = payrollIn(process.env.NEXT_PUBLIC_BUILD_MONTH ?? new Date().toISOString().slice(0, 7));
+/** Month the site was built (YYYY-MM): "today" for every rule that depends on the date. */
+export const BUILD_MONTH = process.env.NEXT_PUBLIC_BUILD_MONTH ?? new Date().toISOString().slice(0, 7);
+export const PAYROLL = payrollIn(BUILD_MONTH);
 
 /** Gross monthly pay → take-home, for a standard labour contract without tax reliefs. */
 export function net(gross: number): number {

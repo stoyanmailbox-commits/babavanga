@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { GenerationTool } from "@/components/tools/GenerationTool";
+import { DistrictTool } from "@/components/tools/DistrictTool";
+import { HomeTool } from "@/components/tools/HomeTool";
 import { HouseholdTool } from "@/components/tools/HouseholdTool";
 import { InflationTool } from "@/components/tools/InflationTool";
 import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
+import { RetireTool } from "@/components/tools/RetireTool";
 import { SavingsTool } from "@/components/tools/SavingsTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
@@ -14,7 +17,7 @@ import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
 import { PAYROLL } from "@/lib/pay";
 import { getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
-import { BUDGET, TOOLS, generationData, householdData, inflationData, payData, raiseData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
+import { BUDGET, TOOLS, districtData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,6 +60,11 @@ const Ref = ({ set, children }: { set: string; children: React.ReactNode }) => (
     {children}
   </a>
 );
+
+const TableRef = ({ id, lang }: { id: string; lang: Locale }) => {
+  const s = getTable(id)!.source;
+  return <a className="underline underline-offset-2" href={s.url} target="_blank" rel="noreferrer">{s.name[lang]}{s.dataset ? ` (${s.dataset})` : ""}</a>;
+};
 
 const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; method: React.ReactNode }> = {
   pay(lang) {
@@ -164,6 +172,75 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             The sum grows with average interest rates in Bulgaria: on instant-access accounts (<Credit of={["sav-overnight-rate"]} lang={lang} />) or on new term deposits (<Credit of={["sav-term-rate"]} lang={lang} />), with the deposit renewed every year at the rate of that time. We then divide it by the change in consumer prices (<Credit of={["hicp-total"]} lang={lang} />).
           </p>
           <p>Bank fees are left out, and so is the tax on interest that was charged until March 2022. Your bank may have paid more or less than average. For sums from before 2026, divide lev by 1.95583.</p>
+        </>
+      ),
+    };
+  },
+  home(lang) {
+    const bg = lang === "bg";
+    return {
+      body: <HomeTool lang={lang} {...homeData()} />,
+      method: bg ? (
+        <>
+          <p>
+            Банките спазват три граници на Българската народна банка: кредитът е до определен дял от стойността на жилището, всички вноски по кредити са до определен дял от дохода, а срокът е до 30 години. На 7 декември 2026 г. БНБ <a className="underline underline-offset-2" href="https://banker.bg/2026/12/07/bnb-krediti-obezpecheni-s-zhilisthni-imoti/" target="_blank" rel="noreferrer">реши да ги затегне</a> от 1 февруари 2027 г. Взимаме по-малкия от двата възможни кредита и добавяме спестяванията ви.
+          </p>
+          <p>Началната лихва е средната по новите жилищни кредити (<Credit of={["mortgage-rate"]} lang={lang} />), вноските са равни. Банката гледа своята оценка на жилището, а не цената, може да откаже и по-малка сума, а за малка част от кредитите може да направи изключение.</p>
+          <p>Данъкът при покупката, нотариусът, застраховките и таксите не са включени. Оставете за тях няколко процента от цената. Това е сметка по правилата, а не съвет колко да заемете.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            Banks follow three limits set by the Bulgarian National Bank: the loan is capped as a share of the home&apos;s value, all loan payments as a share of income, and the term at 30 years. On 7 December 2026 the bank <a className="underline underline-offset-2" href="https://banker.bg/2026/12/07/bnb-krediti-obezpecheni-s-zhilisthni-imoti/" target="_blank" rel="noreferrer">decided to tighten them</a> from 1 February 2027. We take the smaller of the two possible loans and add your savings.
+          </p>
+          <p>The starting rate is the average on new housing loans (<Credit of={["mortgage-rate"]} lang={lang} />), with equal payments. A bank goes by its own valuation of the home, not the price, may refuse a smaller sum too, and can make an exception for a small part of its loans.</p>
+          <p>Purchase tax, notary, insurance and fees are not included. Set aside a few percent of the price for them. This applies the rules; it is not advice on how much to borrow.</p>
+        </>
+      ),
+    };
+  },
+  retirement(lang) {
+    const bg = lang === "bg";
+    const law = <a className="underline underline-offset-2" href="https://lex.bg/laws/ldoc/1597824512" target="_blank" rel="noreferrer">{bg ? "чл. 68 от Кодекса за социално осигуряване" : "article 68 of the Social Insurance Code"}</a>;
+    return {
+      body: <RetireTool lang={lang} {...retireData()} />,
+      method: bg ? (
+        <>
+          <p>
+            По общия ред ({law}) през 2027 г. жените се пенсионират на 62 години и 8 месеца с 37 години стаж, а мъжете на 64 години и 10 месеца с 40 години. Възрастта расте всяка година и стига 65 за мъжете през 2029 г. и за жените през 2037 г. С поне 15 години действителен стаж пенсия има и на 67. Търсим първия месец, в който имате и възрастта, и стажа, ако работите без друго прекъсване освен посоченото.
+          </p>
+          <p>За тежък труд (първа и втора категория), учители, военни и хора с увреждания има други, обикновено по-ранни срокове. Не смятаме размера на пенсията. Окончателно решава НОИ.</p>
+          <p>Годините след пенсията са от таблицата за смъртност (<TableRef id="life-table-sex" lang={lang} />).</p>
+        </>
+      ) : (
+        <>
+          <p>
+            Under the general rules ({law}), in 2027 women retire at 62 years and 8 months with 37 years of contributions, and men at 64 years and 10 months with 40. The age rises every year and reaches 65 for men in 2029 and for women in 2037. With at least 15 years of actual contributions a pension is also available at 67. We look for the first month when you have both the age and the contributions, if you work without any break beyond the one you set.
+          </p>
+          <p>Heavy work (first and second category), teachers, the military and people with disabilities have other, usually earlier, terms. We do not work out the size of the pension. The final word is the National Social Security Institute&apos;s.</p>
+          <p>Years after retirement come from the life table (<TableRef id="life-table-sex" lang={lang} />).</p>
+        </>
+      ),
+    };
+  },
+  district(lang) {
+    const bg = lang === "bg";
+    const links = (
+      <>
+        <TableRef id="wage-district" lang={lang} />, <TableRef id="income-district" lang={lang} />, <Credit of={["reg-gdp-bg411", "pop-district-bg411", "nsi-permits-district-bg411", "tour-district-bg411"]} lang={lang} />
+      </>
+    );
+    return {
+      body: <DistrictTool lang={lang} data={districtData(lang)} />,
+      method: bg ? (
+        <>
+          <p>Подреждаме 28-те области по всеки показател, от най-високата към най-ниската стойност. Първо място значи „най-много“, не непременно „най-добре“. Източници: {links}.</p>
+          <p>Заплатите се броят там, където е работното място, а доходите там, където живеят хората. Цените също са различни, затова по-ниска заплата не значи непременно по-беден живот. Доходите по области идват от извадка и малките разлики може да са случайни. Разрешеното жилище още не е построено.</p>
+        </>
+      ) : (
+        <>
+          <p>We rank the 28 districts on each measure from the highest value to the lowest. First place means “most”, not necessarily “best”. Sources: {links}.</p>
+          <p>Pay is counted where the job is, incomes where people live. Prices differ too, so lower pay does not always mean a poorer life. District incomes come from a sample, and small differences may be chance. A permitted home is not yet built.</p>
         </>
       ),
     };
