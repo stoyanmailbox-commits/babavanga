@@ -3,6 +3,7 @@ import type { DriverId } from "@/lib/drivers";
 import { STAGNATION_BAND } from "@/lib/drivers";
 import type { Locale } from "@/lib/i18n";
 import { fmt, fmtPct } from "@/lib/format";
+import { toneBar, toneText } from "./tone";
 
 const DRIVER_TEXT: Record<DriverId, { bg: string; en: string; up: { bg: string; en: string }; down: { bg: string; en: string } }> = {
   momentum: {
@@ -49,7 +50,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
   const drivers = (Object.keys(model.contributions) as DriverId[]).sort((a, b) => Math.abs(model.contributions[b]) - Math.abs(model.contributions[a]));
   const max = Math.max(...drivers.map((d) => Math.abs(model.contributions[d])), 0.5);
   const seg = [
-    { k: "fall", v: p.fall, label: bg ? `Спад над ${STAGNATION_BAND}%` : `Fall of more than ${STAGNATION_BAND}%`, cls: "bg-ink-muted/40" },
+    { k: "fall", v: p.fall, label: bg ? `Спад над ${STAGNATION_BAND}%` : `Fall of more than ${STAGNATION_BAND}%`, cls: "bg-bad" },
     { k: "stagnate", v: p.stagnate, label: bg ? `Застой (±${STAGNATION_BAND}%)` : `Stagnation (±${STAGNATION_BAND}%)`, cls: "bg-mist" },
     { k: "rise", v: p.rise, label: bg ? `Ръст над ${STAGNATION_BAND}%` : `Rise of more than ${STAGNATION_BAND}%`, cls: "bg-good" },
   ];
@@ -108,7 +109,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
               <li key={d}>
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-bold">{t[lang]}</span>
-                  <span className={`font-extrabold ${v > 0 ? "text-good" : "text-ink-muted"}`}>
+                  <span className={`font-extrabold ${toneText(v)}`}>
                     {v >= 0 ? "+" : "−"}
                     {fmt(Math.abs(v), lang, 1)} {bg ? "п.п." : "pp"}
                   </span>
@@ -116,7 +117,7 @@ export function ModelExplainer({ lang, model }: { lang: Locale; model: Model }) 
                 <div className="relative mt-1.5 h-2.5 rounded-full bg-surface-2">
                   <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
                   <span
-                    className={`absolute inset-y-0 rounded-full ${v >= 0 ? "bg-good" : "bg-ink-muted/60"}`}
+                    className={`absolute inset-y-0 rounded-full ${toneBar(v)}`}
                     style={v >= 0 ? { left: "50%", width: `${w}%` } : { right: "50%", width: `${w}%` }}
                   />
                 </div>

@@ -16,8 +16,8 @@ export const t = (s: L10n, lang: Locale) => s[lang];
 export const ui = {
   siteName: { bg: "babavanga", en: "babavanga" },
   tagline: {
-    bg: "Жилища, ипотеки и строителство в България: данните на НСИ и БНБ, ясно подредени, и прогноза за следващата година.",
-    en: "Housing, mortgages and construction in Bulgaria: NSI and BNB data laid out clearly, with a forecast for the year ahead.",
+    bg: "Официалната статистика за България, подредена ясно: цени, заплати, жилища, население, здраве и още. И инструменти, с които да видите къде сте вие.",
+    en: "Official statistics on Bulgaria, laid out clearly: prices, pay, homes, population, health and more. With tools that show where you stand.",
   },
   switchLang: { bg: "English", en: "Български" },
   themeLight: { bg: "Светла тема", en: "Light theme" },

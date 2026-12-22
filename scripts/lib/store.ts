@@ -41,3 +41,5 @@ export function writeTable(t: import("../../src/lib/series").Table): boolean {
   fs.writeFileSync(f, JSON.stringify(t) + "\n");
   return true;
 }
+
+export const hasTable = (id: string) => fs.existsSync(path.join(TABLES, `${id}.json`));

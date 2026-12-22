@@ -1,0 +1,116 @@
+{
+ "id": "safe-road-deaths",
+ "title": {
+  "bg": "Загинали на пътя",
+  "en": "Road deaths"
+ },
+ "unit": {
+  "bg": "души",
+  "en": "people"
+ },
+ "group": "safety",
+ "freq": "A",
+ "decimals": 0,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_acci/default/table",
+  "dataset": "tran_r_acci"
+ },
+ "fetchedAt": "2026-12-22T19:12:05.786Z",
+ "sourceUpdated": "2026-11-24T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2004",
+   "value": 943
+  },
+  {
+   "period": "2005",
+   "value": 957
+  },
+  {
+   "period": "2006",
+   "value": 1043
+  },
+  {
+   "period": "2007",
+   "value": 1006
+  },
+  {
+   "period": "2008",
+   "value": 1061
+  },
+  {
+   "period": "2009",
+   "value": 901
+  },
+  {
+   "period": "2010",
+   "value": 776
+  },
+  {
+   "period": "2011",
+   "value": 657
+  },
+  {
+   "period": "2012",
+   "value": 601
+  },
+  {
+   "period": "2013",
+   "value": 601
+  },
+  {
+   "period": "2014",
+   "value": 660
+  },
+  {
+   "period": "2015",
+   "value": 708
+  },
+  {
+   "period": "2016",
+   "value": 708
+  },
+  {
+   "period": "2017",
+   "value": 682
+  },
+  {
+   "period": "2018",
+   "value": 611
+  },
+  {
+   "period": "2019",
+   "value": 628
+  },
+  {
+   "period": "2020",
+   "value": 463
+  },
+  {
+   "period": "2021",
+   "value": 561
+  },
+  {
+   "period": "2022",
+   "value": 531
+  },
+  {
+   "period": "2023",
+   "value": 525
+  },
+  {
+   "period": "2024",
+   "value": 478
+  },
+  {
+   "period": "2025",
+   "value": 456
+  }
+ ]
+}

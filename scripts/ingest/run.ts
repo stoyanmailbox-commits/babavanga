@@ -68,7 +68,7 @@ async function main() {
   const out: Record<string, Forecast | null> = {};
   // Every national monthly or quarterly series is a candidate input to every other forecast.
   const pool: Indicator[] = listSeries()
-    .filter((s) => s.freq !== "A" && !s.projection && !s.unlisted && !s.dims)
+    .filter((s) => s.freq !== "A" && !s.projection && !s.unlisted && !s.noIndicator && !s.dims)
     .map((s) => ({ id: s.id, freq: s.freq, rate: s.kind === "rate", obs: modelSeries(s).series }));
   for (const s of listSeries()) {
     // models need an unbroken series: fill short gaps (never stored or shown)

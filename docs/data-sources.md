@@ -194,3 +194,18 @@ nsi.bg, its open data and a rebuilt Infostat (`https://www.nsi.bg/en/infostat`, 
 ### Context indicators (Eurostat, `ctx-*`)
 
 Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Euribor, industrial production, retail sales, employment rate, vacancies, EU growth and EU prices. They feed the indicator model (`src/lib/indicators.ts`); several are also shown on the labour page.
+
+## Topics and tools (Eurostat, added 2026-12-22)
+
+- `scripts/ingest/adapters/topics.ts`: 81 series for trade, industry, farming, education, health, energy, public finances and safety (`trade-*`, `ind-*`, `agri-*`, `edu-*`, `health-*`, `energy-*`, `fin-*`, `safe-*`). None feed the indicator model. Only `trade-exports`, `trade-imports`, `ind-producer-prices`, `ind-construction` and `fin-debt` get a forecast.
+- `scripts/ingest/adapters/tools.ts`: the tables behind the tools.
+
+  | Table | Content | Note |
+  |---|---|---|
+  | `pay-spread` | Pay at the 10th, 50th and 90th percentile, 2018 and 2022 | 2018 covers firms with 10+ employees, 2022 all sizes; both leave out public administration. The dimension is called `quantile`, not `quant_inc` |
+  | `min-wage` | Minimum wage | |
+  | `income-cutoffs` | Household income cut-offs | Filter with `statinfo=TC`; the 2025 survey reflects 2024 incomes |
+  | `age-structure`, `life-table` | People by age; years of life left | |
+
+- **Pay percentile** (`src/lib/pay.ts`): survey points moved forward with the average wage, lowest pay held above the minimum wage. Applied from 2018 to 2022 it gives 420 / 695 / 1,735 against 372 / 684 / 1,672 measured.
+- **Update by hand:** `PAYROLL` in `src/lib/pay.ts` (contributions, cap, tax) whenever the rules change. The next pay survey is for October 2026.

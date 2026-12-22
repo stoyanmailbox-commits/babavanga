@@ -1,0 +1,85 @@
+{
+ "id": "health-pocket",
+ "title": {
+  "bg": "Колко плащаме от джоба си",
+  "en": "How much we pay out of pocket"
+ },
+ "unit": {
+  "bg": "% от разходите за здраве",
+  "en": "% of health spending"
+ },
+ "group": "health",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table",
+  "dataset": "hlth_sha11_hf"
+ },
+ "fetchedAt": "2026-12-22T19:12:03.455Z",
+ "sourceUpdated": "2026-11-04T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2011",
+   "value": 44.46
+  },
+  {
+   "period": "2012",
+   "value": 47.74
+  },
+  {
+   "period": "2013",
+   "value": 41.86
+  },
+  {
+   "period": "2014",
+   "value": 40.24
+  },
+  {
+   "period": "2015",
+   "value": 42.51
+  },
+  {
+   "period": "2016",
+   "value": 43.25
+  },
+  {
+   "period": "2017",
+   "value": 42.19
+  },
+  {
+   "period": "2018",
+   "value": 39.33
+  },
+  {
+   "period": "2019",
+   "value": 37.8
+  },
+  {
+   "period": "2020",
+   "value": 35.53
+  },
+  {
+   "period": "2021",
+   "value": 33.73
+  },
+  {
+   "period": "2022",
+   "value": 35.08
+  },
+  {
+   "period": "2023",
+   "value": 35.5
+  },
+  {
+   "period": "2024",
+   "value": 34.11
+  }
+ ]
+}

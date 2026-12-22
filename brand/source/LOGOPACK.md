@@ -7,11 +7,11 @@ the gimmick, kept as a hint: she is never the accent, the data is.
 
 One continuous line: it starts as a statistics chart with data points, rises
 into the arch of a headscarf (mist-blue segment), comes down to the scarf knot,
-then leaves as a chart again, ending in three coral forecast dots.
+then leaves as a chart again, ending in three gold forecast dots.
 No face, no embroidery, no шевица.
 
 Brand rule for every chart in the product:
-**ink line = measured data, coral dots = forecast.**
+**ink line = measured data, gold dots = forecast.**
 
 ## Colours
 
@@ -19,7 +19,7 @@ Brand rule for every chart in the product:
 |---|---|---|
 | Ink | `#14263C` | Line, text, dark background |
 | Mist | `#A9C3D4` | Scarf segment, secondary |
-| Coral | `#F04E30` | Forecast dots, full stop |
+| Gold | `#D99A0B` | Forecast dots, full stop |
 | Paper | `#F6F1E7` | Light background |
 | Cream | `#FFF7E8` | Line/text on ink |
 
@@ -46,7 +46,7 @@ Tokens: `brand-tokens.css`, `brand-tokens.json`.
 ## Usage
 
 - In a header use the `-transparent` lockups so the logo blends with the
-  theme background; light on paper/off-white, dark on ink or any deep navy. Coral only for
+  theme background; light on paper/off-white, dark on ink or any deep navy. Gold only for
   forecast and the full stop, never for measured data.
 - Clear space: height of the knot on all sides. Minimum horizontal logo
   width 140 px; below that use the icon.

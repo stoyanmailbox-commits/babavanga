@@ -33,7 +33,7 @@ export function MortgageCalculator({ lang, rate, ratePeriod, end }: { lang: Loca
         </div>
         {end && (
           <div>
-            <p className="flex items-center gap-2 text-sm text-coral-text">
+            <p className="flex items-center gap-2 text-sm text-gold-text">
               <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
               {bg ? `При прогнозната лихва за ${formatPeriod(end.period, lang)}` : `At the forecast rate for ${formatPeriod(end.period, lang)}`}
             </p>

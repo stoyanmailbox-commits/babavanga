@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "babavanga",
     short_name: "babavanga",
-    description: "Bulgaria in numbers, with forecasts for the year ahead.",
+    description: "Bulgaria in numbers, and where you stand.",
     start_url: `${base}/`,
     display: "standalone",
     background_color: "#f6f1e7",

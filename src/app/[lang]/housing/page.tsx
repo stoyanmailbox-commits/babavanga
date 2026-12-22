@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { toneText } from "@/components/tone";
-import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
+import { topicBySlug } from "@/lib/topics";
+import { TopicHero } from "@/components/TopicHero";
+import { alternates, isLocale, type Locale } from "@/lib/i18n";
 import { getGroup, getSeries, getModel } from "@/lib/data";
 import { annualMean } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
@@ -42,8 +43,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
   const rent = need("rent-index");
   const wage = need("wage-annual");
 
-  const f = hpi.forecast!;
-  const end = f.points.at(-1)!;
+  const end = hpi.forecast!.points.at(-1)!;
   const last = hpi.observations.at(-1)!;
   const pct = (v: number) => ((v - last.value) / last.value) * 100;
 
@@ -59,57 +59,22 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
-      {/* Hero: the question everyone asks, answered with the model's fan */}
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
-        <div className="space-y-6">
-          <h1 className="t-display text-balance">{bg ? "Колко ще поскъпнат жилищата догодина?" : "How much will homes cost a year from now?"}</h1>
-          <div className="space-y-2">
-            <p className="flex items-center gap-3 text-coral-text">
-              <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
-              <span className="text-sm font-semibold">
-                {ui.forecast[lang]} {bg ? "до" : "to"} {formatPeriod(end.period, lang)}
-              </span>
-            </p>
-            <p className={`t-display ${toneText(pct(end.p50))}`}>{fmtPct(pct(end.p50), lang, 0)}</p>
-            <p className="measure text-lg">
-              {bg
-                ? `Ако досегашната тенденция продължи, цените ще са с около ${fmtPct(pct(end.p50), lang, 0)} по-високи, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. Шанс да са по-високи от днес: ${fmt(f.probUp * 100, lang)}%.`
-                : `If the trend so far continues, prices will be about ${fmtPct(pct(end.p50), lang, 0)} higher, likely between ${fmtPct(pct(end.p10), lang, 0)} and ${fmtPct(pct(end.p90), lang, 0)}. Chance they end higher than today: ${fmt(f.probUp * 100, lang)}%.`}
-            </p>
-          </div>
-          <p className="t-small measure text-ink-muted">
+        <TopicHero t={topicBySlug("housing")!} lang={lang}>
+          <p className="measure text-ink-muted">
             {bg
-              ? `Индекс на цените на жилищата за цялата страна, последно измерен за ${formatPeriod(last.period, lang)}. ${ui.disclaimerShort.bg}`
-              : `National house price index, last measured for ${formatPeriod(last.period, lang)}. ${ui.disclaimerShort.en}`}{" "}
+              ? `Индекс на цените на жилищата за цялата страна. Към ${formatPeriod(end.period, lang)} моделът ни очаква ${fmtPct(pct(end.p50), lang, 0)} спрямо днес, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. `
+              : `National house price index. By ${formatPeriod(end.period, lang)} our model expects ${fmtPct(pct(end.p50), lang, 0)} from today, likely between ${fmtPct(pct(end.p10), lang, 0)} and ${fmtPct(pct(end.p90), lang, 0)}. `}
             <a href="#drivers" className="underline underline-offset-2">
-              {bg ? "Какво движи прогнозата" : "What drives the forecast"}
+              {bg ? "Как стигаме до това" : "How we get there"}
             </a>
           </p>
-        </div>
+        </TopicHero>
         <div className="min-w-0">
-          <ForecastChart lang={lang} history={hpi.observations} forecast={f} unit={hpi.unit[lang]} decimals={1} window={28} height={420} labels={chartLabels(lang)} />
+          <ForecastChart lang={lang} history={hpi.observations} forecast={hpi.forecast} unit={hpi.unit[lang]} decimals={1} window={28} height={420} labels={chartLabels(lang)} />
           <SourceLine s={hpi} lang={lang} />
         </div>
       </section>
-
-      {getModel("hpi-total") && (
-        <Section
-          id="drivers"
-          title={bg ? "Какво движи прогнозата" : "What drives the forecast"}
-          lead={
-            bg
-              ? "Прогнозата не просто продължава линията. Тя гледа цените без инфлацията и пита какво ги тласка нагоре или ги задържа: кредитите, лихвите, новото строителство, заплатите и това колко далеч са избягали цените от доходите."
-              : "The forecast does not just extend the line. It looks at prices net of inflation and asks what is pushing them up or holding them back: lending, rates, new construction, wages, and how far prices have run ahead of incomes."
-          }
-        >
-          <ModelExplainer lang={lang} model={getModel("hpi-total")!} />
-          <p className="t-small pb-10 text-ink-muted">
-            <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">
-              {bg ? "Как работят моделите и колко са точни" : "How the models work and how accurate they are"}
-            </Link>
-          </p>
-        </Section>
-      )}
 
       <Section id="prices" title={bg ? "Цени" : "Prices"} lead={bg ? "Къде поскъпва най-бързо, и как се движат новото строителство и старите жилища." : "Where prices are rising fastest, and how new builds and existing homes compare."}>
         <CityBlock lang={lang} />
@@ -148,13 +113,31 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
         <SeriesPanel s={stock} lang={lang} window={96} intro={bg ? "Общият дълг на домакинствата по жилищни кредити." : "Total household debt on housing loans."} />
       </Section>
 
-      <Section id="construction" title={bg ? "Строителство" : "Construction"} lead={bg ? "Какво ще се строи и колко струва то." : "What is about to be built, and what building costs."}>
+      <Section id="construction" title={bg ? "Строителство" : "Construction"} lead={bg ? "Какво се разрешава за строеж и колко струва то." : "What is being permitted, and what building costs."}>
         <SeriesPanel s={permits} lang={lang} window={60} intro={bg ? "Брой жилища в издадените разрешения за строеж, като индекс (2021 = 100). Изпреварва завършените жилища с 1–3 години." : "Dwellings in building permits issued, as an index (2021 = 100). Leads completed homes by 1–3 years."} />
         <PermitsByDistrict lang={lang} />
         <SeriesPanel s={cost} lang={lang} window={60} intro={bg ? "Разходи за материали и труд при ново жилищно строителство." : "Material and labour costs for new residential construction."} />
         <SeriesPanel s={rent} lang={lang} window={120} intro={bg ? "Наемите като част от потребителските цени." : "Rents as part of consumer prices."} />
       </Section>
 
+      {getModel("hpi-total") && (
+        <Section
+          id="drivers"
+          title={bg ? "Какво движи прогнозата" : "What drives the forecast"}
+          lead={
+            bg
+              ? "Прогнозата не просто продължава линията. Тя гледа цените без инфлацията и пита какво ги тласка нагоре или ги задържа: кредитите, лихвите, новото строителство, заплатите и това колко далеч са избягали цените от доходите."
+              : "The forecast does not just extend the line. It looks at prices net of inflation and asks what is pushing them up or holding them back: lending, rates, new construction, wages, and how far prices have run ahead of incomes."
+          }
+        >
+          <ModelExplainer lang={lang} model={getModel("hpi-total")!} />
+          <p className="t-small pb-10 text-ink-muted">
+            <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">
+              {bg ? "Как работят моделите и колко са точни" : "How the models work and how accurate they are"}
+            </Link>
+          </p>
+        </Section>
+      )}
     </main>
   );
 }

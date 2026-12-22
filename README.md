@@ -1,10 +1,14 @@
 # babavanga.
 
-Bulgarian housing, mortgage and construction statistics laid out clearly, with a
-one-year forecast for every series. The name is a wink at Баба Ванга; the
-forecasts are plain statistics with honest error bars.
+Official statistics on Bulgaria, laid out clearly: fourteen topics from housing to
+health, plus tools that show readers where they stand (pay percentile, raise against
+inflation, household income, birth year). Measured figures lead; a forecast with
+honest error bars supports them where one makes sense. The name is a wink at Баба Ванга.
 
-**Brand rule:** ink line = measured data, coral dots = forecast.
+**Colour rule:** ink = measured data, gold = forecast only, green = a change for the
+better, red = a change for the worse (`src/components/tone.ts`).
+
+**Copy rule:** taglines and headlines do not name НСИ; sources are credited under each chart.
 
 ## How it works
 
@@ -46,6 +50,8 @@ npm run build       # static site in out/
 | `src/app/[lang]/` | Pages (BG/EN) |
 | `src/components/` | UI and charts |
 | `src/lib/` | Forecasting, i18n, formatting, data loading |
+| `src/lib/topics.ts` | The topics: questions, headline figures, sections |
+| `src/lib/tools.ts`, `src/lib/pay.ts` | Data and maths behind the tools |
 | `scripts/ingest/` | Source adapters and runner |
 | `scripts/brand/` | Icon generation from the logo geometry |
 | `brand/source/` | Original logo pack sources |

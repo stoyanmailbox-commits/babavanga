@@ -1,4 +1,13 @@
 {
+ "agri-cattle": null,
+ "agri-land-price": null,
+ "agri-maize": null,
+ "agri-pasture-price": null,
+ "agri-pigs": null,
+ "agri-sheep": null,
+ "agri-sunflower": null,
+ "agri-wheat-yield": null,
+ "agri-wheat": null,
  "building-permits-index": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1; corrected by 31 other variables (weight 0.81)",
   "horizon": 4,
@@ -433,6 +442,85 @@
  "ctx-sentiment-eu": null,
  "ctx-sentiment": null,
  "ctx-vacancies": null,
+ "edu-degree": null,
+ "edu-enrolled": null,
+ "edu-kindergarten": null,
+ "edu-leavers": null,
+ "edu-neet": null,
+ "edu-primary": null,
+ "edu-secondary": null,
+ "energy-cold-homes": null,
+ "energy-dependence": null,
+ "energy-emissions": null,
+ "energy-gas-price": null,
+ "energy-gen-coal": null,
+ "energy-gen-hydro": null,
+ "energy-gen-nuclear": null,
+ "energy-gen-solar": null,
+ "energy-gen-total": null,
+ "energy-gen-wind": null,
+ "energy-power-price": null,
+ "energy-renewable": null,
+ "fin-balance": null,
+ "fin-debt-eur": null,
+ "fin-debt": {
+  "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1",
+  "horizon": 4,
+  "points": [
+   {
+    "period": "2026-Q3",
+    "p10": 28.067,
+    "p25": 29.118,
+    "p50": 29.902,
+    "p75": 31.204,
+    "p90": 33.105
+   },
+   {
+    "period": "2026-Q4",
+    "p10": 27.573,
+    "p25": 28.854,
+    "p50": 30.546,
+    "p75": 32.767,
+    "p90": 34.732
+   },
+   {
+    "period": "2027-Q1",
+    "p10": 25.672,
+    "p25": 27.541,
+    "p50": 29.886,
+    "p75": 32.544,
+    "p90": 35.06
+   },
+   {
+    "period": "2027-Q2",
+    "p10": 24.948,
+    "p25": 27.125,
+    "p50": 30.068,
+    "p75": 33.501,
+    "p90": 36.874
+   }
+  ],
+  "probUp": 0.621,
+  "medianChangePct": 4.766,
+  "backtest": {
+   "origins": 12,
+   "mape": 10.184,
+   "coverage80": 0.833,
+   "mae": 2.54
+  }
+ },
+ "fin-revenue": null,
+ "fin-spend-gf01": null,
+ "fin-spend-gf02": null,
+ "fin-spend-gf03": null,
+ "fin-spend-gf04": null,
+ "fin-spend-gf05": null,
+ "fin-spend-gf06": null,
+ "fin-spend-gf07": null,
+ "fin-spend-gf08": null,
+ "fin-spend-gf09": null,
+ "fin-spend-gf10": null,
+ "fin-spending": null,
  "gdp-growth": {
   "method": "ensemble(damped-Holt, drift), band scale 1; corrected by 28 other variables (weight 0.67)",
   "horizon": 4,
@@ -513,6 +601,19 @@
    ]
   }
  },
+ "health-beds": null,
+ "health-d-cancer": null,
+ "health-d-circulatory": null,
+ "health-d-covid": null,
+ "health-d-digestive": null,
+ "health-d-external": null,
+ "health-d-respiratory": null,
+ "health-d-total": null,
+ "health-doctors": null,
+ "health-healthy-years": null,
+ "health-infant": null,
+ "health-nurses": null,
+ "health-pocket": null,
  "hicp-energy": {
   "method": "ensemble(damped-Holt, drift) on log, band scale 1.25",
   "horizon": 12,
@@ -2100,6 +2201,234 @@
   }
  },
  "income-ratio": null,
+ "ind-capacity": null,
+ "ind-chemicals": null,
+ "ind-clothes": null,
+ "ind-construction": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 1",
+  "horizon": 12,
+  "points": [
+   {
+    "period": "2026-11",
+    "p10": 110.949,
+    "p25": 112.221,
+    "p50": 113.149,
+    "p75": 113.864,
+    "p90": 115.198
+   },
+   {
+    "period": "2026-12",
+    "p10": 110.658,
+    "p25": 111.928,
+    "p50": 113.183,
+    "p75": 114.568,
+    "p90": 115.898
+   },
+   {
+    "period": "2027-01",
+    "p10": 110.38,
+    "p25": 111.792,
+    "p50": 113.394,
+    "p75": 114.941,
+    "p90": 116.461
+   },
+   {
+    "period": "2027-02",
+    "p10": 110.172,
+    "p25": 111.782,
+    "p50": 113.536,
+    "p75": 115.436,
+    "p90": 117.265
+   },
+   {
+    "period": "2027-03",
+    "p10": 109.821,
+    "p25": 111.579,
+    "p50": 113.622,
+    "p75": 115.854,
+    "p90": 117.765
+   },
+   {
+    "period": "2027-04",
+    "p10": 109.457,
+    "p25": 111.554,
+    "p50": 113.899,
+    "p75": 116.26,
+    "p90": 118.302
+   },
+   {
+    "period": "2027-05",
+    "p10": 109.344,
+    "p25": 111.519,
+    "p50": 114.005,
+    "p75": 116.711,
+    "p90": 119.14
+   },
+   {
+    "period": "2027-06",
+    "p10": 109.264,
+    "p25": 111.45,
+    "p50": 114.306,
+    "p75": 117.054,
+    "p90": 119.629
+   },
+   {
+    "period": "2027-07",
+    "p10": 108.931,
+    "p25": 111.455,
+    "p50": 114.41,
+    "p75": 117.489,
+    "p90": 120.202
+   },
+   {
+    "period": "2027-08",
+    "p10": 108.908,
+    "p25": 111.301,
+    "p50": 114.524,
+    "p75": 117.986,
+    "p90": 121.09
+   },
+   {
+    "period": "2027-09",
+    "p10": 108.433,
+    "p25": 111.368,
+    "p50": 114.795,
+    "p75": 118.332,
+    "p90": 121.519
+   },
+   {
+    "period": "2027-10",
+    "p10": 108.2,
+    "p25": 111.376,
+    "p50": 115.067,
+    "p75": 118.715,
+    "p90": 122.299
+   }
+  ],
+  "probUp": 0.648,
+  "medianChangePct": 1.92,
+  "backtest": {
+   "origins": 12,
+   "mape": 3.767,
+   "coverage80": 0.917,
+   "mae": 3.931
+  }
+ },
+ "ind-electrical": null,
+ "ind-food": null,
+ "ind-machinery": null,
+ "ind-metals": null,
+ "ind-producer-prices": {
+  "method": "ensemble(damped-Holt, drift) on log, band scale 2.7",
+  "horizon": 12,
+  "points": [
+   {
+    "period": "2026-11",
+    "p10": 154.356,
+    "p25": 159.13,
+    "p50": 164.444,
+    "p75": 173.928,
+    "p90": 179.694
+   },
+   {
+    "period": "2026-12",
+    "p10": 143.698,
+    "p25": 157.224,
+    "p50": 168.049,
+    "p75": 179.718,
+    "p90": 191.134
+   },
+   {
+    "period": "2027-01",
+    "p10": 135.8,
+    "p25": 156.268,
+    "p50": 171.547,
+    "p75": 186.543,
+    "p90": 200.806
+   },
+   {
+    "period": "2027-02",
+    "p10": 131.105,
+    "p25": 153.783,
+    "p50": 173.082,
+    "p75": 192.122,
+    "p90": 211.404
+   },
+   {
+    "period": "2027-03",
+    "p10": 124.651,
+    "p25": 150.165,
+    "p50": 175.744,
+    "p75": 199.969,
+    "p90": 223.541
+   },
+   {
+    "period": "2027-04",
+    "p10": 119.466,
+    "p25": 146.815,
+    "p50": 176.689,
+    "p75": 206.297,
+    "p90": 236.893
+   },
+   {
+    "period": "2027-05",
+    "p10": 113.983,
+    "p25": 143.931,
+    "p50": 177.902,
+    "p75": 215.054,
+    "p90": 248.987
+   },
+   {
+    "period": "2027-06",
+    "p10": 109.422,
+    "p25": 140.691,
+    "p50": 179.613,
+    "p75": 222.931,
+    "p90": 266.528
+   },
+   {
+    "period": "2027-07",
+    "p10": 104.234,
+    "p25": 137.878,
+    "p50": 182.004,
+    "p75": 231.255,
+    "p90": 280.784
+   },
+   {
+    "period": "2027-08",
+    "p10": 100.368,
+    "p25": 134.49,
+    "p50": 184.627,
+    "p75": 238.752,
+    "p90": 296.416
+   },
+   {
+    "period": "2027-09",
+    "p10": 95.651,
+    "p25": 133.672,
+    "p50": 185.239,
+    "p75": 247.558,
+    "p90": 314.334
+   },
+   {
+    "period": "2027-10",
+    "p10": 90.447,
+    "p25": 131.462,
+    "p50": 186.187,
+    "p75": 254.767,
+    "p90": 334.585
+   }
+  ],
+  "probUp": 0.598,
+  "medianChangePct": 14.016,
+  "backtest": {
+   "origins": 12,
+   "mape": 16.351,
+   "coverage80": 0.917,
+   "mae": 20.92
+  }
+ },
+ "ind-vehicles": null,
  "labour-cost": {
   "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1",
   "horizon": 4,
@@ -3661,6 +3990,13 @@
    ]
   }
  },
+ "safe-burglary": null,
+ "safe-fraud": null,
+ "safe-homicide": null,
+ "safe-road-deaths": null,
+ "safe-road-injured": null,
+ "safe-robbery": null,
+ "safe-theft": null,
  "sales-city-burgas-existing": null,
  "sales-city-burgas-new": null,
  "sales-city-burgas-total": null,
@@ -4447,6 +4783,232 @@
    "mape": 6.505,
    "coverage80": 1,
    "mae": 112.724
+  }
+ },
+ "trade-balance": null,
+ "trade-exports-consumer": null,
+ "trade-exports-eu": null,
+ "trade-exports-machines": null,
+ "trade-exports-materials": null,
+ "trade-exports-noneu": null,
+ "trade-exports": {
+  "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1.25",
+  "horizon": 12,
+  "points": [
+   {
+    "period": "2026-11",
+    "p10": 4413.754,
+    "p25": 4564.359,
+    "p50": 4835.37,
+    "p75": 5059.779,
+    "p90": 5199.539
+   },
+   {
+    "period": "2026-12",
+    "p10": 3802.454,
+    "p25": 4009.127,
+    "p50": 4221.835,
+    "p75": 4456.925,
+    "p90": 4678.475
+   },
+   {
+    "period": "2027-01",
+    "p10": 3997.832,
+    "p25": 4238.34,
+    "p50": 4513.868,
+    "p75": 4801.437,
+    "p90": 5083.077
+   },
+   {
+    "period": "2027-02",
+    "p10": 4065.232,
+    "p25": 4327.103,
+    "p50": 4656.826,
+    "p75": 4999.437,
+    "p90": 5315.248
+   },
+   {
+    "period": "2027-03",
+    "p10": 4320.465,
+    "p25": 4644.04,
+    "p50": 5051.768,
+    "p75": 5475.531,
+    "p90": 5847.538
+   },
+   {
+    "period": "2027-04",
+    "p10": 4013.104,
+    "p25": 4376.678,
+    "p50": 4793.502,
+    "p75": 5244.721,
+    "p90": 5665.647
+   },
+   {
+    "period": "2027-05",
+    "p10": 3952.668,
+    "p25": 4312.842,
+    "p50": 4761.332,
+    "p75": 5251.43,
+    "p90": 5727.939
+   },
+   {
+    "period": "2027-06",
+    "p10": 4107.798,
+    "p25": 4520.74,
+    "p50": 5039.889,
+    "p75": 5570.298,
+    "p90": 6097.691
+   },
+   {
+    "period": "2027-07",
+    "p10": 4258.195,
+    "p25": 4736.583,
+    "p50": 5336.519,
+    "p75": 5949.287,
+    "p90": 6557.159
+   },
+   {
+    "period": "2027-08",
+    "p10": 3823.898,
+    "p25": 4299.871,
+    "p50": 4861.175,
+    "p75": 5464.593,
+    "p90": 6057.067
+   },
+   {
+    "period": "2027-09",
+    "p10": 3976.415,
+    "p25": 4483.953,
+    "p50": 5116.63,
+    "p75": 5803.902,
+    "p90": 6461.282
+   },
+   {
+    "period": "2027-10",
+    "p10": 4184.444,
+    "p25": 4722.562,
+    "p50": 5467.36,
+    "p75": 6269.721,
+    "p90": 7013.581
+   }
+  ],
+  "probUp": 0.654,
+  "medianChangePct": 9.072,
+  "backtest": {
+   "origins": 12,
+   "mape": 17.28,
+   "coverage80": 0.833,
+   "mae": 641.745
+  }
+ },
+ "trade-imports": {
+  "method": "ensemble(damped-Holt, drift) on log, seasonally adjusted, band scale 1.25",
+  "horizon": 12,
+  "points": [
+   {
+    "period": "2026-11",
+    "p10": 5033.439,
+    "p25": 5247.346,
+    "p50": 5557.107,
+    "p75": 5929.313,
+    "p90": 6150.092
+   },
+   {
+    "period": "2026-12",
+    "p10": 4614.852,
+    "p25": 4835.878,
+    "p50": 5148.973,
+    "p75": 5518.636,
+    "p90": 5810.412
+   },
+   {
+    "period": "2027-01",
+    "p10": 4438.132,
+    "p25": 4739.384,
+    "p50": 5092.019,
+    "p75": 5464.151,
+    "p90": 5785.759
+   },
+   {
+    "period": "2027-02",
+    "p10": 4385.039,
+    "p25": 4716.634,
+    "p50": 5107.332,
+    "p75": 5524.809,
+    "p90": 5902.564
+   },
+   {
+    "period": "2027-03",
+    "p10": 4783.482,
+    "p25": 5188.006,
+    "p50": 5645.705,
+    "p75": 6171.928,
+    "p90": 6668.517
+   },
+   {
+    "period": "2027-04",
+    "p10": 4401.206,
+    "p25": 4767.603,
+    "p50": 5257.219,
+    "p75": 5834.051,
+    "p90": 6326.066
+   },
+   {
+    "period": "2027-05",
+    "p10": 4240.338,
+    "p25": 4689.976,
+    "p50": 5225.05,
+    "p75": 5818.769,
+    "p90": 6403.557
+   },
+   {
+    "period": "2027-06",
+    "p10": 4363.63,
+    "p25": 4839.216,
+    "p50": 5439.727,
+    "p75": 6098.03,
+    "p90": 6746.689
+   },
+   {
+    "period": "2027-07",
+    "p10": 4455.113,
+    "p25": 5008.305,
+    "p50": 5635.81,
+    "p75": 6392.264,
+    "p90": 7169.111
+   },
+   {
+    "period": "2027-08",
+    "p10": 3940.523,
+    "p25": 4475.876,
+    "p50": 5106.427,
+    "p75": 5848.458,
+    "p90": 6616.403
+   },
+   {
+    "period": "2027-09",
+    "p10": 4233.1,
+    "p25": 4857.906,
+    "p50": 5585.008,
+    "p75": 6448.512,
+    "p90": 7288.997
+   },
+   {
+    "period": "2027-10",
+    "p10": 4492.02,
+    "p25": 5197.194,
+    "p50": 6039.715,
+    "p75": 6960.217,
+    "p90": 8056.828
+   }
+  ],
+  "probUp": 0.617,
+  "medianChangePct": 6.057,
+  "backtest": {
+   "origins": 12,
+   "mape": 17.732,
+   "coverage80": 0.75,
+   "mae": 738.741
   }
  },
  "unemployment": {

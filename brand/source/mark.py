@@ -1,9 +1,9 @@
 import os,sys
 sys.path.insert(0,'/tmp/bvtools')
 import cairosvg
-INK='#14263C'; MIST='#A9C3D4'; CORAL='#F04E30'; PAPER='#F6F1E7'; CREAM='#FFF7E8'
+INK='#14263C'; MIST='#A9C3D4'; GOLD='#D99A0B'; PAPER='#F6F1E7'; CREAM='#FFF7E8'
 
-def mark(x=0,y=0,s=1,ink=INK,mist=MIST,coral=CORAL,fill=PAPER):
+def mark(x=0,y=0,s=1,ink=INK,mist=MIST,gold=GOLD,fill=PAPER):
     """One line: chart -> scarf arch -> knot -> chart -> forecast dots. 1200x760 box."""
     return f'''<g transform="translate({x},{y}) scale({s})" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <!-- shoulder sweep -->
@@ -22,9 +22,9 @@ def mark(x=0,y=0,s=1,ink=INK,mist=MIST,coral=CORAL,fill=PAPER):
     <circle cx="210" cy="512" r="30" fill="{ink}" stroke="none"/>
     <circle cx="322" cy="556" r="30" fill="{ink}" stroke="none"/>
     <!-- forecast dots -->
-    <circle cx="1052" cy="462" r="17" fill="{coral}" stroke="none"/>
-    <circle cx="1096" cy="420" r="23" fill="{coral}" stroke="none"/>
-    <circle cx="1146" cy="372" r="29" fill="{coral}" stroke="none"/>
+    <circle cx="1052" cy="462" r="17" fill="{gold}" stroke="none"/>
+    <circle cx="1096" cy="420" r="23" fill="{gold}" stroke="none"/>
+    <circle cx="1146" cy="372" r="29" fill="{gold}" stroke="none"/>
     </g>'''
 
 if __name__=='__main__':

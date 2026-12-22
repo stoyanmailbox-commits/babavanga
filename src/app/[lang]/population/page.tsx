@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { topicBySlug } from "@/lib/topics";
+import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale } from "@/lib/i18n";
 import { getGroup, getSeries, getTable } from "@/lib/data";
-import { fmt, fmtMillions, fmtPct } from "@/lib/format";
+import { fmt, fmtMillions } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
 import { ChangeChart } from "@/components/charts/ChangeChart";
 import { DistrictExplorer, type District } from "@/components/DistrictExplorer";
 import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
-import { ui } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/population">): Promise<Metadata> {
   const { lang } = await params;
@@ -68,33 +69,22 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
-        <div className="space-y-6">
-          <p className="text-sm font-semibold text-ink-muted">{bg ? "Население" : "Population"}</p>
-          <h1 className="t-display text-balance">{bg ? "Колко ще сме след десет години?" : "How many of us in ten years?"}</h1>
-          <div className="space-y-2">
-            <p className="flex items-center gap-3 text-coral-text">
-              <span className="forecast-dots" aria-hidden><i /><i /><i /></span>
-              <span className="text-sm font-semibold">
-                {ui.forecast[lang]} {bg ? "за" : "for"} {end.period}
-              </span>
-            </p>
-            <p className="t-display">{fmtMillions(end.p50, lang)}</p>
-            <p className="measure text-lg">
-              {dots(bg
-                ? `Ако тенденцията продължи, през ${end.period} г. в България ще живеят около ${fmtMillions(end.p50, lang)} души (${fmtPct((end.p50 / last.value - 1) * 100, lang)} спрямо днес), вероятно между ${fmtMillions(end.p10, lang)} и ${fmtMillions(end.p90, lang)}.`
-                : `If the trend continues, about ${fmtMillions(end.p50, lang)} people will live in Bulgaria in ${end.period} (${fmtPct((end.p50 / last.value - 1) * 100, lang)} from today), likely between ${fmtMillions(end.p10, lang)} and ${fmtMillions(end.p90, lang)}.`)}
-              {projEnd &&
-                dots(bg
-                  ? ` Официалната прогноза на Евростат е ${fmtMillions(projEnd.value, lang)}.`
-                  : ` Eurostat's official projection is ${fmtMillions(projEnd.value, lang)}.`)}
-            </p>
-          </div>
-          <p className="t-small measure text-ink-muted">
+        <TopicHero t={topicBySlug("population")!} lang={lang}>
+          <p className="measure text-ink-muted">
             {dots(bg
-              ? `Към 1 януари ${last.period} г.: ${fmt(last.value, lang)} души. Най-много сме били през ${peak.period} г.: ${fmtMillions(peak.value, lang)}. ${ui.disclaimerShort.bg}`
-              : `On 1 January ${last.period}: ${fmt(last.value, lang)} people. The peak was in ${peak.period}: ${fmtMillions(peak.value, lang)}. ${ui.disclaimerShort.en}`)}
+              ? `Към 1 януари ${last.period} г. сме ${fmt(last.value, lang)}. Най-много сме били през ${peak.period} г.: ${fmtMillions(peak.value, lang)}. `
+              : `On 1 January ${last.period} there were ${fmt(last.value, lang)} of us. The peak was in ${peak.period}: ${fmtMillions(peak.value, lang)}. `)}
           </p>
-        </div>
+          <p className="t-small measure flex items-baseline gap-2 text-ink-muted">
+            <span className="forecast-dots shrink-0" aria-hidden><i /><i /><i /></span>
+            <span>
+              {dots(bg
+                ? `Ако тенденцията продължи, през ${end.period} г. ще сме около ${fmtMillions(end.p50, lang)}, вероятно между ${fmtMillions(end.p10, lang)} и ${fmtMillions(end.p90, lang)}.`
+                : `If the trend continues, there will be about ${fmtMillions(end.p50, lang)} of us in ${end.period}, likely between ${fmtMillions(end.p10, lang)} and ${fmtMillions(end.p90, lang)}.`)}
+              {projEnd && dots(bg ? ` Официалната прогноза на Евростат е ${fmtMillions(projEnd.value, lang)}.` : ` Eurostat's official projection is ${fmtMillions(projEnd.value, lang)}.`)}
+            </span>
+          </p>
+        </TopicHero>
         <div className="min-w-0">
           <ForecastChart
             lang={lang}

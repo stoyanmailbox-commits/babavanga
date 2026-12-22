@@ -25,7 +25,7 @@ echarts.use([
 ]);
 
 export type Palette = Record<
-  "bg" | "surface" | "ink" | "inkMuted" | "line" | "mist" | "s2" | "s3" | "s4" | "coral" | "coralFan",
+  "bg" | "surface" | "ink" | "inkMuted" | "line" | "mist" | "s2" | "s3" | "s4" | "gold" | "goldFan",
   string
 >;
 
@@ -42,8 +42,8 @@ function readPalette(): Palette {
     s2: v("--series-2"),
     s3: v("--series-3"),
     s4: v("--series-4"),
-    coral: v("--coral"),
-    coralFan: v("--coral-fan"),
+    gold: v("--gold"),
+    goldFan: v("--gold-fan"),
   };
 }
 

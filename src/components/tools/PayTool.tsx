@@ -1,0 +1,179 @@
+"use client";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { fmt, formatPeriod } from "@/lib/format";
+import type { Locale } from "@/lib/i18n";
+import { net, shareBelow, valueAt } from "@/lib/pay";
+import type { PayData, Payload } from "@/lib/tools";
+import { Bars } from "../Bars";
+import { usePay } from "./usePay";
+
+/** Workers in a hundred who earn less, 0–99. */
+const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)));
+
+/** Enter your pay, see yourself among a hundred workers lined up from lowest to highest paid. */
+export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
+  const bg = lang === "bg";
+  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.average);
+  const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
+  const share = amount === null ? null : shareBelow(data.points, amount);
+  const you = share === null ? null : rank(share);
+  const median = valueAt(data.points, 0.5), avgAt = shareBelow(data.points, data.average);
+  const show = (v: number) => (mode === "net" ? net(v) : v);
+  const eur = (v: number) => `€${fmt(show(v), lang)}`;
+
+  const verdict =
+    share === null || amount === null
+      ? bg ? "Въведете заплатата си, за да видите къде сте." : "Enter your pay to see where you are."
+      : amount < data.minWage * 0.995
+        ? bg ? "Под минималната заплата за пълен работен ден. Вероятно работите на непълно време." : "Below the minimum wage for full-time work. You probably work part-time."
+        : share < 0.1
+          ? bg ? "Вие сте сред десетте най-ниско платени от всеки сто работещи." : "You are among the ten lowest paid of every hundred workers."
+          : share >= 0.99
+            ? bg ? "Вие сте в най-високо платения 1% от работещите." : "You are in the best-paid 1% of workers."
+            : bg ? `Получавате повече от ${you} от всеки сто работещи.` : `You earn more than ${you} of every hundred workers.`;
+
+  const presets = [
+    { v: data.minWage, name: bg ? "Минималната" : "Minimum" },
+    { v: median, name: bg ? "По средата" : "Middle" },
+    { v: data.average, name: bg ? "Средната" : "Average" },
+  ];
+
+  return (
+    <div className="space-y-8">
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+        <div className="space-y-3">
+          <div className="flex items-end gap-3">
+            <label className="min-w-0 flex-1 space-y-1.5">
+              <span className="block text-sm font-semibold">{bg ? "Месечната ви заплата" : "Your monthly pay"}</span>
+              <span className="flex items-center rounded-xl border-2 border-ink bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
+                <span className="text-2xl font-extrabold text-ink-muted" aria-hidden>€</span>
+                <input inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value.replace(/[^\d.,]/g, ""))} className="w-full min-w-0 bg-transparent px-2 py-2.5 text-3xl font-extrabold tracking-tight outline-none" />
+              </span>
+            </label>
+            <div className="flex shrink-0 flex-col gap-1" role="group" aria-label={bg ? "Бруто или нето" : "Gross or take-home"}>
+              {(["gross", "net"] as const).map((m) => (
+                <button key={m} type="button" aria-pressed={mode === m} onClick={() => switchTo(m)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-ink text-bg" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`}>
+                  {m === "gross" ? (bg ? "Бруто" : "Gross") : bg ? "На ръка" : "Take-home"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+            {presets.map((p) => (
+              <button key={p.name} type="button" onClick={() => setGross(p.v)} className="underline decoration-line underline-offset-4 hover:text-ink">
+                {p.name}: {eur(p.v)}
+              </button>
+            ))}
+          </p>
+        </div>
+        <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
+      </div>
+
+      <Bars
+        values={values}
+        you={you}
+        onPick={(i) => setGross(values[i])}
+        read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
+        marks={[
+          { at: 0, label: bg ? "най-ниско платените" : "lowest paid" },
+          { at: 0.5 - 1e-9, label: bg ? "средата" : "middle" },
+          { at: avgAt, label: bg ? "средната заплата" : "average wage" },
+          { at: 1, label: bg ? "най-високо" : "highest" },
+        ]}
+        height={full ? 260 : 210}
+        label={bg ? "Сто работещи, подредени по заплата от най-ниската към най-високата" : "A hundred workers lined up by pay, from lowest to highest"}
+      />
+
+      {full ? (
+        <Details lang={lang} data={data} amount={amount} share={share} show={show} />
+      ) : (
+        <p className="t-small text-ink-muted">
+          {bg
+            ? `Всяка лента е един от сто работещи. Оценка към ${formatPeriod(data.period, lang)} по последното изследване на заплатите. Сметката остава на вашето устройство. `
+            : `Each bar is one worker in a hundred. An estimate for ${formatPeriod(data.period, lang)} from the latest pay survey. Your pay never leaves your device. `}
+          <Link href={`/${lang}/tools/pay/`} className="font-semibold text-ink underline underline-offset-2">
+            {bg ? "Сравнете се по дейност, област и образование" : "Compare by sector, district and education"}
+          </Link>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayData; amount: number | null; share: number | null; show: (v: number) => number }) {
+  const bg = lang === "bg";
+  const eur = (v: number) => `€${fmt(show(v), lang)}`;
+  const more = (v: number) => fmt(Math.ceil(show(v) - show(amount ?? 0)), lang);
+  const [sector, setSector] = useState(data.sectors[0].code);
+  const [district, setDistrict] = useState(data.districts.find((d) => d.code === "BG411")?.code ?? data.districts[0].code);
+  const [edu, setEdu] = useState("ED3_4");
+  const steps = [0.1, 0.25, 0.5, 0.75, 0.9, 0.99].map((s) => ({ s, v: valueAt(data.points, s) }));
+  const next = share === null || amount === null ? null : steps.find((x) => x.s > share && x.s > 0.1);
+  const pick = (label: string, list: Payload[], value: string, set: (v: string) => void) => {
+    const g = list.find((x) => x.code === value)!;
+    const p = amount === null ? null : Math.round((amount / g.value - 1) * 100);
+    const max = Math.max(amount ?? 0, g.value);
+    return (
+      <div className="space-y-2">
+        <label className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="w-28 text-sm text-ink-muted">{label}</span>
+          <select value={value} onChange={(e) => set(e.target.value)} className="min-w-0 max-w-full flex-1 rounded-lg border border-line bg-surface px-3 py-2 font-bold text-ink">
+            {list.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
+          </select>
+        </label>
+        <div className="relative h-3 rounded-full bg-surface-2" aria-hidden>
+          <span className="absolute inset-y-0 left-0 rounded-full bg-mist" style={{ width: `${((g.value / max) * 100).toFixed(2)}%` }} />
+          {amount !== null && <span className="absolute -inset-y-1 w-1 rounded bg-ink" style={{ left: `calc(${((amount / max) * 100).toFixed(2)}% - 4px)` }} />}
+        </div>
+        <p className="flex justify-between gap-4 text-sm">
+          <span className="text-ink-muted">{bg ? "средно" : "average"} {eur(g.value)}</span>
+          {p !== null && (
+            <b className={p === 0 ? "" : p > 0 ? "text-good" : "text-bad"}>
+              {p === 0 ? (bg ? "колкото средното" : "same as average") : p > 0 ? (bg ? `вие сте с ${p}% над него` : `you are ${p}% above`) : bg ? `вие сте с ${-p}% под него` : `you are ${-p}% below`}
+            </b>
+          )}
+        </p>
+      </div>
+    );
+  };
+  return (
+    <div className="space-y-12">
+      <div className="grid gap-12 border-t border-line pt-10 lg:grid-cols-2 lg:gap-16">
+        <div className="space-y-7">
+          <h2 className="t-h2">{bg ? "Спрямо хора като вас" : "Against people like you"}</h2>
+          {pick(bg ? "Дейност" : "Sector", data.sectors, sector, setSector)}
+          {pick(bg ? "Област" : "District", data.districts, district, setDistrict)}
+          {pick(bg ? "Образование" : "Education", data.groups.education, edu, setEdu)}
+          <p className="t-small text-ink-muted">
+            {bg ? "Лентата е средното за групата, чертата е вашата заплата. Малък брой много високи заплати вдигат средното, затова повечето хора са под него." : "The bar is the group's average, the mark is your pay. A few very high salaries pull averages up, so most people are below them."}
+          </p>
+        </div>
+        <div className="space-y-5">
+          <h2 className="t-h2">{bg ? "Стъпалата" : "The steps"}</h2>
+          <table className="w-full text-left">
+            <tbody>
+              {[...steps].reverse().map((x) => {
+                const passed = amount !== null && amount >= x.v;
+                return (
+                  <tr key={x.s} className="border-b border-line">
+                    <th scope="row" className="py-2.5 pr-4 text-sm font-semibold">
+                      {bg ? `повече от ${Math.round(x.s * 100)} от 100 души` : `more than ${Math.round(x.s * 100)} in 100 people`}
+                    </th>
+                    <td className="py-2.5 text-right font-extrabold tabular-nums">{eur(x.v)}</td>
+                    <td className="w-28 py-2.5 text-right text-sm">{amount === null ? "" : passed ? <span className="text-good">{bg ? "минато" : "passed"}</span> : <span className="text-ink-muted">{bg ? "още" : "another"} €{more(x.v)}</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {next && amount !== null && (
+            <p className="measure">
+              {bg ? `До следващото стъпало ви делят €${more(next.v)} на месец.` : `The next step is €${more(next.v)} a month away.`}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

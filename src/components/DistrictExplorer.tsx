@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { fmt, fmtPct } from "@/lib/format";
+import { toneBar, toneText } from "./tone";
 
 export type District = { code: string; name: string; values: Record<string, number>; forecast?: number; forecastPeriod?: string };
 
@@ -144,11 +145,11 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
             <span className="relative h-3 rounded-full bg-surface-2" aria-hidden>
               <span className="absolute inset-y-0 left-1/2 w-px bg-ink-muted/50" />
               <span
-                className={`absolute inset-y-0 rounded-full ${r.change >= 0 ? "bg-good" : "bg-ink-muted/60"}`}
+                className={`absolute inset-y-0 rounded-full ${toneBar(r.change)}`}
                 style={r.change >= 0 ? { left: "50%", width: `${(r.change / maxAbs) * 50}%` } : { right: "50%", width: `${(-r.change / maxAbs) * 50}%` }}
               />
             </span>
-            <span className={`text-right text-sm font-bold tabular-nums ${r.change > 0 ? "text-good" : "text-ink-muted"}`}>{fmtPct(r.change, lang)}</span>
+            <span className={`text-right text-sm font-bold tabular-nums ${toneText(r.change)}`}>{fmtPct(r.change, lang)}</span>
           </li>
         ))}
       </ol>

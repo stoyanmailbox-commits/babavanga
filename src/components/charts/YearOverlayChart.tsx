@@ -52,8 +52,8 @@ export function YearOverlayChart({ lang, obs, forecast, years, unitScale = 1e6, 
         type: "line",
         data: byYear(fcYear, [...joint, ...pts]),
         symbol: "circle",
-        lineStyle: { width: 2.5, color: pal.coral, type: "dotted" } as never,
-        itemStyle: { color: pal.coral },
+        lineStyle: { width: 2.5, color: pal.gold, type: "dotted" } as never,
+        itemStyle: { color: pal.gold },
         z: 5,
       } as never);
     }

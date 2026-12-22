@@ -2,12 +2,12 @@
   "color": {
     "ink": "#14263C",
     "mist": "#A9C3D4",
-    "coral": "#F04E30",
+    "gold": "#D99A0B",
     "paper": "#F6F1E7",
     "cream": "#FFF7E8",
     "grey": "#667085"
   },
-  "rule": "ink line = measured data, coral dots = forecast; the scarf is a hint, never the accent",
+  "rule": "ink line = measured data, gold dots = forecast; the scarf is a hint, never the accent",
   "font": {
     "wordmark": "Noto Sans Display, outlined in SVG",
     "ui": "Inter or Noto Sans",

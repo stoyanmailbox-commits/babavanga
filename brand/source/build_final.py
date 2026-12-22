@@ -4,7 +4,7 @@ ROOT=os.path.expanduser('~/workspace/babavanga-final')
 sys.path.insert(0,'/tmp/bvtools'); sys.path.insert(0,ROOT); sys.path.insert(0,os.path.expanduser('~/workspace/babavanga-logopack'))
 import cairosvg
 from PIL import Image
-from mark import mark, INK, MIST, CORAL, PAPER, CREAM
+from mark import mark, INK, MIST, GOLD, PAPER, CREAM
 from build_pack import wordmark, text_path, text_width, svg_doc, GREY
 
 for d in ['svg','png','web','social','print']:
@@ -21,8 +21,8 @@ def save(name,svg,w,h,png_widths=(2400,1200,600)):
 save('mark',svg_doc(1200,760,mark()),1200,760)
 save('mark-on-paper',svg_doc(1200,760,mark(),bg=PAPER),1200,760)
 save('mark-dark',svg_doc(1200,760,mark(ink=CREAM,fill=INK),bg=INK),1200,760)
-save('mark-mono-black',svg_doc(1200,760,mark(ink='#111111',mist='#111111',coral='#111111',fill='none')),1200,760)
-save('mark-mono-white',svg_doc(1200,760,mark(ink='#FFFFFF',mist='#FFFFFF',coral='#FFFFFF',fill='none')),1200,760)
+save('mark-mono-black',svg_doc(1200,760,mark(ink='#111111',mist='#111111',gold='#111111',fill='none')),1200,760)
+save('mark-mono-white',svg_doc(1200,760,mark(ink='#FFFFFF',mist='#FFFFFF',gold='#FFFFFF',fill='none')),1200,760)
 
 def horizontal(dark=False,en=False):
     s=0.60; mw,mh=1200*s,760*s; tx=mw+30; size=132
@@ -31,7 +31,7 @@ def horizontal(dark=False,en=False):
     tw=text_width(tag,'sans_bold',37,tracking=12)
     W=int(tx+max(ww,tw)+30); H=int(mh+30)
     main=CREAM if dark else INK; tagc='#B9C9D6' if dark else GREY
-    wm,_=wordmark(tx,H/2+2,size,main,CORAL)
+    wm,_=wordmark(tx,H/2+2,size,main,GOLD)
     tg,_=text_path(tag,'sans_bold',37,tx+4,H/2+82,tagc,tracking=12)
     m=mark(0,15,s,ink=CREAM if dark else INK,fill=INK if dark else PAPER)
     return svg_doc(W,H,m+wm+tg,bg=INK if dark else PAPER),W,H
@@ -39,7 +39,7 @@ def horizontal(dark=False,en=False):
 def stacked(dark=False):
     s=0.78; mw,mh=1200*s,760*s; W=1200; H=int(mh+300)
     main=CREAM if dark else INK; tagc='#B9C9D6' if dark else GREY
-    wm,_=wordmark(W/2,mh+130,126,main,CORAL,anchor='middle')
+    wm,_=wordmark(W/2,mh+130,126,main,GOLD,anchor='middle')
     tg,_=text_path('СТАТИСТИКА · ПРОГНОЗИ','sans_bold',36,W/2,mh+208,tagc,tracking=12,anchor='middle')
     m=mark((W-mw)/2,10,s,ink=CREAM if dark else INK,fill=INK if dark else PAPER)
     return svg_doc(W,H,m+wm+tg,bg=INK if dark else PAPER),W,H
@@ -51,7 +51,7 @@ for name,args in [('logo-horizontal-light',horizontal()),('logo-horizontal-dark'
 
 # wordmark only
 for name,main in [('wordmark-light',INK),('wordmark-dark',CREAM)]:
-    wm,ww=wordmark(10,140,138,main,CORAL)
+    wm,ww=wordmark(10,140,138,main,GOLD)
     save(name,svg_doc(int(ww+20),180,wm),int(ww+20),180)
 
 # icon: mark centred in rounded tile
@@ -84,10 +84,9 @@ def banner(w,h,name,word=100):
     tw=text_width('СТАТИСТИКА · ПРОГНОЗИ','sans_bold',max(24,int(word*0.3)),tracking=10)
     need=max(ww,tw)
     if tx+need>w-48: word=int(word*(w-48-tx)/need)
-    wm,_=wordmark(tx,h/2+6,word,CREAM,CORAL)
+    wm,_=wordmark(tx,h/2+6,word,CREAM,GOLD)
     tg,_=text_path('СТАТИСТИКА · ПРОГНОЗИ','sans_bold',max(22,int(word*0.26)),tx+4,h/2+word*0.78,'#B9C9D6',tracking=5)
-    sub,_=text_path('Данните на НСИ, разказани ясно.','sans_medium',max(24,int(word*0.34)),tx+4,h/2+word*1.34,'#E7EDF2') if h>=500 else ('',0)
-    body=mark(30,(h-760*s)/2,s,ink=CREAM,fill=INK)+wm+tg+sub
+    body=mark(30,(h-760*s)/2,s,ink=CREAM,fill=INK)+wm+tg
     svg=svg_doc(w,h,body,bg=INK)
     open(os.path.join(ROOT,'social',name+'.svg'),'w').write(svg)
     cairosvg.svg2png(bytestring=svg.encode(),write_to=os.path.join(ROOT,'social',name+'.png'),output_width=w,output_height=h)
@@ -102,8 +101,8 @@ shutil.copy(os.path.join(ROOT,'png','icon-ink-1024.png'),os.path.join(ROOT,'soci
 for name in ['logo-horizontal-light','logo-horizontal-dark','mark-on-paper']:
     cairosvg.svg2pdf(url=os.path.join(ROOT,'svg',name+'.svg'),write_to=os.path.join(ROOT,'print',name+'.pdf'))
 
-tokens={'color':{'ink':INK,'mist':MIST,'coral':CORAL,'paper':PAPER,'cream':CREAM,'grey':GREY},
- 'rule':'ink line = measured data, coral dots = forecast; the scarf is a hint, never the accent',
+tokens={'color':{'ink':INK,'mist':MIST,'gold':GOLD,'paper':PAPER,'cream':CREAM,'grey':GREY},
+ 'rule':'ink line = measured data, gold dots = forecast; the scarf is a hint, never the accent',
  'font':{'wordmark':'Noto Sans Display, outlined in SVG','ui':'Inter or Noto Sans','numbers':'tabular figures'}}
 open(os.path.join(ROOT,'brand-tokens.json'),'w').write(json.dumps(tokens,indent=2,ensure_ascii=False))
 open(os.path.join(ROOT,'brand-tokens.css'),'w').write(':root{\n'+''.join(f'  --bv-{k}:{v};\n' for k,v in tokens['color'].items())+'}\n')

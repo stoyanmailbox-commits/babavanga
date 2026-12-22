@@ -1,0 +1,96 @@
+{
+ "id": "safe-theft",
+ "title": {
+  "bg": "Кражби",
+  "en": "Thefts"
+ },
+ "unit": {
+  "bg": "регистрирани на 100 хил. души",
+  "en": "recorded per 100,000 people"
+ },
+ "group": "safety",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table",
+  "dataset": "crim_off_cat"
+ },
+ "fetchedAt": "2026-12-22T19:12:05.959Z",
+ "sourceUpdated": "2026-11-25T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 566.01
+  },
+  {
+   "period": "2009",
+   "value": 592.97
+  },
+  {
+   "period": "2010",
+   "value": 680.15
+  },
+  {
+   "period": "2011",
+   "value": 642.15
+  },
+  {
+   "period": "2012",
+   "value": 606.81
+  },
+  {
+   "period": "2013",
+   "value": 621.26
+  },
+  {
+   "period": "2014",
+   "value": 569.25
+  },
+  {
+   "period": "2015",
+   "value": 531.99
+  },
+  {
+   "period": "2016",
+   "value": 457.48
+  },
+  {
+   "period": "2017",
+   "value": 576.57
+  },
+  {
+   "period": "2018",
+   "value": 523.71
+  },
+  {
+   "period": "2019",
+   "value": 473.88
+  },
+  {
+   "period": "2020",
+   "value": 388.92
+  },
+  {
+   "period": "2021",
+   "value": 353.28
+  },
+  {
+   "period": "2022",
+   "value": 413.08
+  },
+  {
+   "period": "2023",
+   "value": 405.62
+  },
+  {
+   "period": "2024",
+   "value": 381.82
+  }
+ ]
+}

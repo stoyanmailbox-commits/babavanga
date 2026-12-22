@@ -2,8 +2,8 @@
 
 /*
   babavanga design tokens
-  Brand rule (from the logo pack): ink line = measured data, coral = forecast.
-  Coral never marks measured data, and is not used for decoration.
+  Ink = measured data. Gold = forecast, and nothing else.
+  Green = a change for the better, red = a change for the worse (src/components/tone.ts).
 */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -17,14 +17,14 @@
   --ink-muted: #556477;
   --line: rgb(20 38 60 / 0.14);
   --mist: #a9c3d4; /* brand secondary */
-  --series-2: #4f7f9c; /* mist, deepened for charts on paper */
-  --series-3: #7a9a6c;
-  --series-4: #b8873a;
-  --coral: #f04e30; /* forecast marks */
-  --coral-text: #b93416; /* coral that passes 4.5:1 on paper for text */
-  --coral-fan: rgb(240 78 48 / 0.16);
-  --good: #2a7653; /* rises; passes 4.5:1 on paper and surface-2 */
-  --bad: #b93416;
+  --series-2: #2f7cab; /* mist, deepened for charts on paper */
+  --series-3: #7d9430;
+  --series-4: #8f4f86;
+  --gold: #b37d00; /* forecast marks */
+  --gold-text: #7d5700; /* gold that passes 4.5:1 on paper for text */
+  --gold-fan: rgb(217 154 11 / 0.17);
+  --good: #2a7653; /* passes 4.5:1 on paper and surface-2 */
+  --bad: #b3261e;
   --focus: #1f6fb2;
 }
 
@@ -37,14 +37,14 @@
   --ink-muted: #a8b6c6;
   --line: rgb(255 247 232 / 0.13);
   --mist: #a9c3d4;
-  --series-2: #a9c3d4;
-  --series-3: #a8c79a;
-  --series-4: #e2b467;
-  --coral: #ff6b4d;
-  --coral-text: #ff8a70;
-  --coral-fan: rgb(255 107 77 / 0.28);
+  --series-2: #8cc0e0;
+  --series-3: #b5cc6a;
+  --series-4: #d79bcf;
+  --gold: #f0bd4a;
+  --gold-text: #f2c14e;
+  --gold-fan: rgb(240 189 74 / 0.2);
   --good: #7fcfa6;
-  --bad: #ff8a70;
+  --bad: #ff8f8a;
   --focus: #8cc4ff;
 }
 
@@ -56,10 +56,12 @@
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
   --color-mist: var(--mist);
-  --color-coral: var(--coral);
-  --color-coral-text: var(--coral-text);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-series-2: var(--series-2);
   --color-good: var(--good);
   --color-bad: var(--bad);
+  --color-focus: var(--focus);
   --font-sans: var(--font-noto), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -120,7 +122,7 @@ body {
   max-width: 68ch;
 }
 
-/* The forecast marker: three coral dots, echoing the logo. */
+/* The forecast marker: three gold dots, echoing the logo. */
 .forecast-dots {
   display: inline-flex;
   align-items: flex-end;
@@ -129,11 +131,11 @@ body {
 .forecast-dots i {
   display: block;
   border-radius: 999px;
-  background: var(--coral);
+  background: var(--gold);
 }
-.forecast-dots i:nth-child(1) { width: 5px; height: 5px; }
-.forecast-dots i:nth-child(2) { width: 7px; height: 7px; margin-bottom: 2px; }
-.forecast-dots i:nth-child(3) { width: 9px; height: 9px; margin-bottom: 4px; }
+.forecast-dots i:nth-child(1) { width: 4px; height: 4px; }
+.forecast-dots i:nth-child(2) { width: 5px; height: 5px; margin-bottom: 2px; }
+.forecast-dots i:nth-child(3) { width: 7px; height: 7px; margin-bottom: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

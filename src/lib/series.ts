@@ -28,6 +28,8 @@ export type Series = {
   unlisted?: boolean;
   /** never forecast (e.g. small, lumpy counts where a trend means little) */
   noForecast?: boolean;
+  /** keep out of the pool of inputs to other forecasts (src/lib/indicators.ts) */
+  noIndicator?: boolean;
   /** one-off shock (e.g. COVID-19) bridged over for modelling only; inclusive periods */
   shock?: { from: string; to: string; label: L10n };
 };

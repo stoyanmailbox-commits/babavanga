@@ -15,7 +15,7 @@
     <circle cx="210" cy="512" r="30" fill="#FFF7E8" stroke="none"/>
     <circle cx="322" cy="556" r="30" fill="#FFF7E8" stroke="none"/>
     <!-- forecast dots -->
-    <circle cx="1052" cy="462" r="17" fill="#F04E30" stroke="none"/>
-    <circle cx="1096" cy="420" r="23" fill="#F04E30" stroke="none"/>
-    <circle cx="1146" cy="372" r="29" fill="#F04E30" stroke="none"/>
+    <circle cx="1052" cy="462" r="17" fill="#D99A0B" stroke="none"/>
+    <circle cx="1096" cy="420" r="23" fill="#D99A0B" stroke="none"/>
+    <circle cx="1146" cy="372" r="29" fill="#D99A0B" stroke="none"/>
     </g></svg>

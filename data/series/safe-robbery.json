@@ -1,0 +1,96 @@
+{
+ "id": "safe-robbery",
+ "title": {
+  "bg": "Грабежи",
+  "en": "Robberies"
+ },
+ "unit": {
+  "bg": "регистрирани на 100 хил. души",
+  "en": "recorded per 100,000 people"
+ },
+ "group": "safety",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table",
+  "dataset": "crim_off_cat"
+ },
+ "fetchedAt": "2026-12-22T19:12:05.737Z",
+ "sourceUpdated": "2026-11-25T23:00:00+0100",
+ "observations": [
+  {
+   "period": "2008",
+   "value": 38.15
+  },
+  {
+   "period": "2009",
+   "value": 48.16
+  },
+  {
+   "period": "2010",
+   "value": 50.35
+  },
+  {
+   "period": "2011",
+   "value": 42.2
+  },
+  {
+   "period": "2012",
+   "value": 40.33
+  },
+  {
+   "period": "2013",
+   "value": 40.87
+  },
+  {
+   "period": "2014",
+   "value": 32.1
+  },
+  {
+   "period": "2015",
+   "value": 27.02
+  },
+  {
+   "period": "2016",
+   "value": 23.29
+  },
+  {
+   "period": "2017",
+   "value": 21.94
+  },
+  {
+   "period": "2018",
+   "value": 17.94
+  },
+  {
+   "period": "2019",
+   "value": 16.9
+  },
+  {
+   "period": "2020",
+   "value": 14.41
+  },
+  {
+   "period": "2021",
+   "value": 12.14
+  },
+  {
+   "period": "2022",
+   "value": 13.19
+  },
+  {
+   "period": "2023",
+   "value": 13.94
+  },
+  {
+   "period": "2024",
+   "value": 14.16
+  }
+ ]
+}

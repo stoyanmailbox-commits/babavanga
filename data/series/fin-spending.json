@@ -1,0 +1,153 @@
+{
+ "id": "fin-spending",
+ "title": {
+  "bg": "Разходи на държавата",
+  "en": "Government spending"
+ },
+ "unit": {
+  "bg": "% от БВП",
+  "en": "% of GDP"
+ },
+ "group": "finance",
+ "freq": "A",
+ "decimals": 1,
+ "noIndicator": true,
+ "noForecast": true,
+ "kind": "rate",
+ "source": {
+  "name": {
+   "bg": "Евростат / НСИ",
+   "en": "Eurostat / NSI"
+  },
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
+  "dataset": "gov_10a_main"
+ },
+ "fetchedAt": "2026-12-22T19:12:04.574Z",
+ "sourceUpdated": "2026-10-21T11:00:00+0200",
+ "observations": [
+  {
+   "period": "1995",
+   "value": 31.8
+  },
+  {
+   "period": "1996",
+   "value": 36.8
+  },
+  {
+   "period": "1997",
+   "value": 31.8
+  },
+  {
+   "period": "1998",
+   "value": 33.9
+  },
+  {
+   "period": "1999",
+   "value": 41.5
+  },
+  {
+   "period": "2000",
+   "value": 43
+  },
+  {
+   "period": "2001",
+   "value": 40.6
+  },
+  {
+   "period": "2002",
+   "value": 39.1
+  },
+  {
+   "period": "2003",
+   "value": 38.6
+  },
+  {
+   "period": "2004",
+   "value": 37.8
+  },
+  {
+   "period": "2005",
+   "value": 36.7
+  },
+  {
+   "period": "2006",
+   "value": 33.7
+  },
+  {
+   "period": "2007",
+   "value": 37.7
+  },
+  {
+   "period": "2008",
+   "value": 37.1
+  },
+  {
+   "period": "2009",
+   "value": 39.3
+  },
+  {
+   "period": "2010",
+   "value": 36.1
+  },
+  {
+   "period": "2011",
+   "value": 33.7
+  },
+  {
+   "period": "2012",
+   "value": 34.3
+  },
+  {
+   "period": "2013",
+   "value": 37.8
+  },
+  {
+   "period": "2014",
+   "value": 43.2
+  },
+  {
+   "period": "2015",
+   "value": 40.4
+  },
+  {
+   "period": "2016",
+   "value": 34.8
+  },
+  {
+   "period": "2017",
+   "value": 34.8
+  },
+  {
+   "period": "2018",
+   "value": 37
+  },
+  {
+   "period": "2019",
+   "value": 36.5
+  },
+  {
+   "period": "2020",
+   "value": 41.3
+  },
+  {
+   "period": "2021",
+   "value": 41.5
+  },
+  {
+   "period": "2022",
+   "value": 41.2
+  },
+  {
+   "period": "2023",
+   "value": 38.6
+  },
+  {
+   "period": "2024",
+   "value": 39
+  },
+  {
+   "period": "2025",
+   "value": 42.1
+  }
+ ]
+}
