@@ -62,6 +62,13 @@ const DEFS: Def[] = [
     parts: [{ dataset: "demo_mlexpec", filters: { geo: "BG", sex: "T" }, row: (k) => ageCode(k.age) }],
     expect: 80,
   },
+  {
+    id: "life-table-sex",
+    title: { bg: "Оставащи години живот по възраст и пол", en: "Years of life left, by age and sex" },
+    unit: { bg: "години", en: "years" },
+    parts: [{ dataset: "demo_mlexpec", filters: { geo: "BG", sex: ["M", "F"] }, row: (k) => (/^Y(6\d|7\d|80)$/.test(k.age) ? `${k.sex}${k.age.slice(1)}` : null) }],
+    expect: 42,
+  },
 ];
 
 /** Y_LT1 → 000, Y37 → 037, Y_OPEN → 100; totals and bands → null */
@@ -73,7 +80,7 @@ export function ageCode(age: string): string | null {
 }
 
 /** Only recent years are used by the tools; older ones would only bloat the file. */
-const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "income-cutoffs": 2, "min-wage": 24 };
+const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "life-table-sex": 1, "income-cutoffs": 2, "min-wage": 24 };
 
 async function build(d: Def): Promise<string[]> {
   const urls = d.parts.map((p) => eurostatUrl(p.dataset, p.filters));

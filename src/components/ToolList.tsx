@@ -8,8 +8,8 @@ export function ToolList({ lang, without }: { lang: Locale; without?: string }) 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {list.map((t, i) => (
-        // the full list is odd: the first tool takes a row of its own
-        <li key={t.slug} className={list.length % 2 && i === 0 ? "sm:col-span-2 lg:col-span-3" : undefined}>
+        // when one tool would be left alone on the last row, the first takes a row of its own
+        <li key={t.slug} className={i ? undefined : `${list.length % 2 ? "sm:col-span-2" : ""} ${list.length % 3 === 1 ? "lg:col-span-3" : "lg:col-span-1"}`}>
           <Link href={`/${lang}/tools/${t.slug}/`} className="group flex h-full flex-col gap-2 rounded-2xl bg-ink p-6 text-bg transition-transform hover:-translate-y-0.5">
             <span className="t-h2 text-balance">{t.title[lang]}</span>
             <span className="opacity-80">{t.lead[lang]}</span>

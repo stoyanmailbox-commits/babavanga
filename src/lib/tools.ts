@@ -1,8 +1,12 @@
 // Build-time data for the calculators: small plain objects handed to client components.
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
-import { PAYROLL, payPoints, type PaySurvey, type Points } from "./pay";
+import { limitsIn } from "./loan";
+import { BUILD_MONTH, PAYROLL, payPoints, type PaySurvey, type Points } from "./pay";
+import { formatPeriod } from "./format";
 import type { Locale } from "./i18n";
+import { DISTRICTS } from "./regions";
+import type { Sex } from "./retire";
 import type { Table } from "./series";
 
 export const TOOLS = [
@@ -36,6 +40,24 @@ export const TOOLS = [
     title: { bg: "Колко се стопиха спестяванията ми?", en: "How much did my savings melt?" },
     lead: { bg: "Какво купуват днес парите, които сте оставили вкъщи, по сметка или на депозит.", en: "What money left at home, in an account or on deposit buys today." },
     short: { bg: "Спестяванията ми", en: "My savings" },
+  },
+  {
+    slug: "home",
+    title: { bg: "Какво жилище мога да си позволя?", en: "What home can I afford?" },
+    lead: { bg: "Най-високата цена, за която доходът и спестяванията ви стигат по правилата за жилищни кредити.", en: "The highest price your income and savings can carry under the home-loan rules." },
+    short: { bg: "Жилище с кредит", en: "Home with a loan" },
+  },
+  {
+    slug: "retirement",
+    title: { bg: "Кога ще се пенсионирам?", en: "When will I retire?" },
+    lead: { bg: "Най-ранната дата според възрастта и стажа ви и колко години остават след нея.", en: "The earliest date by your age and contributions, and how many years come after it." },
+    short: { bg: "Моята пенсия", en: "My retirement" },
+  },
+  {
+    slug: "district",
+    title: { bg: "Как е моята област?", en: "How is my district doing?" },
+    lead: { bg: "Заплати, доходи, население, строеж и туризъм: вашата област сред всичките 28.", en: "Pay, incomes, population, building and tourism: your district among all 28." },
+    short: { bg: "Моята област", en: "My district" },
   },
   {
     slug: "household",
@@ -172,6 +194,56 @@ export function inflationData(): { months: string[]; groups: Group[] } {
 export function savingsData() {
   const pairs = (id: string) => obs(id).map((x) => [x.period, x.value] as [string, number]);
   return { cpi: pairs("hicp-total").filter(([p]) => p >= "2007-01"), account: pairs("sav-overnight-rate"), deposit: pairs("sav-term-rate") };
+}
+
+export function homeData() {
+  return { rate: obs("mortgage-rate").at(-1)!.value, limits: limitsIn(BUILD_MONTH) };
+}
+
+export function retireData() {
+  const t = table("life-table-sex"), lifeYear = t.periods.at(-1)!;
+  const left: Record<Sex, Record<number, number>> = { F: {}, M: {} };
+  for (const r of t.rows) if (r.values[lifeYear] !== undefined) left[r.code[0] as Sex][Number(r.code.slice(1))] = r.values[lifeYear];
+  return { today: BUILD_MONTH, left, lifeYear };
+}
+
+export type DistrictData = {
+  districts: { code: string; name: string }[];
+  metrics: { id: string; name: string; detail: string; format: "eur" | "change" | "number"; values: Record<string, number> }[];
+};
+
+export function districtData(lang: Locale): DistrictData {
+  const bg = lang === "bg";
+  const codes = Object.keys(DISTRICTS);
+  const series = (prefix: string, c: string) => obs(`${prefix}-${c.toLowerCase()}`);
+  const each = (f: (c: string) => number) => Object.fromEntries(codes.map((c) => [c, f(c)]));
+  const wages = table("wage-district"), incomes = table("income-district");
+  const months = wages.periods.slice(-3), incomeYear = incomes.periods.at(-1)!;
+  const back = (p: string, years: number) => `${Number(p.slice(0, 4)) - years}${p.slice(4)}`;
+  const mean = (c: string, ps: string[]) => ps.reduce((a, p) => a + cell(wages, c, p), 0) / ps.length;
+  const people = (c: string) => series("pop-district", c).at(-1)!;
+  const popYear = people(codes[0]).period, popFrom = back(popYear, 10);
+  const gdpYear = series("reg-gdp", codes[0]).at(-1)!.period, nightsYear = series("tour-district", codes[0]).at(-1)!.period;
+  const permits = series("nsi-permits-district", codes[0]).slice(-4);
+  const last = formatPeriod(months.at(-1)!, lang);
+  return {
+    districts: codes.map((code) => ({ code, name: DISTRICTS[code][lang] })).sort((a, b) => a.name.localeCompare(b.name, lang)),
+    metrics: [
+      { id: "wage", name: bg ? "заплати" : "pay", detail: bg ? `средна брутна, три месеца до ${last}` : `average gross, three months to ${last}`, format: "eur", values: each((c) => mean(c, months)) },
+      { id: "wage-growth", name: bg ? "ръст на заплатите" : "pay growth", detail: bg ? "за пет години, без да вадим инфлацията" : "over five years, before inflation", format: "change", values: each((c) => (mean(c, months) / mean(c, months.map((p) => back(p, 5))) - 1) * 100) },
+      { id: "income", name: bg ? "доходи" : "incomes", detail: bg ? `човекът по средата, за година, ${incomeYear}` : `the middle person, a year, ${incomeYear}`, format: "eur", values: each((c) => cell(incomes, c, incomeYear)) },
+      { id: "gdp", name: bg ? "икономика" : "economy", detail: bg ? `БВП на човек, ${gdpYear}` : `GDP per person, ${gdpYear}`, format: "eur", values: each((c) => series("reg-gdp", c).at(-1)!.value) },
+      {
+        id: "people",
+        name: bg ? "ръст на населението" : "population growth",
+        detail: bg ? `от ${popFrom} до ${popYear}` : `from ${popFrom} to ${popYear}`,
+        format: "change",
+        values: each((c) => (people(c).value / series("pop-district", c).find((o) => o.period === popFrom)!.value - 1) * 100),
+      },
+      { id: "building", name: bg ? "нови жилища" : "new homes", detail: bg ? `разрешени на 1000 души, година до ${formatPeriod(permits[3].period, lang)}` : `permitted per 1,000 people, year to ${formatPeriod(permits[3].period, lang)}`, format: "number", values: each((c) => (series("nsi-permits-district", c).slice(-4).reduce((a, o) => a + o.value, 0) / people(c).value) * 1000) },
+      { id: "nights", name: bg ? "туризъм" : "tourism", detail: bg ? `нощувки на един жител, ${nightsYear}` : `nights per resident, ${nightsYear}`, format: "number", values: each((c) => series("tour-district", c).at(-1)!.value / people(c).value) },
+    ],
+  };
 }
 
 /** Monthly consumer prices, for the raise calculator. */
