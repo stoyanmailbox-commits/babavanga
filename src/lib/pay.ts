@@ -8,8 +8,21 @@
  * average wage. So a percentile here is an estimate, not a count.
  */
 
-/** Payroll rules for an employee in the third work category born after 1959, from August 2026. */
-export const PAYROLL = { from: "2026-08", employee: 0.1378, cap: 2300, tax: 0.1 };
+/**
+ * Payroll rules for an employee in the third work category born after 1959. Shares of gross pay:
+ * `employee` and `employer` contributions up to the monthly `cap`, then income `tax` on the rest.
+ * `employer` includes the lowest accident rate (0.4%; risky work pays up to 1.1%). `pension` is the part
+ * of both that goes to the worker's own account in a universal pension fund.
+ */
+const RATES = { employee: 0.1378, employer: 0.1892, pension: 0.05, tax: 0.1 };
+const RULES = [
+  { from: "2026-08", cap: 2300, ...RATES },
+  { from: "2027-01", cap: 2400, ...RATES },
+];
+export type Payroll = (typeof RULES)[number];
+/** The rules in force in a month (YYYY-MM). */
+export const payrollIn = (month: string): Payroll => RULES.findLast((r) => r.from <= month) ?? RULES[0];
+export const PAYROLL = payrollIn(process.env.NEXT_PUBLIC_BUILD_MONTH ?? new Date().toISOString().slice(0, 7));
 
 /** Gross monthly pay → take-home, for a standard labour contract without tax reliefs. */
 export function net(gross: number): number {

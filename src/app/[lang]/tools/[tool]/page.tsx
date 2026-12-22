@@ -3,13 +3,18 @@ import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { GenerationTool } from "@/components/tools/GenerationTool";
 import { HouseholdTool } from "@/components/tools/HouseholdTool";
+import { InflationTool } from "@/components/tools/InflationTool";
 import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
+import { SavingsTool } from "@/components/tools/SavingsTool";
+import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
 import { fmt, formatPeriod } from "@/lib/format";
 import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
 import { PAYROLL } from "@/lib/pay";
-import { TOOLS, generationData, householdData, payData, raiseData, toolBySlug, type ToolSlug } from "@/lib/tools";
+import { getTable } from "@/lib/data";
+import { FUEL_EXCISE } from "@/lib/tax";
+import { BUDGET, TOOLS, generationData, householdData, inflationData, payData, raiseData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -85,6 +90,80 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           <p>
             Take-home pay assumes a standard contract for someone born after 1959: {fmt(PAYROLL.employee * 100, lang, 2)}% contributions up to €{fmt(PAYROLL.cap, lang)} a month and 10% tax, no reliefs (rules from {formatPeriod(PAYROLL.from, lang)}).
           </p>
+        </>
+      ),
+    };
+  },
+  taxes(lang) {
+    const bg = lang === "bg";
+    const p = (v: number) => `${fmt(v * 100, lang, 2)}%`;
+    return {
+      body: <TaxTool lang={lang} data={taxData(lang)} />,
+      method: bg ? (
+        <>
+          <p>
+            Сметката е за обикновен трудов договор, родени след 1959 г., по правилата от {formatPeriod(PAYROLL.from, lang)}: работодателят плаща {p(PAYROLL.employer)} осигуровки над брутната заплата, от нея се удържат {p(PAYROLL.employee)}, и двете до €{fmt(PAYROLL.cap, lang)} месечно, а върху остатъка се плаща 10% данък. При рисков труд работодателят плаща до 0,7 пункта повече. Данъчните облекчения, например за деца, не са включени.
+          </p>
+          <p>
+            ДДС е 20% върху цената без данък, тоест една шеста от това, което плащате на касата. Малкото стоки и услуги с 9% (книги, бебешки храни, нощувки) броим с 20%. Акцизът е около €{fmt(FUEL_EXCISE, lang, 2)} на литър, между този за бензин и този за дизел. Не броим акциза в цигарите, алкохола и тока, нито местните данъци, затова истинският дял е малко по-висок.
+          </p>
+          <p>Осигуровките не са точно данък: срещу тях получавате пенсия, лечение и обезщетения. Броим ги, защото са задължителни.</p>
+          <p>Заплатите на стоте работещи са оценка, същата като в „Къде съм със заплатата си?“. Разходите на държавата са по функции (<Credit of={BUDGET} lang={lang} />).</p>
+        </>
+      ) : (
+        <>
+          <p>
+            This is for a standard contract, for someone born after 1959, under the rules from {formatPeriod(PAYROLL.from, lang)}: the employer pays {p(PAYROLL.employer)} contributions on top of gross pay, {p(PAYROLL.employee)} is taken out of it, both up to €{fmt(PAYROLL.cap, lang)} a month, and the rest is taxed at 10%. For risky work the employer pays up to 0.7 points more. Tax reliefs, such as those for children, are not included.
+          </p>
+          <p>
+            VAT is 20% on the price before tax, so one sixth of what you pay at the till. The few things taxed at 9% (books, baby food, hotel nights) are counted at 20%. Excise is about €{fmt(FUEL_EXCISE, lang, 2)} a litre, between the rates for petrol and diesel. Excise on tobacco, alcohol and electricity and local taxes are not counted, so the true share is slightly higher.
+          </p>
+          <p>Contributions are not quite a tax: they buy you a pension, treatment and benefits. We count them because they are compulsory.</p>
+          <p>The pay of the hundred workers is an estimate, the same as in “Where does my pay put me?”. State spending is by function (<Credit of={BUDGET} lang={lang} />).</p>
+        </>
+      ),
+    };
+  },
+  inflation(lang) {
+    const bg = lang === "bg";
+    const prices = getTable("price-groups")!.source;
+    const link = <a className="underline underline-offset-2" href={prices.url} target="_blank" rel="noreferrer">{prices.name[lang]}</a>;
+    return {
+      body: <InflationTool lang={lang} {...inflationData()} />,
+      method: bg ? (
+        <>
+          <p>
+            Взимаме днешните ви разходи и смятаме колко са стрували същите покупки в началото на периода, според цените за всяка група ({link}). Разликата е вашата инфлация. Средната кошница е сметната по същия начин с официалните тегла (<Ref set="prc_hicp_iw">Евростат / НСИ</Ref>), преизчислени по днешни цени, затова може да се различава леко от публикуваната инфлация, при която теглата се сменят всяка година.
+          </p>
+          <p>Цените са средни за страната и за цялата група. Ако пазарувате другаде или избирате по-скъпи марки, вашите може да са се променили различно. Вноските по кредити не влизат в потребителските цени. Наемът тежи малко в средната кошница, защото повечето хора живеят в собствен дом.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            We take what you spend today and work out what the same shopping cost at the start of the period, from the prices of each group ({link}). The difference is your inflation. The average basket is worked out the same way with the official weights (<Ref set="prc_hicp_iw">Eurostat / NSI</Ref>), brought to today&apos;s prices, so it can differ slightly from published inflation, where the weights change every year.
+          </p>
+          <p>Prices are averages for the country and for the whole group. If you shop elsewhere or buy dearer brands, yours may have moved differently. Loan payments are not part of consumer prices. Rent weighs little in the average basket because most people own their home.</p>
+        </>
+      ),
+    };
+  },
+  savings(lang) {
+    const bg = lang === "bg";
+    return {
+      body: <SavingsTool lang={lang} {...savingsData()} />,
+      method: bg ? (
+        <>
+          <p>
+            Сумата расте със средните лихви в България: по сметки без срок (<Credit of={["sav-overnight-rate"]} lang={lang} />) или по нови срочни депозити (<Credit of={["sav-term-rate"]} lang={lang} />), като депозитът се подновява всяка година с тогавашната лихва. После я делим на промяната в потребителските цени (<Credit of={["hicp-total"]} lang={lang} />).
+          </p>
+          <p>Без таксите на банките и без данъка върху лихвите, който се плащаше до март 2022 г. Вашата банка може да е давала повече или по-малко от средното. За суми отпреди 2026 г. разделете левовете на 1,95583.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            The sum grows with average interest rates in Bulgaria: on instant-access accounts (<Credit of={["sav-overnight-rate"]} lang={lang} />) or on new term deposits (<Credit of={["sav-term-rate"]} lang={lang} />), with the deposit renewed every year at the rate of that time. We then divide it by the change in consumer prices (<Credit of={["hicp-total"]} lang={lang} />).
+          </p>
+          <p>Bank fees are left out, and so is the tax on interest that was charged until March 2022. Your bank may have paid more or less than average. For sums from before 2026, divide lev by 1.95583.</p>
         </>
       ),
     };

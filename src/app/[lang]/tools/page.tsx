@@ -17,8 +17,8 @@ export default async function Tools({ params }: PageProps<"/[lang]/tools">) {
         <h1 className="t-display">{lang === "bg" ? "Къде сте вие?" : "Where do you stand?"}</h1>
         <p className="measure text-lg text-ink-muted">
           {lang === "bg"
-            ? "Четири бързи сметки, които поставят вашите числа до тези на останалите. Всичко се смята на вашето устройство и нищо не се изпраща."
-            : "Four quick calculations that set your numbers beside everyone else's. Everything is worked out on your device and nothing is sent."}
+            ? "Бързи сметки, които поставят вашите числа до тези на останалите. Всичко се смята на вашето устройство и нищо не се изпраща."
+            : "Quick calculations that set your numbers beside everyone else's. Everything is worked out on your device and nothing is sent."}
         </p>
       </header>
       <ToolList lang={lang} />
