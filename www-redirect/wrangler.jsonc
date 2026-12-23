@@ -1,0 +1,10 @@
+{
+  // Kept apart from the site, so ordinary pages stay plain files and never run code.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "babavanga-www",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.vangababa.eu", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
