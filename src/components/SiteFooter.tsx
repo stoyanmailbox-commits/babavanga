@@ -12,7 +12,13 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         <p className="measure">
           {ui.updated[lang]}: {when}. {bg ? "Данните се проверяват автоматично всеки работен ден. babavanga не е свързан с НСИ, БНБ или Евростат." : "Data are checked automatically every working day. babavanga is not affiliated with NSI, BNB or Eurostat."}
         </p>
-        <p className="flex gap-4">
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link href={`/${lang}/minimum-wage/`} className="underline underline-offset-2">
+            {bg ? "Минимална заплата" : "Minimum wage"}
+          </Link>
+          <Link href={`/${lang}/regions/`} className="underline underline-offset-2">
+            {bg ? "Области" : "Districts"}
+          </Link>
           <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">
             {bg ? "Методология" : "Methodology"}
           </Link>

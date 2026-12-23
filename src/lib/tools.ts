@@ -6,6 +6,7 @@ import { EU, EU_AVERAGE, type Country } from "./europe";
 import { limitsIn } from "./loan";
 import { BUILD_MONTH, PAYROLL, net, payPoints, type PaySurvey, type Points, valueAt } from "./pay";
 import { formatPeriod } from "./format";
+import { minWageNow } from "./minwage";
 import type { Locale } from "./i18n";
 import { DISTRICTS } from "./regions";
 import type { Sex } from "./retire";
@@ -128,7 +129,7 @@ export function payData(lang: Locale): PayData {
   const period = [...wage.keys()].at(-1)!;
   // same month then and now, so bonuses and seasons cancel out; the survey itself is for October
   const growth = wage.get(period)! / wage.get(`${year}-${period.slice(5)}`)!;
-  const minThen = cell(mw, "BG", `${year}-S2`), minNow = mw.rows[0].values[mw.periods.at(-1)!];
+  const minThen = cell(mw, "BG", `${year}-S2`), minNow = minWageNow().gross;
   const back = payPoints(survey(t, prev), wage.get(`${year}-10`)! / wage.get(`${prev}-10`)!);
   const actual = survey(t, year);
   const group = (code: string, name: string) => ({ code, name, value: cell(t, `MEAN_${code}`, year) * growth });

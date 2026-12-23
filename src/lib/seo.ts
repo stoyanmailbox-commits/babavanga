@@ -2,12 +2,16 @@
 import type { Metadata } from "next";
 import { changeText } from "@/components/SeriesPanel";
 import { headline } from "./cards";
-import { getSeries, lastUpdated } from "./data";
-import { periodWords } from "./format";
+import { getSeries, getTable, lastUpdated } from "./data";
+import { fmt, periodWords } from "./format";
 import { locales, ui, type L10n, type Locale } from "./i18n";
 import { siteUrl } from "./site";
 import { TOOLS, type ToolSlug } from "./tools";
 import { topics, type Topic } from "./topics";
+import { DISTRICT_PAGES, districtName, districtPay, districtYears } from "./districts";
+import { minWageNext, minWageNow } from "./minwage";
+import { net } from "./pay";
+import type { How } from "./years";
 
 /** Under review: pages stay out of search engines until ALLOW_INDEXING=true is set at build time. */
 export const robotsMeta: Metadata["robots"] = process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false };
@@ -21,22 +25,22 @@ export const languages = (path: string) => ({ bg: pageUrl("bg", path), en: pageU
 /** Page titles in the words people search with; {y} is the year of the latest figure. The site name is added after them. */
 const TOPIC_TITLES: Record<string, L10n> = {
   housing: { bg: "Цени на жилищата в България {y} и ипотеки", en: "House prices in Bulgaria {y} and mortgages" },
-  prices: { bg: "Инфлация в България {y}: цени по месеци", en: "Inflation in Bulgaria {y}: prices by month" },
-  wages: { bg: "Средна заплата в България {y}: области, браншове", en: "Average salary in Bulgaria {y}: districts, sectors" },
+  prices: { bg: "Инфлация в България {y} и по години", en: "Inflation in Bulgaria {y} and by year" },
+  wages: { bg: "Средна заплата в България {y}: по области и години", en: "Average salary in Bulgaria {y}: by district and year" },
   savings: { bg: "Спестявания, лихви по депозити и кредити {y}", en: "Savings, deposit rates and loans in Bulgaria {y}" },
   pensions: { bg: "Пенсии в България: брой пенсионери и разходи", en: "Pensions in Bulgaria: pensioners and spending" },
   living: { bg: "Бедност в България: праг, дял и лишения", en: "Poverty in Bulgaria: rates and living conditions" },
-  finance: { bg: "Държавен дълг и бюджет на България", en: "Bulgaria's government debt and budget" },
-  population: { bg: "Население на България {y}: брой, раждания, области", en: "Population of Bulgaria {y}: births, deaths, districts" },
+  finance: { bg: "Държавен дълг на България {y} и по години", en: "Bulgaria's government debt {y} and by year" },
+  population: { bg: "Население на България {y}, раждаемост по години", en: "Population of Bulgaria {y} and births by year" },
   family: { bg: "Бракове, разводи и семейства в България", en: "Marriage, divorce and families in Bulgaria" },
-  health: { bg: "Продължителност на живота и здраве в България", en: "Life expectancy and health in Bulgaria" },
+  health: { bg: "Продължителност на живота в България по години", en: "Life expectancy in Bulgaria by year" },
   education: { bg: "Образование в България: ученици и висшисти", en: "Education in Bulgaria: pupils and graduates" },
-  safety: { bg: "Загинали на пътя и престъпност в България", en: "Road deaths and crime in Bulgaria" },
+  safety: { bg: "Загинали на пътя по години и престъпност", en: "Road deaths in Bulgaria by year, and crime" },
   environment: { bg: "Качество на въздуха и отпадъци в България", en: "Air quality and waste in Bulgaria" },
-  transport: { bg: "Брой коли в България, електромобили и пътувания", en: "Cars, electric vehicles and travel in Bulgaria" },
+  transport: { bg: "Брой автомобили в България по години", en: "Cars in Bulgaria by year, and electric vehicles" },
   digital: { bg: "Интернет и онлайн услуги в България", en: "Internet use and online services in Bulgaria" },
   culture: { bg: "Кина, театри, музеи и книги в България", en: "Cinemas, theatres, museums and books in Bulgaria" },
-  labour: { bg: "Безработица, заетост и икономика {y}", en: "Unemployment, jobs and growth in Bulgaria {y}" },
+  labour: { bg: "Безработица в България {y} и по години", en: "Unemployment in Bulgaria {y} and by year" },
   regions: { bg: "БВП и безработица по области и райони", en: "Bulgaria's districts: GDP and unemployment" },
   trade: { bg: "Износ и внос на България {y}", en: "Bulgaria's exports and imports {y}" },
   industry: { bg: "Промишлено производство в България {y}", en: "Industrial production in Bulgaria {y}" },
@@ -67,6 +71,14 @@ const TOOL_TITLES: Record<ToolSlug, L10n> = {
   generation: { bg: "Колко души са родени през моята година?", en: "How many people in Bulgaria share my birth year?" },
 };
 
+/** How a topic's main series becomes one figure a year, where that is not an average, and other series people look up by year. */
+export const YEARLY: Record<string, { how?: How; also?: { id: string; how: How }[] }> = {
+  savings: { how: "end" },
+  finance: { how: "end", also: [{ id: "fin-debt-eur", how: "end" }] },
+  population: { also: [{ id: "pop-births", how: "mean" }] },
+  labour: { also: [{ id: "gdp-growth", how: "mean" }] },
+};
+
 const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** "Цени на жилищата: +15,3% за година (третото тримесечие на 2026 г.)." */
@@ -91,6 +103,21 @@ export function topicSeo(t: Topic, lang: Locale) {
 }
 
 export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[slug][lang], description: TOOLS.find((t) => t.slug === slug)!.lead[lang] });
+
+export function districtSeo(code: string, lang: Locale) {
+  const p = districtPay(code), name = districtName(code, lang), y = p.to.slice(0, 4), people = districtYears(code).find((r) => r.people)!.people!;
+  return lang === "bg"
+    ? { title: `${name}: средна заплата ${y} и население`, description: `Средна заплата: €${fmt(p.value, lang)} бруто, €${fmt(net(p.value), lang)} на ръка (${periodWords(p.to, lang)}). Население: ${fmt(people, lang)} души. Доходи, БВП и данни по години и общини.` }
+    : { title: `${name}: average salary ${y}, population`, description: `Average pay: €${fmt(p.value, lang)} gross, €${fmt(net(p.value), lang)} take-home (${periodWords(p.to, lang)}). Population: ${fmt(people, lang)}. Incomes, GDP and figures by year and municipality.` };
+}
+
+export function minWageSeo(lang: Locale) {
+  const now = minWageNow(), next = minWageNext(), w = next ?? now, y = w.from.slice(0, 4), e = (v: number) => `€${fmt(v, lang)}`;
+  const was = next ? (lang === "bg" ? ` Сега е ${e(now.gross)}.` : ` It is ${e(now.gross)} now.`) : "";
+  return lang === "bg"
+    ? { title: `Минимална заплата ${y}: бруто, нето и по години`, description: `Минималната заплата от ${periodWords(w.from, lang)} е ${e(w.gross)} бруто и ${e(net(w.gross))} на ръка.${was} Размерът по години от 1999 г. насам.` }
+    : { title: `Minimum wage in Bulgaria ${y}: gross, net, by year`, description: `The minimum wage from ${periodWords(w.from, lang)} is ${e(w.gross)} gross and ${e(net(w.gross))} take-home.${was} The amount by year since 1999.` };
+}
 
 /** The full head of one page. Next merges these fields shallowly, so each page states all of them. */
 export function pageMeta(lang: Locale, path: string, { title, description }: { title: string; description: string }, wholeTitle = false): Metadata {
@@ -122,6 +149,8 @@ export function sitemapPages(): { path: string; changed?: string }[] {
   return [
     { path: "", changed: lastUpdated() ?? undefined },
     ...topics.map((t) => ({ path: t.slug, changed: changed(t) })),
+    { path: "minimum-wage", changed: getTable("min-wage")!.fetchedAt },
+    ...DISTRICT_PAGES.map((d) => ({ path: `regions/${d.slug}`, changed: getTable("wage-district")!.fetchedAt })),
     { path: "tools" },
     ...TOOLS.map((t) => ({ path: `tools/${t.slug}` })),
     { path: "methodology" },

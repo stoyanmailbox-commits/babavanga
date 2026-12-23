@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
+import { DistrictLinks } from "@/components/DistrictLinks";
 import { TrailLd } from "@/components/JsonLd";
 import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
@@ -58,6 +60,8 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">
         </section>
       ))}
       <ForecastDrivers lang={lang} slug={t.slug} ids={[t.headline.series, ...(t.sections ?? []).flatMap((sec) => sec.series ?? [])]} />
+      <ByYear lang={lang} slug={t.slug} />
+      {t.slug === "regions" && <DistrictLinks lang={lang} />}
       <NextUp lang={lang} slug={t.slug} />
       <PageMap lang={lang} />
     </main>

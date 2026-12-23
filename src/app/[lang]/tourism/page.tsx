@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
 import { TrailLd } from "@/components/JsonLd";
 import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
@@ -180,6 +181,7 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
         })}
       </section>
       <ForecastDrivers lang={lang} slug="tourism" ids={["tour-nights", "tour-nights-foreign", "tour-nights-domestic", "tour-occupancy", "tour-arrivals", "tour-beds", "tour-receipts", "tour-spending"]} />
+      <ByYear lang={lang} slug="tourism" />
       <NextUp lang={lang} slug="tourism" />
       <PageMap lang={lang} />
     </main>

@@ -97,6 +97,9 @@ keeps working alongside it until it is switched off.
 7. In Google Search Console, add a **Domain** property and confirm it with the TXT record it
    gives you (Cloudflare → DNS). Then, under Sitemaps, submit `https://example.bg/sitemap.xml`.
 
+**Once a year, by hand:** when the new minimum wage is published in the State Gazette, add it to
+`DECREED` in `src/lib/minwage.ts`. The page and its search title move to the new year by themselves.
+
 **Search texts** live in `src/lib/seo.ts`. A new topic or tool needs a title there and its next
 steps in `src/lib/next.ts`; the build and `tests/seo.test.ts` fail without them.
 

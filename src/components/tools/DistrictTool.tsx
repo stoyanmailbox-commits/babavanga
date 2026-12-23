@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { fmt, fmtPct } from "@/lib/format";
+import { fmt, fmtPct, ordinal } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { DistrictData } from "@/lib/tools";
 import { Share } from "./Share";
@@ -9,9 +9,6 @@ import { Flag } from "../Flag";
 import { EuropePicker, type Picked } from "./Europe";
 
 type Metric = DistrictData["metrics"][number];
-
-/** 1-во, 2-ро, 3-то … 7-мо, 11-то, 21-во */
-const ordinal = (r: number) => `${r}-${r > 10 && r < 20 ? "то" : ({ 1: "во", 2: "ро", 7: "мо", 8: "мо" } as Record<number, string>)[r % 10] ?? "то"}`;
 
 /** One district on every measure among all 28, with a second one to compare. */
 export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData }) {

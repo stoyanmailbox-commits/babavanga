@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
+import { ByYear } from "@/components/ByYear";
 import { TrailLd } from "@/components/JsonLd";
 import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
@@ -158,6 +159,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
           </p>
         </Section>
       )}
+      <ByYear lang={lang} slug="housing" />
       <NextUp lang={lang} slug="housing" />
       <PageMap lang={lang} />
     </main>

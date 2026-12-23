@@ -201,7 +201,7 @@ export function ageCode(age: string): string | null {
 }
 
 /** Only recent years are used by the tools; older ones would only bloat the file. */
-const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "life-table-sex": 1, "income-cutoffs": 2, "min-wage": 24 };
+const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "life-table-sex": 1, "income-cutoffs": 2 };
 
 async function build(d: Def): Promise<string[]> {
   const urls = d.parts.map((p) => eurostatUrl(p.dataset, p.filters));

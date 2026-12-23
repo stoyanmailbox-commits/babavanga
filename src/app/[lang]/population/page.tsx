@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
+import { DistrictLinks } from "@/components/DistrictLinks";
 import { TrailLd } from "@/components/JsonLd";
 import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
@@ -181,6 +183,8 @@ export default async function Population({ params }: PageProps<"/[lang]/populati
         })}
       </section>
       <ForecastDrivers lang={lang} slug="population" ids={["pop-total", "pop-births", "pop-deaths", "pop-fertility", "pop-life-expectancy", "pop-median-age", "pop-share-65"]} />
+      <ByYear lang={lang} slug="population" />
+      <DistrictLinks lang={lang} />
       <NextUp lang={lang} slug="population" />
       <PageMap lang={lang} />
     </main>
