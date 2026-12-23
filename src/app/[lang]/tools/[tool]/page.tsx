@@ -12,7 +12,6 @@ import { InflationTool } from "@/components/tools/InflationTool";
 import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
 import { RetireTool } from "@/components/tools/RetireTool";
-import { Share } from "@/components/tools/Share";
 import { SavingsTool } from "@/components/tools/SavingsTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
@@ -30,9 +29,6 @@ import { FUEL_EXCISE } from "@/lib/tax";
 import { pensionAbroad } from "@/lib/abroad";
 import { EU } from "@/lib/europe";
 import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
-
-/** These offer their own result for sharing; the rest pass on the question. */
-const SHARES_RESULT: ToolSlug[] = ["pay", "taxes", "district", "generation"];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -59,11 +55,6 @@ export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[too
         <p className="measure text-lg text-ink-muted">{t.lead[lang]}</p>
       </header>
       {body}
-      {!SHARES_RESULT.includes(t.slug) && (
-        <div className="mt-10">
-          <Share lang={lang} tool={t.slug} text={t.lead[lang]} />
-        </div>
-      )}
       <section className="mt-14 border-t border-line pt-8">
         <h2 className="t-h2">{bg ? "Как е сметнато" : "How it is worked out"}</h2>
         <div className="measure mt-3 space-y-3 text-ink-muted">{method}</div>

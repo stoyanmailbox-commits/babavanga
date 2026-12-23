@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { fmt, periodWords } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
+import { payCard } from "@/lib/share";
 import type { PayData, Payload } from "@/lib/tools";
 import { EU, EU_AVERAGE, inPlace, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
@@ -95,15 +96,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         </div>
         <div className="space-y-4">
           <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
-          <Share
-            lang={lang}
-            tool="pay"
-            text={
-              touched && you !== null && you >= 10
-                ? bg ? `Получавам повече от ${you} от 100 работещи в България. А вие?` : `I earn more than ${you} of 100 workers in Bulgaria. And you?`
-                : bg ? "Колко хора в България получават по-малко от вас?" : "How many people in Bulgaria earn less than you?"
-            }
-          />
+          <Share lang={lang} card={payCard(lang, touched ? you : null)} />
         </div>
       </div>
 

@@ -3,12 +3,14 @@ import { useMemo, useState } from "react";
 import { fmt, fmtPct, formatPeriod } from "@/lib/format";
 import { ui, type Locale } from "@/lib/i18n";
 import { accountPath, depositPath, type Monthly } from "@/lib/savings";
+import { savingsCard } from "@/lib/share";
 import { ForecastChart } from "../charts/ForecastChart";
 import { toneText } from "../tone";
 import type { SavingsAbroad } from "@/lib/abroad";
 import { inPlace, isAverage } from "@/lib/europe";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Field } from "./Field";
+import { Share } from "./Share";
 
 /** An old sum in today's prices, kept at home, in an account or in deposits. */
 export function SavingsTool({ lang, cpi, account, deposit, europe }: { lang: Locale; europe: SavingsAbroad; cpi: Monthly; account: Monthly; deposit: Monthly }) {
@@ -82,6 +84,7 @@ export function SavingsTool({ lang, cpi, account, deposit, europe }: { lang: Loc
             </>
           )}
         </div>
+        {sum !== null && <Share lang={lang} card={savingsCard(lang, { place, year, real: { cash: (real("cash") - 1) * 100, account: (real("account") - 1) * 100, deposit: (real("deposit") - 1) * 100 } })} />}
         {history.length > 1 && (
           <div>
             <p className="t-small mb-2 flex flex-wrap gap-x-5 gap-y-1 text-ink-muted">

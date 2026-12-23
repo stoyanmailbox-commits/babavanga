@@ -3,11 +3,13 @@ import { useMemo, useState } from "react";
 import { costIn, inflation, type Group } from "@/lib/basket";
 import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import { ui, type Locale } from "@/lib/i18n";
+import { inflationCard } from "@/lib/share";
 import { ForecastChart } from "../charts/ForecastChart";
 import { toneText } from "../tone";
 import type { PricesAbroad } from "@/lib/abroad";
 import { EU_AVERAGE, inPlace } from "@/lib/europe";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
+import { Share } from "./Share";
 import { Slider } from "./Slider";
 
 const YEARS = [1, 3, 5];
@@ -82,6 +84,7 @@ export function InflationTool({ lang, months, groups, europe }: { lang: Locale; 
               </>
             )}
           </div>
+          {mine !== null && <Share lang={lang} card={inflationCard(lang, { mine, average, years, own: !untouched })} />}
           {chart && (
             <div>
               <p className="t-small mb-2 flex flex-wrap gap-x-5 gap-y-1 text-ink-muted">

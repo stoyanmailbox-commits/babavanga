@@ -2,12 +2,14 @@
 import { useMemo, useState } from "react";
 import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import { ui, type Locale } from "@/lib/i18n";
+import { raiseCard } from "@/lib/share";
 import { ForecastChart } from "../charts/ForecastChart";
 import { toneText } from "../tone";
 import type { RaiseAbroad } from "@/lib/abroad";
 import { EU_AVERAGE, inPlace } from "@/lib/europe";
 import { EuropeCards, EuropePicker, EuropeRanking, type Card, type Picked } from "./Europe";
 import { Field } from "./Field";
+import { Share } from "./Share";
 
 const num = (t: string) => {
   const n = Number(t.replace(",", "."));
@@ -23,6 +25,9 @@ export function RaiseTool({ lang, cpi, wage, pay, europe }: { lang: Locale; euro
   // opens with a typical worker: today's middle pay, and what it was then if it moved with the average wage
   const [oldPay, setOld] = useState(() => String(Math.round((pay * wage.find(([p]) => p === `${start}-01`)![1]) / wage.at(-1)![1] / 10) * 10));
   const [newPay, setNew] = useState(String(pay));
+  /** which of the two are the reader's: with one still from the opening example the result is nobody's */
+  const [typed, setTyped] = useState({ then: false, now: false });
+  const own = typed.then && typed.now;
   const [year, setYear] = useState(start);
   const [month, setMonth] = useState("01");
   const from = `${year}-${month}` < last ? `${year}-${month}` : cpi.at(-2)![0];
@@ -46,7 +51,7 @@ export function RaiseTool({ lang, cpi, wage, pay, europe }: { lang: Locale; euro
     <div className="space-y-14">
     <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
       <div className="space-y-5">
-        <Field label={bg ? "Заплатата ви тогава" : "Your pay then"} value={oldPay} onChange={setOld} prefix="€" />
+        <Field label={bg ? "Заплатата ви тогава" : "Your pay then"} value={oldPay} onChange={(v) => { setOld(v); setTyped((t) => ({ ...t, then: true })); }} prefix="€" />
         <fieldset className="space-y-1.5">
           <legend className="text-sm font-semibold">{bg ? "Кога беше това" : "When was that"}</legend>
           <div className="flex gap-2">
@@ -60,7 +65,7 @@ export function RaiseTool({ lang, cpi, wage, pay, europe }: { lang: Locale; euro
             </select>
           </div>
         </fieldset>
-        <Field label={bg ? "Заплатата ви сега" : "Your pay now"} value={newPay} onChange={setNew} prefix="€" />
+        <Field label={bg ? "Заплатата ви сега" : "Your pay now"} value={newPay} onChange={(v) => { setNew(v); setTyped((t) => ({ ...t, now: true })); }} prefix="€" />
         <p className="t-small text-ink-muted">
           {bg ? "И двете бруто или и двете чисто (нето). За заплата отпреди 2026 г. разделете левовете на 1,95583." : "Both gross or both take-home. For pay before 2026, divide lev by 1.95583."}
         </p>
@@ -88,6 +93,7 @@ export function RaiseTool({ lang, cpi, wage, pay, europe }: { lang: Locale; euro
             </>
           )}
         </div>
+        {real !== null && inflation !== null && a !== null && b !== null && <Share lang={lang} card={raiseCard(lang, own ? { real, prices: inflation, pay: (b / a - 1) * 100, from } : null)} />}
         {path.length > 1 && (
           <div>
             <p className="t-small mb-2 flex flex-wrap gap-x-5 gap-y-1 text-ink-muted">

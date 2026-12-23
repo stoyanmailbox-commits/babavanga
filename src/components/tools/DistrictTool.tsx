@@ -1,7 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fmt, fmtPct, ordinal } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { districtCard, readDistrict } from "@/lib/share";
 import type { DistrictData } from "@/lib/tools";
 import { Share } from "./Share";
 import { inPlace, placeName } from "@/lib/europe";
@@ -16,6 +17,19 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
   const [mine, setMine] = useState("BG331");
   const [other, setOther] = useState("BG411");
   const [country, setCountry] = useState<Picked>(null);
+  // a link from someone else opens on their district
+  useEffect(() => {
+    const read = () => {
+      const d = readDistrict(location.hash, data.districts.map((x) => x.code));
+      if (!d) return;
+      setMine(d);
+      // the two are never the same
+      setOther((o) => (o !== d ? o : d === "BG411" ? "BG331" : "BG411"));
+    };
+    read();
+    addEventListener("hashchange", read);
+    return () => removeEventListener("hashchange", read);
+  }, [data.districts]);
   const abroad = data.europe.find((c) => c.code === country);
   const name = (code: string) => data.districts.find((d) => d.code === code)!.name;
   const rank = (m: Metric, code: string) => 1 + Object.values(m.values).filter((v) => v > m.values[code]).length;
@@ -57,7 +71,7 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
           ? `${name(mine)} е най-напред по ${best.m.name} (${place(best.r)}) и най-назад по ${worst.m.name} (${place(worst.r)}).`
           : `${name(mine)} does best on ${best.m.name} (${place(best.r)}) and worst on ${worst.m.name} (${place(worst.r)}).`}
       </p>
-      <Share lang={lang} tool="district" text={bg ? `${name(mine)} е на ${ordinal(best.r)} място от ${n} области по ${best.m.name}. А вашата област?` : `${name(mine)} is ${place(best.r)} districts on ${best.m.name}. And yours?`} />
+      <Share lang={lang} card={districtCard(lang, { code: mine, name: name(mine), metric: best.m.name, at: best.r, n })} />
       <ul className="border-t border-line">
         {data.metrics.map((m) => {
           const there = abroad?.values[m.id];
