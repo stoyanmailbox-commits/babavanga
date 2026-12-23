@@ -11,7 +11,7 @@ export type Mark = { at: number; label: string; /** left out on phones, where la
  * A row of thin bars, one per hundredth of the people (or per age), with the reader's
  * own bar picked out in ink. Point at a bar to read it; click or drag to move yourself.
  */
-export function Bars({ values, you, onPick, read, marks = [], label, height = 200, dim = "above", lines = [], readLine, active = null, onActive }: {
+export function Bars({ values, you, onPick, read, marks = [], label, height = 200, dim = "above", lines = [], peaks = false, readLine, active = null, onActive }: {
   values: number[];
   you: number | null;
   onPick?: (i: number) => void;
@@ -23,6 +23,8 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
   /** which side of the reader is drawn paler */
   dim?: "above" | "none";
   lines?: Line[];
+  /** the lines have their highest point anywhere, not at the right end: make room for all of it */
+  peaks?: boolean;
   /** label of a line at a bar */
   readLine?: (id: string, i: number) => React.ReactNode;
   /** the line picked out of many */
@@ -32,7 +34,7 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
   const [over, setOver] = useState<number | null>(null);
   const n = values.length;
   // a richer line sets the scale, but not with its few highest paid: it runs off the top instead of flattening the bars
-  const max = Math.max(...values, ...lines.map((l) => l.values[Math.floor((n - 1) * (l.main ? 0.88 : 0.6))]));
+  const max = Math.max(...values, ...lines.map((l) => (peaks ? Math.max(...l.values) : l.values[Math.floor((n - 1) * (l.main ? 0.88 : 0.6))])));
   const many = lines.some((l) => l.bead);
   const main = lines.find((l) => l.id === active) ?? lines.find((l) => l.main);
   const box = useRef<HTMLDivElement>(null);
@@ -117,7 +119,7 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
           <>
             {main.values[shown] <= max && <span className="glide pointer-events-none absolute size-3 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-bg bg-series-2" style={{ left: `${(((shown + 0.5) / n) * 100).toFixed(2)}%`, bottom: `${((main.values[shown] / max) * 100).toFixed(2)}%` }} aria-hidden />}
             {readLine && (
-              <span className={`glide pointer-events-none absolute z-20 whitespace-nowrap px-2 py-0.5 text-sm font-bold ${many ? "rounded-full bg-bg shadow-[0_0_0_1px_var(--line)]" : ""}`} style={{ left: side(shown).left, /* pay only rises to the right, so the label sits to the left, clear of the line */ transform: `translateX(-${Math.min(100, ((shown + 0.5) / n) * 220).toFixed(1)}%)`, bottom: `min(calc(${((main.values[shown] / max) * 100).toFixed(2)}% + 12px), calc(100% - 26px))` }} aria-hidden>
+              <span className={`glide pointer-events-none absolute z-20 whitespace-nowrap px-2 py-0.5 text-sm font-bold ${many || peaks ? "rounded-full bg-bg shadow-[0_0_0_1px_var(--line)]" : ""}`} style={{ left: side(shown).left, /* pay only rises to the right, so the label sits to the left, clear of the line */ transform: `translateX(-${Math.min(100, ((shown + 0.5) / n) * 220).toFixed(1)}%)`, bottom: `min(calc(${((main.values[shown] / max) * 100).toFixed(2)}% + 12px), calc(100% - 26px))` }} aria-hidden>
                 {readLine(main.id, shown)}
               </span>
             )}

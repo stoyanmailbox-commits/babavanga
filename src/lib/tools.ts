@@ -1,4 +1,5 @@
 // Build-time data for the calculators: small plain objects handed to client components.
+import { agesAbroad, factsAbroad, incomeAbroad, loansAbroad, pensionAbroad, pricesAbroad, raiseAbroad, savingsAbroad, taxAbroad, type CountryFacts, type TaxAbroad } from "./abroad";
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
 import { EU, EU_AVERAGE, type Country } from "./europe";
@@ -203,7 +204,7 @@ export function europeData(): { countries: Country[]; quarter: string; surveyYea
   return { countries, quarter, surveyYear, taxYear, priceYear, behind };
 }
 
-export type TaxData = { points: Points; typical: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[] };
+export type TaxData = { points: Points; typical: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[]; europe: { countries: Country[]; abroad: TaxAbroad } };
 
 /** Budget functions, as shown on the public finances page. */
 export const BUDGET = Array.from({ length: 10 }, (_, i) => `fin-spend-gf${String(i + 1).padStart(2, "0")}`);
@@ -217,12 +218,13 @@ export function taxData(lang: Locale): TaxData {
     typical,
     cap: PAYROLL.cap,
     budgetYear: parts[0].last.period,
+    europe: { countries: europeData().countries, abroad: taxAbroad() },
     budget: parts.map((p) => ({ name: p.name, share: p.last.value / sum })).sort((a, b) => b.share - a.share),
   };
 }
 
 /** Prices by group of spending, relative to the latest month, and how much the average household spends on each. */
-export function inflationData(): { months: string[]; groups: Group[] } {
+export function inflationData(): { months: string[]; groups: Group[]; europe: ReturnType<typeof pricesAbroad> } {
   const prices = table("price-groups"), weights = table("price-weights");
   const year = weights.periods.at(-1)!, months = prices.periods, last = months.at(-1)!;
   // the official weights are in prices of the December before; bring them to what the same things cost now
@@ -234,34 +236,42 @@ export function inflationData(): { months: string[]; groups: Group[] } {
     const rel = months.map((m) => of.reduce((sum, c) => sum + (spend(c) * cell(prices, c, m)) / cell(prices, c, last), 0) / weight);
     return { id, name, weight: weight / all, prices: rel.map((v) => Math.round(v * 1e5) / 1e5) };
   });
-  return { months, groups };
+  return { months, groups, europe: pricesAbroad() };
 }
 
 export function savingsData() {
   const pairs = (id: string) => obs(id).map((x) => [x.period, x.value] as [string, number]);
-  return { cpi: pairs("hicp-total").filter(([p]) => p >= "2007-01"), account: pairs("sav-overnight-rate"), deposit: pairs("sav-term-rate") };
+  return { cpi: pairs("hicp-total").filter(([p]) => p >= "2007-01"), account: pairs("sav-overnight-rate"), deposit: pairs("sav-term-rate"), europe: savingsAbroad() };
 }
 
 export function homeData() {
-  return { rate: obs("mortgage-rate").at(-1)!.value, limits: limitsIn(BUILD_MONTH), income: typicalCouple() };
+  return { rate: obs("mortgage-rate").at(-1)!.value, limits: limitsIn(BUILD_MONTH), income: typicalCouple(), europe: loansAbroad() };
 }
 
 export function retireData() {
   const t = table("life-table-sex"), lifeYear = t.periods.at(-1)!;
   const left: Record<Sex, Record<number, number>> = { F: {}, M: {} };
   for (const r of t.rows) if (r.values[lifeYear] !== undefined) left[r.code[0] as Sex][Number(r.code.slice(1))] = r.values[lifeYear];
-  return { today: BUILD_MONTH, left, lifeYear };
+  return { today: BUILD_MONTH, left, lifeYear, europe: pensionAbroad() };
 }
 
 export type DistrictData = {
   districts: { code: string; name: string }[];
   metrics: { id: string; name: string; detail: string; format: "eur" | "change" | "number"; values: Record<string, number> }[];
+  /** whole countries on the same measures, where there is one */
+  europe: CountryFacts[];
 };
 
 export function districtData(lang: Locale): DistrictData {
   const bg = lang === "bg";
   const codes = Object.keys(DISTRICTS);
-  const series = (prefix: string, c: string) => obs(`${prefix}-${c.toLowerCase()}`);
+  // each one is asked for several times
+  const read = new Map<string, ReturnType<typeof obs>>();
+  const series = (prefix: string, c: string) => {
+    const id = `${prefix}-${c.toLowerCase()}`;
+    if (!read.has(id)) read.set(id, obs(id));
+    return read.get(id)!;
+  };
   const each = (f: (c: string) => number) => Object.fromEntries(codes.map((c) => [c, f(c)]));
   const wages = table("wage-district"), incomes = table("income-district");
   const months = wages.periods.slice(-3), incomeYear = incomes.periods.at(-1)!;
@@ -273,6 +283,7 @@ export function districtData(lang: Locale): DistrictData {
   const permits = series("nsi-permits-district", codes[0]).slice(-4);
   const last = formatPeriod(months.at(-1)!, lang);
   return {
+    europe: factsAbroad({ gdp: gdpYear, people: popYear, nights: nightsYear, income: incomeYear }, europeData().countries),
     districts: codes.map((code) => ({ code, name: DISTRICTS[code][lang] })).sort((a, b) => a.name.localeCompare(b.name, lang)),
     metrics: [
       { id: "wage", name: bg ? "заплати" : "pay", detail: bg ? `средна брутна, три месеца до ${last}` : `average gross, three months to ${last}`, format: "eur", values: each((c) => mean(c, months)) },
@@ -296,11 +307,11 @@ export function districtData(lang: Locale): DistrictData {
 export function raiseData() {
   const o = obs("hicp-total");
   const wage = obs("wage-month");
-  return { pay: payData("bg").typical, cpi: o.map((x) => [x.period, x.value] as [string, number]), wage: wage.map((x) => [x.period, x.value] as [string, number]) };
+  return { pay: payData("bg").typical, cpi: o.map((x) => [x.period, x.value] as [string, number]), wage: wage.map((x) => [x.period, x.value] as [string, number]), europe: raiseAbroad() };
 }
 
 /** Yearly net income per equivalent adult: published cut-offs, in order. */
-export function householdData(): { points: Points; survey: string; income: number } {
+export function householdData(): { points: Points; survey: string; income: number; europe: ReturnType<typeof incomeAbroad> } {
   const t = table("income-cutoffs");
   const year = t.periods.at(-1)!;
   const share = (code: string) => (/^P\d+$/.test(code) ? Number(code.slice(1)) / 100 : /^D\d$/.test(code) ? Number(code.slice(1)) / 10 : code === "Q1" ? 0.25 : code === "Q3" ? 0.75 : null);
@@ -310,7 +321,7 @@ export function householdData(): { points: Points; survey: string; income: numbe
       return s !== null && v !== undefined ? [{ share: s, value: v }] : [];
     })
     .sort((a, b) => a.share - b.share);
-  return { points, survey: year, income: typicalCouple() };
+  return { points, survey: year, income: typicalCouple(), europe: incomeAbroad(year) };
 }
 
 export function generationData() {
@@ -323,5 +334,6 @@ export function generationData() {
     births: Object.fromEntries(obs("pop-births").map((o) => [o.period, o.value])) as Record<string, number>,
     lifeYear,
     left: life.rows.map((r) => r.values[lifeYear]),
+    europe: agesAbroad(),
   };
 }

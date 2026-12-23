@@ -1,10 +1,13 @@
 "use client";
 import { useMemo, useState } from "react";
 import { costIn, inflation, type Group } from "@/lib/basket";
-import { fmt, fmtPct, formatPeriod } from "@/lib/format";
+import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import { ui, type Locale } from "@/lib/i18n";
 import { ForecastChart } from "../charts/ForecastChart";
 import { toneText } from "../tone";
+import type { PricesAbroad } from "@/lib/abroad";
+import { EU_AVERAGE, inPlace } from "@/lib/europe";
+import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Slider } from "./Slider";
 
 const YEARS = [1, 3, 5];
@@ -14,7 +17,7 @@ const START = 900;
 const reach = (g: Group, typical: number) => (g.id === "rent" ? 1000 : Math.max(200, Math.ceil((typical * 4) / 100) * 100));
 
 /** Your own spending, priced as it was some years ago, against the average basket. */
-export function InflationTool({ lang, months, groups }: { lang: Locale; months: string[]; groups: Group[] }) {
+export function InflationTool({ lang, months, groups, europe }: { lang: Locale; europe: PricesAbroad; months: string[]; groups: Group[] }) {
   const bg = lang === "bg";
   const typical = useMemo(() => groups.map((g) => Math.round((g.weight * START) / 5) * 5), [groups]);
   const [amounts, setAmounts] = useState(typical);
@@ -43,6 +46,7 @@ export function InflationTool({ lang, months, groups }: { lang: Locale; months: 
   const reference = useMemo(() => (chart ? { name: bg ? "средната кошница" : "average basket", obs: chart.average } : undefined), [chart, bg]);
 
   return (
+    <div className="space-y-14">
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div className="space-y-6 lg:order-2">
         <div className="space-y-6 lg:sticky lg:top-24">
@@ -122,5 +126,77 @@ export function InflationTool({ lang, months, groups }: { lang: Locale; months: 
         </p>
       </div>
     </div>
+    {mine !== null && <InflationEurope lang={lang} europe={europe} years={years} groups={groups} from={from} last={months.at(-1)!} amounts={untouched ? weights.map((w) => w * total) : amounts} mine={mine} average={average} />}
+    </div>
+  );
+}
+
+/** The same shopping, had prices here moved like elsewhere. */
+function InflationEurope({ lang, europe, years, groups, from, last, amounts, mine, average }: { lang: Locale; europe: PricesAbroad; years: number; groups: Group[]; from: number; last: string; amounts: number[]; mine: number; average: number }) {
+  const bg = lang === "bg";
+  const [picked, setPicked] = useState<Picked>(EU_AVERAGE);
+  const total = amounts.reduce((a, b) => a + b, 0);
+  const pct = (v: number) => fmtPct(v, lang);
+  const basket = (then: number[]) => (total / amounts.reduce((a, v, i) => a + v * then[i], 0) - 1) * 100;
+  const more = (p: number) => total - total / (1 + p / 100);
+  const extra = (p: number) => (more(p) < 0 ? (bg ? `€${fmt(-more(p), lang)} по-малко` : `€${fmt(-more(p), lang)} less`) : bg ? `€${fmt(more(p), lang)} повече` : `€${fmt(more(p), lang)} more`);
+  const span = bg ? (years === 1 ? "за една година" : `за ${years} години`) : years === 1 ? "in one year" : `in ${years} years`;
+  const c = europe.countries.find((x) => x.code === picked);
+  const place = c && inPlace(c.code, lang);
+  const there = c && basket(c.then[years]);
+  const rise = (then: number) => (1 / then - 1) * 100;
+  // the group in the reader's own spending where the two countries differ most, in euros
+  const gap = c && groups.map((g, i) => ({ g, here: g.prices[from], there: c.then[years][i], eur: Math.abs(amounts[i] * (g.prices[from] - c.then[years][i])) })).sort((a, b) => b.eur - a.eur)[0];
+  const rows = europe.countries.map((x) => ({ code: x.code, v: basket(x.then[years]) }));
+  const lower = rows.filter((r) => r.code !== EU_AVERAGE && r.v < mine).length, others = rows.length - 1;
+  return (
+    <section className="space-y-8 border-t border-line pt-10">
+      <EuropePicker
+        lang={lang}
+        codes={europe.countries.map((x) => x.code)}
+        picked={picked}
+        onPick={setPicked}
+        title={bg ? "Същите покупки в Европа" : "The same shopping in Europe"}
+        hint={(bg ? "Взимаме вашите разходи и смятаме с колко биха поскъпнали, ако цените се бяха променили като в другата държава." : "We take your spending and work out how much dearer it would be had prices moved as in the other country.") + (europe.to === last ? "" : bg ? ` Данните за другите държави стигат до ${periodWords(europe.to, lang)}` : ` Figures for the other countries go up to ${periodWords(europe.to, lang)}.`)}
+      />
+      {picked === "ALL" && (
+        <EuropeRanking
+          lang={lang}
+          title={bg ? `В ${lower} от другите ${others} държави вашите покупки са поскъпнали по-малко` : `In ${lower} of the ${others} other countries your shopping rose less`}
+          text={bg ? `С толкова са поскъпнали покупки като вашите ${span}.` : `This is how much shopping like yours rose ${span}.`}
+          rows={rows}
+          mine={mine}
+          show={pct}
+          onPick={setPicked}
+        />
+      )}
+      {c && there !== undefined && gap && (
+        <EuropeCards
+          cards={[
+            {
+              title: bg ? `Вашите покупки ${place}` : `Your shopping ${place}`,
+              big: pct(there),
+              text: bg
+                ? `С толкова биха поскъпнали ${span}. Щяхте да плащате с ${extra(there)} на месец. В България плащате с ${extra(mine)} (${pct(mine)}).`
+                : `That is how much dearer it would be ${span}. You would pay ${extra(there)} a month. In Bulgaria you pay ${extra(mine)} (${pct(mine)}).`,
+            },
+            {
+              title: bg ? `Средното домакинство ${place}` : `The average household ${place}`,
+              big: pct(c.average[years]),
+              text: bg
+                ? `С толкова са се променили цените там за обичайните им покупки. В България промяната е ${pct(average)}.`
+                : `That is how much prices there changed for what people usually buy. In Bulgaria the change is ${pct(average)}.`,
+            },
+            {
+              title: bg ? "Къде е най-голямата разлика" : "Where the biggest difference is",
+              big: gap.g.name[lang],
+              text: bg
+                ? `Там промяната ${span} е ${pct(rise(gap.there))}, а у нас ${pct(rise(gap.here))}. При вашите разходи това прави €${fmt(gap.eur, lang)} разлика на месец.`
+                : `There the change ${span} is ${pct(rise(gap.there))}, here ${pct(rise(gap.here))}. With your spending that makes a difference of €${fmt(gap.eur, lang)} a month.`,
+            },
+          ]}
+        />
+      )}
+    </section>
   );
 }

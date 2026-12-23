@@ -5,10 +5,13 @@ import { ui, type Locale } from "@/lib/i18n";
 import { accountPath, depositPath, type Monthly } from "@/lib/savings";
 import { ForecastChart } from "../charts/ForecastChart";
 import { toneText } from "../tone";
+import type { SavingsAbroad } from "@/lib/abroad";
+import { inPlace, isAverage } from "@/lib/europe";
+import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Field } from "./Field";
 
 /** An old sum in today's prices, kept at home, in an account or in deposits. */
-export function SavingsTool({ lang, cpi, account, deposit }: { lang: Locale; cpi: Monthly; account: Monthly; deposit: Monthly }) {
+export function SavingsTool({ lang, cpi, account, deposit, europe }: { lang: Locale; europe: SavingsAbroad; cpi: Monthly; account: Monthly; deposit: Monthly }) {
   const bg = lang === "bg";
   const months = useMemo(() => cpi.map(([p]) => p).filter((p) => p >= deposit[0][0] && p >= account[0][0]), [cpi, deposit, account]);
   const last = months.at(-1)!;
@@ -39,6 +42,7 @@ export function SavingsTool({ lang, cpi, account, deposit }: { lang: Locale; cpi
   const change = (real(place) - 1) * 100;
 
   return (
+    <div className="space-y-14">
     <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
       <div className="space-y-5">
         <Field label={bg ? "Колко сте имали" : "How much you had"} value={text} onChange={setText} prefix="€" />
@@ -89,5 +93,75 @@ export function SavingsTool({ lang, cpi, account, deposit }: { lang: Locale; cpi
         )}
       </div>
     </div>
+    {sum !== null && <SavingsEurope lang={lang} europe={europe} year={year} place={place} sum={sum} here={{ prices: paths.deflator.at(-1)!, cash: 1, account: paths.account.at(-1)!, deposit: paths.deposit.at(-1)! }} />}
+    </div>
+  );
+}
+
+type Place = "cash" | "account" | "deposit";
+/** The same sum in a bank of another euro-area country, against that country's prices. */
+function SavingsEurope({ lang, europe, year, place, sum, here }: { lang: Locale; europe: SavingsAbroad; year: string; place: Place; sum: number; /** growth of prices and of €1 in Bulgaria */ here: Record<Place | "prices", number> }) {
+  const bg = lang === "bg";
+  const [picked, setPicked] = useState<Picked>("EA");
+  const eur = (v: number) => `€${fmt(v, lang)}`;
+  const known = europe.flatMap(({ code, years }) => {
+    const y = years[year];
+    return y && y.account !== null && y.deposit !== null ? [{ code, prices: y.prices, cash: 1, account: y.account, deposit: y.deposit }] : [];
+  });
+  const real = (x: Record<Place | "prices", number>) => (sum * x[place]) / x.prices;
+  const c = known.find((x) => x.code === picked);
+  const where = c && inPlace(c.code, lang);
+  const kept = { cash: bg ? "вкъщи, в брой" : "at home, in cash", account: bg ? "по сметка без срок" : "in an instant-access account", deposit: bg ? "на едногодишни депозити" : "in one-year deposits" }[place];
+  const rows = known.map((x) => ({ code: x.code, v: real(x) }));
+  const better = rows.filter((r) => !isAverage(r.code) && r.v > real(here)).length;
+  if (!known.length) return null;
+  return (
+    <section className="space-y-8 border-t border-line pt-10">
+      <EuropePicker
+        lang={lang}
+        codes={known.map((x) => x.code)}
+        picked={picked}
+        onPick={setPicked}
+        title={bg ? "Същите пари в друга държава" : "The same money in another country"}
+        hint={bg ? "Само държавите с евро: за другите няма сравними данни за лихвите. Парите се олихвяват с лихвите там и се сравняват с цените там." : "Euro countries only: there are no comparable interest rates for the others. The money earns the rates there and is set against prices there."}
+      />
+      {picked === "ALL" && (
+        <EuropeRanking
+          lang={lang}
+          title={bg ? `В ${better} от другите ${rows.filter((r) => !isAverage(r.code)).length} държави парите са запазили повече от стойността си` : `In ${better} of the ${rows.filter((r) => !isAverage(r.code)).length} other countries the money kept more of its value`}
+          text={bg ? `Толкова купуват днес ${eur(sum)} от началото на ${year} г., държани ${kept}.` : `This is what ${eur(sum)} from the start of ${year} buys today, kept ${kept}.`}
+          rows={rows}
+          mine={real(here)}
+          me={bg ? "България" : "Bulgaria"}
+          show={eur}
+          onPick={setPicked}
+        />
+      )}
+      {c && (
+        <EuropeCards
+          cards={[
+            {
+              title: bg ? `Парите ви ${where}` : `Your money ${where}`,
+              big: eur(real(c)),
+              text: bg
+                ? `Толкова биха купували днес ${eur(sum)} от началото на ${year} г., държани ${kept}. В България купуват колкото ${eur(real(here))}.`
+                : `That is what ${eur(sum)} from the start of ${year} would buy today, kept ${kept}. In Bulgaria it buys ${eur(real(here))}.`,
+            },
+            {
+              title: bg ? `Цените ${where}` : `Prices ${where}`,
+              big: fmtPct((c.prices - 1) * 100, lang),
+              text: bg ? `С толкова са се променили за това време. В България промяната е ${fmtPct((here.prices - 1) * 100, lang)}.` : `That is how much they changed over this time. In Bulgaria the change is ${fmtPct((here.prices - 1) * 100, lang)}.`,
+            },
+            {
+              title: bg ? `Депозитите ${where}` : `Deposits ${where}`,
+              big: eur(sum * c.deposit),
+              text: bg
+                ? `Толкова щяха да станат ${eur(sum)} на едногодишни депозити, преди да отчетем цените. В България щяха да са ${eur(sum * here.deposit)}. По сметка без срок: ${eur(sum * c.account)} там и ${eur(sum * here.account)} у нас.`
+                : `That is what ${eur(sum)} in one-year deposits would have become, before prices. In Bulgaria it would be ${eur(sum * here.deposit)}. In an instant-access account: ${eur(sum * c.account)} there and ${eur(sum * here.account)} here.`,
+            },
+          ]}
+        />
+      )}
+    </section>
   );
 }

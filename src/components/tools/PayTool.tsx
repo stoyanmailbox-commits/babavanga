@@ -8,7 +8,8 @@ import type { PayData, Payload } from "@/lib/tools";
 import { EU, EU_AVERAGE, inPlace, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
-import { EuropePicker, EuropeResult, type Picked } from "./PayEurope";
+import type { Picked } from "./Europe";
+import { EuropeResult, MoneyPicker } from "./PayEurope";
 import { usePay } from "./usePay";
 
 /** Workers in a hundred who earn less, 0–99. */
@@ -95,7 +96,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
       </div>
 
       {/* above the chart: what a tap changes is right below it, and the buttons stay put when the chart grows */}
-      <EuropePicker lang={lang} countries={data.europe} picked={picked} onPick={pick} real={real} onReal={setReal} />
+      <MoneyPicker lang={lang} codes={data.europe.map((c) => c.code)} picked={picked} onPick={pick} real={real} onReal={setReal} />
 
       <Bars
         values={bars}

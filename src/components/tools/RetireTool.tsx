@@ -3,10 +3,13 @@ import { useState } from "react";
 import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { FIXED_UNTIL, LATE, plan, required, toMonth, type Sex } from "@/lib/retire";
+import type { PensionAbroad } from "@/lib/abroad";
+import { EU_AVERAGE, inPlace } from "@/lib/europe";
+import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Slider } from "./Slider";
 
 /** Birth date and years of contributions → the earliest retirement date and the years after it. */
-export function RetireTool({ lang, today, left, lifeYear }: { lang: Locale; today: string; left: Record<Sex, Record<number, number>>; lifeYear: string }) {
+export function RetireTool({ lang, today, left, lifeYear, europe }: { lang: Locale; europe: PensionAbroad; today: string; left: Record<Sex, Record<number, number>>; lifeYear: string }) {
   const bg = lang === "bg";
   const [year0, month0] = today.split("-").map(Number);
   const now = toMonth(year0, month0 - 1);
@@ -43,6 +46,7 @@ export function RetireTool({ lang, today, left, lifeYear }: { lang: Locale; toda
   const select = "field rounded-lg px-3 py-2.5 font-bold";
 
   return (
+    <div className="space-y-14">
     <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
       <div className="space-y-6">
         <div className="flex w-fit gap-1 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Пол" : "Sex"}>
@@ -128,5 +132,74 @@ export function RetireTool({ lang, today, left, lifeYear }: { lang: Locale; toda
         )}
       </div>
     </div>
+    {p && after !== null && <RetireEurope lang={lang} europe={europe} sex={sex} age={p.age / 12} />}
+    </div>
+  );
+}
+
+/** When people elsewhere stop, and how long they live after that. */
+function RetireEurope({ lang, europe, sex, age }: { lang: Locale; europe: PensionAbroad; sex: Sex; /** the reader's age at retirement, in years */ age: number }) {
+  const bg = lang === "bg";
+  const [picked, setPicked] = useState<Picked>(EU_AVERAGE);
+  type C = PensionAbroad["countries"][number];
+  /** years of life left, between whole ages; the table runs from 55 to 80 */
+  const left = (c: C, at: number) => {
+    const t = c.left[sex], x = Math.min(t.length - 1, Math.max(0, at - 55)), i = Math.min(t.length - 2, Math.floor(x));
+    return t[i] + (t[i + 1] - t[i]) * (x - i);
+  };
+  const n = (v: number) => fmt(v, lang, 1);
+  const abroad = europe.countries.filter((c) => c.code !== "BG"), home = europe.countries.find((c) => c.code === "BG")!;
+  const c = abroad.find((x) => x.code === picked);
+  const place = c && inPlace(c.code, lang);
+  const who = sex === "F" ? (bg ? "жените" : "women") : bg ? "мъжете" : "men";
+  const one = sex === "F" ? (bg ? "Жена" : "A woman") : bg ? "Мъж" : "A man";
+  const rows = abroad.map((x) => ({ code: x.code, v: left(x, age) }));
+  const longer = rows.filter((r) => r.code !== EU_AVERAGE && r.v > left(home, age)).length, others = rows.length - 1;
+  const years = (v: number) => (bg ? `${n(v)} г.` : `${n(v)} yrs`);
+  return (
+    <section className="space-y-8 border-t border-line pt-10">
+      <EuropePicker lang={lang} codes={abroad.map((x) => x.code)} picked={picked} onPick={setPicked} title={bg ? "Пенсията в другите държави" : "Retirement in other countries"} />
+      {picked === "ALL" && (
+        <EuropeRanking
+          lang={lang}
+          title={longer === others
+            ? bg ? `Във всички други ${others} държави след пенсията се живее по-дълго` : `In all ${others} other countries people live longer after retiring`
+            : bg ? `В ${longer} от другите ${others} държави след пенсията се живее по-дълго` : `In ${longer} of the ${others} other countries people live longer after retiring`}
+          text={bg ? `Толкова години живеят средно ${who}, след като навършат възрастта, на която вие ще се пенсионирате.` : `This is how many years ${who} live on average after reaching the age at which you will retire.`}
+          rows={rows}
+          mine={left(home, age)}
+          me={bg ? "България" : "Bulgaria"}
+          show={years}
+          onPick={setPicked}
+        />
+      )}
+      {c && (
+        <EuropeCards
+          cards={[
+            {
+              title: bg ? `Кога спират ${who} ${place}` : `When ${who} stop ${place}`,
+              big: bg ? `на ${n(c.start[sex])} г.` : `at ${n(c.start[sex])}`,
+              text: bg
+                ? `На тази възраст средно са получили първата си пенсия хората, които вече са пенсионери. В България е ${n(home.start[sex])} г. Тук влизат и ранните пенсии, част от тях по по-стари правила.`
+                : `That is the average age at which today's pensioners got their first pension. In Bulgaria it is ${n(home.start[sex])}. Early pensions count too, some of them under older rules.`,
+            },
+            {
+              title: bg ? `Колко живеят след това ${place}` : `How long they live after that ${place}`,
+              big: years(left(c, c.start[sex])),
+              text: bg
+                ? `Толкова години средно остават след първата пенсия. В България са ${n(left(home, home.start[sex]))}.`
+                : `That is how many years follow the first pension on average. In Bulgaria it is ${n(left(home, home.start[sex]))}.`,
+            },
+            {
+              title: bg ? `На вашата възраст за пенсия ${place}` : `At your retirement age ${place}`,
+              big: years(left(c, age)),
+              text: bg
+                ? `${one}, ${sex === "F" ? "която" : "който"} се пенсионира на вашите ${n(age)} г., живее там средно още толкова. В България: ${n(left(home, age))}.`
+                : `${one} retiring at your age of ${n(age)} lives this much longer there on average. In Bulgaria: ${n(left(home, age))}.`,
+            },
+          ]}
+        />
+      )}
+    </section>
   );
 }

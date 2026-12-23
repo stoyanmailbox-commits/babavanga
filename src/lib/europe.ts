@@ -1,4 +1,5 @@
 /** Pay in Bulgaria against the EU: names, and the maths of moving a salary across a border. */
+import { fmt } from "./format";
 import type { L10n, Locale } from "./i18n";
 import type { Points } from "./pay";
 
@@ -35,11 +36,30 @@ export const EU: Record<string, L10n> = {
 };
 export const EU_AVERAGE = "EU27_2020";
 
+/** the euro area as a whole, for figures only the European Central Bank has */
+export const EURO_AREA = "EA";
+export const isAverage = (code: string) => code === EU_AVERAGE || code === EURO_AREA;
+
 /** "в Германия", "във Франция"; "in Germany", "in the EU" */
 export function inPlace(code: string, lang: Locale): string {
+  if (code === EURO_AREA) return lang === "bg" ? "в еврозоната" : "in the euro area";
   const name = EU[code][lang];
   if (lang === "bg") return `${/^[ВФ]/.test(name) ? "във" : "в"} ${name}`;
   return `in ${code === EU_AVERAGE || code === "NL" ? "the " : ""}${name}`;
+}
+/** Name in a list: "Средно за ЕС", "Германия" */
+export function placeName(code: string, lang: Locale): string {
+  if (code === EURO_AREA) return lang === "bg" ? "Средно за еврозоната" : "Euro area average";
+  if (code === EU_AVERAGE) return lang === "bg" ? "Средно за ЕС" : "EU average";
+  return EU[code][lang];
+}
+
+/** "3,6 пъти повече", "с 20% повече", with the words for more and less that fit the sentence. */
+export function against(lang: Locale, ratio: number, more: string, less: string, same: string): string {
+  const p = Math.round((ratio - 1) * 100);
+  if (Math.abs(p) < 1) return same;
+  if (ratio >= 1.95) return lang === "bg" ? `${fmt(ratio, lang, 1)} пъти ${more}` : `${fmt(ratio, lang, 1)} times ${more === "more" ? "as much" : "as high"}`;
+  return lang === "bg" ? `с ${Math.abs(p)}% ${p > 0 ? more : less}` : `${Math.abs(p)}% ${p > 0 ? more : less}`;
 }
 
 export type Country = {
