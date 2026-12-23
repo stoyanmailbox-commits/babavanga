@@ -21,8 +21,8 @@
   "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
   "dataset": "namq_10_gdp"
  },
- "fetchedAt": "2026-12-22T17:55:56.891Z",
- "sourceUpdated": "2026-12-18T11:00:00+0100",
+ "fetchedAt": "2026-12-23T14:57:59.341Z",
+ "sourceUpdated": "2026-12-23T11:00:00+0100",
  "observations": [
   {
    "period": "1996-Q1",

@@ -21,8 +21,8 @@
   "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_pem/default/table",
   "dataset": "nrg_cb_pem"
  },
- "fetchedAt": "2026-12-22T19:12:04.659Z",
- "sourceUpdated": "2026-12-21T23:00:00+0100",
+ "fetchedAt": "2026-12-23T14:59:07.886Z",
+ "sourceUpdated": "2026-12-22T23:00:00+0100",
  "observations": [
   {
    "period": "2008-01",

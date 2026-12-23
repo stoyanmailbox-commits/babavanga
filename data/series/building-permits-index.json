@@ -19,8 +19,8 @@
   "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table",
   "dataset": "sts_cobp_q"
  },
- "fetchedAt": "2026-12-22T15:05:00.769Z",
- "sourceUpdated": "2026-12-22T11:00:00+0100",
+ "fetchedAt": "2026-12-23T14:57:58.828Z",
+ "sourceUpdated": "2026-12-23T11:00:00+0100",
  "observations": [
   {
    "period": "2000-Q1",
