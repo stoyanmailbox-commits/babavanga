@@ -6,6 +6,9 @@ import { hasTable, writeTable } from "../../lib/store";
 import type { Table } from "../../../src/lib/series";
 import type { L10n } from "../../../src/lib/i18n";
 import { EU } from "../../../src/lib/europe";
+import { GROUPS } from "../../../src/lib/basket";
+import { parseCsv } from "../../lib/csv";
+import { MIR } from "./ecb";
 
 /** Tables behind the calculators: how pay, household income and ages are spread. */
 type Part = { dataset: string; filters: Record<string, string | string[]>; row: (key: Record<string, string>) => string | null };
@@ -40,7 +43,7 @@ const EUROPE: Def[] = [
     by: EUROSTAT,
     title: { bg: "Заплати за час в ЕС", en: "Hourly wages in the EU" },
     unit: { bg: "индекс в национална валута, 2020 = 100", en: "index in national currency, 2020 = 100" },
-    parts: [{ dataset: "lc_lci_r2_q", filters: { geo: GEO, sinceTimePeriod: SURVEY_QUARTER, nace_r2: "B-S", lcstruct: "D11", s_adj: "SCA", unit: "I20" }, row: (k) => k.geo }],
+    parts: [{ dataset: "lc_lci_r2_q", filters: { geo: GEO, sinceTimePeriod: "2005-Q1", nace_r2: "B-S", lcstruct: "D11", s_adj: "SCA", unit: "I20" }, row: (k) => k.geo }],
     expect: GEO.length,
   },
   {
@@ -66,6 +69,70 @@ const EUROPE: Def[] = [
     unit: { bg: "национална валута за 1 €", en: "national currency per €1" },
     parts: [{ dataset: "ert_bil_eur_q", filters: { sinceTimePeriod: SURVEY_QUARTER, statinfo: "AVG", currency: CURRENCIES }, row: (k) => k.currency }],
     expect: CURRENCIES.length,
+  },
+  {
+    id: "income-eu",
+    by: EUROSTAT,
+    title: { bg: "Граници на доходите на домакинствата в ЕС", en: "Household income cut-off points in the EU" },
+    unit: { bg: "€ годишно на еквивалентен член, нето", en: "€ a year per equivalent adult, net" },
+    parts: [{ dataset: "ilc_di01", filters: { geo: GEO, lastTimePeriod: "3", statinfo: "TC", unit: "EUR", quant_inc: [..."123456789"].map((n) => `D${n}`).concat("P1", "P2", "P5", "P95", "P98", "P99") }, row: (k) => `${k.geo}_${k.quant_inc}` }],
+    expect: GEO.length * 13,
+  },
+  {
+    // from 2005, like the raise tool; EA is the euro area as it was in each month
+    id: "prices-eu",
+    by: EUROSTAT,
+    title: { bg: "Потребителски цени в ЕС", en: "Consumer prices in the EU" },
+    unit: { bg: "индекс, 2025 = 100", en: "index, 2025 = 100" },
+    parts: [{ dataset: "prc_hicp_minr", filters: { geo: [...GEO, "EA"], sinceTimePeriod: "2005-01", unit: "I25", coicop18: "TOTAL" }, row: (k) => k.geo }],
+    expect: GEO.length + 1,
+  },
+  {
+    id: "tax-eu",
+    by: EUROSTAT,
+    title: { bg: "Данъци и осигуровки в ЕС", en: "Taxes and contributions in the EU" },
+    unit: { bg: "WEDGE: % от разхода за труд при заплата 2/3 от средната; ALL: % от БВП", en: "WEDGE: % of labour cost at two thirds of average pay; ALL: % of GDP" },
+    parts: [
+      { dataset: "earn_nt_taxwedge", filters: { geo: GEO, lastTimePeriod: "3" }, row: (k) => `${k.geo}_WEDGE` },
+      { dataset: "gov_10a_taxag", filters: { geo: GEO, lastTimePeriod: "3", unit: "PC_GDP", sector: "S13_S212", na_item: "D2_D5_D91_D61_M_D995" }, row: (k) => `${k.geo}_ALL` },
+    ],
+    expect: GEO.length * 2,
+  },
+  {
+    id: "pension-age-eu",
+    by: EUROSTAT,
+    title: { bg: "На колко години хората са започнали да получават пенсия", en: "Age at which people started receiving a pension" },
+    unit: { bg: "години, средно, хора на 50–74", en: "years, average, people aged 50–74" },
+    parts: [{ dataset: "lfso_23pens03", filters: { geo: GEO, statinfo: "AVG", age: "Y50-74", sex: ["M", "F"] }, row: (k) => `${k.geo}_${k.sex}` }],
+    expect: GEO.length * 2,
+  },
+  {
+    id: "life-eu",
+    by: EUROSTAT,
+    title: { bg: "Оставащи години живот в ЕС", en: "Years of life left in the EU" },
+    unit: { bg: "години", en: "years" },
+    parts: [{ dataset: "demo_mlexpec", filters: { geo: GEO, lastTimePeriod: "3", sex: ["M", "F"], age: Array.from({ length: 26 }, (_, i) => `Y${55 + i}`) }, row: (k) => `${k.geo}_${k.sex}${k.age.slice(1)}` }],
+    expect: GEO.length * 52,
+  },
+  {
+    id: "ages-eu",
+    by: EUROSTAT,
+    title: { bg: "Население по възраст в ЕС", en: "Population by age in the EU" },
+    unit: { bg: "души на 1 януари", en: "people on 1 January" },
+    parts: [{ dataset: "demo_pjan", filters: { geo: GEO, lastTimePeriod: "1", sex: "T" }, row: (k) => (ageCode(k.age) ? `${k.geo}_${ageCode(k.age)}` : null) }],
+    expect: GEO.length * 100,
+  },
+  {
+    id: "country-facts",
+    by: EUROSTAT,
+    title: { bg: "Държавите в ЕС: икономика, население, туризъм", en: "EU countries: economy, population, tourism" },
+    unit: { bg: "GDP: € на човек; POP: души на 1 януари; NIGHTS: нощувки", en: "GDP: € per person; POP: people on 1 January; NIGHTS: nights" },
+    parts: [
+      { dataset: "nama_10_pc", filters: { geo: GEO, lastTimePeriod: "4", unit: "CP_EUR_HAB", na_item: "B1GQ" }, row: (k) => `${k.geo}_GDP` },
+      { dataset: "demo_pjan", filters: { geo: GEO, lastTimePeriod: "13", sex: "T", age: "TOTAL" }, row: (k) => `${k.geo}_POP` },
+      { dataset: "tour_occ_ninat", filters: { geo: GEO, lastTimePeriod: "4", c_resid: "TOTAL", unit: "NR", nace_r2: "I551-I553" }, row: (k) => `${k.geo}_NIGHTS` },
+    ],
+    expect: GEO.length * 3,
   },
 ];
 
@@ -253,8 +320,95 @@ async function buildBasket(): Promise<string[]> {
   return changed;
 }
 
+const spans = [12, 36, 60];
+const monthsBack = (p: string, n: number) => {
+  const m = Number(p.slice(0, 4)) * 12 + Number(p.slice(5)) - 1 - n;
+  return `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, "0")}`;
+};
+
+/**
+ * The tool's groups of spending in every EU country: what €1 of each today cost 1, 3 and 5 years earlier,
+ * worked out like src/lib/tools.ts does for Bulgaria.
+ */
+async function buildBasketEurope(): Promise<string[]> {
+  const coicop18 = Object.keys(BASKET);
+  const read = async (dataset: string, filters: Record<string, string>) => {
+    const buf = await fetchIfChanged(eurostatUrl(dataset, { geo: GEO, coicop18, ...filters }), {}, true);
+    return new Map(decode(JSON.parse(buf!.toString("utf8")) as JsonStat).map(({ key, obs }) => [`${key.geo}_${key.coicop18}`, new Map(obs.map((o) => [o.period, o.value]))]));
+  };
+  const [prices, weights] = await Promise.all([read("prc_hicp_minr", { unit: "I25", lastTimePeriod: String(BASKET_MONTHS + 1) }), read("prc_hicp_iw", { lastTimePeriod: "2" })]);
+  const months = [...prices.get("BG_CP01")!.keys()].sort();
+  // the newest month every country has published
+  const last = months.findLast((m) => GEO.every((g) => prices.get(`${g}_CP01`)?.has(m)));
+  if (!last || last < months.at(-2)!) throw new Error("price-groups-eu: a country is more than a month behind");
+  const starts = spans.map((n) => monthsBack(last, n)), december = `${Number(last.slice(0, 4)) - 1}-12`;
+  const rows = GEO.flatMap((geo) =>
+    GROUPS.map(({ id, of }) => {
+      let now = 0;
+      const then = starts.map(() => 0);
+      for (const c of of) {
+        const p = prices.get(`${geo}_${c}`), w = weights.get(`${geo}_${c}`)?.get(last.slice(0, 4));
+        // a part a country does not publish for the whole time is left out of its group
+        if (!p || w === undefined || ![last, december, ...starts].every((m) => p.has(m))) continue;
+        const spend = (w * p.get(last)!) / p.get(december)!;
+        now += spend;
+        starts.forEach((m, i) => (then[i] += (spend * p.get(m)!) / p.get(last)!));
+      }
+      if (!(now > 0)) throw new Error(`price-groups-eu: no ${id} for ${geo}`);
+      return { code: `${geo}_${id}`, name: same(`${geo}_${id}`), values: Object.fromEntries([...starts.map((m, i) => [m, Math.round((then[i] / now) * 1e5) / 1e5]), [last, 1]]) };
+    }),
+  );
+  const table: Table = {
+    id: "price-groups-eu",
+    title: { bg: "Потребителски цени по групи разходи в ЕС", en: "Consumer prices by group of spending in the EU" },
+    unit: { bg: "спрямо последния месец", en: "relative to the latest month" },
+    source: { name: EUROSTAT, url: "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table", dataset: "prc_hicp_minr, prc_hicp_iw" },
+    fetchedAt: new Date().toISOString(),
+    periods: [...starts, last],
+    rows,
+  };
+  return writeTable(table) ? ["table:price-groups-eu"] : [];
+}
+
+/** Interest on household accounts, new deposits and new home loans in the euro area, from the ECB. */
+async function buildBankRates(): Promise<string[]> {
+  const url = `${MIR}M..B.L21+L22+A2C.A.R.A.2250.EUR.N?format=csvdata&detail=dataonly&startPeriod=2007-01`;
+  const buf = await fetchIfChanged(url, {}, FORCE || !hasTable("bank-rates-eu"));
+  if (!buf) return [];
+  try {
+    const [head, ...lines] = parseCsv(buf.toString("utf8"));
+    const at = (name: string) => {
+      const i = head.indexOf(name);
+      if (i < 0) throw new Error(`no column ${name}`);
+      return i;
+    };
+    const [geo, item, period, value] = ["REF_AREA", "BS_ITEM", "TIME_PERIOD", "OBS_VALUE"].map(at);
+    const rows = new Map<string, Record<string, number>>();
+    for (const l of lines) {
+      const v = Number(l[value]);
+      if (!l[value] || !Number.isFinite(v)) continue;
+      const code = `${({ GR: "EL", U2: "EA" } as Record<string, string>)[l[geo]] ?? l[geo]}_${({ L21: "ACCOUNT", L22: "DEPOSIT", A2C: "LOAN" } as Record<string, string>)[l[item]]}`;
+      rows.set(code, { ...rows.get(code), [l[period]]: v });
+    }
+    if (rows.size < 22 * 3) throw new Error(`only ${rows.size} rows`);
+    const table: Table = {
+      id: "bank-rates-eu",
+      title: { bg: "Лихви за домакинствата в еврозоната", en: "Interest rates for households in the euro area" },
+      unit: { bg: "% годишно", en: "% a year" },
+      source: { name: { bg: "Европейска централна банка", en: "European Central Bank" }, url: "https://data.ecb.europa.eu/data/datasets/MIR", dataset: "MIR" },
+      fetchedAt: new Date().toISOString(),
+      periods: [...new Set([...rows.values()].flatMap((v) => Object.keys(v)))],
+      rows: [...rows].map(([code, values]) => ({ code, name: same(code), values })),
+    };
+    return writeTable(table) ? ["table:bank-rates-eu"] : [];
+  } catch (e) {
+    forget(url);
+    throw new Error(`bank-rates-eu: ${(e as Error).message}`);
+  }
+}
+
 export async function run(): Promise<string[]> {
-  const res = await Promise.allSettled([...DEFS.map(build), buildBasket()]);
+  const res = await Promise.allSettled([...DEFS.map(build), buildBasket(), buildBasketEurope(), buildBankRates()]);
   const changed = res.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
   const errors = res.flatMap((r) => (r.status === "rejected" ? [(r.reason as Error).message] : []));
   if (errors.length) throw new Error(errors.join("; "));

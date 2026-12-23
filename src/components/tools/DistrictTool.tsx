@@ -4,6 +4,9 @@ import { fmt, fmtPct } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { DistrictData } from "@/lib/tools";
 import { Share } from "./Share";
+import { inPlace, placeName } from "@/lib/europe";
+import { Flag } from "../Flag";
+import { EuropePicker, type Picked } from "./Europe";
 
 type Metric = DistrictData["metrics"][number];
 
@@ -15,6 +18,8 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
   const bg = lang === "bg";
   const [mine, setMine] = useState("BG331");
   const [other, setOther] = useState("BG411");
+  const [country, setCountry] = useState<Picked>(null);
+  const abroad = data.europe.find((c) => c.code === country);
   const name = (code: string) => data.districts.find((d) => d.code === code)!.name;
   const rank = (m: Metric, code: string) => 1 + Object.values(m.values).filter((v) => v > m.values[code]).length;
   const show = (m: Metric, v: number) => (m.format === "change" ? fmtPct(v, lang, 0) : `${m.format === "eur" ? "€" : ""}${fmt(v, lang, m.format === "number" ? 1 : 0)}`);
@@ -23,10 +28,10 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
   const best = order[0], worst = order.at(-1)!;
   const place = (r: number) => (bg ? `${ordinal(r)} от ${n}` : `${r} of ${n}`);
 
-  const pick = (label: string, value: string, set: (v: string) => void, not: string, color: string) => (
+  const pick = (label: string, value: string, set: (v: string) => void, not: string, color: string, off = false) => (
     <label className="min-w-0 flex-1 basis-56 space-y-1.5">
       <span className="flex items-center gap-2 text-sm font-semibold"><i className={`size-3 rounded-full ${color}`} aria-hidden />{label}</span>
-      <select value={value} onChange={(e) => set(e.target.value)} className="field field-strong w-full rounded-xl px-4 py-2.5 text-xl font-extrabold">
+      <select value={value} onChange={(e) => set(e.target.value)} className={`field field-strong w-full rounded-xl px-4 py-2.5 text-xl font-extrabold ${off ? "opacity-55" : ""}`}>
         {data.districts.filter((d) => d.code !== not).map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
       </select>
     </label>
@@ -36,8 +41,20 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
     <div className="space-y-10">
       <div className="flex flex-wrap gap-5">
         {pick(bg ? "Вашата област" : "Your district", mine, setMine, other, "bg-ink")}
-        {pick(bg ? "Сравнете с" : "Compare with", other, setOther, mine, "bg-series-2")}
+        {pick(bg ? "Сравнете с" : "Compare with", other, (v) => {
+          setOther(v);
+          setCountry(null);
+        }, mine, "bg-series-2", !!abroad)}
       </div>
+      <EuropePicker
+        lang={lang}
+        codes={data.europe.map((c) => c.code)}
+        picked={country}
+        onPick={setCountry}
+        all={false}
+        title={bg ? "Или с цяла държава" : "Or with a whole country"}
+        hint={abroad && (bg ? `Флагът на всеки ред показва колко е ${inPlace(abroad.code, lang)}. Сумите са в евро, без да отчитаме, че цените са различни.` : `The flag on each row shows the figure ${inPlace(abroad.code, lang)}. Amounts are in euros and do not allow for different prices.`)}
+      />
       <p className="t-h2 measure text-balance" aria-live="polite">
         {bg
           ? `${name(mine)} е най-напред по ${best.m.name} (${place(best.r)}) и най-назад по ${worst.m.name} (${place(worst.r)}).`
@@ -46,7 +63,8 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
       <Share lang={lang} tool="district" text={bg ? `${name(mine)} е на ${ordinal(best.r)} място от ${n} области по ${best.m.name}. А вашата област?` : `${name(mine)} is ${place(best.r)} districts on ${best.m.name}. And yours?`} />
       <ul className="border-t border-line">
         {data.metrics.map((m) => {
-          const all = Object.values(m.values), lo = Math.min(...all), hi = Math.max(...all);
+          const there = abroad?.values[m.id];
+          const all = [...Object.values(m.values), ...(there === undefined ? [] : [there])], lo = Math.min(...all), hi = Math.max(...all);
           const x = (v: number) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
           const cell = (code: string, muted: boolean) => (
             <span className={muted ? "text-ink-muted" : ""}>
@@ -62,15 +80,25 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
               </span>
               <span className="relative mx-2 block h-8 max-lg:col-span-2" aria-hidden>
                 <span className="absolute inset-x-0 top-1/2 h-px bg-line" />
-                {data.districts.filter((d) => d.code !== mine && d.code !== other).map((d) => (
+                {data.districts.filter((d) => d.code !== mine && (abroad || d.code !== other)).map((d) => (
                   <button key={d.code} type="button" tabIndex={-1} title={`${d.name}: ${show(m, m.values[d.code])}`} onClick={() => setMine(d.code)} className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-mist opacity-60 transition-opacity hover:opacity-100" style={{ left: x(m.values[d.code]) }} />
                 ))}
-                {[{ c: other, k: "bg-series-2" }, { c: mine, k: "bg-ink" }].map(({ c, k }) => (
+                {(abroad ? [] : [{ c: other, k: "bg-series-2" }]).concat({ c: mine, k: "bg-ink" }).map(({ c, k }) => (
                   <span key={k} title={`${name(c)}: ${show(m, m.values[c])}`} className={`absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg transition-[left] duration-300 ${k}`} style={{ left: x(m.values[c]) }} />
                 ))}
+                {abroad && there !== undefined && (
+                  <span title={`${placeName(abroad.code, lang)}: ${show(m, there)}`} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bg p-[2px] transition-[left] duration-300" style={{ left: x(there) }}>
+                    <Flag code={abroad.code} className="size-6" />
+                  </span>
+                )}
               </span>
               {cell(mine, false)}
-              {cell(other, true)}
+              {abroad ? (
+                <span className="text-ink-muted">
+                  <b className="text-lg tabular-nums">{there === undefined ? "–" : show(m, there)}</b>
+                  <span className="block text-sm text-ink-muted">{there === undefined ? (bg ? "няма данни" : "no data") : placeName(abroad.code, lang)}</span>
+                </span>
+              ) : cell(other, true)}
             </li>
           );
         })}

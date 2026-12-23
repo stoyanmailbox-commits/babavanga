@@ -51,7 +51,7 @@ const FLAGS: Record<string, ReactNode> = {
 export function Flag({ code, className = "size-7" }: { code: string; className?: string }) {
   return (
     <span className={`relative block shrink-0 overflow-hidden rounded-full ${className}`} aria-hidden>
-      <svg viewBox="0 0 30 30" className="block size-full">{FLAGS[code]}</svg>
+      <svg viewBox="0 0 30 30" className="block size-full">{FLAGS[code === "EA" ? "EU27_2020" : code]}</svg>
       {/* keeps white flags visible on a white page */}
       <span className="absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.18)]" />
     </span>

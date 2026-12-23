@@ -4,16 +4,39 @@ import { fmt } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { shareBelow, valueAt, type Points } from "@/lib/pay";
 import { Bars } from "../Bars";
+import { Flag } from "../Flag";
+import type { IncomeAbroad } from "@/lib/abroad";
+import { EU_AVERAGE, against, inPlace, placeName } from "@/lib/europe";
+import { EuropeCards, EuropeRanking, type Picked } from "./Europe";
 import { Field } from "./Field";
+import { MoneyPicker } from "./PayEurope";
 
 /** OECD-modified scale, the one behind the official figures. */
 const scale = (adults: number, kids: number) => 1 + 0.5 * (adults - 1) + 0.3 * kids;
 
-export function HouseholdTool({ lang, points, income: typical }: { lang: Locale; /** two typical take-home pays */ income: number; points: Points }) {
+export function HouseholdTool({ lang, points, income: typical, europe }: { lang: Locale; europe: IncomeAbroad[]; /** two typical take-home pays */ income: number; points: Points }) {
   const bg = lang === "bg";
   const [text, setText] = useState(String(typical));
   const [adults, setAdults] = useState(2);
   const [kids, setKids] = useState(1);
+  const [picked, setPicked] = useState<Picked>(EU_AVERAGE);
+  const [real, setReal] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const pick = (p: Picked) => {
+    setPicked(p);
+    setActive(null);
+  };
+  /** a month's income of one person living alone at a place in the line there */
+  const there = (c: IncomeAbroad, at: number) => (valueAt(c.points, at) / 12) * (real ? c.worth : 1);
+  const lines = useMemo(() => {
+    const drawn = picked === "ALL" ? europe : europe.filter((c) => c.code === picked);
+    return drawn.map((c) => ({
+      id: picked === "ALL" ? c.code : "one",
+      main: picked !== "ALL" || c.code === EU_AVERAGE,
+      bead: picked === "ALL" ? { icon: <Flag code={c.code} className="size-full" />, name: placeName(c.code, lang) } : undefined,
+      values: Array.from({ length: 100 }, (_, i) => (valueAt(c.points, (i + 0.5) / 100) / 12) * (real ? c.worth : 1)),
+    }));
+  }, [europe, picked, real, lang]);
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(points, (i + 0.5) / 100) / 12), [points]);
   const n = Number(text.replace(",", "."));
   const income = text.trim() !== "" && Number.isFinite(n) && n > 0 ? n : null;
@@ -60,19 +83,94 @@ export function HouseholdTool({ lang, points, income: typical }: { lang: Locale;
           )}
         </div>
       </div>
+      <MoneyPicker lang={lang} codes={europe.map((c) => c.code)} picked={picked} onPick={pick} real={real} onReal={setReal} />
       <Bars
         values={values}
+        lines={lines}
+        active={active}
+        onActive={setActive}
+        readLine={(id, i) => {
+          const c = europe.find((x) => x.code === (id === "one" ? picked : id));
+          return c ? <span className="flex items-center gap-1.5"><Flag code={c.code} className="size-4" />{placeName(c.code, lang)}: €{fmt(there(c, i === you && share !== null ? share : (i + 0.5) / 100), lang)}</span> : null;
+        }}
         you={you}
         onPick={(i) => setText(String(Math.round(values[i] * s)))}
         read={(i) => `${i === you ? (bg ? "Вие: " : "You: ") : ""}€${fmt(i === you && income !== null ? income / s : values[i], lang)}`}
         marks={[
           { at: shareBelow(points, line * 12), label: bg ? "линия на бедност" : "poverty line" },
-          { at: 0.5 - 1e-9, label: bg ? "средата" : "middle" },
+          { at: 0.5 - 1e-9, label: bg ? "средата" : "middle", wide: true },
           { at: 1, label: bg ? "най-заможните" : "best off" },
         ]}
         height={240}
         label={bg ? "Сто души, подредени по доход на домакинството" : "A hundred people lined up by household income"}
       />
+      <p className="t-small measure text-ink-muted">
+        {bg ? "Всяка лента е един от 100 души в България, от най-бедния към най-заможния. Сумите са за човек, който живее сам." : "Each bar is one of 100 people in Bulgaria, from the poorest to the best off. Amounts are for someone living alone."}
+        {picked === "ALL" && (bg ? " Всяка линия е друга държава, а синята е средното за ЕС." : " Each line is another country, and the blue one is the EU average.")}
+        {picked && picked !== "ALL" && (bg ? ` Синята линия показва 100 души ${inPlace(picked, lang)}.` : ` The blue line shows 100 people ${inPlace(picked, lang)}.`)}
+      </p>
+      {picked && income !== null && share !== null && (
+        <HouseholdEurope lang={lang} europe={europe} picked={picked} onPick={pick} onPoint={setActive} income={income} share={share} size={s} poor={line * s} real={real} />
+      )}
     </div>
+  );
+}
+
+/** The same household elsewhere. Amounts are for a household of the reader's size. */
+function HouseholdEurope({ lang, europe, picked, onPick, onPoint, income, share, size, poor, real }: { lang: Locale; europe: IncomeAbroad[]; picked: string; onPick: (p: Picked) => void; onPoint: (code: string | null) => void; income: number; share: number; size: number; /** the Bulgarian poverty line for this household */ poor: number; real: boolean }) {
+  const bg = lang === "bg";
+  const eur = (v: number) => `€${fmt(v, lang)}`;
+  const at = (c: IncomeAbroad) => (valueAt(c.points, share) / 12) * size;
+  if (picked === "ALL") {
+    const rows = europe.map((c) => ({ code: c.code, v: at(c) * (real ? c.worth : 1) }));
+    const others = europe.length - 1, richer = rows.filter((r) => r.code !== EU_AVERAGE && r.v > income).length;
+    return (
+      <EuropeRanking
+        lang={lang}
+        title={richer === others
+          ? bg ? `Във всички други ${others} държави дом като вашия има повече пари` : `In all ${others} other countries a household like yours has more money`
+          : bg ? `В ${richer} от другите ${others} държави дом като вашия има повече пари` : `In ${richer} of the ${others} other countries a household like yours has more money`}
+        text={bg
+          ? `Толкова има на месец дом със същия брой хора и на същото място между бедните и богатите${real ? ", превърнато по нашите цени" : ""}.`
+          : `This is the monthly income of a household of the same size, in the same position between poor and rich${real ? ", converted to our prices" : ""}.`}
+        rows={rows}
+        mine={income}
+        me={bg ? "Вашият дом" : "Your household"}
+        show={eur}
+        onPick={onPick}
+        onPoint={onPoint}
+      />
+    );
+  }
+  const c = europe.find((x) => x.code === picked)!;
+  const place = inPlace(picked, lang), same = at(c), line = (valueAt(c.points, 0.5) / 12) * 0.6 * size;
+  const below = (v: number) => Math.min(99, Math.floor(shareBelow(c.points, (v * 12) / size) * 100));
+  const plain = below(income), fair = below(income / c.worth);
+  return (
+    <EuropeCards
+      cards={[
+        {
+          title: bg ? `Дом като вашия ${place}` : `A household like yours ${place}`,
+          big: eur(same),
+          text: bg
+            ? `Толкова на месец има дом със същия брой хора и на същото място между бедните и богатите: ${against(lang, same / income, "повече", "по-малко", "колкото вас")}. С тези пари там се купува толкова, колкото с ${eur(same * c.worth)} у нас.`
+            : `That is the monthly income of a household of the same size, in the same position between poor and rich: ${against(lang, same / income, "more", "less", "the same as yours")}. There it buys what ${eur(same * c.worth)} buys here.`,
+        },
+        {
+          title: bg ? `С вашите ${eur(income)} ${place}` : `With your ${eur(income)} ${place}`,
+          big: plain < 1 ? (bg ? "сред най-бедните" : "among the poorest") : bg ? `${plain} от 100` : `${plain} of 100`,
+          text: bg
+            ? `${plain < 1 ? "Почти всички там живеят с повече." : "Толкова души там живеят с по-малко."} За да си купувате същото като тук, ви трябват ${eur(income / c.worth)}. ${fair < 1 ? "И с тях бихте били сред най-бедните." : `С тях бихте живели по-добре от ${fair} от 100 души.`}`
+            : `${plain < 1 ? "Almost everyone there lives on more." : "That is how many people there live on less."} To buy the same things as here you would need ${eur(income / c.worth)}. ${fair < 1 ? "Even that would put you among the poorest." : `With that you would be better off than ${fair} of 100 people.`}`,
+        },
+        {
+          title: bg ? `Линията на бедност ${place}` : `The poverty line ${place}`,
+          big: eur(line),
+          text: bg
+            ? `Под тази сума дом с вашия брой хора се смята за беден. В България границата е ${eur(poor)}. ${income < line ? "С вашия доход там бихте били под нея." : "С вашия доход и там сте над нея."}`
+            : `A household of your size with less than this counts as poor. In Bulgaria the line is ${eur(poor)}. ${income < line ? "Your income would be below it there." : "Your income is above it there too."}`,
+        },
+      ]}
+    />
   );
 }

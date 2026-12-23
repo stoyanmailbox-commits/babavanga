@@ -2,10 +2,12 @@
 import { useMemo, useState } from "react";
 import { fmt } from "@/lib/format";
 import { numberLocale, type Locale } from "@/lib/i18n";
-import { valueAt } from "@/lib/pay";
+import { net, shareBelow, valueAt } from "@/lib/pay";
+import { EU_AVERAGE, inPlace, netIn } from "@/lib/europe";
 import { payrollRate, taxes } from "@/lib/tax";
 import type { TaxData } from "@/lib/tools";
 import { Bars } from "../Bars";
+import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Slider } from "./Slider";
 import { Share } from "./Share";
 import { usePay } from "./usePay";
@@ -147,6 +149,8 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
         />
       </section>
 
+      {amount !== null && <TaxEurope lang={lang} data={data} amount={amount} />}
+
       {t && (
         <section className="space-y-5 border-t border-line pt-10">
           <h2 className="t-h2 text-balance">{bg ? `За какво отиват вашите ${eur(toState)} на месец` : `What your ${eur(toState)} a month pays for`}</h2>
@@ -169,5 +173,73 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
         </section>
       )}
     </div>
+  );
+}
+
+/** What other EU states take. */
+function TaxEurope({ lang, data, amount }: { lang: Locale; data: TaxData; amount: number }) {
+  const bg = lang === "bg";
+  const [picked, setPicked] = useState<Picked>(EU_AVERAGE);
+  const { countries, abroad } = data.europe;
+  const pct = (v: number) => `${fmt(v, lang)}%`;
+  const eur = (v: number) => `€${fmt(v, lang)}`;
+  const home = abroad.countries.BG;
+  const c = countries.find((x) => x.code === picked);
+  const place = c && inPlace(c.code, lang), figures = c && abroad.countries[c.code];
+  const gross = c && valueAt(c.points, shareBelow(data.points, amount)), kept = c && gross ? netIn(c, gross) : 0;
+  const rows = countries.map((x) => ({ code: x.code, v: abroad.countries[x.code].wedge }));
+  const higher = rows.filter((r) => r.code !== EU_AVERAGE && r.v > home.wedge).length;
+  return (
+    <section className="space-y-8 border-t border-line pt-10">
+      <EuropePicker
+        lang={lang}
+        codes={countries.map((x) => x.code)}
+        picked={picked}
+        onPick={setPicked}
+        title={bg ? "Колко взима държавата другаде" : "How much the state takes elsewhere"}
+        hint={bg ? "Тук са само осигуровките и данъкът върху дохода, за човек без деца. ДДС и акцизът влизат единствено в сметката за всички данъци." : "This counts contributions and income tax only, for a person without children. VAT and excise are part of the figure for all taxes alone."}
+      />
+      {picked === "ALL" && (
+        <EuropeRanking
+          lang={lang}
+          title={bg ? `В ${higher} от другите ${rows.length - 1} държави от труда се взима повече` : `In ${higher} of the ${rows.length - 1} other countries work is taxed more`}
+          text={bg
+            ? `Толкова отива за осигуровки и данък от всичко, което работодателят плаща за човек със заплата около две трети от средната (${abroad.year} г.).`
+            : `This is the share of everything an employer pays that goes to contributions and tax, for a person on about two thirds of average pay (${abroad.year}).`}
+          rows={rows}
+          mine={home.wedge}
+          me={bg ? "България" : "Bulgaria"}
+          show={pct}
+          onPick={setPicked}
+        />
+      )}
+      {c && figures && gross && (
+        <EuropeCards
+          cards={[
+            {
+              title: bg ? `От труда ${place}` : `Taken from work ${place}`,
+              big: pct(figures.wedge),
+              text: bg
+                ? `Толкова от парите, които работодателят плаща, отива за осигуровки и данък при заплата около две трети от средната. В България са ${pct(home.wedge)}.`
+                : `That share of what the employer pays goes to contributions and tax, at about two thirds of average pay. In Bulgaria it is ${pct(home.wedge)}.`,
+            },
+            {
+              title: bg ? `Човек на вашето място ${place}` : `Someone in your position ${place}`,
+              big: pct((1 - kept / gross) * 100),
+              text: bg
+                ? `Толкова се удържа от брутната заплата: от ${eur(gross)} остават ${eur(kept)}. От вашата се удържат ${pct((1 - net(amount) / amount) * 100)}. Осигуровките, които плаща работодателят, не са в тази сметка.`
+                : `That is taken out of gross pay: of ${eur(gross)}, ${eur(kept)} is left. From yours ${pct((1 - net(amount) / amount) * 100)} is taken. Contributions paid by the employer are not in this figure.`,
+            },
+            {
+              title: bg ? `Всички данъци ${place}` : `All taxes ${place}`,
+              big: bg ? `€${fmt(figures.all, lang)} от €100` : `€${fmt(figures.all, lang)} of €100`,
+              text: bg
+                ? `Толкова от всеки €100, изработени в страната, събира държавата с всички данъци и осигуровки, с ДДС и акцизите. В България събира €${fmt(home.all, lang)}.`
+                : `Of every €100 the country produces, the state collects this much in all taxes and contributions, VAT and excise included. In Bulgaria it collects €${fmt(home.all, lang)}.`,
+            },
+          ]}
+        />
+      )}
+    </section>
   );
 }
