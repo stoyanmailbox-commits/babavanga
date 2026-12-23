@@ -26,6 +26,7 @@ export function RetireTool({ lang, today, left, lifeYear }: { lang: Locale; toda
     const ms = bg ? `${r} ${r === 1 ? "месец" : "месеца"}` : `${r} ${r === 1 ? "month" : "months"}`;
     return r === 0 ? ys : y === 0 ? ms : `${ys} ${bg ? "и" : "and"} ${ms}`;
   };
+  const unit = (y: number) => (bg ? (y === 1 ? "година" : "години") : y === 1 ? "year" : "years");
   const date = (t: number) => formatPeriod(`${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`, lang);
   // years of life left at that age, between whole ages
   const after = p && (() => {
@@ -62,8 +63,8 @@ export function RetireTool({ lang, today, left, lifeYear }: { lang: Locale; toda
             </select>
           </div>
         </fieldset>
-        <Slider label={bg ? "Осигурителен стаж досега" : "Years of contributions so far"} value={has} max={maxPaid} step={1} onChange={setPaid} show={years(has * 12)} />
-        <Slider label={bg ? "Години без осигуровки оттук нататък" : "Years without contributions from now on"} value={gap} max={20} step={1} onChange={setGap} show={years(gap * 12)} />
+        <Slider lang={lang} label={bg ? "Осигурителен стаж досега" : "Years of contributions so far"} value={has} max={maxPaid} step={1} onChange={setPaid} suffix={unit(has)} />
+        <Slider lang={lang} label={bg ? "Години без осигуровки оттук нататък" : "Years without contributions from now on"} value={gap} max={20} step={1} onChange={setGap} suffix={unit(gap)} />
         <p className="t-small text-ink-muted">{bg ? "Стажа си виждате в сайта на НОИ с персонален код." : "You can see your record on the National Social Security Institute's site with a personal code."}</p>
       </div>
 

@@ -262,10 +262,10 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
   },
   household(lang) {
     const bg = lang === "bg";
-    const { points, survey } = householdData();
+    const { points, survey, income } = householdData();
     const incomes = Number(survey) - 1;
     return {
-      body: <HouseholdTool lang={lang} points={points} />,
+      body: <HouseholdTool lang={lang} points={points} income={income} />,
       method: bg ? (
         <>
           <p>

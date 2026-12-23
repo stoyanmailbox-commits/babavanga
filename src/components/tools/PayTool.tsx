@@ -14,7 +14,7 @@ const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)
 /** Enter your pay, see yourself among a hundred workers lined up from lowest to highest paid. */
 export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
   const bg = lang === "bg";
-  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.average);
+  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
   const payId = useId();
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
   const share = amount === null ? null : shareBelow(data.points, amount);

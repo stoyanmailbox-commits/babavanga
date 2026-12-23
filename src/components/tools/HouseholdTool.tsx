@@ -9,9 +9,9 @@ import { Field } from "./Field";
 /** OECD-modified scale, the one behind the official figures. */
 const scale = (adults: number, kids: number) => 1 + 0.5 * (adults - 1) + 0.3 * kids;
 
-export function HouseholdTool({ lang, points }: { lang: Locale; points: Points }) {
+export function HouseholdTool({ lang, points, income: typical }: { lang: Locale; /** two typical take-home pays */ income: number; points: Points }) {
   const bg = lang === "bg";
-  const [text, setText] = useState("1800");
+  const [text, setText] = useState(String(typical));
   const [adults, setAdults] = useState(2);
   const [kids, setKids] = useState(1);
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(points, (i + 0.5) / 100) / 12), [points]);

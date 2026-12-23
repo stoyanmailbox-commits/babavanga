@@ -2,7 +2,7 @@
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
 import { limitsIn } from "./loan";
-import { BUILD_MONTH, PAYROLL, payPoints, type PaySurvey, type Points } from "./pay";
+import { BUILD_MONTH, PAYROLL, net, payPoints, type PaySurvey, type Points, valueAt } from "./pay";
 import { formatPeriod } from "./format";
 import type { Locale } from "./i18n";
 import { DISTRICTS } from "./regions";
@@ -100,6 +100,8 @@ export type PayData = {
   surveyYear: string;
   growthPct: number;
   average: number;
+  /** pay of the middle worker, to the nearest 10 €: what the tools open with */
+  typical: number;
   minWage: number;
   /** averages of groups in today's money (survey averages × wage growth) */
   groups: { education: Payload[]; sex: Payload[] };
@@ -132,8 +134,10 @@ export function payData(lang: Locale): PayData {
       .map((r) => ({ code: r.code, name: r.name[lang], value: lastThree(x, r.code) }))
       .filter((r) => Number.isFinite(r.value))
       .sort((a, b) => a.name.localeCompare(b.name, lang));
+  const points = payPoints(actual, growth, { then: minThen, now: minNow });
   return {
-    points: payPoints(actual, growth, { then: minThen, now: minNow }),
+    points,
+    typical: Math.round(valueAt(points, 0.5) / 10) * 10,
     period,
     surveyYear: year,
     growthPct: (growth - 1) * 100,
@@ -157,18 +161,21 @@ export function payData(lang: Locale): PayData {
   };
 }
 
-export type TaxData = { points: Points; average: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[] };
+/** A couple on typical pay: what the two take home in a month, to the nearest 10 €. */
+export const typicalCouple = () => Math.round((2 * net(payData("bg").typical)) / 10) * 10;
+
+export type TaxData = { points: Points; typical: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[] };
 
 /** Budget functions, as shown on the public finances page. */
 export const BUDGET = Array.from({ length: 10 }, (_, i) => `fin-spend-gf${String(i + 1).padStart(2, "0")}`);
 
 export function taxData(lang: Locale): TaxData {
-  const { points, average } = payData(lang);
+  const { points, typical } = payData(lang);
   const parts = BUDGET.map((id) => ({ name: getSeries(id)?.title[lang] ?? id, last: obs(id).at(-1)! }));
   const sum = parts.reduce((a, p) => a + p.last.value, 0);
   return {
     points,
-    average,
+    typical,
     cap: PAYROLL.cap,
     budgetYear: parts[0].last.period,
     budget: parts.map((p) => ({ name: p.name, share: p.last.value / sum })).sort((a, b) => b.share - a.share),
@@ -197,7 +204,7 @@ export function savingsData() {
 }
 
 export function homeData() {
-  return { rate: obs("mortgage-rate").at(-1)!.value, limits: limitsIn(BUILD_MONTH) };
+  return { rate: obs("mortgage-rate").at(-1)!.value, limits: limitsIn(BUILD_MONTH), income: typicalCouple() };
 }
 
 export function retireData() {
@@ -250,11 +257,11 @@ export function districtData(lang: Locale): DistrictData {
 export function raiseData() {
   const o = obs("hicp-total");
   const wage = obs("wage-month");
-  return { cpi: o.map((x) => [x.period, x.value] as [string, number]), wage: wage.map((x) => [x.period, x.value] as [string, number]) };
+  return { pay: payData("bg").typical, cpi: o.map((x) => [x.period, x.value] as [string, number]), wage: wage.map((x) => [x.period, x.value] as [string, number]) };
 }
 
 /** Yearly net income per equivalent adult: published cut-offs, in order. */
-export function householdData(): { points: Points; survey: string } {
+export function householdData(): { points: Points; survey: string; income: number } {
   const t = table("income-cutoffs");
   const year = t.periods.at(-1)!;
   const share = (code: string) => (/^P\d+$/.test(code) ? Number(code.slice(1)) / 100 : /^D\d$/.test(code) ? Number(code.slice(1)) / 10 : code === "Q1" ? 0.25 : code === "Q3" ? 0.75 : null);
@@ -264,7 +271,7 @@ export function householdData(): { points: Points; survey: string } {
       return s !== null && v !== undefined ? [{ share: s, value: v }] : [];
     })
     .sort((a, b) => a.share - b.share);
-  return { points, survey: year };
+  return { points, survey: year, income: typicalCouple() };
 }
 
 export function generationData() {

@@ -3,12 +3,14 @@ import { useState } from "react";
 import type { ForecastPoint } from "@/lib/forecast";
 import type { Locale } from "@/lib/i18n";
 import { fmt, formatPeriod } from "@/lib/format";
+import { MAX_YEARS } from "@/lib/loan";
 import { payment } from "@/lib/stats";
+import { Slider } from "./tools/Slider";
 
 /** Monthly payment today vs. at the forecast rate range a year from now. */
 export function MortgageCalculator({ lang, rate, ratePeriod, end }: { lang: Locale; rate: number; ratePeriod: string; end?: ForecastPoint }) {
-  const [amount, setAmount] = useState(120000);
-  const [years, setYears] = useState(30);
+  const [amount, setAmount] = useState(140000);
+  const [years, setYears] = useState(MAX_YEARS);
   const now = payment(amount, rate, years);
   const bg = lang === "bg";
   const field = "field w-full rounded-lg px-3 py-2.5 text-lg font-bold";
@@ -19,10 +21,7 @@ export function MortgageCalculator({ lang, rate, ratePeriod, end }: { lang: Loca
           <span className="text-sm text-ink-muted">{bg ? "Размер на кредита, €" : "Loan amount, €"}</span>
           <input type="number" inputMode="numeric" min={5000} step={5000} value={amount} onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))} className={field} />
         </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm text-ink-muted">{bg ? `Срок: ${years} години` : `Term: ${years} years`}</span>
-          <input type="range" min={5} max={35} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-[var(--ink)]" />
-        </label>
+        <Slider lang={lang} label={bg ? "Срок" : "Term"} value={years} min={5} max={MAX_YEARS} step={1} onChange={setYears} suffix={bg ? "години" : "years"} />
       </div>
       <div className="space-y-4" aria-live="polite">
         <div>

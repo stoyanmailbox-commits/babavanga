@@ -4,23 +4,18 @@ import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { MAX_YEARS, maxHome, type Limits } from "@/lib/loan";
 import { payment } from "@/lib/stats";
-import { Field } from "./Field";
 import { Slider } from "./Slider";
 
-const num = (t: string) => {
-  const n = Number(t.replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? n : 0;
-};
-
 /** Income and savings → the dearest home within the central bank's limits, now and after they change. */
-export function HomeTool({ lang, rate: average, limits }: { lang: Locale; rate: number; limits: { now: Limits; next?: Limits } }) {
+export function HomeTool({ lang, rate: average, limits, income: typical }: { lang: Locale; rate: number; /** two typical take-home pays */ income: number; limits: { now: Limits; next?: Limits } }) {
   const bg = lang === "bg";
-  const [income, setIncome] = useState("2300");
-  const [debts, setDebts] = useState("0");
-  const [savings, setSavings] = useState("30000");
+  const [income, setIncome] = useState(typical);
+  const [debts, setDebts] = useState(0);
+  // with typical pay this gives a loan of about €140,000, the national average in 2026
+  const [savings, setSavings] = useState(25000);
   const [years, setYears] = useState(MAX_YEARS);
-  const [rate, setRate] = useState(Math.round(average * 10) / 10);
-  const who = { income: num(income), debts: num(debts), savings: num(savings), rate, years };
+  const [rate, setRate] = useState(average);
+  const who = { income, debts, savings, rate, years };
   const now = maxHome(who, limits.now);
   const next = limits.next && maxHome(who, limits.next);
   const eur = (v: number) => `€${fmt(v, lang)}`;
@@ -33,11 +28,11 @@ export function HomeTool({ lang, rate: average, limits }: { lang: Locale; rate: 
     <div className="space-y-14">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
         <div className="space-y-5">
-          <Field label={bg ? "Доход на дома за месец, на ръка" : "Household take-home income a month"} value={income} onChange={setIncome} prefix="€" />
-          <Field label={bg ? "Вноски по други кредити за месец" : "Payments on other loans a month"} value={debts} onChange={setDebts} prefix="€" />
-          <Field label={bg ? "Спестени пари за жилището" : "Savings for the home"} value={savings} onChange={setSavings} prefix="€" />
-          <Slider label={bg ? "Срок" : "Term"} value={years} min={5} max={MAX_YEARS} step={1} onChange={setYears} show={bg ? `${years} години` : `${years} years`} />
-          <Slider label={bg ? "Лихва" : "Interest rate"} value={rate} min={1} max={8} step={0.1} onChange={setRate} show={`${fmt(rate, lang, 1)}%`} />
+          <Slider lang={lang} label={bg ? "Доход на дома за месец, на ръка" : "Household take-home income a month"} value={income} max={6000} limit={100000} step={50} onChange={setIncome} prefix="€" />
+          <Slider lang={lang} label={bg ? "Вноски по други кредити за месец" : "Payments on other loans a month"} value={debts} max={1000} limit={100000} step={10} onChange={setDebts} prefix="€" />
+          <Slider lang={lang} label={bg ? "Спестени пари за жилището" : "Savings for the home"} value={savings} max={150000} limit={5000000} step={1000} onChange={setSavings} prefix="€" />
+          <Slider lang={lang} label={bg ? "Срок" : "Term"} value={years} min={5} max={MAX_YEARS} step={1} onChange={setYears} suffix={bg ? "години" : "years"} />
+          <Slider lang={lang} label={bg ? "Лихва" : "Interest rate"} value={rate} min={1} max={8} step={0.1} onChange={setRate} limit={20} decimals={2} suffix="%" />
         </div>
         <div className="min-w-0 space-y-7">
           <div className="space-y-3" aria-live="polite">
@@ -110,7 +105,7 @@ export function HomeTool({ lang, rate: average, limits }: { lang: Locale; rate: 
                 const pay = payment(now.loan, rate + up, years);
                 return (
                   <tr key={up} className="border-b border-line">
-                    <th scope="row" className="py-2.5 font-semibold tabular-nums">{fmt(rate + up, lang, 1)}%</th>
+                    <th scope="row" className="py-2.5 font-semibold tabular-nums">{fmt(rate + up, lang, 2)}%</th>
                     <td className="py-2.5 text-right font-extrabold tabular-nums">{eur(pay)}</td>
                     <td className="py-2.5 text-right tabular-nums">{pct((pay + who.debts) / who.income)}</td>
                   </tr>

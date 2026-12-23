@@ -12,13 +12,15 @@ import { usePay } from "./usePay";
 /** Everything the state takes from one job, from the employer's payment to the till. */
 export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
   const bg = lang === "bg";
-  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.average);
-  const [taxed, setTaxed] = useState(80);
-  const [fuel, setFuel] = useState(40);
+  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
+  const [taxed, setTaxed] = useState(60);
+  const [fuel, setFuel] = useState(30);
   const workers = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
   const rates = useMemo(() => workers.map((v) => payrollRate(v) * 100), [workers]);
   const t = amount === null ? null : taxes(amount, { taxed: taxed / 100, fuel });
   const you = amount === null ? null : Math.max(0, workers.findLastIndex((v) => v <= amount));
+  // the reader thinks in euros; the share is what stays the same when the pay changes
+  const spent = t ? (t.net * taxed) / 100 : 0;
   const eur = (v: number) => `€${fmt(v, lang)}`;
   const pct = (v: number) => `${fmt(v * 100, lang)}%`;
 
@@ -54,9 +56,20 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
               </div>
             </div>
           </div>
-          <Slider label={bg ? "Каква част харчите за покупки с ДДС" : "How much of it you spend on things with VAT"} value={taxed} max={100} step={5} onChange={setTaxed} show={`${taxed}%`} />
+          {t && (
+            <Slider
+              lang={lang}
+              label={bg ? "Харчите за покупки с ДДС" : "You spend on things with VAT"}
+              note={bg ? `${fmt(taxed, lang)}% от парите на ръка` : `${fmt(taxed, lang)}% of take-home`}
+              value={spent}
+              max={Math.max(1, Math.round(t.net))}
+              step={10}
+              onChange={(v) => setTaxed(Math.min(100, (v / t.net) * 100))}
+              prefix="€"
+            />
+          )}
           <p className="t-small text-ink-muted">{bg ? "Без спестеното, наема, вноските по кредити, застраховките и лекарите." : "Leave out savings, rent, loan payments, insurance and doctors."}</p>
-          <Slider label={bg ? "Гориво за месец" : "Fuel a month"} value={fuel} max={200} step={5} onChange={setFuel} show={bg ? `${fuel} л` : `${fuel} l`} />
+          <Slider lang={lang} label={bg ? "Гориво за месец" : "Fuel a month"} value={fuel} max={200} step={5} onChange={setFuel} limit={2000} suffix={bg ? "л" : "l"} />
         </div>
 
         <div className="min-w-0 space-y-6">
