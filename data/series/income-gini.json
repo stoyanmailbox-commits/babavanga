@@ -22,7 +22,7 @@
  },
  "noForecast": true,
  "notes": {
-  "bg": "Годината е тази на изследването; доходите са от предходната.",
+  "bg": "Доходите са от годината преди изследването.",
   "en": "The year is that of the survey; incomes are from the year before."
  },
  "fetchedAt": "2026-12-22T17:51:36.817Z",

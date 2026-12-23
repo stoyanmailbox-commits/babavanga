@@ -14,6 +14,20 @@ export function formatPeriod(p: string, lang: Locale, short = false): string {
   return p;
 }
 
+const FULL = {
+  bg: ["януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември", "октомври", "ноември", "декември"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+const QUARTER = { bg: ["първото", "второто", "третото", "четвъртото"], en: ["first", "second", "third", "fourth"] };
+
+/** A period inside a sentence: "септември 2026 г.", "третото тримесечие на 2026 г.". */
+export function periodWords(p: string, lang: Locale): string {
+  const [y, rest] = p.split("-"), bg = lang === "bg", year = bg ? `${y} г.` : y;
+  if (!rest) return year;
+  if (rest[0] === "Q") return bg ? `${QUARTER.bg[Number(rest[1]) - 1]} тримесечие на ${year}` : `the ${QUARTER.en[Number(rest[1]) - 1]} quarter of ${year}`;
+  return `${FULL[lang][Number(rest) - 1]} ${year}`;
+}
+
 export const fmt = (v: number, lang: Locale, decimals = 0) =>
   new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(v);
 

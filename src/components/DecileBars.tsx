@@ -30,8 +30,8 @@ export function DecileBars({ lang, years, rows }: { lang: Locale; years: string[
       </ol>
       <p className="measure text-ink-muted" aria-live="polite">
         {bg
-          ? `През ${year} г. човек от най-богатата десета е разполагал с ${fmt(last / first, lang, 1)} пъти повече от човек от най-бедната.`
-          : `In ${year} a person in the richest tenth had ${fmt(last / first, lang, 1)} times as much as one in the poorest.`}
+          ? `През ${year} г. човек от най-богатата група е имал ${fmt(last / first, lang, 1)} пъти повече пари от човек от най-бедната.`
+          : `In ${year} a person in the richest group had ${fmt(last / first, lang, 1)} times as much as one in the poorest.`}
       </p>
     </div>
   );

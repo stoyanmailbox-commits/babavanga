@@ -22,8 +22,8 @@
  "kind": "rate",
  "decimals": 1,
  "notes": {
-  "bg": "Разлика в средните годишни заплати, без поправка за професия, стаж или работно време.",
-  "en": "Difference in average annual pay, not adjusted for occupation, experience or hours."
+  "bg": "Сравняваме средните заплати на всички мъже и всички жени. Не отчитаме, че професиите, стажът и работното им време може да са различни.",
+  "en": "We compare the average pay of all men and all women. Their occupations, experience and hours may differ, and this is not taken into account."
  },
  "observations": [
   {
