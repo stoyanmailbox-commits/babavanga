@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { headline } from "@/lib/cards";
 import type { Locale } from "@/lib/i18n";
+import { MORE } from "@/lib/more";
 import { AFTER_TOPIC } from "@/lib/next";
 import { toolBySlug } from "@/lib/tools";
 import { topicBySlug } from "@/lib/topics";
@@ -37,6 +38,17 @@ export function NextUp({ lang, slug }: { lang: Locale; slug: string }) {
   const bg = lang === "bg";
   const { tools, topics } = AFTER_TOPIC[slug];
   return (
+    <>
+    {MORE[slug] && (
+      <section className="pt-14">
+        <h2 className="t-h1">{bg ? "Още по темата" : "More on this"}</h2>
+        <ul className="mt-5 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+          {MORE[slug].map((m) => (
+            <li key={m.path} className="border-b border-line"><Link href={`/${lang}/${m.path}/`} className="block py-3 text-lg font-bold hover:underline">{m.name[lang]}</Link></li>
+          ))}
+        </ul>
+      </section>
+    )}
     <section className="space-y-5 pt-14">
       <h2 className="t-h1">{bg ? "А при вас?" : "And for you?"}</h2>
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -54,5 +66,6 @@ export function NextUp({ lang, slug }: { lang: Locale; slug: string }) {
       </ul>
       <TopicLinks lang={lang} slugs={topics} />
     </section>
+    </>
   );
 }

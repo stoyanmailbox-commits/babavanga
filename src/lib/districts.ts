@@ -1,4 +1,5 @@
 // One page per district: the figures people look up by place name.
+import { cityChange, cityHpi, cityOf } from "./cities";
 import { getSeries, getTable } from "./data";
 import type { Locale } from "./i18n";
 import { DISTRICTS } from "./regions";
@@ -14,9 +15,6 @@ export function districtName(code: string, lang: Locale): string {
   if (code === "BG412") return lang === "bg" ? "Софийска област" : "Sofia Province";
   return lang === "bg" ? `Област ${DISTRICTS[code].bg}` : `${DISTRICTS[code].en} District`;
 }
-
-/** Cities whose house prices are measured on their own, by district. */
-const CITY: Record<string, string> = { BG411: "sofia", BG421: "plovdiv", BG331: "varna", BG341: "burgas", BG323: "ruse", BG344: "stara-zagora" };
 
 /** Average gross pay over the latest three months, with every district for the ranking. */
 export function districtPay(code: string) {
@@ -36,8 +34,11 @@ export function districtYears(code: string) {
   return [...pays.keys()].map((year) => ({ year, pay: pays.get(year)!.value, to: pays.get(year)!.to, income: income[year] ?? null, people: people.get(year) ?? null, gdp: gdp.get(year) ?? null }));
 }
 
+/** Municipal figures up to 2021 were never corrected after the census, so they show a false drop of 6% in one year. */
+export const TOWNS_FROM = "2022";
+
 export function districtTowns(code: string, lang: Locale) {
-  const t = getTable("pop-municipality")!, now = t.periods.at(-1)!, then = String(Number(now) - 10);
+  const t = getTable("pop-municipality")!, now = t.periods.at(-1)!, then = TOWNS_FROM;
   const list = t.rows
     .filter((r) => r.parent === code)
     .map((r) => ({ name: r.name[lang], now: r.values[now], change: r.values[then] ? (r.values[now] / r.values[then] - 1) * 100 : null }))
@@ -46,9 +47,6 @@ export function districtTowns(code: string, lang: Locale) {
 }
 
 export function districtHomes(code: string) {
-  const city = CITY[code], s = city ? getSeries(`hpi-city-${city}-total`) : null;
-  if (!s) return null;
-  const last = s.observations.at(-1)!, ago = (n: number) => s.observations.find((o) => o.period === `${Number(last.period.slice(0, 4)) - n}${last.period.slice(4)}`)?.value;
-  const change = (n: number) => (ago(n) ? (last.value / ago(n)! - 1) * 100 : null);
-  return { id: s.id, period: last.period, year: change(1), five: change(5), ten: change(10) };
+  const city = cityOf(code);
+  return city ? { city, period: cityHpi(city.slug).observations.at(-1)!.period, year: cityChange(city.slug, 1), five: cityChange(city.slug, 5), ten: cityChange(city.slug, 10) } : null;
 }

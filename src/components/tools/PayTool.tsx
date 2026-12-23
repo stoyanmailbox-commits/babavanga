@@ -35,7 +35,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
   const show = (v: number) => (mode === "net" ? net(v) : v);
   const eur = (v: number) => `€${fmt(show(v), lang)}`;
   // the bars stay in the reader's own units, so a country's line is drawn on the same scale
-  const bars = useMemo(() => (mode === "net" ? values.map(net) : values), [values, mode]);
+  const bars = useMemo(() => (mode === "net" ? values.map((v) => net(v)) : values), [values, mode]);
   const lines = useMemo(() => {
     const drawn = picked === null ? [] : picked === "ALL" ? data.europe : data.europe.filter((c) => c.code === picked);
     return drawn.map((c) => ({ id: picked === "ALL" ? c.code : "one", main: picked !== "ALL" || c.code === EU_AVERAGE, bead: picked === "ALL" ? { icon: <Flag code={c.code} className="size-full" />, name: EU[c.code][lang] } : undefined, values: Array.from({ length: 100 }, (_, i) => seen(c, valueAt(c.points, (i + 0.5) / 100), mode, real)) }));

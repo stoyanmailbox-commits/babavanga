@@ -1,0 +1,22 @@
+// Pages below the topics: single questions with one clear answer. Listed at the end of their topic and in the footer.
+import { CITIES } from "./cities";
+import type { L10n } from "./i18n";
+
+type More = { path: string; name: L10n };
+const MIN_WAGE: More = { path: "minimum-wage", name: { bg: "Минимална заплата", en: "Minimum wage" } };
+const WAGES_EU: More = { path: "wages-europe", name: { bg: "Заплатите в Европа", en: "Pay across Europe" } };
+const NET: More = { path: "tools/net-salary", name: { bg: "Заплата: бруто и нето", en: "Salary: gross and net" } };
+const PRICES_THEN: More = { path: "tools/money-then", name: { bg: "Инфлация за период", en: "Inflation over a period" } };
+const RETIRE: More = { path: "tools/retirement", name: { bg: "Пенсионна възраст", en: "Retirement age" } };
+const TOWNS: More = { path: "population/municipalities", name: { bg: "Население по общини", en: "Population by municipality" } };
+
+export const MORE: Record<string, More[]> = {
+  housing: CITIES.map((c) => ({ path: `housing/${c.slug}`, name: { bg: `Цени на имотите ${c.in.bg}`, en: `House prices ${c.in.en}` } })),
+  wages: [MIN_WAGE, NET, WAGES_EU],
+  prices: [PRICES_THEN],
+  pensions: [RETIRE],
+  population: [TOWNS],
+  labour: [MIN_WAGE, WAGES_EU],
+  regions: [TOWNS],
+};
+export const POPULAR: More[] = [NET, MIN_WAGE, WAGES_EU, PRICES_THEN, RETIRE, ...MORE.housing.slice(0, 3), TOWNS, { path: "regions", name: { bg: "Всички области", en: "All districts" } }];

@@ -100,6 +100,9 @@ keeps working alongside it until it is switched off.
 **Once a year, by hand:** when the new minimum wage is published in the State Gazette, add it to
 `DECREED` in `src/lib/minwage.ts`. The page and its search title move to the new year by themselves.
 
+**Share images** (`src/app/og`) are drawn during the build, one per page, with the page's latest figure.
+They need Google Fonts to be reachable, as does the site's own typeface.
+
 **Search texts** live in `src/lib/seo.ts`. A new topic or tool needs a title there and its next
 steps in `src/lib/next.ts`; the build and `tests/seo.test.ts` fail without them.
 

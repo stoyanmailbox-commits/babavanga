@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import { changeText } from "@/components/SeriesPanel";
 import { headline } from "./cards";
 import { getSeries, getTable, lastUpdated } from "./data";
-import { fmt, periodWords } from "./format";
+import { fmt, fmtPct, periodWords } from "./format";
 import { locales, ui, type L10n, type Locale } from "./i18n";
 import { siteUrl } from "./site";
-import { TOOLS, type ToolSlug } from "./tools";
+import { TOOLS, wagesEurope, type ToolSlug } from "./tools";
 import { topics, type Topic } from "./topics";
 import { DISTRICT_PAGES, districtName, districtPay, districtYears } from "./districts";
 import { minWageNext, minWageNow } from "./minwage";
-import { net } from "./pay";
+import { COMING_RULES, net } from "./pay";
+import { CITIES, cityBySlug, cityChange, cityHpi } from "./cities";
+import { shareImage } from "./og";
 import type { How } from "./years";
 
 /** Under review: pages stay out of search engines until ALLOW_INDEXING=true is set at build time. */
@@ -59,13 +61,15 @@ const TOPIC_ABOUT: Record<string, L10n> = {
 };
 
 const TOOL_TITLES: Record<ToolSlug, L10n> = {
-  pay: { bg: "Заплата бруто и нето: къде съм спрямо другите?", en: "Bulgarian salary, gross and net: where do I stand?" },
+  pay: { bg: "Голяма ли е заплатата ми? Сравнение с другите", en: "Is my salary good in Bulgaria? Compare with others" },
+  "net-salary": { bg: "Калкулатор заплата {y}: бруто и нето", en: "Bulgarian salary calculator {y}: gross to net" },
   taxes: { bg: "Калкулатор: данъци и осигуровки върху заплатата", en: "Bulgarian tax and social security calculator" },
   raise: { bg: "Увеличение на заплатата и инфлация: калкулатор", en: "Pay raise against inflation: calculator" },
+  "money-then": { bg: "Калкулатор за инфлация за период, левове и евро", en: "Bulgarian inflation calculator, 2000 to today" },
   inflation: { bg: "Калкулатор за лична инфлация", en: "Personal inflation calculator for Bulgaria" },
   savings: { bg: "Калкулатор: спестявания и инфлация", en: "Savings and inflation calculator for Bulgaria" },
   home: { bg: "Калкулатор: какво жилище и кредит мога да си позволя", en: "What home can I afford in Bulgaria? Calculator" },
-  retirement: { bg: "Кога ще се пенсионирам? Калкулатор за възраст и стаж", en: "Bulgarian retirement age calculator" },
+  retirement: { bg: "Кога ще се пенсионирам? Калкулатор и таблица {y}", en: "Bulgarian retirement age {y}: calculator and table" },
   district: { bg: "Сравнение на областите: заплати, доходи, население", en: "Compare Bulgaria's districts: pay, incomes, people" },
   household: { bg: "Доход на домакинството: къде сме спрямо другите?", en: "Household income in Bulgaria: where do we stand?" },
   generation: { bg: "Колко души са родени през моята година?", en: "How many people in Bulgaria share my birth year?" },
@@ -102,7 +106,7 @@ export function topicSeo(t: Topic, lang: Locale) {
   };
 }
 
-export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[slug][lang], description: TOOLS.find((t) => t.slug === slug)!.lead[lang] });
+export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[slug][lang].replace("{y}", COMING_RULES.at(-1)!.from.slice(0, 4)), description: TOOLS.find((t) => t.slug === slug)!.lead[lang] });
 
 export function districtSeo(code: string, lang: Locale) {
   const p = districtPay(code), name = districtName(code, lang), y = p.to.slice(0, 4), people = districtYears(code).find((r) => r.people)!.people!;
@@ -119,6 +123,29 @@ export function minWageSeo(lang: Locale) {
     : { title: `Minimum wage in Bulgaria ${y}: gross, net, by year`, description: `The minimum wage from ${periodWords(w.from, lang)} is ${e(w.gross)} gross and ${e(net(w.gross))} take-home.${was} The amount by year since 1999.` };
 }
 
+export function citySeo(slug: string, lang: Locale) {
+  const c = cityBySlug(slug)!, s = cityHpi(slug), last = s.observations.at(-1)!, end = s.forecast?.points.at(-1);
+  const year = fmtPct(cityChange(slug, 1)!, lang), five = fmtPct(cityChange(slug, 5)!, lang, 0), y = last.period.slice(0, 4), next = end?.period.slice(0, 4);
+  return lang === "bg"
+    ? { title: `Цени на имотите ${c.in.bg} ${y}${next ? ` и прогноза ${next}` : ""}`, description: `Цените на жилищата ${c.in.bg}: ${year} за година и ${five} за пет години (${periodWords(last.period, lang)}). Ново и старо строителство, сделки, промяна по години и прогноза.` }
+    : { title: `House prices ${c.in.en} ${y}${next ? ` and ${next} forecast` : ""}`, description: `House prices ${c.in.en}: ${year} in a year and ${five} in five years (${periodWords(last.period, lang)}). New and existing homes, sales, changes by year and a forecast.` };
+}
+
+export function wagesEuropeSeo(lang: Locale) {
+  const { rows, quarter } = wagesEurope(), y = quarter.slice(0, 4), at = (c: string) => `€${fmt(rows.find((r) => r.code === c)!.gross, lang)}`;
+  return lang === "bg"
+    ? { title: `Средна заплата в Европа ${y} по държави, бруто и нето`, description: `България ${at("BG")}, Румъния ${at("RO")}, Германия ${at("DE")} бруто на месец. Средните заплати в ЕС, колко остава на ръка и какво се купува с тях.` }
+    : { title: `Average salary in Europe ${y} by country, gross and net`, description: `Bulgaria ${at("BG")}, Romania ${at("RO")}, Germany ${at("DE")} gross a month. Average pay in EU countries, what is left after tax and what it buys.` };
+}
+
+export function townsSeo(lang: Locale) {
+  const t = getTable("pop-municipality")!, y = t.periods.at(-1)!, n = t.rows.length;
+  const top = t.rows.map((r) => ({ name: r.name[lang], v: r.values[y] })).sort((a, b) => b.v - a.v).slice(1, 4).map((r) => `${r.name} ${fmt(r.v, lang)}`).join(", ");
+  return lang === "bg"
+    ? { title: `Население по общини и градове в България ${y}`, description: `Всички ${n} общини, подредени по население, и как се променя то. След столицата: ${top}.` }
+    : { title: `Population of Bulgaria's cities and municipalities ${y}`, description: `All ${n} municipalities by population, and how it is changing. After the capital: ${top}.` };
+}
+
 /** The full head of one page. Next merges these fields shallowly, so each page states all of them. */
 export function pageMeta(lang: Locale, path: string, { title, description }: { title: string; description: string }, wholeTitle = false): Metadata {
   return {
@@ -132,8 +159,9 @@ export function pageMeta(lang: Locale, path: string, { title, description }: { t
       description,
       url: pageUrl(lang, path),
       locale: lang === "bg" ? "bg_BG" : "en_GB",
-      images: [{ url: "og-image.png", width: 1200, height: 630 }],
+      images: [{ url: `og/${shareImage(lang, path)}`, width: 1200, height: 630 }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -150,6 +178,9 @@ export function sitemapPages(): { path: string; changed?: string }[] {
     { path: "", changed: lastUpdated() ?? undefined },
     ...topics.map((t) => ({ path: t.slug, changed: changed(t) })),
     { path: "minimum-wage", changed: getTable("min-wage")!.fetchedAt },
+    { path: "wages-europe", changed: getTable("pay-eu-growth")!.fetchedAt },
+    { path: "population/municipalities", changed: getTable("pop-municipality")!.fetchedAt },
+    ...CITIES.map((c) => ({ path: `housing/${c.slug}`, changed: cityHpi(c.slug).fetchedAt })),
     ...DISTRICT_PAGES.map((d) => ({ path: `regions/${d.slug}`, changed: getTable("wage-district")!.fetchedAt })),
     { path: "tools" },
     ...TOOLS.map((t) => ({ path: `tools/${t.slug}` })),

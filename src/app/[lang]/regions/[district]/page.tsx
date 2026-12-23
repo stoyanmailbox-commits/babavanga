@@ -111,7 +111,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
 
       {homes && (
         <section className="space-y-4 pt-14">
-          <h2 className="t-h1">{bg ? `Цени на жилищата в града` : `House prices in the city`}</h2>
+          <h2 className="t-h1">{bg ? `Цени на имотите ${homes.city.in.bg}` : `House prices ${homes.city.in.en}`}</h2>
           <dl className="flex flex-wrap gap-x-10 gap-y-4">
             {([[1, homes.year], [5, homes.five], [10, homes.ten]] as const).map(([n, v]) => v !== null && (
               <div key={n}>
@@ -122,7 +122,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
           </dl>
           <p className="measure text-ink-muted">
             {bg ? `Към ${periodWords(homes.period, lang)}, всички жилища. ` : `As of ${periodWords(homes.period, lang)}, all dwellings. `}
-            <Link href={`/${lang}/housing/`} className="font-semibold text-ink underline underline-offset-2">{bg ? "Историята, сделките и прогнозата за града" : "The city's history, sales and forecast"}</Link>
+            <Link href={`/${lang}/housing/${homes.city.slug}/`} className="font-semibold text-ink underline underline-offset-2">{bg ? "Историята, сделките и прогнозата за града" : "The city's history, sales and forecast"}</Link>
           </p>
         </section>
       )}
@@ -148,7 +148,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
               ))}
             </tbody>
           </table>
-          <p className="t-small mt-3 text-ink-muted">{bg ? "Източник: НСИ, отворени данни. Общината включва града и селата около него." : "Source: NSI open data. A municipality is a town with the villages around it."}</p>
+          <p className="t-small measure mt-3 text-ink-muted">{bg ? "Сравняваме с 2022 г., защото по-старите числа не са поправени след преброяването. " : "We compare with 2022 because older figures were not corrected after the census. "}{bg ? "Източник: НСИ, отворени данни. Общината включва града и селата около него." : "Source: NSI open data. A municipality is a town with the villages around it."}</p>
         </section>
       )}
 
