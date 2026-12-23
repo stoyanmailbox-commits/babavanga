@@ -9,6 +9,12 @@ export function labelRoom(i: number, y: number, n: number, width: number): Box[]
   return [{ left, right: left + wide, top, bottom: top + 30 }, { left: x - 7, right: x + 7, top: y - 7, bottom: y + 7 }];
 }
 
+/** The room taken by the reader's own label, just above bar `i` whose top is at `y`. */
+export function ownRoom(i: number, y: number, n: number, width: number): Box {
+  const p = (i + 0.5) / n, wide = 100;
+  return { left: p * (width - wide), right: p * (width - wide) + wide, top: y - 28, bottom: y };
+}
+
 /** Whether a flag at x, y touches a box. */
 export const touches = (b: Box, x: number, y: number, r: number) => x + r > b.left && x - r < b.right && y + r > b.top && y - r < b.bottom;
 
