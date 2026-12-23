@@ -5,10 +5,10 @@ import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
 import type { PayData, Payload } from "@/lib/tools";
-import { EU, EU_AVERAGE } from "@/lib/europe";
+import { EU, EU_AVERAGE, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
-import { EuropePicker, EuropeResult, seen, type Picked } from "./PayEurope";
+import { EuropePicker, EuropeResult, type Picked } from "./PayEurope";
 import { usePay } from "./usePay";
 
 /** Workers in a hundred who earn less, 0–99. */
@@ -20,6 +20,11 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
   const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
   const [picked, setPicked] = useState<Picked>(full ? EU_AVERAGE : null);
   const [real, setReal] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const pick = (p: Picked) => {
+    setPicked(p);
+    setActive(null);
+  };
   const payId = useId();
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
   const share = amount === null ? null : shareBelow(data.points, amount);
@@ -31,12 +36,15 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
   const bars = useMemo(() => (mode === "net" ? values.map(net) : values), [values, mode]);
   const lines = useMemo(() => {
     const drawn = picked === null ? [] : picked === "ALL" ? data.europe : data.europe.filter((c) => c.code === picked);
-    return drawn.map((c) => ({ id: picked === "ALL" ? c.code : "one", main: picked !== "ALL" || c.code === EU_AVERAGE, values: Array.from({ length: 100 }, (_, i) => seen(c, valueAt(c.points, (i + 0.5) / 100), mode, real)) }));
-  }, [data.europe, picked, mode, real]);
-  const main = lines.find((l) => l.main), mainCode = picked === "ALL" ? EU_AVERAGE : picked;
-  const country = data.europe.find((c) => c.code === mainCode);
-  // on the reader's own bar the exact place, elsewhere the middle of the bar
-  const thereAt = (i: number) => (country && i === you && share !== null ? seen(country, valueAt(country.points, share), mode, real) : main!.values[i]);
+    return drawn.map((c) => ({ id: picked === "ALL" ? c.code : "one", main: picked !== "ALL" || c.code === EU_AVERAGE, bead: picked === "ALL" ? { icon: <Flag code={c.code} className="size-full" />, name: EU[c.code][lang] } : undefined, values: Array.from({ length: 100 }, (_, i) => seen(c, valueAt(c.points, (i + 0.5) / 100), mode, real)) }));
+  }, [data.europe, picked, mode, real, lang]);
+  /** a line's label: on the reader's own bar the exact place, elsewhere the middle of the bar */
+  const lineLabel = (id: string, i: number) => {
+    const c = data.europe.find((x) => x.code === (id === "one" ? picked : id));
+    if (!c) return null;
+    const v = seen(c, valueAt(c.points, i === you && share !== null ? share : (i + 0.5) / 100), mode, real);
+    return <span className="flex items-center gap-1.5"><Flag code={c.code} className="size-4" />{EU[c.code][lang]}: €{fmt(v, lang)}</span>;
+  };
 
   const verdict =
     share === null || amount === null
@@ -86,10 +94,15 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
       </div>
 
+      {/* above the chart: what a tap changes is right below it, and the buttons stay put when the chart grows */}
+      <EuropePicker lang={lang} countries={data.europe} picked={picked} onPick={pick} real={real} onReal={setReal} />
+
       <Bars
         values={bars}
         lines={lines}
-        readLine={(i) => mainCode && main && <span className="flex items-center gap-1.5"><Flag code={mainCode} className="size-4" />{EU[mainCode][lang]}: €{fmt(thereAt(i), lang)}</span>}
+        readLine={lineLabel}
+        active={active}
+        onActive={setActive}
         you={you}
         onPick={(i) => setGross(values[i])}
         read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
@@ -103,10 +116,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         label={bg ? "Сто работещи, подредени по заплата от най-ниската към най-високата" : "A hundred workers lined up by pay, from lowest to highest"}
       />
 
-      <div className="space-y-7">
-        <EuropePicker lang={lang} countries={data.europe} picked={picked} onPick={setPicked} real={real} onReal={setReal} />
-        {picked && amount !== null && share !== null && <EuropeResult lang={lang} countries={data.europe} picked={picked} onPick={setPicked} amount={amount} share={share} average={data.average} mode={mode} real={real} />}
-      </div>
+      {picked && amount !== null && share !== null && <EuropeResult lang={lang} countries={data.europe} picked={picked} onPick={pick} onPoint={setActive} amount={amount} share={share} average={data.average} mode={mode} real={real} />}
 
       {full ? (
         <Details lang={lang} data={data} amount={amount} share={share} show={show} />

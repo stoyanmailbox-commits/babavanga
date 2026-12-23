@@ -1,6 +1,6 @@
 "use client";
 import { fmt } from "@/lib/format";
-import { EU, EU_AVERAGE, inPlace, netIn, type Country } from "@/lib/europe";
+import { EU, EU_AVERAGE, inPlace, seen, type Country } from "@/lib/europe";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
 import { Flag } from "../Flag";
@@ -8,9 +8,6 @@ import type { PayMode } from "./usePay";
 
 /** a country's code, all of them, or nothing */
 export type Picked = string | "ALL" | null;
-
-/** Pay in a country as the reader wants to see it: gross or take-home, in plain euro or in Bulgarian prices. */
-export const seen = (c: Country, gross: number, mode: PayMode, real: boolean) => (mode === "net" ? netIn(c, gross) : gross) * (real ? c.worth : 1);
 
 /** The flags: one tap adds the EU, a country or all of them to the chart, a second tap removes it. */
 export function EuropePicker({ lang, countries, picked, onPick, real, onReal }: { lang: Locale; countries: Country[]; picked: Picked; onPick: (p: Picked) => void; real: boolean; onReal: (v: boolean) => void }) {
@@ -26,7 +23,7 @@ export function EuropePicker({ lang, countries, picked, onPick, real, onReal }: 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <h2 className="mr-auto text-lg font-extrabold">{bg ? "А в Европа?" : "And in Europe?"}</h2>
+        <h2 className="mr-auto text-lg font-extrabold">{bg ? "Сравнете с Европа" : "Compare with Europe"}</h2>
         {picked && (
           <div className="flex gap-0.5 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Как да сравним парите" : "How to compare the money"}>
             {[false, true].map((r) => (
@@ -66,7 +63,7 @@ export function EuropePicker({ lang, countries, picked, onPick, real, onReal }: 
 }
 
 /** What the comparison says: the same place in the line there, the reader's own pay there, and the averages. */
-export function EuropeResult({ lang, countries, picked, onPick, amount, share, average, mode, real }: { lang: Locale; countries: Country[]; picked: string; onPick: (p: Picked) => void; amount: number; /** the reader's place among Bulgarian workers */ share: number; average: number; mode: PayMode; real: boolean }) {
+export function EuropeResult({ lang, countries, picked, onPick, onPoint, amount, share, average, mode, real }: { lang: Locale; countries: Country[]; picked: string; onPick: (p: Picked) => void; /** a country in the ranking is pointed at: light up its line */ onPoint: (code: string | null) => void; amount: number; /** the reader's place among Bulgarian workers */ share: number; average: number; mode: PayMode; real: boolean }) {
   const bg = lang === "bg";
   const eur = (v: number) => `€${fmt(v, lang)}`;
   const mine = mode === "net" ? net(amount) : amount;
@@ -92,8 +89,8 @@ export function EuropeResult({ lang, countries, picked, onPick, amount, share, a
           </p>
           <p className="measure text-ink-muted">
             {bg
-              ? `Колко получава във всяка държава човекът, когото изпреварват толкова хора, колкото изпреварват и вас${real ? ", превърнато в български цени" : ""}. Изберете държава, за да я сложите на графиката.`
-              : `What the person with your place in the line gets in each country${real ? ", converted to Bulgarian prices" : ""}. Pick a country to put it on the chart.`}
+              ? `Колко получава във всяка държава човекът, когото изпреварват толкова хора, колкото изпреварват и вас${real ? ", превърнато в български цени" : ""}. Изберете държава, за да я видите сама на графиката.`
+              : `What the person with your place in the line gets in each country${real ? ", converted to Bulgarian prices" : ""}. Pick a country to see it alone on the chart.`}
           </p>
         </div>
         <ol className="gap-x-12 lg:columns-2">
@@ -111,7 +108,7 @@ export function EuropeResult({ lang, countries, picked, onPick, amount, share, a
             );
             return (
               <li key={r.code} className="break-inside-avoid">
-                {here ? <span className="flex h-9 items-center gap-3 px-2">{inner}</span> : <button type="button" onClick={() => onPick(r.code)} className="flex h-9 w-full items-center gap-3 rounded-lg px-2 transition-colors hover:bg-surface-2">{inner}</button>}
+                {here ? <span className="flex h-9 items-center gap-3 px-2">{inner}</span> : <button type="button" onClick={() => onPick(r.code)} onPointerEnter={(e) => e.pointerType === "mouse" && onPoint(r.code)} onPointerLeave={() => onPoint(null)} onFocus={() => onPoint(r.code)} onBlur={() => onPoint(null)} className="flex h-9 w-full items-center gap-3 rounded-lg px-2 transition-colors hover:bg-surface-2">{inner}</button>}
               </li>
             );
           })}

@@ -63,3 +63,6 @@ export function netIn(c: Country, gross: number): number {
   const a = t[i - 1], b = gross > last.gross ? last : t[i];
   return a.net + ((gross - a.gross) * (b.net - a.net)) / (b.gross - a.gross);
 }
+
+/** Pay in a country as the reader wants to see it: gross or take-home, in plain euro or in Bulgarian prices. */
+export const seen = (c: Country, gross: number, mode: "gross" | "net", real: boolean) => (mode === "net" ? netIn(c, gross) : gross) * (real ? c.worth : 1);
