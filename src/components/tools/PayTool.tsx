@@ -9,6 +9,7 @@ import { EU, EU_AVERAGE, inPlace, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
 import { EuropePicker, EuropeResult, type Picked } from "./PayEurope";
+import { Share } from "./Share";
 import { usePay } from "./usePay";
 
 /** Workers in a hundred who earn less, 0–99. */
@@ -17,7 +18,7 @@ const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)
 /** Enter your pay, see yourself among a hundred workers lined up from lowest to highest paid. */
 export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
   const bg = lang === "bg";
-  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
+  const { text, setText, mode, switchTo, amount, setGross, touched } = usePay(data.typical);
   const [picked, setPicked] = useState<Picked>(full ? EU_AVERAGE : null);
   const [real, setReal] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -91,7 +92,18 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
             ))}
           </p>
         </div>
-        <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
+        <div className="space-y-4">
+          <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
+          <Share
+            lang={lang}
+            tool="pay"
+            text={
+              touched && you !== null && you >= 10
+                ? bg ? `Получавам повече от ${you} от 100 работещи в България. А вие?` : `I earn more than ${you} of 100 workers in Bulgaria. And you?`
+                : bg ? "Колко хора в България получават по-малко от вас?" : "How many people in Bulgaria earn less than you?"
+            }
+          />
+        </div>
       </div>
 
       {/* above the chart: what a tap changes is right below it, and the buttons stay put when the chart grows */}

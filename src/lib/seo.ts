@@ -1,0 +1,131 @@
+// What search engines and link previews see: titles, descriptions, canonical addresses, sitemap.
+import type { Metadata } from "next";
+import { changeText } from "@/components/SeriesPanel";
+import { headline } from "./cards";
+import { getSeries, lastUpdated } from "./data";
+import { periodWords } from "./format";
+import { locales, ui, type L10n, type Locale } from "./i18n";
+import { siteUrl } from "./site";
+import { TOOLS, type ToolSlug } from "./tools";
+import { topics, type Topic } from "./topics";
+
+/** Under review: pages stay out of search engines until ALLOW_INDEXING=true is set at build time. */
+export const robotsMeta: Metadata["robots"] = process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false };
+
+/** Address of a page on the live site; `path` is "" for the homepage, else "housing", "tools/pay"… */
+export const pageUrl = (lang: Locale, path: string) => new URL(`${lang}/${path ? `${path}/` : ""}`, siteUrl).href;
+
+/** Every version of a page. Readers of other languages get the English one. */
+export const languages = (path: string) => ({ bg: pageUrl("bg", path), en: pageUrl("en", path), "x-default": pageUrl("en", path) });
+
+/** Page titles in the words people search with; {y} is the year of the latest figure. The site name is added after them. */
+const TOPIC_TITLES: Record<string, L10n> = {
+  housing: { bg: "Цени на жилищата в България {y} и ипотеки", en: "House prices in Bulgaria {y} and mortgages" },
+  prices: { bg: "Инфлация в България {y}: цени по месеци", en: "Inflation in Bulgaria {y}: prices by month" },
+  wages: { bg: "Средна заплата в България {y}: области, браншове", en: "Average salary in Bulgaria {y}: districts, sectors" },
+  savings: { bg: "Спестявания, лихви по депозити и кредити {y}", en: "Savings, deposit rates and loans in Bulgaria {y}" },
+  pensions: { bg: "Пенсии в България: брой пенсионери и разходи", en: "Pensions in Bulgaria: pensioners and spending" },
+  living: { bg: "Бедност в България: праг, дял и лишения", en: "Poverty in Bulgaria: rates and living conditions" },
+  finance: { bg: "Държавен дълг и бюджет на България", en: "Bulgaria's government debt and budget" },
+  population: { bg: "Население на България {y}: брой, раждания, области", en: "Population of Bulgaria {y}: births, deaths, districts" },
+  family: { bg: "Бракове, разводи и семейства в България", en: "Marriage, divorce and families in Bulgaria" },
+  health: { bg: "Продължителност на живота и здраве в България", en: "Life expectancy and health in Bulgaria" },
+  education: { bg: "Образование в България: ученици и висшисти", en: "Education in Bulgaria: pupils and graduates" },
+  safety: { bg: "Загинали на пътя и престъпност в България", en: "Road deaths and crime in Bulgaria" },
+  environment: { bg: "Качество на въздуха и отпадъци в България", en: "Air quality and waste in Bulgaria" },
+  transport: { bg: "Брой коли в България, електромобили и пътувания", en: "Cars, electric vehicles and travel in Bulgaria" },
+  digital: { bg: "Интернет и онлайн услуги в България", en: "Internet use and online services in Bulgaria" },
+  culture: { bg: "Кина, театри, музеи и книги в България", en: "Cinemas, theatres, museums and books in Bulgaria" },
+  labour: { bg: "Безработица, заетост и икономика {y}", en: "Unemployment, jobs and growth in Bulgaria {y}" },
+  regions: { bg: "БВП и безработица по области и райони", en: "Bulgaria's districts: GDP and unemployment" },
+  trade: { bg: "Износ и внос на България {y}", en: "Bulgaria's exports and imports {y}" },
+  industry: { bg: "Промишлено производство в България {y}", en: "Industrial production in Bulgaria {y}" },
+  science: { bg: "Наука и технологии в България: пари и хора", en: "Science and technology in Bulgaria" },
+  energy: { bg: "Цена на тока и производство на енергия", en: "Electricity prices and power generation in Bulgaria" },
+  agriculture: { bg: "Реколта, цени на земята и животни в България", en: "Harvests, land prices and livestock in Bulgaria" },
+  tourism: { bg: "Туризъм в България {y}: нощувки и туристи", en: "Tourism in Bulgaria {y}: nights and visitors" },
+};
+
+/** Topics with a page of their own have no lead to borrow. */
+const TOPIC_ABOUT: Record<string, L10n> = {
+  housing: { bg: "Цени по градове, сделки, наеми, лихви по ипотеките и прогноза за година напред.", en: "Prices by city, sales, rents, mortgage rates and a forecast for the year ahead." },
+  wages: { bg: "Заплати по области и браншове, бруто и на ръка, и какво се купува с тях.", en: "Pay by district and sector, gross and take-home, and what it buys." },
+  population: { bg: "Раждания, смъртност, миграция и население по области.", en: "Births, deaths, migration and population by district." },
+  tourism: { bg: "Нощувки по месеци и области, откъде идват гостите и какъв сезон се очаква.", en: "Nights by month and district, where guests come from, and the season ahead." },
+};
+
+const TOOL_TITLES: Record<ToolSlug, L10n> = {
+  pay: { bg: "Заплата бруто и нето: къде съм спрямо другите?", en: "Bulgarian salary, gross and net: where do I stand?" },
+  taxes: { bg: "Калкулатор: данъци и осигуровки върху заплатата", en: "Bulgarian tax and social security calculator" },
+  raise: { bg: "Увеличение на заплатата и инфлация: калкулатор", en: "Pay raise against inflation: calculator" },
+  inflation: { bg: "Калкулатор за лична инфлация", en: "Personal inflation calculator for Bulgaria" },
+  savings: { bg: "Калкулатор: спестявания и инфлация", en: "Savings and inflation calculator for Bulgaria" },
+  home: { bg: "Калкулатор: какво жилище и кредит мога да си позволя", en: "What home can I afford in Bulgaria? Calculator" },
+  retirement: { bg: "Кога ще се пенсионирам? Калкулатор за възраст и стаж", en: "Bulgarian retirement age calculator" },
+  district: { bg: "Сравнение на областите: заплати, доходи, население", en: "Compare Bulgaria's districts: pay, incomes, people" },
+  household: { bg: "Доход на домакинството: къде сме спрямо другите?", en: "Household income in Bulgaria: where do we stand?" },
+  generation: { bg: "Колко души са родени през моята година?", en: "How many people in Bulgaria share my birth year?" },
+};
+
+const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+/** "Цени на жилищата: +15,3% за година (третото тримесечие на 2026 г.)." */
+function answer(t: Topic, lang: Locale) {
+  const { s, obs, show } = headline(t, lang);
+  const last = obs.at(-1)!, label = t.headline.label[lang], when = periodWords(last.period, lang);
+  if (t.headline.mode === "level") {
+    // "15,2% от хората…" and "6,4 млн. души…" read as a sentence, "държавен дълг" needs the figure after it
+    const runsOn = /^(от|за|of|per|души|people|леки|passenger|преждевременни|early) /.test(label);
+    return runsOn ? `${show(last.value)} ${label} (${when}).` : `${upper(label)}: ${show(last.value)} (${when}).`;
+  }
+  const c = changeText({ ...s, observations: obs }, 1, lang);
+  return c ? `${upper(label)}: ${c.text} ${lang === "bg" ? "за една година" : "in a year"} (${when}).` : "";
+}
+
+export function topicSeo(t: Topic, lang: Locale) {
+  const year = headline(t, lang).obs.at(-1)!.period.slice(0, 4);
+  return {
+    title: TOPIC_TITLES[t.slug][lang].replace("{y}", year),
+    description: `${answer(t, lang)} ${(t.lead ?? TOPIC_ABOUT[t.slug])[lang]}`.trim(),
+  };
+}
+
+export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[slug][lang], description: TOOLS.find((t) => t.slug === slug)!.lead[lang] });
+
+/** The full head of one page. Next merges these fields shallowly, so each page states all of them. */
+export function pageMeta(lang: Locale, path: string, { title, description }: { title: string; description: string }, wholeTitle = false): Metadata {
+  return {
+    title: wholeTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: pageUrl(lang, path), languages: languages(path) },
+    openGraph: {
+      type: "website",
+      siteName: ui.siteName[lang],
+      title,
+      description,
+      url: pageUrl(lang, path),
+      locale: lang === "bg" ? "bg_BG" : "en_GB",
+      images: [{ url: "og-image.png", width: 1200, height: 630 }],
+    },
+  };
+}
+
+export const topicMeta = (slug: string, lang: Locale) => pageMeta(lang, slug, topicSeo(topics.find((t) => t.slug === slug)!, lang));
+
+/** All pages, with the day their figures last changed where that is known. */
+export function sitemapPages(): { path: string; changed?: string }[] {
+  const changed = (t: Topic) =>
+    [t.headline.series, ...(t.sections ?? []).flatMap((s) => s.series ?? [])]
+      .flatMap((id) => getSeries(id)?.fetchedAt ?? [])
+      .sort()
+      .at(-1);
+  return [
+    { path: "", changed: lastUpdated() ?? undefined },
+    ...topics.map((t) => ({ path: t.slug, changed: changed(t) })),
+    { path: "tools" },
+    ...TOOLS.map((t) => ({ path: `tools/${t.slug}` })),
+    { path: "methodology" },
+  ];
+}
+
+export const allPages = () => sitemapPages().flatMap((p) => locales.map((lang) => ({ ...p, lang })));

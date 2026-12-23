@@ -3,6 +3,7 @@ import { useState } from "react";
 import { fmt, fmtPct } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { DistrictData } from "@/lib/tools";
+import { Share } from "./Share";
 
 type Metric = DistrictData["metrics"][number];
 
@@ -42,6 +43,7 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
           ? `${name(mine)} е най-напред по ${best.m.name} (${place(best.r)}) и най-назад по ${worst.m.name} (${place(worst.r)}).`
           : `${name(mine)} does best on ${best.m.name} (${place(best.r)}) and worst on ${worst.m.name} (${place(worst.r)}).`}
       </p>
+      <Share lang={lang} tool="district" text={bg ? `${name(mine)} е на ${ordinal(best.r)} място от ${n} области по ${best.m.name}. А вашата област?` : `${name(mine)} is ${place(best.r)} districts on ${best.m.name}. And yours?`} />
       <ul className="border-t border-line">
         {data.metrics.map((m) => {
           const all = Object.values(m.values), lo = Math.min(...all), hi = Math.max(...all);

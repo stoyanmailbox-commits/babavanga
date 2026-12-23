@@ -9,16 +9,24 @@ import { InflationTool } from "@/components/tools/InflationTool";
 import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
 import { RetireTool } from "@/components/tools/RetireTool";
+import { Share } from "@/components/tools/Share";
 import { SavingsTool } from "@/components/tools/SavingsTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
+import { TrailLd } from "@/components/JsonLd";
+import { TopicLinks } from "@/components/NextUp";
 import { fmt, formatPeriod, periodWords } from "@/lib/format";
-import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { AFTER_TOOL } from "@/lib/next";
+import { pageMeta, toolSeo } from "@/lib/seo";
 import { PAYROLL } from "@/lib/pay";
 import { getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
 import { EU } from "@/lib/europe";
 import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
+
+/** These offer their own result for sharing; the rest pass on the question. */
+const SHARES_RESULT: ToolSlug[] = ["pay", "taxes", "district", "generation"];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,7 +36,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/tools/[tool]">): Promise<Metadata> {
   const { lang, tool } = await params;
   const t = toolBySlug(tool);
-  return t && isLocale(lang) ? { title: t.title[lang], description: t.lead[lang], alternates: alternates(`tools/${tool}`) } : {};
+  return t && isLocale(lang) ? pageMeta(lang, `tools/${tool}`, toolSeo(t.slug, lang)) : {};
 }
 
 export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[tool]">) {
@@ -39,14 +47,24 @@ export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[too
   const { body, method } = CONTENT[t.slug](lang);
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: bg ? "Инструменти" : "Tools", path: "tools" }, { name: t.title[lang], path: `tools/${t.slug}` }]} />
       <header className="space-y-3 pb-8 pt-8 lg:pt-12">
         <h1 className="t-h1 text-balance">{t.title[lang]}</h1>
         <p className="measure text-lg text-ink-muted">{t.lead[lang]}</p>
       </header>
       {body}
+      {!SHARES_RESULT.includes(t.slug) && (
+        <div className="mt-10">
+          <Share lang={lang} tool={t.slug} text={t.lead[lang]} />
+        </div>
+      )}
       <section className="mt-14 border-t border-line pt-8">
         <h2 className="t-h2">{bg ? "Как е сметнато" : "How it is worked out"}</h2>
         <div className="measure mt-3 space-y-3 text-ink-muted">{method}</div>
+      </section>
+      <section className="mt-14">
+        <h2 className="t-h2 mb-5">{bg ? "Данните зад сметката" : "The figures behind it"}</h2>
+        <TopicLinks lang={lang} slugs={AFTER_TOOL[t.slug]} />
       </section>
       <section className="mt-14">
         <h2 className="t-h2 mb-5">{bg ? "Още инструменти" : "More tools"}</h2>

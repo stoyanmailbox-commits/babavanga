@@ -3,6 +3,7 @@ import { useState } from "react";
 import { fmt } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { Bars } from "../Bars";
+import { Share } from "./Share";
 
 export function GenerationTool({ lang, year, people, births, left, lifeYear }: { lang: Locale; year: number; people: number[]; births: Record<string, number>; left: number[]; lifeYear: string }) {
   const bg = lang === "bg";
@@ -38,6 +39,7 @@ export function GenerationTool({ lang, year, people, births, left, lifeYear }: {
           {bg ? `${fmt((younger / total) * 100, lang)}% от хората в България са по-млади от вас.` : `${fmt((younger / total) * 100, lang)}% of people in Bulgaria are younger than you.`}
         </p>
       </div>
+      <Share lang={lang} tool="generation" text={bg ? `В България днес живеят ${n(now)} души, родени през ${born} г. А от вашия випуск?` : `${n(now)} people born in ${born} live in Bulgaria today. And your birth year?`} />
       <Bars
         values={values}
         you={born - min}
