@@ -1,5 +1,5 @@
 // The six cities whose house prices are measured on their own, one page each.
-import { getSeries } from "./data";
+import { getSeries, getTable } from "./data";
 import type { L10n, Locale } from "./i18n";
 import { byYear } from "./years";
 
@@ -35,3 +35,24 @@ export function cityYears(slug: string) {
 
 /** Cities by growth over the last year, fastest first. */
 export const cityRanking = (lang: Locale) => CITIES.map((c) => ({ slug: c.slug, name: c.name[lang], year: cityChange(c.slug, 1), five: cityChange(c.slug, 5), ten: cityChange(c.slug, 10) })).sort((a, b) => (b.year ?? -99) - (a.year ?? -99));
+
+/** How likely prices are to be lower at the end of the forecast, in words; `falls` is out of 100. */
+export function fallVerdict(falls: number, lang: Locale): string {
+  const bg = lang === "bg";
+  if (falls <= 20) return bg ? "Малко вероятно." : "Unlikely.";
+  if (falls < 45) return bg ? "По-вероятно не, но не е сигурно." : "Probably not, but it is not certain.";
+  if (falls <= 55) return bg ? "Шансът е почти наравно." : "It is close to even.";
+  return bg ? "По-вероятно да." : "More likely than not.";
+}
+
+/** Growth in a city's house prices and in its district's average pay, over the same quarters. */
+export function cityAgainstPay(slug: string, years: number) {
+  const c = cityBySlug(slug)!, q = cityHpi(slug).observations.at(-1)!.period, first = Number(q.at(-1)) * 3 - 2;
+  const pay = getTable("wage-district")!.rows.find((r) => r.code === c.district)!.values;
+  const mean = (y: number) => {
+    const v = [0, 1, 2].map((i) => pay[`${y}-${String(first + i).padStart(2, "0")}`]);
+    return v.every((x) => x !== undefined) ? v.reduce((a, b) => a + b, 0) / 3 : null;
+  };
+  const now = mean(Number(q.slice(0, 4))), then = mean(Number(q.slice(0, 4)) - years), price = cityChange(slug, years);
+  return now && then && price !== null ? { years, price, pay: (now / then - 1) * 100 } : null;
+}

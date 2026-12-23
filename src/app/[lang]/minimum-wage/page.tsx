@@ -5,7 +5,8 @@ import { TrailLd } from "@/components/JsonLd";
 import { TopicLinks } from "@/components/NextUp";
 import { getSeries, getTable } from "@/lib/data";
 import { fmt, fmtPct, periodWords } from "@/lib/format";
-import { placeName } from "@/lib/europe";
+import { minWagesEurope } from "@/lib/economy";
+import { ordinal } from "@/lib/format";
 import { isLocale } from "@/lib/i18n";
 import { DECREED, minWageNext, minWageNow, minWages } from "@/lib/minwage";
 import { net, payrollIn } from "@/lib/pay";
@@ -25,9 +26,7 @@ export default async function MinimumWage({ params }: PageProps<"/[lang]/minimum
   const eur = (v: number, d = 0) => `€${fmt(v, lang, d)}`;
   const average = new Map(byYear(getSeries("wage-month")!.observations, "M", "mean").filter((y) => !y.to).map((y) => [y.year, y.value]));
   const src = getTable("min-wage")!.source;
-  const eu = getTable("min-wage-eu")!, euAt = eu.periods.at(-1)!, euYear = euAt.slice(0, 4);
-  // a country that has not reported yet stays at its last amount
-  const europe = eu.rows.map((r) => ({ code: r.code, v: r.values[euAt] ?? r.values[eu.periods[0]] })).sort((a, b) => b.v - a.v), ours = europe.find((r) => r.code === "BG")!.v;
+  const europe = minWagesEurope().rows, euOf = (c: string) => europe.find((r) => r.code === c)!.v, place = europe.findIndex((r) => r.code === "BG") + 1, last = place === europe.length;
   const main = next ?? now, decree = DECREED.find((d) => d.from === main.from);
   const th = "py-2 pl-3 text-right font-normal", td = "py-2 pl-3 text-right tabular-nums";
   return (
@@ -92,29 +91,12 @@ export default async function MinimumWage({ params }: PageProps<"/[lang]/minimum
       </section>
 
       <section className="pt-14">
-        <h2 className="t-h1">{bg ? `Минималната заплата в Европа, ${euYear}` : `Minimum wages in Europe, ${euYear}`}</h2>
-        <table className="mt-5 w-full max-w-2xl">
-          <thead>
-            <tr className="t-small border-b border-line align-bottom text-ink-muted">
-              <th scope="col" className="py-2 text-left font-normal">{bg ? "Държава" : "Country"}</th>
-              <th scope="col" className={th}>{bg ? "Бруто на месец" : "Gross a month"}</th>
-              <th scope="col" className={th}>{bg ? "Спрямо България" : "Against Bulgaria"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {europe.map((r) => (
-              <tr key={r.code} className={`border-b border-line ${r.code === "BG" ? "bg-surface-2 font-bold" : ""}`}>
-                <th scope="row" className="py-2 text-left font-semibold">{placeName(r.code, lang)}</th>
-                <td className={`${td} font-bold`}>{eur(r.v)}</td>
-                <td className={td}>{r.code === "BG" ? "–" : bg ? `${fmt(r.v / ours, lang, 1)} пъти` : `${fmt(r.v / ours, lang, 1)}×`}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="t-small measure mt-3 text-ink-muted">
-          {bg ? `Към 1 ${euAt.endsWith("S1") ? "януари" : "юли"}. ` : `On 1 ${euAt.endsWith("S1") ? "January" : "July"}. `}{bg ? "Австрия, Дания, Италия, Финландия и Швеция нямат обща минимална заплата по закон. Източник: " : "Austria, Denmark, Finland, Italy and Sweden have no general minimum wage in law. Source: "}
-          <a className="underline underline-offset-2" href={eu.source.url} target="_blank" rel="noreferrer">{eu.source.name[lang]} ({eu.source.dataset})</a>.{" "}
-          <Link href={`/${lang}/wages-europe/`} className="font-semibold text-ink underline underline-offset-2">{bg ? "Средните заплати в Европа" : "Average pay across Europe"}</Link>
+        <h2 className="t-h1">{bg ? "А в другите държави?" : "And in other countries?"}</h2>
+        <p className="measure mt-3 text-lg">
+          {bg
+            ? `${last ? "България е с най-ниската минимална заплата" : `България е на ${ordinal(place)} място`} сред ${europe.length}-те държави в ЕС, които имат такава по закон. В Румъния е ${eur(euOf("RO"))}, в Гърция ${eur(euOf("EL"))}, в Германия ${eur(euOf("DE"))}. `
+            : `${last ? "Bulgaria has the lowest minimum wage" : `Bulgaria's minimum wage ranks ${fmt(place, lang)}`} among the ${europe.length} EU countries that set one by law. It is ${eur(euOf("RO"))} in Romania, ${eur(euOf("EL"))} in Greece and ${eur(euOf("DE"))} in Germany. `}
+          <Link href={`/${lang}/minimum-wage-europe/`} className="font-semibold underline underline-offset-2">{bg ? "Всички държави" : "All countries"}</Link>
         </p>
       </section>
 

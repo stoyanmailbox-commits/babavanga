@@ -13,6 +13,9 @@ import { minWageNext, minWageNow } from "./minwage";
 import { COMING_RULES, net } from "./pay";
 import { CITIES, cityBySlug, cityChange, cityHpi } from "./cities";
 import { shareImage } from "./og";
+import { capChange, capNext } from "./caps";
+import { gdpEurope, gdpYears, minWagesEurope } from "./economy";
+import { sectorPay } from "./sectors";
 import type { How } from "./years";
 
 /** Under review: pages stay out of search engines until ALLOW_INDEXING=true is set at build time. */
@@ -75,6 +78,22 @@ const TOOL_TITLES: Record<ToolSlug, L10n> = {
   generation: { bg: "Колко души са родени през моята година?", en: "How many people in Bulgaria share my birth year?" },
 };
 
+/** What each tool answers, in more words than its lead: search results show about 150 characters. */
+const TOOL_ABOUT: Record<ToolSlug, L10n> = {
+  pay: { bg: "Въведете заплатата си, бруто или чисто (нето), и вижте колко от 100 работещи получават по-малко от вас: в България, по области и в другите държави от ЕС.", en: "Enter your pay, gross or take-home, and see how many of 100 workers earn less than you: in Bulgaria, by district and in the other EU countries." },
+  "net-salary": { bg: "От бруто към нето и обратно, с осигуровките и данъка за {y} г. Колко остава за вас, колко струвате на работодателя и таблица с готови суми.", en: "From gross to net and back under the {y} rules. What you keep, what you cost the employer, and a table of ready amounts." },
+  taxes: { bg: "Осигуровки, данък върху дохода, ДДС и акциз от вашата заплата, събрани в един процент. Вижте и за какво отиват и как е в другите държави от ЕС.", en: "Contributions, income tax, VAT and excise on your pay, added up into one percentage. See what they pay for and how other EU countries compare." },
+  raise: { bg: "Въведете старата и новата си заплата и вижте дали увеличението изпреварва инфлацията и колко повече или по-малко купувате с нея днес.", en: "Enter your old and new pay to see whether the raise beat inflation, and how much more or less your pay buys today." },
+  "money-then": { bg: "Колко струват днес 100 лв. от 2010 г.? Изберете сума и два месеца от 2000 г. насам и вижте инфлацията между тях, в левове и в евро.", en: "What is 100 lev from 2010 worth today? Pick an amount and two months since 2000 to see the inflation between them, in lev and in euro." },
+  inflation: { bg: "Подредете разходите си за храна, ток, наем и гориво и вижте дали вашите цени растат по-бързо от официалната инфлация в България.", en: "Set what you spend on food, power, rent and fuel, and see whether your own prices rise faster than Bulgaria's official inflation." },
+  savings: { bg: "Колко са загубили парите ви от инфлацията? Вижте какво купуват днес спестяванията, оставени вкъщи, по сметка или на депозит.", en: "How much have your savings lost to inflation? See what money kept at home, in an account or on deposit buys today." },
+  home: { bg: "Въведете дохода и спестяванията си и вижте най-скъпото жилище, за което стигат по правилата за ипотечни кредити, и месечната вноска.", en: "Enter your income and savings to see the dearest home they can carry under the mortgage rules, and the monthly payment." },
+  retirement: { bg: "Въведете кога сте родени и колко стаж имате. Вижте най-ранната дата за пенсия, таблица с възрастта и стажа по години и колко време остава след нея.", en: "Enter your birth date and years of service to see your earliest retirement date, with a table of the age and service needed by year." },
+  district: { bg: "Сравнете две области по заплати, доходи, население, строеж и туризъм и вижте на кое място от 28 е вашата.", en: "Compare two districts on pay, incomes, population, building and tourism, and see where yours ranks among all 28." },
+  household: { bg: "Въведете дохода на целия дом и колко души сте и вижте колко от 100 души в България живеят с по-малко, както и къде е прагът на бедност.", en: "Enter your household's income and size to see how many of 100 people in Bulgaria live on less, and where the poverty line is." },
+  generation: { bg: "Въведете годината, в която сте родени: колко деца са се родили тогава, колко души на вашата възраст живеят днес в България и колко са по-млади.", en: "Enter your birth year: how many children were born then, how many people your age live in Bulgaria today, and how many are younger." },
+};
+
 /** How a topic's main series becomes one figure a year, where that is not an average, and other series people look up by year. */
 export const YEARLY: Record<string, { how?: How; also?: { id: string; how: How }[] }> = {
   savings: { how: "end" },
@@ -106,7 +125,10 @@ export function topicSeo(t: Topic, lang: Locale) {
   };
 }
 
-export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[slug][lang].replace("{y}", COMING_RULES.at(-1)!.from.slice(0, 4)), description: TOOLS.find((t) => t.slug === slug)!.lead[lang] });
+export function toolSeo(slug: ToolSlug, lang: Locale) {
+  const year = COMING_RULES.at(-1)!.from.slice(0, 4);
+  return { title: TOOL_TITLES[slug][lang].replace("{y}", year), description: TOOL_ABOUT[slug][lang].replace("{y}", year) };
+}
 
 export function districtSeo(code: string, lang: Locale) {
   const p = districtPay(code), name = districtName(code, lang), y = p.to.slice(0, 4), people = districtYears(code).find((r) => r.people)!.people!;
@@ -127,7 +149,7 @@ export function citySeo(slug: string, lang: Locale) {
   const c = cityBySlug(slug)!, s = cityHpi(slug), last = s.observations.at(-1)!, end = s.forecast?.points.at(-1);
   const year = fmtPct(cityChange(slug, 1)!, lang), five = fmtPct(cityChange(slug, 5)!, lang, 0), y = last.period.slice(0, 4), next = end?.period.slice(0, 4);
   return lang === "bg"
-    ? { title: `Цени на имотите ${c.in.bg} ${y}${next ? ` и прогноза ${next}` : ""}`, description: `Цените на жилищата ${c.in.bg}: ${year} за година и ${five} за пет години (${periodWords(last.period, lang)}). Ново и старо строителство, сделки, промяна по години и прогноза.` }
+    ? { title: `Цени на имотите ${c.in.bg} ${y}${next ? ` и прогноза ${next}` : ""}`, description: `Цените на жилищата ${c.in.bg}: ${year} за година и ${five} за пет години (${periodWords(last.period, lang)}). Нови и стари жилища, сделки и прогноза.` }
     : { title: `House prices ${c.in.en} ${y}${next ? ` and ${next} forecast` : ""}`, description: `House prices ${c.in.en}: ${year} in a year and ${five} in five years (${periodWords(last.period, lang)}). New and existing homes, sales, changes by year and a forecast.` };
 }
 
@@ -136,6 +158,34 @@ export function wagesEuropeSeo(lang: Locale) {
   return lang === "bg"
     ? { title: `Средна заплата в Европа ${y} по държави, бруто и нето`, description: `България ${at("BG")}, Румъния ${at("RO")}, Германия ${at("DE")} бруто на месец. Средните заплати в ЕС, колко остава чисто (нето) и какво се купува с тях.` }
     : { title: `Average salary in Europe ${y} by country, gross and net`, description: `Bulgaria ${at("BG")}, Romania ${at("RO")}, Germany ${at("DE")} gross a month. Average pay in EU countries, what is left after tax and what it buys.` };
+}
+
+export function capSeo(lang: Locale) {
+  const { main, before } = capChange(), y = main.from.slice(0, 4), e = (v: number) => `€${fmt(v, lang)}`, coming = capNext() !== null;
+  return lang === "bg"
+    ? { title: `Максимален осигурителен доход ${y} и по години`, description: `Осигурителният праг ${coming ? "се вдига от" : "се вдигна от"} ${e(before.value)} на ${e(main.value)} от ${periodWords(main.from, lang)} Кого засяга, колко остава чисто (нето) и таблица по години.` }
+    : { title: `Social security cap in Bulgaria ${y} and by year`, description: `The cap on insurable income ${coming ? "becomes" : "is"} ${e(main.value)} from ${periodWords(main.from, lang)}, up from ${e(before.value)}. Who it affects, what it does to take-home pay, and every year's amount.` };
+}
+
+export function sectorsSeo(lang: Locale) {
+  const { rows, to } = sectorPay(lang), y = to.slice(0, 4), e = (c: string) => `€${fmt(rows.find((r) => r.code === c)!.pay, lang)}`;
+  return lang === "bg"
+    ? { title: `Средна заплата по сектори ${y}: бруто и нето`, description: `ИТ и телекомуникации ${e("J")}, образование ${e("P")}, здравеопазване ${e("Q")} бруто на месец. Заплатите в ${rows.length} сектора, бруто и чисто (нето), и по години.` }
+    : { title: `Average salary in Bulgaria by sector ${y}`, description: `IT and telecoms ${e("J")}, education ${e("P")}, health ${e("Q")} gross a month. Pay in ${rows.length} sectors, gross and take-home, and by year.` };
+}
+
+export function gdpSeo(lang: Locale) {
+  const now = gdpYears()[0], person = now.person ? `€${fmt(now.person, lang)}` : "", bn = `€${fmt(now.total / 1000, lang, 1)}`;
+  return lang === "bg"
+    ? { title: `БВП на България ${now.year}: на човек и по години`, description: `БВП на България за ${now.year} г. е ${bn} млрд.${person ? `, или ${person} на човек` : ""}. Растеж и размер по години от 1995 г. насам и сравнение с ${gdpEurope().rows.length - 2} държави в ЕС.` }
+    : { title: `GDP of Bulgaria ${now.year}: per person and by year`, description: `Bulgaria's GDP in ${now.year} was ${bn} billion${person ? `, or ${person} per person` : ""}. Size and growth by year since 1995, compared with ${gdpEurope().rows.length - 2} other EU countries.` };
+}
+
+export function minWageEuropeSeo(lang: Locale) {
+  const { rows, at } = minWagesEurope(), y = at.slice(0, 4), e = (c: string) => `€${fmt(rows.find((r) => r.code === c)!.v, lang)}`;
+  return lang === "bg"
+    ? { title: `Минимална заплата в Европа ${y} по държави`, description: `България ${e("BG")}, Румъния ${e("RO")}, Гърция ${e("EL")}, Германия ${e("DE")} бруто на месец. Минималните заплати в ${rows.length} държави от ЕС и какво се купува с тях.` }
+    : { title: `Minimum wage in Europe ${y} by country`, description: `Bulgaria ${e("BG")}, Romania ${e("RO")}, Greece ${e("EL")}, Germany ${e("DE")} gross a month. Minimum wages in ${rows.length} EU countries and what they buy.` };
 }
 
 export function townsSeo(lang: Locale) {
@@ -179,6 +229,10 @@ export function sitemapPages(): { path: string; changed?: string }[] {
     ...topics.map((t) => ({ path: t.slug, changed: changed(t) })),
     { path: "minimum-wage", changed: getTable("min-wage")!.fetchedAt },
     { path: "wages-europe", changed: getTable("pay-eu-growth")!.fetchedAt },
+    { path: "insurance-cap" },
+    { path: "wages-sectors", changed: getTable("wage-sector")!.fetchedAt },
+    { path: "minimum-wage-europe", changed: getTable("min-wage-eu")!.fetchedAt },
+    { path: "gdp", changed: getSeries("gdp-total")!.fetchedAt },
     { path: "population/municipalities", changed: getTable("pop-municipality")!.fetchedAt },
     ...CITIES.map((c) => ({ path: `housing/${c.slug}`, changed: cityHpi(c.slug).fetchedAt })),
     ...DISTRICT_PAGES.map((d) => ({ path: `regions/${d.slug}`, changed: getTable("wage-district")!.fetchedAt })),

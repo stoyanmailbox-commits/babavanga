@@ -6,7 +6,7 @@ import { Credit } from "@/components/Credit";
 import { TrailLd } from "@/components/JsonLd";
 import { chartLabels } from "@/components/SeriesPanel";
 import { toneText } from "@/components/tone";
-import { CITIES, cityBySlug, cityChange, cityHpi, cityRanking, cityYears } from "@/lib/cities";
+import { CITIES, cityAgainstPay, fallVerdict, cityBySlug, cityChange, cityHpi, cityRanking, cityYears } from "@/lib/cities";
 import { getSeries } from "@/lib/data";
 import { DISTRICT_PAGES } from "@/lib/districts";
 import { fmt, fmtPct, periodWords } from "@/lib/format";
@@ -33,7 +33,7 @@ export default async function CityPage({ params }: PageProps<"/[lang]/housing/[c
   const national = there && before ? (there.value / before.value - 1) * 100 : null;
   const sale = getSeries(`sales-city-${city}-total`)?.observations.at(-1), years = cityYears(city), ranking = cityRanking(lang);
   const falls = f ? Math.round((1 - f.probUp) * 100) : 0, from = (v: number) => (v / last.value - 1) * 100, pct = (v: number) => fmtPct(v, lang, 0);
-  const verdict = falls <= 20 ? (bg ? "Малко вероятно." : "Unlikely.") : falls < 45 ? (bg ? "По-вероятно не, но не е сигурно." : "Probably not, but it is not certain.") : falls <= 55 ? (bg ? "Шансът е почти наравно." : "It is close to even.") : bg ? "По-вероятно да." : "More likely than not.";
+  const verdict = fallVerdict(falls, lang), against = [5, 10].flatMap((n) => cityAgainstPay(city, n) ?? []);
   const cell = (v: number | null) => <td className={`py-2 pl-3 text-right tabular-nums ${v === null ? "text-ink-muted" : toneText(v)}`}>{v === null ? "–" : fmtPct(v, lang)}</td>;
   const th = "py-2 pl-3 text-right font-normal";
   const district = DISTRICT_PAGES.find((d) => d.code === c.district)!;
@@ -71,6 +71,20 @@ export default async function CityPage({ params }: PageProps<"/[lang]/housing/[c
             {f.backtest && (bg ? `Когато проверихме метода върху миналото, той грешеше средно с ${fmt(f.backtest.mape, lang, 1)}%. ` : `Tested on the past, the method was off by ${fmt(f.backtest.mape, lang, 1)}% on average. `)}
             {bg ? "Прогнозата е сметка върху минали данни, не съвет дали да купувате. " : "The forecast is a calculation from past data, not advice on whether to buy. "}
             <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">{bg ? "Как се прави" : "How it is made"}</Link>
+          </p>
+        </section>
+      )}
+
+      {against.length > 0 && (
+        <section className="pt-14">
+          <h2 className="t-h1">{bg ? "Цените или заплатите растат по-бързо?" : "Are prices rising faster than pay?"}</h2>
+          <p className="measure mt-3 text-lg">
+            {against.map((x) => {
+              const real = ((1 + x.price / 100) / (1 + x.pay / 100) - 1) * 100, even = Math.abs(real) < 1;
+              return bg
+                ? `За ${x.years} години жилищата ${c.in.bg} са ${x.price < 0 ? "поевтинели" : "поскъпнали"} с ${fmt(Math.abs(x.price), lang)}%, а средната заплата в областта е ${x.pay < 0 ? "намаляла" : "нараснала"} с ${fmt(Math.abs(x.pay), lang)}%. ${even ? "Спрямо заплатите цената е почти същата. " : `Спрямо заплатите жилищата са с ${fmt(Math.abs(real), lang)}% ${real > 0 ? "по-скъпи" : "по-евтини"}. `}`
+                : `Over ${x.years} years homes ${c.in.en} became ${fmt(Math.abs(x.price), lang)}% ${x.price < 0 ? "cheaper" : "dearer"}, while average pay in the district ${x.pay < 0 ? "fell" : "grew"} by ${fmt(Math.abs(x.pay), lang)}%. ${even ? "Against pay, the price is almost the same. " : `Against pay, homes are ${fmt(Math.abs(real), lang)}% ${real > 0 ? "dearer" : "cheaper"}. `}`;
+            })}
           </p>
         </section>
       )}

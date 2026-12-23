@@ -129,6 +129,8 @@ const each = (names: Record<string, { bg: string; en: string }>, id: string, dat
 const PRODUCED = l("Стойността на всичко произведено за годината, разделена на броя на жителите. Не е доход.", "The value of everything produced in the year, divided by the number of residents. It is not income.");
 const COMPARED: Def[] = [
   ...make("regions", {}, [
+    ["gdp-total", "nama_10_gdp", { unit: "CP_MEUR", na_item: "B1GQ" }, l("БВП", "GDP"), l("млн. €", "€ million"), { decimals: 0 }],
+    ["gdp-real", "nama_10_gdp", { unit: "CLV_PCH_PRE", na_item: "B1GQ" }, l("Растеж на БВП за годината", "GDP growth in the year"), l("%, без поскъпването", "%, without price rises"), rate],
     ["reg-gdp", "nama_10_pc", { unit: "CP_EUR_HAB", na_item: "B1GQ" }, l("БВП на човек", "GDP per person"), perPerson, { decimals: 0, ...FC, notes: PRODUCED }],
     ["reg-gdp-eu", "nama_10_pc", { unit: "PC_EU27_2020_HAB_MPPS_CP", na_item: "B1GQ" }, l("БВП на човек спрямо ЕС", "GDP per person against the EU"), l("% от средния за ЕС", "% of the EU average"), { decimals: 0, ...FC, ...rate, notes: l("Изчистено от разликите в цените между страните.", "Adjusted for price differences between countries.") }],
   ]),
