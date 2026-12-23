@@ -22,18 +22,22 @@ const RULES = [
 export type Payroll = (typeof RULES)[number];
 /** The rules in force in a month (YYYY-MM). */
 export const payrollIn = (month: string): Payroll => RULES.findLast((r) => r.from <= month) ?? RULES[0];
+/** lev for €1, fixed by law */
+export const LEV = 1.95583;
 /** Month the site was built (YYYY-MM): "today" for every rule that depends on the date. */
 export const BUILD_MONTH = process.env.NEXT_PUBLIC_BUILD_MONTH ?? new Date().toISOString().slice(0, 7);
 export const PAYROLL = payrollIn(BUILD_MONTH);
+/** Today's rules, then the ones already passed for later. */
+export const COMING_RULES: Payroll[] = [PAYROLL, ...RULES.filter((r) => r.from > BUILD_MONTH)];
 
 /** Gross monthly pay → take-home, for a standard labour contract without tax reliefs. */
-export function net(gross: number): number {
-  return (gross - PAYROLL.employee * Math.min(gross, PAYROLL.cap)) * (1 - PAYROLL.tax);
+export function net(gross: number, r: Payroll = PAYROLL): number {
+  return (gross - r.employee * Math.min(gross, r.cap)) * (1 - r.tax);
 }
 /** Take-home → gross. */
-export function gross(netPay: number): number {
-  const atCap = net(PAYROLL.cap);
-  return netPay <= atCap ? netPay / (1 - PAYROLL.employee) / (1 - PAYROLL.tax) : netPay / (1 - PAYROLL.tax) + PAYROLL.employee * PAYROLL.cap;
+export function gross(netPay: number, r: Payroll = PAYROLL): number {
+  const atCap = net(r.cap, r);
+  return netPay <= atCap ? netPay / (1 - r.employee) / (1 - r.tax) : netPay / (1 - r.tax) + r.employee * r.cap;
 }
 
 /** Inverse of the normal distribution function (Acklam's approximation, error under 1e-8). */

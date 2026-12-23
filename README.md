@@ -94,6 +94,18 @@ keeps working alongside it until it is switched off.
    domain opens to search engines; `workers.dev` addresses always stay `noindex`.
 6. Set `PAGES_ENABLED` to `false` and unpublish GitHub Pages, so there is one public copy.
 
+7. In Google Search Console, add a **Domain** property and confirm it with the TXT record it
+   gives you (Cloudflare → DNS). Then, under Sitemaps, submit `https://example.bg/sitemap.xml`.
+
+**Once a year, by hand:** when the new minimum wage is published in the State Gazette, add it to
+`DECREED` in `src/lib/minwage.ts`. The page and its search title move to the new year by themselves.
+
+**Share images** (`src/app/og`) are drawn during the build, one per page, with the page's latest figure.
+They need Google Fonts to be reachable, as does the site's own typeface.
+
+**Search texts** live in `src/lib/seo.ts`. A new topic or tool needs a title there and its next
+steps in `src/lib/next.ts`; the build and `tests/seo.test.ts` fail without them.
+
 **Open pages survive a publish:** each live publish also carries the script and style files of
 the last 10 releases (`scripts/keep-previous-assets.sh`), so a page loaded before it keeps working.
 

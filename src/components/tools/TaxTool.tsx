@@ -9,12 +9,13 @@ import type { TaxData } from "@/lib/tools";
 import { Bars } from "../Bars";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Slider } from "./Slider";
+import { Share } from "./Share";
 import { usePay } from "./usePay";
 
 /** Everything the state takes from one job, from the employer's payment to the till. */
 export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
   const bg = lang === "bg";
-  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
+  const { text, setText, mode, switchTo, amount, setGross, touched } = usePay(data.typical);
   const [taxed, setTaxed] = useState(60);
   const [fuel, setFuel] = useState(30);
   const workers = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
@@ -85,6 +86,15 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
                     ? `Това са ${eur(t.total)} от ${eur(t.cost)} на месец. Все едно работите за тях от 1 януари до ${until}.`
                     : `That is ${eur(t.total)} of ${eur(t.cost)} a month, as if you worked for them from 1 January to ${until}.`}
                 </p>
+                <Share
+                  lang={lang}
+                  tool="taxes"
+                  text={
+                    touched
+                      ? bg ? `От това, което работодателят плаща за мен, ${pct(t.rate)} отиват за данъци и осигуровки. А при вас?` : `Of what my employer pays for me, ${pct(t.rate)} goes to taxes and contributions. And for you?`
+                      : bg ? "Каква част от заплатата ви отива за данъци и осигуровки?" : "How much of your pay goes to taxes and contributions?"
+                  }
+                />
               </>
             ) : (
               <p className="t-h1">{bg ? "Въведете заплатата си." : "Enter your pay."}</p>

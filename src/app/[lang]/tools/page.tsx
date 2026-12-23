@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolList } from "@/components/ToolList";
-import { alternates, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tools">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Tools" : "Инструменти", alternates: alternates("tools") };
+  if (!isLocale(lang)) return {};
+  return pageMeta(
+    lang,
+    "tools",
+    lang === "bg"
+      ? { title: "Калкулатори: заплата, данъци, пенсия, кредит", description: "Безплатни калкулатори с официални данни за България: заплата, данъци, инфлация, спестявания, жилище с кредит и пенсия. Нищо въведено не се изпраща." }
+      : { title: "Calculators: pay, taxes, retirement, home loan", description: "Free calculators on official data for Bulgaria: pay, taxes, inflation, savings, a home with a loan, and retirement. Nothing you enter is sent." },
+  );
 }
 
 export default async function Tools({ params }: PageProps<"/[lang]/tools">) {

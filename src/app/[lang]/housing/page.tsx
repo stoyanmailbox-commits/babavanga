@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
+import { ByYear } from "@/components/ByYear";
+import { TrailLd } from "@/components/JsonLd";
+import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
-import { alternates, isLocale, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
+import { topicMeta } from "@/lib/seo";
 import { getGroup, getSeries, getModel, getOutlook, getPanel } from "@/lib/data";
 import { housingEpisodes } from "@/lib/panel";
 import { RateOutlook } from "@/components/RateOutlook";
@@ -28,7 +32,7 @@ const need = (id: string) => {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/housing">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Housing and mortgages" : "Жилища и ипотеки", alternates: alternates("housing") };
+  return isLocale(lang) ? topicMeta("housing", lang) : {};
 }
 
 export default async function Housing({ params }: PageProps<"/[lang]/housing">) {
@@ -70,6 +74,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: topicBySlug("housing")!.title[lang], path: "housing" }]} />
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
         <TopicHero t={topicBySlug("housing")!} lang={lang}>
           <p className="measure text-ink-muted">
@@ -154,6 +159,8 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
           </p>
         </Section>
       )}
+      <ByYear lang={lang} slug="housing" />
+      <NextUp lang={lang} slug="housing" />
       <PageMap lang={lang} />
     </main>
   );

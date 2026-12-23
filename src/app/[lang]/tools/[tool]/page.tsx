@@ -5,21 +5,34 @@ import { GenerationTool } from "@/components/tools/GenerationTool";
 import { DistrictTool } from "@/components/tools/DistrictTool";
 import { HomeTool } from "@/components/tools/HomeTool";
 import { HouseholdTool } from "@/components/tools/HouseholdTool";
+import { MoneyThenTool } from "@/components/tools/MoneyThenTool";
+import { SalaryTool } from "@/components/tools/SalaryTool";
+import { InflationTable, RetireTables, SalaryTable } from "@/components/tools/Tables";
 import { InflationTool } from "@/components/tools/InflationTool";
 import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
 import { RetireTool } from "@/components/tools/RetireTool";
+import { Share } from "@/components/tools/Share";
 import { SavingsTool } from "@/components/tools/SavingsTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
+import { TrailLd } from "@/components/JsonLd";
+import { TopicLinks } from "@/components/NextUp";
 import { fmt, formatPeriod, periodWords } from "@/lib/format";
-import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
-import { PAYROLL } from "@/lib/pay";
-import { getTable } from "@/lib/data";
+import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { AFTER_TOOL } from "@/lib/next";
+import { pageMeta, toolSeo } from "@/lib/seo";
+import { COMING_RULES, LEV, PAYROLL } from "@/lib/pay";
+import { minWageNext, minWageNow } from "@/lib/minwage";
+import { byYear } from "@/lib/years";
+import { getSeries, getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
 import { pensionAbroad } from "@/lib/abroad";
 import { EU } from "@/lib/europe";
 import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
+
+/** These offer their own result for sharing; the rest pass on the question. */
+const SHARES_RESULT: ToolSlug[] = ["pay", "taxes", "district", "generation"];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,7 +42,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/tools/[tool]">): Promise<Metadata> {
   const { lang, tool } = await params;
   const t = toolBySlug(tool);
-  return t && isLocale(lang) ? { title: t.title[lang], description: t.lead[lang], alternates: alternates(`tools/${tool}`) } : {};
+  return t && isLocale(lang) ? pageMeta(lang, `tools/${tool}`, toolSeo(t.slug, lang)) : {};
 }
 
 export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[tool]">) {
@@ -40,14 +53,24 @@ export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[too
   const { body, method } = CONTENT[t.slug](lang);
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: bg ? "Инструменти" : "Tools", path: "tools" }, { name: t.title[lang], path: `tools/${t.slug}` }]} />
       <header className="space-y-3 pb-8 pt-8 lg:pt-12">
         <h1 className="t-h1 text-balance">{t.title[lang]}</h1>
         <p className="measure text-lg text-ink-muted">{t.lead[lang]}</p>
       </header>
       {body}
+      {!SHARES_RESULT.includes(t.slug) && (
+        <div className="mt-10">
+          <Share lang={lang} tool={t.slug} text={t.lead[lang]} />
+        </div>
+      )}
       <section className="mt-14 border-t border-line pt-8">
         <h2 className="t-h2">{bg ? "Как е сметнато" : "How it is worked out"}</h2>
         <div className="measure mt-3 space-y-3 text-ink-muted">{method}</div>
+      </section>
+      <section className="mt-14">
+        <h2 className="t-h2 mb-5">{bg ? "Данните зад сметката" : "The figures behind it"}</h2>
+        <TopicLinks lang={lang} slugs={AFTER_TOOL[t.slug]} />
       </section>
       <section className="mt-14">
         <h2 className="t-h2 mb-5">{bg ? "Още инструменти" : "More tools"}</h2>
@@ -173,6 +196,48 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
       ),
     };
   },
+  "net-salary"(lang) {
+    const bg = lang === "bg", next = COMING_RULES[1], min = (minWageNext() ?? minWageNow()).gross;
+    const pc = (v: number) => `${fmt(v * 100, lang, 2)}%`;
+    return {
+      body: <><SalaryTool lang={lang} rules={COMING_RULES} start={1000} /><SalaryTable lang={lang} rules={COMING_RULES} min={min} /></>,
+      method: bg ? (
+        <>
+          <p>Сметката е за обикновен трудов договор и човек, роден след 1959 г. От брутната заплата се удържат {pc(PAYROLL.employee)} осигуровки, а върху остатъка се плаща {fmt(PAYROLL.tax * 100, lang)}% данък. Работодателят плаща отгоре още {pc(PAYROLL.employer)}, а при рисков труд до 0,7 пункта повече.</p>
+          <p>Осигуровки се дължат само до един таван: €{fmt(PAYROLL.cap, lang)} на месец{next && `, а от ${periodWords(next.from, lang)} €${fmt(next.cap, lang)}`}. {next && "Процентите не се променят. "}Заплатите над тавана плащат за разликата само данък.</p>
+          <p>Не включваме данъчни облекчения, например за деца, нито добавки, ваучери за храна и болнични.</p>
+        </>
+      ) : (
+        <>
+          <p>This is for a standard contract and someone born after 1959. {pc(PAYROLL.employee)} contributions are taken from gross pay, then {fmt(PAYROLL.tax * 100, lang)}% tax from the rest. The employer pays another {pc(PAYROLL.employer)} on top, and up to 0.7 points more for risky work.</p>
+          <p>Contributions stop at a ceiling: €{fmt(PAYROLL.cap, lang)} a month{next && `, and €${fmt(next.cap, lang)} from ${periodWords(next.from, lang)}`}. {next && "The percentages do not change. "}Above it, only tax is paid.</p>
+          <p>Tax reliefs, such as those for children, and extras such as food vouchers and sick pay are not included.</p>
+        </>
+      ),
+    };
+  },
+  "money-then"(lang) {
+    const bg = lang === "bg", s = getSeries("hicp-total")!, o = s.observations;
+    return {
+      body: (
+        <>
+          <MoneyThenTool lang={lang} cpi={o.filter((x) => x.period >= "2000").map((x) => [x.period, x.value])} />
+          <InflationTable lang={lang} years={byYear(o, "M", "mean").filter((y) => y.year >= "2000")} latest={o.at(-1)!} lev={LEV} source={<Credit of={["hicp-total"]} lang={lang} />} />
+        </>
+      ),
+      method: bg ? (
+        <>
+          <p>Делим индекса на потребителските цени за единия месец на индекса за другия и умножаваме по сумата. Левовете превръщаме в евро по фиксирания курс 1,95583. Данните започват от 2000 г., защото преди деноминацията от 1999 г. левът беше друг.</p>
+          <p>Ползваме хармонизирания индекс (<Credit of={["hicp-total"]} lang={lang} />), по който се сравняват държавите в ЕС. За наеми, договори и дела обикновено се иска националният индекс. Двата леко се различават, затова за официална справка вземете него.</p>
+        </>
+      ) : (
+        <>
+          <p>We divide the consumer price index for one month by the index for the other and multiply by the amount. Lev are converted at the fixed rate of 1.95583. Figures start in 2000, because the lev was a different unit before it was redenominated in 1999.</p>
+          <p>We use the harmonised index (<Credit of={["hicp-total"]} lang={lang} />), which is the one compared across the EU. Rents, contracts and courts usually call for the national index. The two differ slightly, so use that one for anything official.</p>
+        </>
+      ),
+    };
+  },
   inflation(lang) {
     const bg = lang === "bg";
     const prices = getTable("price-groups")!.source;
@@ -250,7 +315,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
     const bg = lang === "bg";
     const law = <a className="underline underline-offset-2" href="https://lex.bg/laws/ldoc/1597824512" target="_blank" rel="noreferrer">{bg ? "чл. 68 от Кодекса за социално осигуряване" : "article 68 of the Social Insurance Code"}</a>;
     return {
-      body: <RetireTool lang={lang} {...retireData()} />,
+      body: <><RetireTool lang={lang} {...retireData()} /><RetireTables lang={lang} /></>,
       method: bg ? (
         <>
           <p>

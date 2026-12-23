@@ -92,3 +92,15 @@ describe("good and bad news colours", () => {
     expect(toneText(5, polarity("fin-spend-gf07"))).toBe("text-ink");
   });
 });
+
+describe("rules already passed for later", () => {
+  const next = payrollIn("2027-01");
+  it("only changes pay above the old ceiling", () => {
+    const now = payrollIn("2026-12");
+    expect(net(2000, next)).toBeCloseTo(net(2000, now), 6);
+    // worked example: €2,500 gross leaves €1,964.75 under the €2,300 ceiling and €1,952.35 under €2,400
+    expect(net(2500, now)).toBeCloseTo(1964.75, 2);
+    expect(net(2500, next)).toBeCloseTo(1952.35, 2);
+    for (const g of [660, 2350, 2400, 5000]) expect(gross(net(g, next), next)).toBeCloseTo(g, 6);
+  });
+});

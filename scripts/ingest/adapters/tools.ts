@@ -139,6 +139,15 @@ const EUROPE: Def[] = [
 const DEFS: Def[] = [
   ...EUROPE,
   {
+    id: "min-wage-eu",
+    by: EUROSTAT,
+    title: { bg: "Минимална заплата в ЕС", en: "Minimum wage in the EU" },
+    unit: { bg: "€ на месец, бруто", en: "€ a month, gross" },
+    // five members have no legal minimum: Austria, Denmark, Finland, Italy, Sweden
+    parts: [{ dataset: "earn_mw_cur", filters: { geo: GEO, lastTimePeriod: "2", currency: "EUR" }, row: (k) => k.geo }],
+    expect: 22,
+  },
+  {
     // P10, median and P90 in euro, plus the low-pay line (two thirds of the median) with the share below it
     id: "pay-spread",
     title: { bg: "Как са разпределени заплатите", en: "How pay is spread" },
@@ -201,7 +210,7 @@ export function ageCode(age: string): string | null {
 }
 
 /** Only recent years are used by the tools; older ones would only bloat the file. */
-const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "life-table-sex": 1, "income-cutoffs": 2, "min-wage": 24 };
+const KEEP: Record<string, number> = { "age-structure": 1, "life-table": 1, "life-table-sex": 1, "income-cutoffs": 2 };
 
 async function build(d: Def): Promise<string[]> {
   const urls = d.parts.map((p) => eurostatUrl(p.dataset, p.filters));

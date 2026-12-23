@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
+import { DistrictLinks } from "@/components/DistrictLinks";
+import { TrailLd } from "@/components/JsonLd";
+import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
-import { alternates, isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/i18n";
 import { getSeries } from "@/lib/data";
+import { topicMeta } from "@/lib/seo";
 import { genericTopics, topicBySlug } from "@/lib/topics";
 import { headline } from "@/lib/cards";
 import { MixBars } from "@/components/MixBars";
@@ -19,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[topic]">): Promise<Metadata> {
   const { lang, topic } = await params;
   const t = topicBySlug(topic);
-  return t && isLocale(lang) ? { title: t.title[lang], description: t.lead?.[lang], alternates: alternates(topic) } : {};
+  return t && isLocale(lang) ? topicMeta(topic, lang) : {};
 }
 
 export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">) {
@@ -30,6 +35,7 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">
   const window = (freq: string) => (freq === "M" ? 120 : freq === "Q" ? 48 : undefined);
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: t.title[lang], path: t.slug }]} />
       <header className="grid gap-8 pb-10 pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
         <TopicHero t={t} lang={lang}>
           {t.lead && <p className="measure text-ink-muted">{t.lead[lang]}</p>}
@@ -54,6 +60,9 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/[topic]">
         </section>
       ))}
       <ForecastDrivers lang={lang} slug={t.slug} ids={[t.headline.series, ...(t.sections ?? []).flatMap((sec) => sec.series ?? [])]} />
+      <ByYear lang={lang} slug={t.slug} />
+      {t.slug === "regions" && <DistrictLinks lang={lang} />}
+      <NextUp lang={lang} slug={t.slug} />
       <PageMap lang={lang} />
     </main>
   );

@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
+import { TrailLd } from "@/components/JsonLd";
+import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
-import { alternates, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
+import { topicMeta } from "@/lib/seo";
 import { getGroup, getSeasonOutlook, getSeries } from "@/lib/data";
 import { fmtMillions } from "@/lib/format";
 import { ForecastChart } from "@/components/charts/ForecastChart";
@@ -16,7 +20,7 @@ import { SeriesPanel, SourceLine, chartLabels } from "@/components/SeriesPanel";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tourism">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Tourism" : "Туризъм", alternates: alternates("tourism") };
+  return isLocale(lang) ? topicMeta("tourism", lang) : {};
 }
 
 /** "млн." at a sentence end must not get a second full stop */
@@ -55,6 +59,7 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: topicBySlug("tourism")!.title[lang], path: "tourism" }]} />
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
         <TopicHero t={topicBySlug("tourism")!} lang={lang}>
           <p className="measure">
@@ -176,6 +181,8 @@ export default async function Tourism({ params }: PageProps<"/[lang]/tourism">) 
         })}
       </section>
       <ForecastDrivers lang={lang} slug="tourism" ids={["tour-nights", "tour-nights-foreign", "tour-nights-domestic", "tour-occupancy", "tour-arrivals", "tour-beds", "tour-receipts", "tour-spending"]} />
+      <ByYear lang={lang} slug="tourism" />
+      <NextUp lang={lang} slug="tourism" />
       <PageMap lang={lang} />
     </main>
   );

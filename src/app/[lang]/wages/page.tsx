@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { ForecastDrivers } from "@/components/ForecastDrivers";
+import { ByYear } from "@/components/ByYear";
+import { DistrictLinks } from "@/components/DistrictLinks";
+import { TrailLd } from "@/components/JsonLd";
+import { NextUp } from "@/components/NextUp";
 import { PageMap } from "@/components/PageMap";
 import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
-import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
+import { isLocale, ui, type Locale } from "@/lib/i18n";
+import { topicMeta } from "@/lib/seo";
 import { getSeries, getTable } from "@/lib/data";
 import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import { annualMean } from "@/lib/stats";
@@ -23,7 +28,7 @@ import { toneBar, toneText } from "@/components/tone";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/wages">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Wages and income" : "Заплати и доходи", alternates: alternates("wages") };
+  return isLocale(lang) ? topicMeta("wages", lang) : {};
 }
 
 const need = (id: string) => {
@@ -117,6 +122,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+      <TrailLd lang={lang} steps={[{ name: topicBySlug("wages")!.title[lang], path: "wages" }]} />
       <section className="grid gap-8 pb-14 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12 lg:pt-12">
         <TopicHero t={topicBySlug("wages")!} lang={lang}>
           <p className="measure">
@@ -352,6 +358,9 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         />
       </section>
       <ForecastDrivers lang={lang} slug="wages" ids={["wage-month", "wage-public", "wage-private", "wage-gap", "income-quarter"]} />
+      <ByYear lang={lang} slug="wages" />
+      <DistrictLinks lang={lang} />
+      <NextUp lang={lang} slug="wages" />
       <PageMap lang={lang} />
     </main>
   );

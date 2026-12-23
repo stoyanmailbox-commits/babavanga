@@ -1,16 +1,14 @@
 "use client";
 import { useState } from "react";
-import { fmt, fmtPct } from "@/lib/format";
+import { fmt, fmtPct, ordinal } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import type { DistrictData } from "@/lib/tools";
+import { Share } from "./Share";
 import { inPlace, placeName } from "@/lib/europe";
 import { Flag } from "../Flag";
 import { EuropePicker, type Picked } from "./Europe";
 
 type Metric = DistrictData["metrics"][number];
-
-/** 1-во, 2-ро, 3-то … 7-мо, 11-то, 21-во */
-const ordinal = (r: number) => `${r}-${r > 10 && r < 20 ? "то" : ({ 1: "во", 2: "ро", 7: "мо", 8: "мо" } as Record<number, string>)[r % 10] ?? "то"}`;
 
 /** One district on every measure among all 28, with a second one to compare. */
 export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData }) {
@@ -59,6 +57,7 @@ export function DistrictTool({ lang, data }: { lang: Locale; data: DistrictData 
           ? `${name(mine)} е най-напред по ${best.m.name} (${place(best.r)}) и най-назад по ${worst.m.name} (${place(worst.r)}).`
           : `${name(mine)} does best on ${best.m.name} (${place(best.r)}) and worst on ${worst.m.name} (${place(worst.r)}).`}
       </p>
+      <Share lang={lang} tool="district" text={bg ? `${name(mine)} е на ${ordinal(best.r)} място от ${n} области по ${best.m.name}. А вашата област?` : `${name(mine)} is ${place(best.r)} districts on ${best.m.name}. And yours?`} />
       <ul className="border-t border-line">
         {data.metrics.map((m) => {
           const there = abroad?.values[m.id];

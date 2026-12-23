@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Credit } from "@/components/Credit";
 import { PageMap } from "@/components/PageMap";
-import { alternates, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 import { asset } from "@/lib/asset";
 import { allSeries } from "@/lib/data";
 import { formatPeriod } from "@/lib/format";
@@ -11,7 +12,14 @@ import { Disclaimer } from "@/components/Disclaimer";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/methodology">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Methodology" : "Методология", alternates: alternates("methodology") };
+  if (!isLocale(lang)) return {};
+  return pageMeta(
+    lang,
+    "methodology",
+    lang === "bg"
+      ? { title: "Методология: източници, прогнози и точност", description: "Откъде идват данните за България, как се правят прогнозите и колко точни са били досега." }
+      : { title: "Methodology: sources, forecasts and accuracy", description: "Where the data on Bulgaria come from, how the forecasts are made, and how accurate they have been." },
+  );
 }
 
 export default async function Methodology({ params }: PageProps<"/[lang]/methodology">) {

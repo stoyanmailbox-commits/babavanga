@@ -8,6 +8,7 @@ import type { PayData, Payload } from "@/lib/tools";
 import { EU, EU_AVERAGE, inPlace, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
+import { Share } from "./Share";
 import type { Picked } from "./Europe";
 import { EuropeResult, MoneyPicker } from "./PayEurope";
 import { usePay } from "./usePay";
@@ -18,7 +19,7 @@ const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)
 /** Enter your pay, see yourself among a hundred workers lined up from lowest to highest paid. */
 export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
   const bg = lang === "bg";
-  const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
+  const { text, setText, mode, switchTo, amount, setGross, touched } = usePay(data.typical);
   const [picked, setPicked] = useState<Picked>(full ? EU_AVERAGE : null);
   const [real, setReal] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -34,7 +35,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
   const show = (v: number) => (mode === "net" ? net(v) : v);
   const eur = (v: number) => `€${fmt(show(v), lang)}`;
   // the bars stay in the reader's own units, so a country's line is drawn on the same scale
-  const bars = useMemo(() => (mode === "net" ? values.map(net) : values), [values, mode]);
+  const bars = useMemo(() => (mode === "net" ? values.map((v) => net(v)) : values), [values, mode]);
   const lines = useMemo(() => {
     const drawn = picked === null ? [] : picked === "ALL" ? data.europe : data.europe.filter((c) => c.code === picked);
     return drawn.map((c) => ({ id: picked === "ALL" ? c.code : "one", main: picked !== "ALL" || c.code === EU_AVERAGE, bead: picked === "ALL" ? { icon: <Flag code={c.code} className="size-full" />, name: EU[c.code][lang] } : undefined, values: Array.from({ length: 100 }, (_, i) => seen(c, valueAt(c.points, (i + 0.5) / 100), mode, real)) }));
@@ -92,7 +93,18 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
             ))}
           </p>
         </div>
-        <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
+        <div className="space-y-4">
+          <p className="t-h1 text-balance" aria-live="polite">{verdict}</p>
+          <Share
+            lang={lang}
+            tool="pay"
+            text={
+              touched && you !== null && you >= 10
+                ? bg ? `Получавам повече от ${you} от 100 работещи в България. А вие?` : `I earn more than ${you} of 100 workers in Bulgaria. And you?`
+                : bg ? "Колко хора в България получават по-малко от вас?" : "How many people in Bulgaria earn less than you?"
+            }
+          />
+        </div>
       </div>
 
       {/* above the chart: what a tap changes is right below it, and the buttons stay put when the chart grows */}

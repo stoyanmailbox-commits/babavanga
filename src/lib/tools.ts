@@ -2,10 +2,11 @@
 import { agesAbroad, factsAbroad, incomeAbroad, loansAbroad, pensionAbroad, pricesAbroad, raiseAbroad, savingsAbroad, taxAbroad, type CountryFacts, type TaxAbroad } from "./abroad";
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
-import { EU, EU_AVERAGE, type Country } from "./europe";
+import { EU, EU_AVERAGE, netIn, type Country } from "./europe";
 import { limitsIn } from "./loan";
 import { BUILD_MONTH, PAYROLL, net, payPoints, type PaySurvey, type Points, valueAt } from "./pay";
 import { formatPeriod } from "./format";
+import { minWageNow } from "./minwage";
 import type { Locale } from "./i18n";
 import { DISTRICTS } from "./regions";
 import type { Sex } from "./retire";
@@ -26,6 +27,12 @@ export const TOOLS = [
     short: { bg: "Моите данъци", en: "My taxes" },
   },
   {
+    slug: "net-salary",
+    title: { bg: "Колко остава на ръка от заплатата?", en: "How much of my pay do I take home?" },
+    lead: { bg: "От бруто към нето и обратно: осигуровки, данък и колко струвате на работодателя.", en: "From gross to net and back: contributions, tax and what you cost the employer." },
+    short: { bg: "Бруто и нето", en: "Gross and net" },
+  },
+  {
     slug: "raise",
     title: { bg: "Изпревари ли увеличението ми цените?", en: "Did my raise beat prices?" },
     lead: { bg: "Старата и новата заплата срещу инфлацията между двете.", en: "Your old and new pay against the inflation in between." },
@@ -36,6 +43,12 @@ export const TOOLS = [
     title: { bg: "Каква е моята инфлация?", en: "What is my own inflation?" },
     lead: { bg: "Подредете разходите си и вижте дали вашият живот поскъпва повече от средното.", en: "Set your own spending and see whether your life is getting dearer faster than average." },
     short: { bg: "Моята инфлация", en: "My inflation" },
+  },
+  {
+    slug: "money-then",
+    title: { bg: "Колко са днес парите от тогава?", en: "What is money from back then worth today?" },
+    lead: { bg: "Въведете сума и два месеца и вижте колко са се променили цените между тях, в левове и в евро.", en: "Enter an amount and two months to see how much prices changed between them, in lev and in euro." },
+    short: { bg: "Инфлация за период", en: "Inflation over a period" },
   },
   {
     slug: "savings",
@@ -128,7 +141,7 @@ export function payData(lang: Locale): PayData {
   const period = [...wage.keys()].at(-1)!;
   // same month then and now, so bonuses and seasons cancel out; the survey itself is for October
   const growth = wage.get(period)! / wage.get(`${year}-${period.slice(5)}`)!;
-  const minThen = cell(mw, "BG", `${year}-S2`), minNow = mw.rows[0].values[mw.periods.at(-1)!];
+  const minThen = cell(mw, "BG", `${year}-S2`), minNow = minWageNow().gross;
   const back = payPoints(survey(t, prev), wage.get(`${year}-10`)! / wage.get(`${prev}-10`)!);
   const actual = survey(t, year);
   const group = (code: string, name: string) => ({ code, name, value: cell(t, `MEAN_${code}`, year) * growth });
@@ -171,7 +184,7 @@ export const typicalCouple = () => Math.round((2 * net(payData("bg").typical)) /
 const CURRENCY: Record<string, string> = { CZ: "CZK", DK: "DKK", HU: "HUF", PL: "PLN", RO: "RON", SE: "SEK" };
 
 /** Full-time pay in every EU country and the EU as a whole, moved from the survey to the latest quarter. Bulgaria is left out: it has better data of its own. */
-export function europeData(): { countries: Country[]; quarter: string; surveyYear: string; taxYear: string; priceYear: string; /** countries without a figure for that quarter, and their last one */ behind: { code: string; last: string }[] } {
+export function europeData(): { countries: Country[]; quarter: string; surveyYear: string; taxYear: string; priceYear: string; /** countries without a figure for that quarter, and their last one */ behind: { code: string; last: string }[]; /** Bulgaria from the same survey, for lists that must compare like with like */ home: Country } {
   const pay = table("pay-eu"), index = table("pay-eu-growth"), fx = table("fx-quarter"), tax = table("pay-eu-tax"), prices = table("price-levels");
   const [surveyYear, taxYear, priceYear] = [pay, tax, prices].map((t) => t.periods.at(-1)!);
   const codes = Object.keys(EU).filter((c) => c !== "BG");
@@ -187,7 +200,7 @@ export function europeData(): { countries: Country[]; quarter: string; surveyYea
   const behind = codes.filter((c) => row(c)[quarter] === undefined).map((code) => ({ code, last: index.periods.findLast((p) => p < quarter && row(code)[p] !== undefined)! }));
   /** wages in euro, as an index */
   const level = (c: string, q: string) => wage(c, q) / (CURRENCY[c] ? cell(fx, CURRENCY[c], q) : 1);
-  const countries = codes.map((code): Country => {
+  const country = (code: string): Country => {
     const growth = level(code, quarter) / level(code, `${surveyYear}-Q4`);
     const year = [1, 2, 3, 4].map((q) => level(code, `${taxYear}-Q${q}`)).reduce((a, b) => a + b) / 4;
     // tax brackets follow wages, so the cases move with them
@@ -200,8 +213,15 @@ export function europeData(): { countries: Country[]; quarter: string; surveyYea
       worth: cell(prices, "BG", priceYear) / cell(prices, code, priceYear),
       tax: [50, 67, 80, 100, 125, 167].map((n) => ({ gross: cell(tax, `${code}_GRS_${n}`, taxYear) * taxGrowth, net: cell(tax, `${code}_NET_${n}`, taxYear) * taxGrowth })),
     };
-  });
-  return { countries, quarter, surveyYear, taxYear, priceYear, behind };
+  };
+  return { countries: codes.map(country), quarter, surveyYear, taxYear, priceYear, behind, home: country("BG") };
+}
+
+/** Average full-time pay in each EU country, highest first, all worked out the same way. */
+export function wagesEurope() {
+  const e = europeData();
+  const rows = [...e.countries, e.home].map((c) => ({ code: c.code, gross: c.average, net: netIn(c, c.average), buys: netIn(c, c.average) * c.worth })).sort((a, b) => b.gross - a.gross);
+  return { rows, quarter: e.quarter, taxYear: e.taxYear, priceYear: e.priceYear, surveyYear: e.surveyYear };
 }
 
 export type TaxData = { points: Points; typical: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[]; europe: { countries: Country[]; abroad: TaxAbroad } };
