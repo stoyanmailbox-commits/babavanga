@@ -43,18 +43,18 @@ export default async function MinimumWage({ params }: PageProps<"/[lang]/minimum
             <div key={w.from}>
               <p className="t-display">{eur(w.gross)}</p>
               <p className="text-lg font-bold">{w === next ? (bg ? `от 1 ${periodWords(w.from, lang)}` : `from 1 ${periodWords(w.from, lang)}`) : bg ? "сега, бруто на месец" : "now, gross a month"}</p>
-              <p className="text-ink-muted">{bg ? `${eur(net(w.gross))} на ръка` : `${eur(net(w.gross))} take-home`}{w.hour ? (bg ? `, ${eur(w.hour, 2)} на час` : `, ${eur(w.hour, 2)} an hour`) : ""}</p>
+              <p className="text-ink-muted">{bg ? `${eur(net(w.gross))} чисто (нето)` : `${eur(net(w.gross))} take-home`}{w.hour ? (bg ? `, ${eur(w.hour, 2)} на час` : `, ${eur(w.hour, 2)} an hour`) : ""}</p>
             </div>
           ))}
         </div>
         {next && (
           <p className="measure text-lg">
-            {bg ? `Увеличението е ${eur(next.gross - now.gross)} бруто, или ${fmtPct((next.gross / now.gross - 1) * 100, lang)}. На ръка остават с ${eur(net(next.gross) - net(now.gross))} повече на месец.` : `The rise is ${eur(next.gross - now.gross)} gross, or ${fmtPct((next.gross / now.gross - 1) * 100, lang)}. Take-home goes up by ${eur(net(next.gross) - net(now.gross))} a month.`}
+            {bg ? `Увеличението е ${eur(next.gross - now.gross)} бруто, или ${fmtPct((next.gross / now.gross - 1) * 100, lang)}. Чисто (нето) остават с ${eur(net(next.gross) - net(now.gross))} повече на месец.` : `The rise is ${eur(next.gross - now.gross)} gross, or ${fmtPct((next.gross / now.gross - 1) * 100, lang)}. Take-home goes up by ${eur(net(next.gross) - net(now.gross))} a month.`}
           </p>
         )}
         <p className="measure text-ink-muted">
           {bg
-            ? `На ръка е след ${fmt(rules.employee * 100, lang, 2)}% осигуровки и 10% данък, за пълен работен ден на обикновен трудов договор и човек, роден след 1959 г.`
+            ? `Чистата (нето) сума е след ${fmt(rules.employee * 100, lang, 2)}% осигуровки и 10% данък, за пълен работен ден на обикновен трудов договор и човек, роден след 1959 г.`
             : `Take-home is after ${fmt(rules.employee * 100, lang, 2)}% contributions and 10% tax, for full-time work on a standard contract and someone born after 1959.`}
         </p>
       </header>

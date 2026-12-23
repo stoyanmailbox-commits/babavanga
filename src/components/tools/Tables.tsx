@@ -38,7 +38,7 @@ export function SalaryTable({ lang, rules, min }: { lang: Locale; rules: Payroll
   return (
     <Table
       title={bg ? "Бруто и нето: таблица" : "Gross and net: table"}
-      head={[bg ? "Бруто" : "Gross", ...rules.map((r, i) => (bg ? `На ръка${when(r, i)}` : `Take-home${when(r, i)}`)), bg ? "Разход на работодателя" : "Cost to the employer"]}
+      head={[bg ? "Бруто" : "Gross", ...rules.map((r, i) => (bg ? `Чисто (нето)${when(r, i)}` : `Take-home${when(r, i)}`)), bg ? "Разход на работодателя" : "Cost to the employer"]}
       rows={amounts.map((g) => [eur(g), ...rules.map((r) => eur(net(g, r))), eur(taxes(g, { taxed: 0, fuel: 0 }, latest).cost)])}
       note={bg ? `€${fmt(min, lang)} е минималната заплата${rules.length > 1 ? ` от ${periodWords(latest.from, lang)}` : ""}` : `€${fmt(min, lang)} is the minimum wage${rules.length > 1 ? ` from ${periodWords(latest.from, lang)}` : ""}.`}
     />

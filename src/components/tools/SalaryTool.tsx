@@ -29,9 +29,9 @@ export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payrol
       <div className="space-y-5">
         <div className="flex w-fit gap-1 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Каква сума въвеждате" : "Which amount you enter"}>
           <button type="button" aria-pressed={mode === "gross"} onClick={() => swap("gross")} className={tab(mode === "gross")}>{bg ? "Бруто" : "Gross"}</button>
-          <button type="button" aria-pressed={mode === "net"} onClick={() => swap("net")} className={tab(mode === "net")}>{bg ? "На ръка (нето)" : "Take-home (net)"}</button>
+          <button type="button" aria-pressed={mode === "net"} onClick={() => swap("net")} className={tab(mode === "net")}>{bg ? "Чисто (нето)" : "Take-home (net)"}</button>
         </div>
-        <Field label={mode === "gross" ? (bg ? "Брутна заплата на месец" : "Gross pay a month") : bg ? "Заплата на ръка на месец" : "Take-home pay a month"} value={text} onChange={setText} prefix="€" />
+        <Field label={mode === "gross" ? (bg ? "Брутна заплата на месец" : "Gross pay a month") : bg ? "Чиста (нето) заплата на месец" : "Take-home pay a month"} value={text} onChange={setText} prefix="€" />
         {rules.length > 1 && (
           <div className="flex w-fit flex-wrap gap-1 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Правила" : "Rules"}>
             {rules.map((x, i) => (
@@ -48,7 +48,7 @@ export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payrol
         ) : (
           <>
             <div>
-              <p className="text-lg">{mode === "gross" ? (bg ? "На ръка получавате" : "You take home") : bg ? "Брутната заплата е" : "Gross pay is"}</p>
+              <p className="text-lg">{mode === "gross" ? (bg ? "Чисто (нето) получавате" : "You take home") : bg ? "Брутната заплата е" : "Gross pay is"}</p>
               <p className="t-display">{eur(mode === "gross" ? t.net : before)}</p>
             </div>
             <dl className="max-w-lg divide-y divide-line border-y border-line">
@@ -56,7 +56,7 @@ export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payrol
                 { name: bg ? "Брутна заплата" : "Gross pay", v: before, strong: true },
                 { name: bg ? `Осигуровки за ваша сметка (${fmt(r.employee * 100, lang, 2)}%)` : `Your contributions (${fmt(r.employee * 100, lang, 2)}%)`, v: -t.employee },
                 { name: bg ? `Данък (${fmt(r.tax * 100, lang)}% върху остатъка)` : `Income tax (${fmt(r.tax * 100, lang)}% of the rest)`, v: -t.income },
-                { name: bg ? "На ръка" : "Take-home", v: t.net, strong: true },
+                { name: bg ? "Чисто (нето)" : "Take-home", v: t.net, strong: true },
                 { name: bg ? "Осигуровки отгоре, плаща ги работодателят" : "Contributions on top, paid by the employer", v: t.employer },
                 { name: bg ? "Общо струвате на работодателя" : "What you cost the employer", v: t.cost, strong: true },
               ].map((x) => (

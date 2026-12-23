@@ -59,7 +59,7 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
     <div className="space-y-10">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-14">
         <div className="space-y-5">
-          <Field label={bg ? "Всички доходи на дома за месец, на ръка" : "Everything the household takes home in a month"} value={text} onChange={setText} prefix="€" />
+          <Field label={bg ? "Всички доходи на дома за месец, чисто (нето)" : "Everything the household takes home in a month"} value={text} onChange={setText} prefix="€" />
           {step(bg ? "Хора над 14 години" : "People aged 14 and over", adults, setAdults, 1)}
           {step(bg ? "Деца до 14 години" : "Children under 14", kids, setKids, 0)}
         </div>
