@@ -52,7 +52,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
         </div>
         <p className="measure text-lg">
           {bg
-            ? `Това са около ${eur(net(pay.value))} на ръка. Областта е на ${place(pay.rank)} по заплати. ${gap === 0 ? `Средната за страната е същата: ${eur(country)}.` : `Средната за страната е ${eur(country)}, тоест тук е с ${Math.abs(gap)}% по-${gap > 0 ? "висока" : "ниска"}.`}`
+            ? `Това са около ${eur(net(pay.value))} чисто (нето). Областта е на ${place(pay.rank)} по заплати. ${gap === 0 ? `Средната за страната е същата: ${eur(country)}.` : `Средната за страната е ${eur(country)}, тоест тук е с ${Math.abs(gap)}% по-${gap > 0 ? "висока" : "ниска"}.`}`
             : `That is about ${eur(net(pay.value))} take-home. The district ranks ${place(pay.rank)} on pay. ${gap === 0 ? `The national average is the same: ${eur(country)}.` : `The national average is ${eur(country)}, so pay here is ${Math.abs(gap)}% ${gap > 0 ? "higher" : "lower"}.`}`}
         </p>
       </header>

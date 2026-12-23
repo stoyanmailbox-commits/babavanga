@@ -37,7 +37,7 @@ export default async function WagesEurope({ params }: PageProps<"/[lang]/wages-e
             <div key={r.code}>
               <p className="t-display">{eur(r.gross)}</p>
               <p className="text-lg font-bold">{placeName(r.code, lang)}</p>
-              <p className="text-ink-muted">{bg ? `бруто на месец, ${eur(r.net)} на ръка` : `gross a month, ${eur(r.net)} take-home`}</p>
+              <p className="text-ink-muted">{bg ? `бруто на месец, ${eur(r.net)} чисто (нето)` : `gross a month, ${eur(r.net)} take-home`}</p>
             </div>
           ))}
         </div>
@@ -54,7 +54,7 @@ export default async function WagesEurope({ params }: PageProps<"/[lang]/wages-e
             <tr className="t-small border-b border-line align-bottom text-ink-muted">
               <th scope="col" className="py-2 text-left font-normal">{bg ? "Държава" : "Country"}</th>
               <th scope="col" className={th}>{bg ? "Бруто" : "Gross"}</th>
-              <th scope="col" className={th}>{bg ? "На ръка" : "Take-home"}</th>
+              <th scope="col" className={th}>{bg ? "Чисто (нето)" : "Take-home"}</th>
               <th scope="col" className={th}>{bg ? "По български цени" : "At Bulgarian prices"}</th>
             </tr>
           </thead>
@@ -77,7 +77,7 @@ export default async function WagesEurope({ params }: PageProps<"/[lang]/wages-e
           </p>
           <p>
             {bg
-              ? `„На ръка“ е за човек без деца, по данъците от ${taxYear} г. „По български цени“ показва какво се купува с тези пари: по-скъпите държави падат, по цени от ${priceYear} г. Източници: Евростат, `
+              ? `„Чисто (нето)“ е за човек без деца, по данъците от ${taxYear} г. „По български цени“ показва какво се купува с тези пари: по-скъпите държави падат, по цени от ${priceYear} г. Източници: Евростат, `
               : `Take-home is for a person without children, under ${taxYear} taxes. “At Bulgarian prices” shows what the money buys: dearer countries come down, at ${priceYear} prices. Sources: Eurostat, `}
             <Src id="earn_ses_monthly" />, <Src id="lc_lci_r2_q" />, <Src id="earn_nt_net" />, <Src id="prc_ppp_ind_1" />.
           </p>

@@ -62,7 +62,7 @@ export function RaiseTool({ lang, cpi, wage, pay, europe }: { lang: Locale; euro
         </fieldset>
         <Field label={bg ? "Заплатата ви сега" : "Your pay now"} value={newPay} onChange={setNew} prefix="€" />
         <p className="t-small text-ink-muted">
-          {bg ? "И двете бруто или и двете на ръка. За заплата отпреди 2026 г. разделете левовете на 1,95583." : "Both gross or both take-home. For pay before 2026, divide lev by 1.95583."}
+          {bg ? "И двете бруто или и двете чисто (нето). За заплата отпреди 2026 г. разделете левовете на 1,95583." : "Both gross or both take-home. For pay before 2026, divide lev by 1.95583."}
         </p>
       </div>
       <div className="min-w-0 space-y-6">

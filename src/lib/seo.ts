@@ -55,7 +55,7 @@ const TOPIC_TITLES: Record<string, L10n> = {
 /** Topics with a page of their own have no lead to borrow. */
 const TOPIC_ABOUT: Record<string, L10n> = {
   housing: { bg: "Цени по градове, сделки, наеми, лихви по ипотеките и прогноза за година напред.", en: "Prices by city, sales, rents, mortgage rates and a forecast for the year ahead." },
-  wages: { bg: "Заплати по области и браншове, бруто и на ръка, и какво се купува с тях.", en: "Pay by district and sector, gross and take-home, and what it buys." },
+  wages: { bg: "Заплати по области и браншове, бруто и чисто (нето), и какво се купува с тях.", en: "Pay by district and sector, gross and take-home, and what it buys." },
   population: { bg: "Раждания, смъртност, миграция и население по области.", en: "Births, deaths, migration and population by district." },
   tourism: { bg: "Нощувки по месеци и области, откъде идват гостите и какъв сезон се очаква.", en: "Nights by month and district, where guests come from, and the season ahead." },
 };
@@ -111,7 +111,7 @@ export const toolSeo = (slug: ToolSlug, lang: Locale) => ({ title: TOOL_TITLES[s
 export function districtSeo(code: string, lang: Locale) {
   const p = districtPay(code), name = districtName(code, lang), y = p.to.slice(0, 4), people = districtYears(code).find((r) => r.people)!.people!;
   return lang === "bg"
-    ? { title: `${name}: средна заплата ${y} и население`, description: `Средна заплата: €${fmt(p.value, lang)} бруто, €${fmt(net(p.value), lang)} на ръка (${periodWords(p.to, lang)}). Население: ${fmt(people, lang)} души. Доходи, БВП и данни по години и общини.` }
+    ? { title: `${name}: средна заплата ${y} и население`, description: `Средна заплата (${periodWords(p.to, lang)}): €${fmt(p.value, lang)} бруто, €${fmt(net(p.value), lang)} чисто (нето). Население: ${fmt(people, lang)} души. Доходи, БВП и данни по години и общини.` }
     : { title: `${name}: average salary ${y}, population`, description: `Average pay: €${fmt(p.value, lang)} gross, €${fmt(net(p.value), lang)} take-home (${periodWords(p.to, lang)}). Population: ${fmt(people, lang)}. Incomes, GDP and figures by year and municipality.` };
 }
 
@@ -119,7 +119,7 @@ export function minWageSeo(lang: Locale) {
   const now = minWageNow(), next = minWageNext(), w = next ?? now, y = w.from.slice(0, 4), e = (v: number) => `€${fmt(v, lang)}`;
   const was = next ? (lang === "bg" ? ` Сега е ${e(now.gross)}.` : ` It is ${e(now.gross)} now.`) : "";
   return lang === "bg"
-    ? { title: `Минимална заплата ${y}: бруто, нето и по години`, description: `Минималната заплата от ${periodWords(w.from, lang)} е ${e(w.gross)} бруто и ${e(net(w.gross))} на ръка.${was} Размерът по години от 1999 г. насам.` }
+    ? { title: `Минимална заплата ${y}: бруто, нето и по години`, description: `Минималната заплата от ${periodWords(w.from, lang)} е ${e(w.gross)} бруто и ${e(net(w.gross))} чисто (нето).${was} Размерът по години от 1999 г. насам.` }
     : { title: `Minimum wage in Bulgaria ${y}: gross, net, by year`, description: `The minimum wage from ${periodWords(w.from, lang)} is ${e(w.gross)} gross and ${e(net(w.gross))} take-home.${was} The amount by year since 1999.` };
 }
 
@@ -134,7 +134,7 @@ export function citySeo(slug: string, lang: Locale) {
 export function wagesEuropeSeo(lang: Locale) {
   const { rows, quarter } = wagesEurope(), y = quarter.slice(0, 4), at = (c: string) => `€${fmt(rows.find((r) => r.code === c)!.gross, lang)}`;
   return lang === "bg"
-    ? { title: `Средна заплата в Европа ${y} по държави, бруто и нето`, description: `България ${at("BG")}, Румъния ${at("RO")}, Германия ${at("DE")} бруто на месец. Средните заплати в ЕС, колко остава на ръка и какво се купува с тях.` }
+    ? { title: `Средна заплата в Европа ${y} по държави, бруто и нето`, description: `България ${at("BG")}, Румъния ${at("RO")}, Германия ${at("DE")} бруто на месец. Средните заплати в ЕС, колко остава чисто (нето) и какво се купува с тях.` }
     : { title: `Average salary in Europe ${y} by country, gross and net`, description: `Bulgaria ${at("BG")}, Romania ${at("RO")}, Germany ${at("DE")} gross a month. Average pay in EU countries, what is left after tax and what it buys.` };
 }
 

@@ -54,8 +54,8 @@ export function Slider({ lang, label, value, min = 0, max, limit = max, step, de
     <div>
       <div className="flex items-center justify-between gap-4">
         <label htmlFor={id} className="text-sm font-semibold">
-          {label}
-          {note && <span className="ml-2 whitespace-nowrap font-normal text-ink-muted">{note}</span>}
+          <span className={note ? "mr-2" : ""}>{label}</span>
+          {note && <span className="inline-block font-normal text-ink-muted">{note}</span>}
         </label>
         <span className="field flex w-32 shrink-0 cursor-text items-center rounded-lg px-3 text-lg font-bold" onClick={(e) => e.currentTarget.querySelector("input")!.focus()}>
           {prefix && <span className="text-ink-muted" aria-hidden>{prefix}</span>}

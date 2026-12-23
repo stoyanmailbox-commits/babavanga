@@ -30,7 +30,7 @@ export function HomeTool({ lang, rate: average, limits, income: typical, europe 
     <div className="space-y-14">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
         <div className="space-y-5">
-          <Slider lang={lang} label={bg ? "Доход на дома за месец, на ръка" : "Household take-home income a month"} value={income} max={6000} limit={100000} step={50} onChange={setIncome} prefix="€" />
+          <Slider lang={lang} label={bg ? "Доход на дома за месец, чисто (нето)" : "Household take-home income a month"} value={income} max={6000} limit={100000} step={50} onChange={setIncome} prefix="€" />
           <Slider lang={lang} label={bg ? "Вноски по други кредити за месец" : "Payments on other loans a month"} value={debts} max={1000} limit={100000} step={10} onChange={setDebts} prefix="€" />
           <Slider lang={lang} label={bg ? "Спестени пари за жилището" : "Savings for the home"} value={savings} max={150000} limit={5000000} step={1000} onChange={setSavings} prefix="€" />
           <Slider lang={lang} label={bg ? "Срок" : "Term"} value={years} min={5} max={MAX_YEARS} step={1} onChange={setYears} suffix={bg ? "години" : "years"} />

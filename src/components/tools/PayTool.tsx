@@ -79,7 +79,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
               <div className="flex shrink-0 flex-col gap-0.5 rounded-xl bg-surface-2 p-1" role="group" aria-label={bg ? "Бруто или нето" : "Gross or take-home"}>
                 {(["gross", "net"] as const).map((m) => (
                   <button key={m} type="button" aria-pressed={mode === m} onClick={() => switchTo(m)} className={`flex-1 rounded-lg px-3 text-sm font-semibold transition-colors ${mode === m ? "bg-ink text-bg" : "text-ink-muted hover:text-ink"}`}>
-                    {m === "gross" ? (bg ? "Бруто" : "Gross") : bg ? "На ръка" : "Take-home"}
+                    {m === "gross" ? (bg ? "Бруто" : "Gross") : bg ? "Чисто (нето)" : "Take-home"}
                   </button>
                 ))}
               </div>

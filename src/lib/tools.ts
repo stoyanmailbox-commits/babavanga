@@ -28,7 +28,7 @@ export const TOOLS = [
   },
   {
     slug: "net-salary",
-    title: { bg: "Колко остава на ръка от заплатата?", en: "How much of my pay do I take home?" },
+    title: { bg: "Колко остава чисто (нето) от заплатата?", en: "How much of my pay do I take home?" },
     lead: { bg: "От бруто към нето и обратно: осигуровки, данък и колко струвате на работодателя.", en: "From gross to net and back: contributions, tax and what you cost the employer." },
     short: { bg: "Бруто и нето", en: "Gross and net" },
   },
