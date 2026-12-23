@@ -89,6 +89,7 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
         lines={lines}
         active={active}
         onActive={setActive}
+        peakWord={bg ? "най-заможните" : "best off"}
         readLine={(id, i) => {
           const c = europe.find((x) => x.code === (id === "one" ? picked : id));
           return c ? <span className="flex items-center gap-1.5"><Flag code={c.code} className="size-4" />{placeName(c.code, lang)}: €{fmt(there(c, i === you && share !== null ? share : (i + 0.5) / 100), lang)}</span> : null;
@@ -101,7 +102,7 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
           { at: 0.5 - 1e-9, label: bg ? "средата" : "middle", wide: true },
           { at: 1, label: bg ? "най-заможните" : "best off" },
         ]}
-        height={240}
+        height={picked ? 360 : 240}
         label={bg ? "Сто души, подредени по доход на домакинството" : "A hundred people lined up by household income"}
       />
       <p className="t-small measure text-ink-muted">

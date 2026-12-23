@@ -104,6 +104,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         readLine={lineLabel}
         active={active}
         onActive={setActive}
+        peakWord={bg ? "най-високо" : "highest"}
         you={you}
         onPick={(i) => setGross(values[i])}
         read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
@@ -113,7 +114,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
           { at: avgAt, label: bg ? "средна" : "average" },
           { at: 1, label: bg ? "най-високо" : "highest" },
         ]}
-        height={full ? 260 : 210}
+        height={(full ? 260 : 210) + (picked ? 120 : 0)}
         label={bg ? "Сто работещи, подредени по заплата от най-ниската към най-високата" : "A hundred workers lined up by pay, from lowest to highest"}
       />
       <div className="measure t-small space-y-2 text-ink-muted">

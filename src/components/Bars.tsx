@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { labelRoom, placeBeads } from "@/lib/beads";
+import { labelRoom, ownRoom, placeBeads } from "@/lib/beads";
 
 /** Another hundred people drawn as a line over the bars. */
 export type Line = { id: string; values: number[]; /** the one to read; the rest are drawn thin */ main: boolean; /** picture put on the line when there are many, and its name */ bead?: { icon: React.ReactNode; name: string } };
@@ -11,7 +11,7 @@ export type Mark = { at: number; label: string; /** left out on phones, where la
  * A row of thin bars, one per hundredth of the people (or per age), with the reader's
  * own bar picked out in ink. Point at a bar to read it; click or drag to move yourself.
  */
-export function Bars({ values, you, onPick, read, marks = [], label, height = 200, dim = "above", lines = [], peaks = false, readLine, active = null, onActive }: {
+export function Bars({ values, you, onPick, read, marks = [], label, height = 200, dim = "above", lines = [], peaks = false, readLine, active = null, onActive, peakWord }: {
   values: number[];
   you: number | null;
   onPick?: (i: number) => void;
@@ -23,35 +23,45 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
   /** which side of the reader is drawn paler */
   dim?: "above" | "none";
   lines?: Line[];
-  /** the lines have their highest point anywhere, not at the right end: make room for all of it */
+  /** the lines rise and fall instead of only rising, so their label needs a background where a line may cross it */
   peaks?: boolean;
   /** label of a line at a bar */
   readLine?: (id: string, i: number) => React.ReactNode;
   /** the line picked out of many */
   active?: string | null;
   onActive?: (id: string | null) => void;
+  /** for lines that rise to the right: word before the value at their end */
+  peakWord?: string;
 }) {
   const [over, setOver] = useState<number | null>(null);
   const n = values.length;
-  // a richer line sets the scale, but not with its few highest paid: it runs off the top instead of flattening the bars
-  const max = Math.max(...values, ...lines.map((l) => (peaks ? Math.max(...l.values) : l.values[Math.floor((n - 1) * (l.main ? 0.88 : 0.6))])));
   const many = lines.some((l) => l.bead);
+  // one line is shown to its very top; among many, the richest few run off so that the rest stay apart
+  const max = Math.max(...values, ...lines.map((l) => (many ? l.values[Math.floor((n - 1) * (l.main ? 0.88 : 0.6))] : Math.max(...l.values))));
   const main = lines.find((l) => l.id === active) ?? lines.find((l) => l.main);
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useEffect(() => {
-    if (!many || !box.current) return;
+    if (!box.current) return;
     const watch = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
     watch.observe(box.current);
     return () => watch.disconnect();
-  }, [many]);
+  }, []);
+  /** how high the label over bar `i` sits, in % of the chart: clear of every bar it covers, and of a single line that passes just above them */
+  const clear = (i: number) => {
+    const p = (i + 0.5) / n, wide = size.w ? ((read(i).length * 8.5) / size.w) * n : 0;
+    const top = (v: number[]) => (Math.max(...v.slice(Math.max(0, Math.floor(i - wide * p)), Math.ceil(i + wide * (1 - p)) + 1)) / max) * 100;
+    const bars = top(values), line = !many && main ? top(main.values) : 0;
+    return line > bars && size.h && ((main!.values[i] / max) * 100 - bars) * size.h < 3400 ? line : bars;
+  };
+  const youClear = many && you !== null ? clear(you) : 0;
   const bead = size.w < 640 ? 20 : 28;
   const beads = useMemo(() => {
     if (!many) return [];
     const ys = (l: Line) => l.values.map((v) => (1 - v / max) * size.h);
     const first = lines.find((l) => l.main);
-    return placeBeads(lines.map((l) => ({ id: l.id, ys: ys(l) })), size.w, size.h, bead, first && you !== null ? labelRoom(you, ys(first)[you], n, size.w) : []);
-  }, [many, lines, max, size, bead, you, n]);
+    return placeBeads(lines.map((l) => ({ id: l.id, ys: ys(l) })), size.w, size.h, bead, first && you !== null ? [...labelRoom(you, ys(first)[you], n, size.w), ownRoom(you, (1 - youClear / 100) * size.h, n, size.w)] : []);
+  }, [many, lines, max, size, bead, you, youClear, n]);
   /** the line under the pointer, if one is close */
   const lineAt = (e: React.PointerEvent<HTMLDivElement>, i: number) => {
     const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
@@ -70,15 +80,8 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
     return { left: `${p}%`, transform: `translateX(-${p}%)` };
   };
   return (
-    <div className="select-none">
-      <div className="relative h-6 text-sm font-bold" aria-hidden>
-        {shown !== null && (
-          <span className={`glide absolute whitespace-nowrap ${over !== null && over !== you ? "text-ink-muted" : ""}`} style={side(shown)}>
-            {read(shown)}
-          </span>
-        )}
-      </div>
-      <div className="relative">
+    <div className="flow-root select-none">
+      <div className={`relative ${lines.length ? "mt-9" : "mt-7"}`}>
       <div
         ref={box}
         role="img"
@@ -115,11 +118,24 @@ export function Bars({ values, you, onPick, read, marks = [], label, height = 20
             ))}
           </svg>
         )}
+        {shown !== null && (
+          <span className={`glide pointer-events-none absolute z-20 whitespace-nowrap text-sm font-bold ${many ? "rounded-full bg-bg px-1.5" : ""} ${over !== null && over !== you ? "text-ink-muted" : ""}`} style={{ ...side(shown), bottom: `calc(${clear(shown).toFixed(2)}% + 6px)` }} aria-hidden>
+            {read(shown)}
+          </span>
+        )}
+        {/* the top of the line; at the last bars its own label already says it */}
+        {main && readLine && peakWord && (shown === null || shown < n - 3) && (
+          <span className="pointer-events-none absolute -top-7 right-0 flex items-center gap-1.5 whitespace-nowrap text-sm font-bold" aria-hidden>
+            <span className="font-normal text-ink-muted">{peakWord}</span>
+            {readLine(main.id, n - 1)}
+            {main.values[n - 1] > max && <span>↑</span>}
+          </span>
+        )}
         {main && shown !== null && (
           <>
             {main.values[shown] <= max && <span className="glide pointer-events-none absolute size-3 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-bg bg-series-2" style={{ left: `${(((shown + 0.5) / n) * 100).toFixed(2)}%`, bottom: `${((main.values[shown] / max) * 100).toFixed(2)}%` }} aria-hidden />}
             {readLine && (
-              <span className={`glide pointer-events-none absolute z-20 whitespace-nowrap px-2 py-0.5 text-sm font-bold ${many || peaks ? "rounded-full bg-bg shadow-[0_0_0_1px_var(--line)]" : ""}`} style={{ left: side(shown).left, /* pay only rises to the right, so the label sits to the left, clear of the line */ transform: `translateX(-${Math.min(100, ((shown + 0.5) / n) * 220).toFixed(1)}%)`, bottom: `min(calc(${((main.values[shown] / max) * 100).toFixed(2)}% + 12px), calc(100% - 26px))` }} aria-hidden>
+              <span className={`glide pointer-events-none absolute z-20 whitespace-nowrap px-2 py-0.5 text-sm font-bold ${many || peaks ? "rounded-full bg-bg shadow-[0_0_0_1px_var(--line)]" : ""}`} style={{ left: side(shown).left, /* pay only rises to the right, so the label sits to the left, clear of the line */ transform: `translateX(-${Math.min(100, ((shown + 0.5) / n) * 220).toFixed(1)}%)`, /* never on top of the reader's own label */ bottom: `max(min(calc(${((main.values[shown] / max) * 100).toFixed(2)}% + 12px), calc(100% - 26px)), calc(${clear(shown).toFixed(2)}% + 30px))` }} aria-hidden>
                 {readLine(main.id, shown)}
               </span>
             )}
