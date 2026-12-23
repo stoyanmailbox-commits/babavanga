@@ -23,6 +23,9 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <Link href={`/${lang}/methodology/`} className="underline underline-offset-2">
             {bg ? "Методология" : "Methodology"}
           </Link>
+          <Link href={`/${lang}/terms/`} className="underline underline-offset-2">
+            {bg ? "Условия за ползване" : "Terms of use"}
+          </Link>
           <a href="https://github.com/stoyanmailbox-commits/babavanga" className="underline underline-offset-2">
             {bg ? "Код и данни" : "Code and data"}
           </a>

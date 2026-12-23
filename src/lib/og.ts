@@ -21,6 +21,7 @@ export function shareCard(lang: Locale, path: string): ShareCard {
   const bg = lang === "bg", [head, sub] = path.split("/"), eur = (v: number) => `€${fmt(v, lang)}`;
   if (head === "tools") return { title: sub ? toolBySlug(sub)!.title[lang] : bg ? "Къде сте вие?" : "Where do you stand?" };
   if (head === "methodology") return { title: bg ? "Откъде са числата и как се правят прогнозите" : "Where the numbers come from and how forecasts are made" };
+  if (head === "terms") return { title: bg ? "Условия за ползване" : "Terms of use" };
   if (head === "minimum-wage") {
     const n = minWageNext(), w = n ?? minWageNow(), y = w.from.slice(0, 4);
     return { title: bg ? "Минимална заплата" : "Minimum wage in Bulgaria", big: eur(w.gross), label: bg ? `бруто на месец през ${y} г.` : `gross a month in ${y}` };

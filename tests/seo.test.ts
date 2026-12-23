@@ -5,11 +5,11 @@ import { DISTRICT_PAGES } from "../src/lib/districts";
 import { CITIES } from "../src/lib/cities";
 import { MORE, POPULAR } from "../src/lib/more";
 import { shareCard, shareImage } from "../src/lib/og";
-import { allPages, capSeo, citySeo, districtSeo, gdpSeo, minWageEuropeSeo, sectorsSeo, languages, minWageSeo, townsSeo, wagesEuropeSeo, pageUrl, toolSeo, topicSeo } from "../src/lib/seo";
+import { allPages, capSeo, citySeo, districtSeo, gdpSeo, minWageEuropeSeo, sectorsSeo, languages, termsSeo, minWageSeo, townsSeo, wagesEuropeSeo, pageUrl, toolSeo, topicSeo } from "../src/lib/seo";
 import { TOOLS } from "../src/lib/tools";
 import { topicBySlug, topics } from "../src/lib/topics";
 
-const heads = locales.flatMap((l) => [...topics.map((t) => ({ id: `${l}/${t.slug}`, ...topicSeo(t, l) })), ...TOOLS.map((t) => ({ id: `${l}/tools/${t.slug}`, ...toolSeo(t.slug, l) })), ...DISTRICT_PAGES.map((d) => ({ id: `${l}/regions/${d.slug}`, ...districtSeo(d.code, l) })), ...CITIES.map((c) => ({ id: `${l}/housing/${c.slug}`, ...citySeo(c.slug, l) })), { id: `${l}/minimum-wage`, ...minWageSeo(l) }, { id: `${l}/wages-europe`, ...wagesEuropeSeo(l) }, { id: `${l}/insurance-cap`, ...capSeo(l) }, { id: `${l}/wages-sectors`, ...sectorsSeo(l) }, { id: `${l}/gdp`, ...gdpSeo(l) }, { id: `${l}/minimum-wage-europe`, ...minWageEuropeSeo(l) }, { id: `${l}/municipalities`, ...townsSeo(l) }]);
+const heads = locales.flatMap((l) => [...topics.map((t) => ({ id: `${l}/${t.slug}`, ...topicSeo(t, l) })), ...TOOLS.map((t) => ({ id: `${l}/tools/${t.slug}`, ...toolSeo(t.slug, l) })), ...DISTRICT_PAGES.map((d) => ({ id: `${l}/regions/${d.slug}`, ...districtSeo(d.code, l) })), ...CITIES.map((c) => ({ id: `${l}/housing/${c.slug}`, ...citySeo(c.slug, l) })), { id: `${l}/minimum-wage`, ...minWageSeo(l) }, { id: `${l}/wages-europe`, ...wagesEuropeSeo(l) }, { id: `${l}/insurance-cap`, ...capSeo(l) }, { id: `${l}/wages-sectors`, ...sectorsSeo(l) }, { id: `${l}/gdp`, ...gdpSeo(l) }, { id: `${l}/minimum-wage-europe`, ...minWageEuropeSeo(l) }, { id: `${l}/terms`, ...termsSeo(l) }, { id: `${l}/municipalities`, ...townsSeo(l) }]);
 
 describe("search engine texts", () => {
   it("gives every page a title and description of its own", () => {
@@ -31,7 +31,7 @@ describe("search engine texts", () => {
   it("lists every page once, with both languages", () => {
     const urls = allPages().map((p) => pageUrl(p.lang, p.path));
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls.length).toBe(2 * (topics.length + TOOLS.length + 3 + 28 + CITIES.length + 7));
+    expect(urls.length).toBe(2 * (topics.length + TOOLS.length + 4 + 28 + CITIES.length + 7));
     expect(urls.every((u) => u.endsWith("/"))).toBe(true);
     expect(languages("housing")["x-default"]).toBe(pageUrl("en", "housing"));
   });
