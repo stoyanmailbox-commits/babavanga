@@ -3,13 +3,15 @@ import { useState } from "react";
 import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { FIXED_UNTIL, LATE, plan, required, toMonth, type Sex } from "@/lib/retire";
+import { retireCard } from "@/lib/share";
 import type { PensionAbroad } from "@/lib/abroad";
 import { EU_AVERAGE, inPlace } from "@/lib/europe";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
+import { Share } from "./Share";
 import { Slider } from "./Slider";
 
 /** Birth date and years of contributions → the earliest retirement date and the years after it. */
-export function RetireTool({ lang, today, left, lifeYear, europe }: { lang: Locale; europe: PensionAbroad; today: string; left: Record<Sex, Record<number, number>>; lifeYear: string }) {
+export function RetireTool({ lang, today, left, both, lifeYear, europe }: { lang: Locale; europe: PensionAbroad; today: string; left: Record<Sex, Record<number, number>>; /** years of life left at each age, women and men together */ both: number[]; lifeYear: string }) {
   const bg = lang === "bg";
   const [year0, month0] = today.split("-").map(Number);
   const now = toMonth(year0, month0 - 1);
@@ -36,6 +38,8 @@ export function RetireTool({ lang, today, left, lifeYear, europe }: { lang: Loca
     const a = Math.floor(p.age / 12), lo = left[sex][a], hi = left[sex][a + 1];
     return lo === undefined ? null : hi === undefined ? lo : lo + (hi - lo) * ((p.age % 12) / 12);
   })();
+  /** false while the opening example is on screen */
+  const own = sex !== "F" || year !== 1985 || month !== 5 || paid !== 17 || gap !== 0;
   const already = p?.at === now;
   const need = p && required(sex, Math.floor(p.at / 12));
   const strip = p && after !== null && [
@@ -110,6 +114,7 @@ export function RetireTool({ lang, today, left, lifeYear, europe }: { lang: Loca
             </>
           )}
         </div>
+        {p && <Share lang={lang} card={retireCard(lang, !own ? null : already ? "now" : { age: Math.floor(p.age / 12), after: both[Math.floor(p.age / 12)] })} />}
         {strip && after !== null && (
           <div className="space-y-4">
             <div className="flex h-10 gap-[2px] overflow-hidden rounded-xl" aria-hidden>

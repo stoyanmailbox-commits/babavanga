@@ -3,8 +3,10 @@ import { useState } from "react";
 import { fmt, periodWords } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { gross, net, type Payroll } from "@/lib/pay";
+import { salaryCard } from "@/lib/share";
 import { taxes } from "@/lib/tax";
 import { Field } from "./Field";
+import { Share } from "./Share";
 
 /** Gross to take-home and back, with every deduction, under today's rules or the ones already passed. */
 export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payroll[]; start: number }) {
@@ -42,7 +44,8 @@ export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payrol
           </div>
         )}
       </div>
-      <div aria-live="polite" className="min-w-0 space-y-5">
+      <div className="min-w-0 space-y-5">
+      <div aria-live="polite" className="space-y-5">
         {t === null || before === null ? (
           <p className="t-h1">{bg ? "Въведете заплата." : "Enter an amount."}</p>
         ) : (
@@ -69,6 +72,8 @@ export function SalaryTool({ lang, rules, start }: { lang: Locale; rules: Payrol
             {before > r.cap && <p className="measure text-ink-muted">{bg ? `Осигуровки се плащат само върху първите €${fmt(r.cap, lang)} от заплатата.` : `Contributions are paid only on the first €${fmt(r.cap, lang)} of pay.`}</p>}
           </>
         )}
+      </div>
+      {t && <Share lang={lang} card={salaryCard(lang, r)} />}
       </div>
     </div>
   );

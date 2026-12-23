@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { fmt } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { generationCard } from "@/lib/share";
 import { Bars } from "../Bars";
 import { Share } from "./Share";
 import { Flag } from "../Flag";
@@ -48,7 +49,7 @@ export function GenerationTool({ lang, year, people, births, left, lifeYear, eur
           {bg ? `${fmt((younger / total) * 100, lang)}% от хората в България са по-млади от вас.` : `${fmt((younger / total) * 100, lang)}% of people in Bulgaria are younger than you.`}
         </p>
       </div>
-      <Share lang={lang} tool="generation" text={bg ? `В България днес живеят ${n(now)} души, родени през ${born} г. А от вашия випуск?` : `${n(now)} people born in ${born} live in Bulgaria today. And your birth year?`} />
+      <Share lang={lang} card={generationCard(lang, younger / total)} />
       <EuropePicker
         lang={lang}
         codes={europe.countries.map((c) => c.code)}

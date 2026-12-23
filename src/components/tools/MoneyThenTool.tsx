@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { LEV } from "@/lib/pay";
+import { moneyCard, readMoney } from "@/lib/share";
 import { Field } from "./Field";
+import { Share } from "./Share";
 
 /** An amount from one month in the prices of another. */
 export function MoneyThenTool({ lang, cpi }: { lang: Locale; cpi: [string, number][] }) {
@@ -12,6 +14,20 @@ export function MoneyThenTool({ lang, cpi }: { lang: Locale; cpi: [string, numbe
   const [lev, setLev] = useState(true);
   const [from, setFrom] = useState(`${Number(last.slice(0, 4)) - 10}-01`);
   const [to, setTo] = useState(last);
+  // a link from someone else reopens their result
+  useEffect(() => {
+    const read = () => {
+      const s = readMoney(location.hash, cpi.map(([p]) => p));
+      if (!s) return;
+      setText(String(s.amount));
+      setLev(s.lev);
+      setFrom(s.from);
+      setTo(s.to);
+    };
+    read();
+    addEventListener("hashchange", read);
+    return () => removeEventListener("hashchange", read);
+  }, [cpi]);
   const n = Number(text.replace(",", ".")), amount = text.trim() !== "" && Number.isFinite(n) && n > 0 ? n : null;
   const at = (p: string) => cpi.find(([x]) => x === p)![1];
   const inLev = lev && from < "2026-01", ratio = at(to) / at(from);
@@ -47,7 +63,8 @@ export function MoneyThenTool({ lang, cpi }: { lang: Locale; cpi: [string, numbe
         {month(bg ? "От" : "From", from, setFrom)}
         {month(bg ? "До" : "To", to, setTo)}
       </div>
-      <div aria-live="polite" className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-6">
+      <div aria-live="polite" className="space-y-4">
         {from >= to ? (
           <p className="t-h1">{bg ? "Изберете по-късен месец в „До“." : "Pick a later month under “To”."}</p>
         ) : now === null || amount === null ? (
@@ -68,6 +85,8 @@ export function MoneyThenTool({ lang, cpi }: { lang: Locale; cpi: [string, numbe
             </p>
           </>
         )}
+      </div>
+      {from < to && amount !== null && <Share lang={lang} card={moneyCard(lang, { amount, lev: inLev, from, to }, ratio)} />}
       </div>
     </div>
   );

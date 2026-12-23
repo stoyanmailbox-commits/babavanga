@@ -5,6 +5,7 @@ import { numberLocale, type Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
 import { EU_AVERAGE, inPlace, netIn } from "@/lib/europe";
 import { payrollRate, taxes } from "@/lib/tax";
+import { taxCard } from "@/lib/share";
 import type { TaxData } from "@/lib/tools";
 import { Bars } from "../Bars";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
@@ -86,20 +87,12 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
                     ? `Това са ${eur(t.total)} от ${eur(t.cost)} на месец. Все едно работите за тях от 1 януари до ${until}.`
                     : `That is ${eur(t.total)} of ${eur(t.cost)} a month, as if you worked for them from 1 January to ${until}.`}
                 </p>
-                <Share
-                  lang={lang}
-                  tool="taxes"
-                  text={
-                    touched
-                      ? bg ? `От това, което работодателят плаща за мен, ${pct(t.rate)} отиват за данъци и осигуровки. А при вас?` : `Of what my employer pays for me, ${pct(t.rate)} goes to taxes and contributions. And for you?`
-                      : bg ? "Каква част от заплатата ви отива за данъци и осигуровки?" : "How much of your pay goes to taxes and contributions?"
-                  }
-                />
               </>
             ) : (
               <p className="t-h1">{bg ? "Въведете заплатата си." : "Enter your pay."}</p>
             )}
           </div>
+          {t && <Share lang={lang} card={taxCard(lang, touched ? t.rate : null)} />}
           {parts && t && (
             <>
               <div className="flex h-10 gap-[2px] overflow-hidden rounded-xl" aria-hidden>

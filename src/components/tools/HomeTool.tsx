@@ -4,8 +4,10 @@ import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { MAX_YEARS, maxHome, type Limits } from "@/lib/loan";
 import { payment } from "@/lib/stats";
+import { homeCard } from "@/lib/share";
 import { inPlace, isAverage } from "@/lib/europe";
 import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
+import { Share } from "./Share";
 import { Slider } from "./Slider";
 
 /** Income and savings → the dearest home within the central bank's limits, now and after they change. */
@@ -17,6 +19,8 @@ export function HomeTool({ lang, rate: average, limits, income: typical, europe 
   const [savings, setSavings] = useState(25000);
   const [years, setYears] = useState(MAX_YEARS);
   const [rate, setRate] = useState(average);
+  /** false while the opening example is on screen */
+  const own = income !== typical || savings !== 25000 || debts > 0;
   const who = { income, debts, savings, rate, years };
   const now = maxHome(who, limits.now);
   const next = limits.next && maxHome(who, limits.next);
@@ -61,6 +65,7 @@ export function HomeTool({ lang, rate: average, limits, income: typical, europe 
               </p>
             )}
           </div>
+          {now.loan > 0 && <Share lang={lang} card={homeCard(lang, own ? { years: now.home / (income * 12), loan: now.loan / now.home } : null)} />}
           {now.loan > 0 && (
             <div className="space-y-5">
               {rows.map(({ l, r }, i) => (

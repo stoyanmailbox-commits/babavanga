@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { fmt } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { shareBelow, valueAt, type Points } from "@/lib/pay";
+import { householdCard } from "@/lib/share";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
 import type { IncomeAbroad } from "@/lib/abroad";
@@ -10,6 +11,7 @@ import { EU_AVERAGE, against, inPlace, placeName } from "@/lib/europe";
 import { EuropeCards, EuropeRanking, type Picked } from "./Europe";
 import { Field } from "./Field";
 import { MoneyPicker } from "./PayEurope";
+import { Share } from "./Share";
 
 /** OECD-modified scale, the one behind the official figures. */
 const scale = (adults: number, kids: number) => 1 + 0.5 * (adults - 1) + 0.3 * kids;
@@ -17,6 +19,12 @@ const scale = (adults: number, kids: number) => 1 + 0.5 * (adults - 1) + 0.3 * k
 export function HouseholdTool({ lang, points, income: typical, europe }: { lang: Locale; europe: IncomeAbroad[]; /** two typical take-home pays */ income: number; points: Points }) {
   const bg = lang === "bg";
   const [text, setText] = useState(String(typical));
+  /** false while the opening example is on screen */
+  const [own, setOwn] = useState(false);
+  const typed = (v: string) => {
+    setText(v);
+    setOwn(true);
+  };
   const [adults, setAdults] = useState(2);
   const [kids, setKids] = useState(1);
   const [picked, setPicked] = useState<Picked>(EU_AVERAGE);
@@ -59,10 +67,11 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
     <div className="space-y-10">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-14">
         <div className="space-y-5">
-          <Field label={bg ? "Всички доходи на дома за месец, чисто (нето)" : "Everything the household takes home in a month"} value={text} onChange={setText} prefix="€" />
+          <Field label={bg ? "Всички доходи на дома за месец, чисто (нето)" : "Everything the household takes home in a month"} value={text} onChange={typed} prefix="€" />
           {step(bg ? "Хора над 14 години" : "People aged 14 and over", adults, setAdults, 1)}
           {step(bg ? "Деца до 14 години" : "Children under 14", kids, setKids, 0)}
         </div>
+        <div className="space-y-5">
         <div className="space-y-3" aria-live="polite">
           <p className="t-h1 text-balance">
             {you === null || share === null
@@ -82,6 +91,8 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
             </p>
           )}
         </div>
+        {you !== null && <Share lang={lang} card={householdCard(lang, own ? you : null)} />}
+        </div>
       </div>
       <MoneyPicker lang={lang} codes={europe.map((c) => c.code)} picked={picked} onPick={pick} real={real} onReal={setReal} />
       <Bars
@@ -95,7 +106,7 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
           return c ? <span className="flex items-center gap-1.5"><Flag code={c.code} className="size-4" />{placeName(c.code, lang)}: €{fmt(there(c, i === you && share !== null ? share : (i + 0.5) / 100), lang)}</span> : null;
         }}
         you={you}
-        onPick={(i) => setText(String(Math.round(values[i] * s)))}
+        onPick={(i) => typed(String(Math.round(values[i] * s)))}
         read={(i) => `${i === you ? (bg ? "Вие: " : "You: ") : ""}€${fmt(i === you && income !== null ? income / s : values[i], lang)}`}
         marks={[
           { at: shareBelow(points, line * 12), label: bg ? "линия на бедност" : "poverty line" },
