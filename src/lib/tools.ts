@@ -1,6 +1,7 @@
 // Build-time data for the calculators: small plain objects handed to client components.
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
+import { EU, EU_AVERAGE, type Country } from "./europe";
 import { limitsIn } from "./loan";
 import { BUILD_MONTH, PAYROLL, net, payPoints, type PaySurvey, type Points, valueAt } from "./pay";
 import { formatPeriod } from "./format";
@@ -13,7 +14,7 @@ export const TOOLS = [
   {
     slug: "pay",
     title: { bg: "Къде съм със заплатата си?", en: "Where does my pay put me?" },
-    lead: { bg: "Въведете заплатата си и вижте колко от сто работещи получават по-малко.", en: "Enter your pay and see how many workers in a hundred earn less." },
+    lead: { bg: "Въведете заплатата си и вижте колко от сто работещи получават по-малко, у нас и в целия ЕС.", en: "Enter your pay and see how many workers in a hundred earn less, here and across the EU." },
     /** short label for the menu */
     short: { bg: "Заплатата ми", en: "My pay" },
   },
@@ -105,6 +106,7 @@ export type PayData = {
   minWage: number;
   /** averages of groups in today's money (survey averages × wage growth) */
   groups: { education: Payload[]; sex: Payload[] };
+  europe: Country[];
   sectors: Payload[];
   districts: Payload[];
   /** method applied to the 2018 survey, against what the 2022 survey then found */
@@ -147,6 +149,7 @@ export function payData(lang: Locale): PayData {
       education: [group("ED0-2", bg ? "Основно или по-ниско" : "Lower secondary or less"), group("ED3_4", bg ? "Средно" : "Upper secondary"), group("ED5-8", bg ? "Висше" : "Degree")],
       sex: [group("F", bg ? "Жени" : "Women"), group("M", bg ? "Мъже" : "Men")],
     },
+    europe: europeData().countries,
     sectors: options(table("wage-sector")),
     districts: options(table("wage-district")),
     check: {
@@ -163,6 +166,42 @@ export function payData(lang: Locale): PayData {
 
 /** A couple on typical pay: what the two take home in a month, to the nearest 10 €. */
 export const typicalCouple = () => Math.round((2 * net(payData("bg").typical)) / 10) * 10;
+
+const CURRENCY: Record<string, string> = { CZ: "CZK", DK: "DKK", HU: "HUF", PL: "PLN", RO: "RON", SE: "SEK" };
+
+/** Full-time pay in every EU country and the EU as a whole, moved from the survey to the latest quarter. Bulgaria is left out: it has better data of its own. */
+export function europeData(): { countries: Country[]; quarter: string; surveyYear: string; taxYear: string; priceYear: string; /** countries without a figure for that quarter, and their last one */ behind: { code: string; last: string }[] } {
+  const pay = table("pay-eu"), index = table("pay-eu-growth"), fx = table("fx-quarter"), tax = table("pay-eu-tax"), prices = table("price-levels");
+  const [surveyYear, taxYear, priceYear] = [pay, tax, prices].map((t) => t.periods.at(-1)!);
+  const codes = Object.keys(EU).filter((c) => c !== "BG");
+  const row = (c: string) => index.rows.find((r) => r.code === c)!.values;
+  // most countries report for the newest quarter; one that has fallen behind is carried on with the EU's growth
+  const quarter = index.periods.findLast((q) => row(EU_AVERAGE)[q] !== undefined && codes.filter((c) => row(c)[q] !== undefined).length >= codes.length * 0.8 && fx.rows.every((r) => r.values[q] !== undefined))!;
+  const wage = (c: string, q: string) => {
+    const own = row(c);
+    if (own[q] !== undefined) return own[q];
+    const last = index.periods.findLast((p) => p < q && own[p] !== undefined)!;
+    return (own[last] * cell(index, EU_AVERAGE, q)) / cell(index, EU_AVERAGE, last);
+  };
+  const behind = codes.filter((c) => row(c)[quarter] === undefined).map((code) => ({ code, last: index.periods.findLast((p) => p < quarter && row(code)[p] !== undefined)! }));
+  /** wages in euro, as an index */
+  const level = (c: string, q: string) => wage(c, q) / (CURRENCY[c] ? cell(fx, CURRENCY[c], q) : 1);
+  const countries = codes.map((code): Country => {
+    const growth = level(code, quarter) / level(code, `${surveyYear}-Q4`);
+    const year = [1, 2, 3, 4].map((q) => level(code, `${taxYear}-Q${q}`)).reduce((a, b) => a + b) / 4;
+    // tax brackets follow wages, so the cases move with them
+    const taxGrowth = level(code, quarter) / year / 12;
+    const at = (m: string) => cell(pay, `${code}_${m}`, surveyYear) * growth;
+    return {
+      code,
+      points: [{ share: 0.1, value: at("D1") }, { share: 0.5, value: at("MED") }, { share: 0.9, value: at("D9") }],
+      average: at("MEAN"),
+      worth: cell(prices, "BG", priceYear) / cell(prices, code, priceYear),
+      tax: [50, 67, 80, 100, 125, 167].map((n) => ({ gross: cell(tax, `${code}_GRS_${n}`, taxYear) * taxGrowth, net: cell(tax, `${code}_NET_${n}`, taxYear) * taxGrowth })),
+    };
+  });
+  return { countries, quarter, surveyYear, taxYear, priceYear, behind };
+}
 
 export type TaxData = { points: Points; typical: number; cap: number; budgetYear: string; /** largest first; shares add up to 1 */ budget: { name: string; share: number }[] };
 

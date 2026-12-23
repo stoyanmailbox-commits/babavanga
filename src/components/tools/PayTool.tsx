@@ -5,7 +5,10 @@ import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
 import type { PayData, Payload } from "@/lib/tools";
+import { EU, EU_AVERAGE } from "@/lib/europe";
 import { Bars } from "../Bars";
+import { Flag } from "../Flag";
+import { EuropePicker, EuropeResult, seen, type Picked } from "./PayEurope";
 import { usePay } from "./usePay";
 
 /** Workers in a hundred who earn less, 0–99. */
@@ -15,6 +18,8 @@ const rank = (share: number) => Math.max(0, Math.min(99, Math.floor(share * 100)
 export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayData; full?: boolean }) {
   const bg = lang === "bg";
   const { text, setText, mode, switchTo, amount, setGross } = usePay(data.typical);
+  const [picked, setPicked] = useState<Picked>(full ? EU_AVERAGE : null);
+  const [real, setReal] = useState(false);
   const payId = useId();
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(data.points, (i + 0.5) / 100)), [data.points]);
   const share = amount === null ? null : shareBelow(data.points, amount);
@@ -22,6 +27,16 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
   const median = valueAt(data.points, 0.5), avgAt = shareBelow(data.points, data.average);
   const show = (v: number) => (mode === "net" ? net(v) : v);
   const eur = (v: number) => `€${fmt(show(v), lang)}`;
+  // the bars stay in the reader's own units, so a country's line is drawn on the same scale
+  const bars = useMemo(() => (mode === "net" ? values.map(net) : values), [values, mode]);
+  const lines = useMemo(() => {
+    const drawn = picked === null ? [] : picked === "ALL" ? data.europe : data.europe.filter((c) => c.code === picked);
+    return drawn.map((c) => ({ id: picked === "ALL" ? c.code : "one", main: picked !== "ALL" || c.code === EU_AVERAGE, values: Array.from({ length: 100 }, (_, i) => seen(c, valueAt(c.points, (i + 0.5) / 100), mode, real)) }));
+  }, [data.europe, picked, mode, real]);
+  const main = lines.find((l) => l.main), mainCode = picked === "ALL" ? EU_AVERAGE : picked;
+  const country = data.europe.find((c) => c.code === mainCode);
+  // on the reader's own bar the exact place, elsewhere the middle of the bar
+  const thereAt = (i: number) => (country && i === you && share !== null ? seen(country, valueAt(country.points, share), mode, real) : main!.values[i]);
 
   const verdict =
     share === null || amount === null
@@ -72,19 +87,26 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
       </div>
 
       <Bars
-        values={values}
+        values={bars}
+        lines={lines}
+        readLine={(i) => mainCode && main && <span className="flex items-center gap-1.5"><Flag code={mainCode} className="size-4" />{EU[mainCode][lang]}: €{fmt(thereAt(i), lang)}</span>}
         you={you}
         onPick={(i) => setGross(values[i])}
         read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
         marks={[
-          { at: 0, label: bg ? "най-ниско платените" : "lowest paid" },
-          { at: 0.5 - 1e-9, label: bg ? "средата" : "middle" },
+          { at: 0, label: bg ? "най-ниско" : "lowest" },
+          { at: 0.5, label: bg ? "средата" : "middle", wide: true },
           { at: avgAt, label: bg ? "средната заплата" : "average wage" },
           { at: 1, label: bg ? "най-високо" : "highest" },
         ]}
         height={full ? 260 : 210}
         label={bg ? "Сто работещи, подредени по заплата от най-ниската към най-високата" : "A hundred workers lined up by pay, from lowest to highest"}
       />
+
+      <div className="space-y-7">
+        <EuropePicker lang={lang} countries={data.europe} picked={picked} onPick={setPicked} real={real} onReal={setReal} />
+        {picked && amount !== null && share !== null && <EuropeResult lang={lang} countries={data.europe} picked={picked} onPick={setPicked} amount={amount} share={share} average={data.average} mode={mode} real={real} />}
+      </div>
 
       {full ? (
         <Details lang={lang} data={data} amount={amount} share={share} show={show} />

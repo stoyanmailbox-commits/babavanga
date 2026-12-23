@@ -207,6 +207,8 @@ Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Eu
   | `income-cutoffs` | Household income cut-offs | Filter with `statinfo=TC`; the 2025 survey reflects 2024 incomes |
   | `price-groups` | Consumer prices for 22 groups that together make up the whole basket, last 61 months | NSI Infostat 2791 first, Eurostat `prc_hicp_minr` as the backup |
   | `price-weights` | Weights of the same groups, latest year | Eurostat `prc_hicp_iw`; must add up to 1,000 |
+  | `pay-eu`, `pay-eu-growth`, `fx-quarter` | Full-time pay in each EU country (2022 survey), hourly wage growth and exchange rates since | Moves the survey to the latest quarter; a country that stops reporting is carried on with EU growth |
+  | `pay-eu-tax`, `price-levels` | Gross and net pay at six pay levels; price levels | Take-home pay and purchasing power abroad |
   | `age-structure`, `life-table` | People by age; years of life left | |
   | `life-table-sex` | Years of life left at 60 to 80, by sex | For the retirement tool |
 

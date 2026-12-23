@@ -5,10 +5,11 @@ import { infostatSource, namedMonth } from "../../lib/nsiFirst";
 import { hasTable, writeTable } from "../../lib/store";
 import type { Table } from "../../../src/lib/series";
 import type { L10n } from "../../../src/lib/i18n";
+import { EU } from "../../../src/lib/europe";
 
 /** Tables behind the calculators: how pay, household income and ages are spread. */
 type Part = { dataset: string; filters: Record<string, string | string[]>; row: (key: Record<string, string>) => string | null };
-type Def = { id: string; title: L10n; unit: L10n; notes?: L10n; parts: Part[]; expect: number };
+type Def = { /** Eurostat with NSI unless set */ by?: L10n; id: string; title: L10n; unit: L10n; notes?: L10n; parts: Part[]; expect: number };
 
 const same = (s: string): L10n => ({ bg: s, en: s });
 const PAY_NOTE = {
@@ -16,7 +17,60 @@ const PAY_NOTE = {
   en: "Employees outside public administration, firms of every size, October.",
 };
 
+const EUROSTAT: L10n = { bg: "Евростат", en: "Eurostat" };
+const GEO = Object.keys(EU);
+/** Currencies of the EU countries outside the euro in the quarters we compare. */
+const CURRENCIES = ["CZK", "DKK", "HUF", "PLN", "RON", "SEK"];
+/** The pay survey is for October 2022: growth is counted from that quarter. */
+const SURVEY_QUARTER = "2022-Q4";
+
+/** Pay across the EU, for the "where does my pay put me" tool. */
+const EUROPE: Def[] = [
+  {
+    id: "pay-eu",
+    by: EUROSTAT,
+    title: { bg: "Заплатите в ЕС, пълен работен ден", en: "Full-time pay in the EU" },
+    unit: { bg: "€ на месец, бруто", en: "€ a month, gross" },
+    notes: PAY_NOTE,
+    parts: [{ dataset: "earn_ses_monthly", filters: { geo: GEO, lastTimePeriod: "1", nace_r2: "B-S_X_O", isco08: "TOTAL", age: "TOTAL", sex: "T", worktime: "FT", indic_se: ["D1_E_EUR", "MED_E_EUR", "D9_E_EUR", "MEAN_E_EUR"] }, row: (k) => `${k.geo}_${k.indic_se.split("_")[0]}` }],
+    expect: GEO.length * 4,
+  },
+  {
+    id: "pay-eu-growth",
+    by: EUROSTAT,
+    title: { bg: "Заплати за час в ЕС", en: "Hourly wages in the EU" },
+    unit: { bg: "индекс в национална валута, 2020 = 100", en: "index in national currency, 2020 = 100" },
+    parts: [{ dataset: "lc_lci_r2_q", filters: { geo: GEO, sinceTimePeriod: SURVEY_QUARTER, nace_r2: "B-S", lcstruct: "D11", s_adj: "SCA", unit: "I20" }, row: (k) => k.geo }],
+    expect: GEO.length,
+  },
+  {
+    id: "pay-eu-tax",
+    by: EUROSTAT,
+    title: { bg: "Бруто и нето в ЕС при различна заплата", en: "Gross and net pay in the EU at different pay" },
+    unit: { bg: "€ на година, човек без деца", en: "€ a year, single without children" },
+    parts: [{ dataset: "earn_nt_net", filters: { geo: GEO, lastTimePeriod: "1", currency: "EUR", estruct: ["GRS", "NET"], ecase: [50, 67, 80, 100, 125, 167].map((n) => `P1_NCH_AW${n}`) }, row: (k) => `${k.geo}_${k.estruct}_${k.ecase.replace("P1_NCH_AW", "")}` }],
+    expect: GEO.length * 12,
+  },
+  {
+    id: "price-levels",
+    by: EUROSTAT,
+    title: { bg: "Равнище на цените за домакинствата в ЕС", en: "Price levels for households in the EU" },
+    unit: { bg: "ЕС = 100", en: "EU = 100" },
+    parts: [{ dataset: "prc_ppp_ind_1", filters: { geo: GEO, lastTimePeriod: "1", indic_ppp: "PLI_EU27_2020", ppp_cat18: "E011" }, row: (k) => k.geo }],
+    expect: GEO.length,
+  },
+  {
+    id: "fx-quarter",
+    by: EUROSTAT,
+    title: { bg: "Валутни курсове", en: "Exchange rates" },
+    unit: { bg: "национална валута за 1 €", en: "national currency per €1" },
+    parts: [{ dataset: "ert_bil_eur_q", filters: { sinceTimePeriod: SURVEY_QUARTER, statinfo: "AVG", currency: CURRENCIES }, row: (k) => k.currency }],
+    expect: CURRENCIES.length,
+  },
+];
+
 const DEFS: Def[] = [
+  ...EUROPE,
   {
     // P10, median and P90 in euro, plus the low-pay line (two thirds of the median) with the share below it
     id: "pay-spread",
@@ -107,7 +161,7 @@ async function build(d: Def): Promise<string[]> {
       title: d.title,
       unit: d.unit,
       ...(d.notes ? { notes: d.notes } : {}),
-      source: { name: { bg: "Евростат / НСИ", en: "Eurostat / NSI" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${d.parts[0].dataset}/default/table`, dataset: [...new Set(d.parts.map((p) => p.dataset))].join(", ") },
+      source: { name: d.by ?? { bg: "Евростат / НСИ", en: "Eurostat / NSI" }, url: `https://ec.europa.eu/eurostat/databrowser/view/${d.parts[0].dataset}/default/table`, dataset: [...new Set(d.parts.map((p) => p.dataset))].join(", ") },
       fetchedAt: new Date().toISOString(),
       periods,
       rows: [...rows].map(([code, v]) => ({ code, name: same(code), values: Object.fromEntries(periods.filter((p) => v[p] !== undefined).map((p) => [p, v[p]])) })),

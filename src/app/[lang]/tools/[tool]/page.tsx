@@ -17,7 +17,8 @@ import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
 import { PAYROLL } from "@/lib/pay";
 import { getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
-import { BUDGET, TOOLS, districtData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
+import { EU } from "@/lib/europe";
+import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -70,6 +71,8 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
   pay(lang) {
     const bg = lang === "bg";
     const d = payData(lang);
+    const e = europeData();
+    const behind = e.behind.map((b) => `${EU[b.code][lang]} (${formatPeriod(b.last, lang)})`).join(", ");
     const check = d.check.rows.map((r) => `${r.label} €${fmt(r.estimate, lang)} (${bg ? "измерено" : "measured"} €${fmt(r.actual, lang)})`).join("; ");
     return {
       body: <PayTool lang={lang} data={d} full />,
@@ -85,6 +88,12 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           <p>
             „На ръка“ е за обикновен трудов договор, родени след 1959 г.: {fmt(PAYROLL.employee * 100, lang, 2)}% осигуровки до €{fmt(PAYROLL.cap, lang)} месечно и 10% данък, без облекчения (правила от {formatPeriod(PAYROLL.from, lang)}).
           </p>
+          <p>
+            За останалите държави от ЕС взимаме същото изследване от октомври {e.surveyYear} г. (<Ref set="earn_ses_monthly">Евростат</Ref>), само за пълен работен ден, защото на Запад много хора работят на непълен. Преместваме го до {formatPeriod(e.quarter, lang)} с ръста на заплатите за час (<Ref set="lc_lci_r2_q">Евростат</Ref>) и валутния курс.{behind && ` Последни данни с по-стара дата, продължени с ръста за целия ЕС: ${behind}.`} Известни са само три точки на държава, затова в двата края на редицата оценката е груба.
+          </p>
+          <p>
+            „На ръка“ навън е за човек без деца по данъците през {e.taxYear} г. (<Ref set="earn_nt_net">Евростат</Ref>). „Според цените“ превръща сумите с разликата в цените за домакинствата през {e.priceYear} г. (<Ref set="prc_ppp_ind_1">Евростат</Ref>). Тя е средна за страната: в големите градове, най-вече за наем, животът е по-скъп.
+          </p>
         </>
       ) : (
         <>
@@ -97,6 +106,12 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           <p>The survey includes full-time and part-time workers, without public administration. Averages by education come from it, updated the same way. Averages by sector and district come from monthly wage statistics, over the last three months.</p>
           <p>
             Take-home pay assumes a standard contract for someone born after 1959: {fmt(PAYROLL.employee * 100, lang, 2)}% contributions up to €{fmt(PAYROLL.cap, lang)} a month and 10% tax, no reliefs (rules from {formatPeriod(PAYROLL.from, lang)}).
+          </p>
+          <p>
+            For the other EU countries we take the same survey of October {e.surveyYear} (<Ref set="earn_ses_monthly">Eurostat</Ref>), full-time workers only, because in the West many people work part-time. We move it to {formatPeriod(e.quarter, lang)} with the growth of hourly wages (<Ref set="lc_lci_r2_q">Eurostat</Ref>) and the exchange rate.{behind && ` Latest figures of an older date, carried on with growth in the whole EU: ${behind}.`} Only three points per country are known, so at both ends of the line the estimate is rough.
+          </p>
+          <p>
+            Take-home pay abroad is for a single person without children under {e.taxYear} taxes (<Ref set="earn_nt_net">Eurostat</Ref>). “By what it buys” converts the sums with the difference in household prices in {e.priceYear} (<Ref set="prc_ppp_ind_1">Eurostat</Ref>). That is a country average: large cities, rents above all, cost more.
           </p>
         </>
       ),
