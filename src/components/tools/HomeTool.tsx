@@ -4,10 +4,12 @@ import { fmt, formatPeriod } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { MAX_YEARS, maxHome, type Limits } from "@/lib/loan";
 import { payment } from "@/lib/stats";
+import { inPlace, isAverage } from "@/lib/europe";
+import { EuropeCards, EuropePicker, EuropeRanking, type Picked } from "./Europe";
 import { Slider } from "./Slider";
 
 /** Income and savings → the dearest home within the central bank's limits, now and after they change. */
-export function HomeTool({ lang, rate: average, limits, income: typical }: { lang: Locale; rate: number; /** two typical take-home pays */ income: number; limits: { now: Limits; next?: Limits } }) {
+export function HomeTool({ lang, rate: average, limits, income: typical, europe }: { lang: Locale; /** average rates elsewhere in the euro area */ europe: { code: string; rate: number }[]; rate: number; /** two typical take-home pays */ income: number; limits: { now: Limits; next?: Limits } }) {
   const bg = lang === "bg";
   const [income, setIncome] = useState(typical);
   const [debts, setDebts] = useState(0);
@@ -116,6 +118,70 @@ export function HomeTool({ lang, rate: average, limits, income: typical }: { lan
           <p className="t-small measure text-ink-muted">{bg ? "При плаваща лихва вноската се мени през целия срок. Правилата гледат само вноската в началото." : "With a variable rate the payment changes throughout the term. The rules look only at the payment at the start."}</p>
         </section>
       )}
+      {now.loan > 0 && <HomeEurope lang={lang} europe={europe} loan={now.loan} years={years} rate={rate} average={average} />}
     </div>
+  );
+}
+
+/** The same loan at the interest rates of other euro-area countries. */
+function HomeEurope({ lang, europe, loan, years, rate, average }: { lang: Locale; europe: { code: string; rate: number }[]; loan: number; years: number; /** the reader's */ rate: number; /** Bulgaria's */ average: number }) {
+  const bg = lang === "bg";
+  const [picked, setPicked] = useState<Picked>("EA");
+  const eur = (v: number) => `€${fmt(v, lang)}`;
+  const pay = (r: number) => payment(loan, r, years), interest = (r: number) => pay(r) * years * 12 - loan;
+  const mine = pay(rate);
+  const c = europe.find((x) => x.code === picked);
+  const place = c && inPlace(c.code, lang);
+  const rows = europe.map((x) => ({ code: x.code, v: pay(x.rate) }));
+  const countries = rows.filter((r) => !isAverage(r.code)), dearer = countries.filter((r) => r.v > mine).length;
+  const more = (d: number, unit: string) => (Math.abs(d) < 0.5 ? (bg ? "колкото вашата" : "the same as yours") : bg ? `с ${eur(Math.abs(d))} ${d > 0 ? "повече" : "по-малко"} ${unit}` : `${eur(Math.abs(d))} ${d > 0 ? "more" : "less"} ${unit}`);
+  return (
+    <section className="space-y-8 border-t border-line pt-10">
+      <EuropePicker
+        lang={lang}
+        codes={europe.map((x) => x.code)}
+        picked={picked}
+        onPick={setPicked}
+        title={bg ? "Същият кредит в друга държава" : "The same loan in another country"}
+        hint={bg ? `Вашият кредит от ${eur(Math.floor(loan / 100) * 100)} за ${years} години, но със средната лихва в другата държава. Само държавите с евро.` : `Your loan of ${eur(Math.floor(loan / 100) * 100)} over ${years} years, at the other country's average rate. Euro countries only.`}
+      />
+      {picked === "ALL" && (
+        <EuropeRanking
+          lang={lang}
+          title={bg ? `В ${dearer} от другите ${countries.length} държави вноската би била по-висока` : `In ${dearer} of the ${countries.length} other countries the payment would be higher`}
+          text={bg ? "Месечна вноска за същия кредит и срок при средната лихва във всяка държава." : "Monthly payment on the same loan and term at each country's average rate."}
+          rows={rows}
+          mine={mine}
+          show={eur}
+          onPick={setPicked}
+        />
+      )}
+      {c && (
+        <EuropeCards
+          cards={[
+            {
+              title: bg ? `Лихвата ${place}` : `The rate ${place}`,
+              big: `${fmt(c.rate, lang, 2)}%`,
+              text: bg ? `Средната по нови жилищни кредити. В България е ${fmt(average, lang, 2)}%.` : `The average on new home loans. In Bulgaria it is ${fmt(average, lang, 2)}%.`,
+            },
+            {
+              title: bg ? "Вноската ви с тази лихва" : "Your payment at that rate",
+              big: eur(pay(c.rate)),
+              text: bg ? `Това е ${more(pay(c.rate) - mine, "на месец")}. Сега сметката ви е ${eur(mine)}.` : `That is ${more(pay(c.rate) - mine, "a month")}. Your figure now is ${eur(mine)}.`,
+            },
+            {
+              title: bg ? "Лихви за целия срок" : "Interest over the whole term",
+              big: eur(interest(c.rate)),
+              text: bg
+                ? `Толкова бихте платили на банката над самия кредит, ако лихвата не се промени за ${years} години. При вашата лихва са ${eur(interest(rate))}.`
+                : `That is what you would pay the bank on top of the loan if the rate stayed the same for ${years} years. At your rate it is ${eur(interest(rate))}.`,
+            },
+          ]}
+        />
+      )}
+      <p className="t-small measure text-ink-muted">
+        {bg ? "Ниската лихва не е целият разказ: в някои държави тя е закована за 10 или 20 години, а у нас повечето кредити са с плаваща лихва и вноската може да се вдигне." : "A low rate is not the whole story: in some countries it is fixed for 10 or 20 years, while most loans here have a variable rate and the payment can rise."}
+      </p>
+    </section>
   );
 }

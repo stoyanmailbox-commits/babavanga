@@ -17,6 +17,7 @@ import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
 import { PAYROLL } from "@/lib/pay";
 import { getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
+import { pensionAbroad } from "@/lib/abroad";
 import { EU } from "@/lib/europe";
 import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
 
@@ -151,6 +152,9 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>Осигуровките не са точно данък: срещу тях получавате пенсия, лечение и обезщетения. Броим ги, защото са задължителни.</p>
           <p>Заплатите на стоте работещи са оценка, същата като в „Къде съм със заплатата си?“. Разходите на държавата са по функции (<Credit of={BUDGET} lang={lang} />).</p>
+          <p>
+            За другите държави: частта от разхода на работодателя е за човек без деца със заплата около две трети от средната (<Ref set="earn_nt_taxwedge">Евростат</Ref>). Какво остава от заплатата на човек на вашето място смятаме като в „Къде съм със заплатата си?“. Всички данъци са като дял от БВП (<Ref set="gov_10a_taxag">Евростат</Ref>).
+          </p>
         </>
       ) : (
         <>
@@ -162,6 +166,9 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>Contributions are not quite a tax: they buy you a pension, treatment and benefits. We count them because they are compulsory.</p>
           <p>The pay of the hundred workers is an estimate, the same as in “Where does my pay put me?”. State spending is by function (<Credit of={BUDGET} lang={lang} />).</p>
+          <p>
+            For other countries: the share of the employer&apos;s cost is for a person without children on about two thirds of average pay (<Ref set="earn_nt_taxwedge">Eurostat</Ref>). What is left of the pay of someone in your position is worked out as in “Where does my pay put me?”. All taxes are a share of GDP (<Ref set="gov_10a_taxag">Eurostat</Ref>).
+          </p>
         </>
       ),
     };
@@ -178,6 +185,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             Взимаме днешните ви разходи и смятаме колко са стрували същите покупки в началото на периода, според цените за всяка група ({link}). Разликата е вашата инфлация. Средната кошница е сметната по същия начин с официалните тегла (<Ref set="prc_hicp_iw">Евростат / НСИ</Ref>), преизчислени по днешни цени, затова може да се различава леко от публикуваната инфлация, при която теглата се сменят всяка година.
           </p>
           <p>Цените са средни за страната и за цялата група. Ако пазарувате другаде или избирате по-скъпи марки, вашите може да са се променили различно. Вноските по кредити не влизат в потребителските цени. Наемът тежи малко в средната кошница, защото повечето хора живеят в собствен дом.</p>
+          <p>За другите държави взимаме цените на същите групи там (<Ref set="prc_hicp_minr">Евростат</Ref>) и ги прилагаме към вашите разходи. Това показва само с колко са се променили цените, а не къде е по-скъпо.</p>
         </>
       ) : (
         <>
@@ -185,6 +193,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             We take what you spend today and work out what the same shopping cost at the start of the period, from the prices of each group ({link}). The difference is your inflation. The average basket is worked out the same way with the official weights (<Ref set="prc_hicp_iw">Eurostat / NSI</Ref>), brought to today&apos;s prices, so it can differ slightly from published inflation, where the weights change every year.
           </p>
           <p>Prices are averages for the country and for the whole group. If you shop elsewhere or buy dearer brands, yours may have moved differently. Loan payments are not part of consumer prices. Rent weighs little in the average basket because most people own their home.</p>
+          <p>For other countries we take the prices of the same groups there (<Ref set="prc_hicp_minr">Eurostat</Ref>) and apply them to your spending. This shows only how much prices changed, not where things cost more.</p>
         </>
       ),
     };
@@ -199,6 +208,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             Сумата расте със средните лихви в България: по сметки без срок (<Credit of={["sav-overnight-rate"]} lang={lang} />) или по нови срочни депозити (<Credit of={["sav-term-rate"]} lang={lang} />), като депозитът се подновява всяка година с тогавашната лихва. После я делим на промяната в потребителските цени (<Credit of={["hicp-total"]} lang={lang} />).
           </p>
           <p>Без таксите на банките и без данъка върху лихвите, който се плащаше до март 2022 г. Вашата банка може да е давала повече или по-малко от средното. За суми отпреди 2026 г. разделете левовете на 1,95583.</p>
+          <p>За другите държави лихвите са средните там (<TableRef id="bank-rates-eu" lang={lang} />), а цените са от <Ref set="prc_hicp_minr">Евростат</Ref>. Данъците върху лихвите не са извадени, а в повечето държави ги има.</p>
         </>
       ) : (
         <>
@@ -206,6 +216,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             The sum grows with average interest rates in Bulgaria: on instant-access accounts (<Credit of={["sav-overnight-rate"]} lang={lang} />) or on new term deposits (<Credit of={["sav-term-rate"]} lang={lang} />), with the deposit renewed every year at the rate of that time. We then divide it by the change in consumer prices (<Credit of={["hicp-total"]} lang={lang} />).
           </p>
           <p>Bank fees are left out, and so is the tax on interest that was charged until March 2022. Your bank may have paid more or less than average. For sums from before 2026, divide lev by 1.95583.</p>
+          <p>For other countries the rates are the averages there (<TableRef id="bank-rates-eu" lang={lang} />) and prices come from <Ref set="prc_hicp_minr">Eurostat</Ref>. Taxes on interest are not taken off, though most countries have them.</p>
         </>
       ),
     };
@@ -221,6 +232,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>Началната лихва е средната по новите жилищни кредити (<Credit of={["mortgage-rate"]} lang={lang} />), вноските са равни. Банката гледа своята оценка на жилището, а не цената, може да откаже и по-малка сума, а за малка част от кредитите може да направи изключение.</p>
           <p>Данъкът при покупката, нотариусът, застраховките и таксите не са включени. Оставете за тях няколко процента от цената. Това е сметка по правилата, а не съвет колко да заемете.</p>
+          <p>Лихвите в другите държави са средните по новите жилищни кредити там (<TableRef id="bank-rates-eu" lang={lang} />). Не сравняваме цените на жилищата и правилата на другите централни банки.</p>
         </>
       ) : (
         <>
@@ -229,6 +241,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>The starting rate is the average on new housing loans (<Credit of={["mortgage-rate"]} lang={lang} />), with equal payments. A bank goes by its own valuation of the home, not the price, may refuse a smaller sum too, and can make an exception for a small part of its loans.</p>
           <p>Purchase tax, notary, insurance and fees are not included. Set aside a few percent of the price for them. This applies the rules; it is not advice on how much to borrow.</p>
+          <p>Rates in other countries are the averages on new home loans there (<TableRef id="bank-rates-eu" lang={lang} />). Home prices and other central banks&apos; rules are not compared.</p>
         </>
       ),
     };
@@ -245,6 +258,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>За тежък труд (първа и втора категория), учители, военни и хора с увреждания има други, обикновено по-ранни срокове. Не смятаме размера на пенсията. Окончателно решава НОИ.</p>
           <p>Годините след пенсията са от таблицата за смъртност (<TableRef id="life-table-sex" lang={lang} />).</p>
+          <p>Възрастта, на която хората в другите държави са получили първата си пенсия, е от анкета през {pensionAbroad().startYear} г. сред хора на 50–74 години (<Ref set="lfso_23pens03">Евростат</Ref>). Годините живот след нея са за {pensionAbroad().lifeYear} г. (<Ref set="demo_mlexpec">Евростат</Ref>). Не показваме какво гласят законите там.</p>
         </>
       ) : (
         <>
@@ -253,6 +267,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>Heavy work (first and second category), teachers, the military and people with disabilities have other, usually earlier, terms. We do not work out the size of the pension. The final word is the National Social Security Institute&apos;s.</p>
           <p>Years after retirement come from the life table (<TableRef id="life-table-sex" lang={lang} />).</p>
+          <p>The age at which people in other countries got their first pension comes from a {pensionAbroad().startYear} survey of people aged 50 to 74 (<Ref set="lfso_23pens03">Eurostat</Ref>). Years of life after it are for {pensionAbroad().lifeYear} (<Ref set="demo_mlexpec">Eurostat</Ref>). We do not show what the law says there.</p>
         </>
       ),
     };
@@ -270,11 +285,13 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
         <>
           <p>Подреждаме 28-те области по всеки показател, от най-високата към най-ниската стойност. Първо място значи „най-много“, не непременно „най-добре“. Източници: {links}.</p>
           <p>Заплатите се броят там, където е работното място, а доходите там, където живеят хората. Цените също са различни, затова по-ниска заплата не значи непременно по-беден живот. Доходите по области идват от извадка и малките разлики може да са случайни. Разрешеното жилище още не е построено.</p>
+          <p>За целите държави данните са от Евростат: <Ref set="nama_10_pc">БВП</Ref>, <Ref set="demo_pjan">население</Ref>, <Ref set="tour_occ_ninat">нощувки</Ref>, <Ref set="ilc_di01">доходи</Ref>. Заплатите там са само за пълен работен ден, а ръстът им е за час работа и в парите на държавата, затова сравнението с областите е приблизително. За новите жилища няма сравнимо число.</p>
         </>
       ) : (
         <>
           <p>We rank the 28 districts on each measure from the highest value to the lowest. First place means “most”, not necessarily “best”. Sources: {links}.</p>
           <p>Pay is counted where the job is, incomes where people live. Prices differ too, so lower pay does not always mean a poorer life. District incomes come from a sample, and small differences may be chance. A permitted home is not yet built.</p>
+          <p>Figures for whole countries come from Eurostat: <Ref set="nama_10_pc">GDP</Ref>, <Ref set="demo_pjan">population</Ref>, <Ref set="tour_occ_ninat">nights</Ref>, <Ref set="ilc_di01">incomes</Ref>. Pay there covers full-time work only, and its growth is per hour and in the country&apos;s own money, so the comparison with districts is approximate. There is no comparable figure for new homes.</p>
         </>
       ),
     };
@@ -285,21 +302,21 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
       body: <RaiseTool lang={lang} {...raiseData()} />,
       method: bg ? (
         <p>
-          Старата заплата се умножава по промяната в потребителските цени между двата месеца (<Credit of={["hicp-total"]} lang={lang} />). Това е средната кошница за страната. Ако харчите повече за храна или наем, вашата инфлация е друга.
+          Старата заплата се умножава по промяната в потребителските цени между двата месеца (<Credit of={["hicp-total"]} lang={lang} />). Това е средната кошница за страната. Ако харчите повече за храна или наем, вашата инфлация е друга. За другите държави цените са от <Ref set="prc_hicp_minr">Евростат</Ref>, а заплатите са за час работа (<Ref set="lc_lci_r2_q">Евростат</Ref>), до последното тримесечие с данни.
         </p>
       ) : (
         <p>
-          Your old pay is multiplied by the change in consumer prices between the two months (<Credit of={["hicp-total"]} lang={lang} />). That is the average basket for the country. If you spend more on food or rent, your own inflation differs.
+          Your old pay is multiplied by the change in consumer prices between the two months (<Credit of={["hicp-total"]} lang={lang} />). That is the average basket for the country. If you spend more on food or rent, your own inflation differs. For other countries prices come from <Ref set="prc_hicp_minr">Eurostat</Ref> and pay is per hour worked (<Ref set="lc_lci_r2_q">Eurostat</Ref>), up to the latest quarter with data.
         </p>
       ),
     };
   },
   household(lang) {
     const bg = lang === "bg";
-    const { points, survey, income } = householdData();
+    const { points, survey, income, europe } = householdData();
     const incomes = Number(survey) - 1;
     return {
-      body: <HouseholdTool lang={lang} points={points} income={income} />,
+      body: <HouseholdTool lang={lang} points={points} income={income} europe={europe} />,
       method: bg ? (
         <>
           <p>
@@ -307,6 +324,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>Границите са от изследването през {survey} г. и отразяват доходите през {incomes} г. Оттогава доходите растат, затова с днешни пари излизате малко по-нагоре, отколкото сте.</p>
           <p>Броят се всички пари след данъци: заплати, пенсии, помощи, наеми. Линията на бедност е 60% от дохода по средата.</p>
+          <p>За другите държави числата са от същото изследване (<Ref set="ilc_di01">Евростат</Ref>). „Какво купуват“ превръща сумите по българските цени (<Ref set="prc_ppp_ind_1">Евростат</Ref>).</p>
         </>
       ) : (
         <>
@@ -315,6 +333,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           </p>
           <p>The cut-offs come from the {survey} survey and reflect incomes in {incomes}. Incomes have grown since, so in today&apos;s money you come out a little higher than you are.</p>
           <p>Count all money after tax: wages, pensions, benefits, rents. The poverty line is 60% of the middle income.</p>
+          <p>Figures for other countries come from the same survey (<Ref set="ilc_di01">Eurostat</Ref>). “What it buys” converts amounts to Bulgarian prices (<Ref set="prc_ppp_ind_1">Eurostat</Ref>).</p>
         </>
       ),
     };
@@ -325,11 +344,11 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
       body: <GenerationTool lang={lang} {...generationData()} />,
       method: bg ? (
         <p>
-          Населението по възраст е към 1 януари (<Ref set="demo_pjan">Евростат / НСИ</Ref>), родените са по години (<Credit of={["pop-births"]} lang={lang} />), а оставащите години живот са по таблицата за смъртност (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): средно за мъже и жени, ако смъртността остане като днешната.
+          Населението по възраст е към 1 януари (<Ref set="demo_pjan">Евростат / НСИ</Ref>), родените са по години (<Credit of={["pop-births"]} lang={lang} />), а оставащите години живот са по таблицата за смъртност (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): средно за мъже и жени, ако смъртността остане като днешната. Хората по възраст в другите държави са от същия източник.
         </p>
       ) : (
         <p>
-          Population by age is for 1 January (<Ref set="demo_pjan">Eurostat / NSI</Ref>), births are by year (<Credit of={["pop-births"]} lang={lang} />), and remaining years of life come from the life table (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): the average for men and women if mortality stays as it is today.
+          Population by age is for 1 January (<Ref set="demo_pjan">Eurostat / NSI</Ref>), births are by year (<Credit of={["pop-births"]} lang={lang} />), and remaining years of life come from the life table (<Ref set="demo_mlexpec">demo_mlexpec</Ref>): the average for men and women if mortality stays as it is today. Ages in other countries come from the same source.
         </p>
       ),
     };
