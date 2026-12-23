@@ -106,6 +106,10 @@ They need Google Fonts to be reachable, as does the site's own typeface.
 **Search texts** live in `src/lib/seo.ts`. A new topic or tool needs a title there and its next
 steps in `src/lib/next.ts`; the build and `tests/seo.test.ts` fail without them.
 
+**Who may crawl** (`src/app/robots.ts`): search engines, link previews and assistants that cite their source;
+everyone else is asked to stay out. The terms are in `src/app/[lang]/terms`. In Cloudflare, keep the
+"Search" and "Training" crawler policies on Allow: blocking training there can also block Googlebot.
+
 **Open pages survive a publish:** each live publish also carries the script and style files of
 the last 10 releases (`scripts/keep-previous-assets.sh`), so a page loaded before it keeps working.
 

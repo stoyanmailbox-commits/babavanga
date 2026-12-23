@@ -11,3 +11,12 @@ https://:worker.:account.workers.dev/*
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  # no other site may show these pages in a frame as its own
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  # the site never needs these
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  # always https, for half a year after each visit
+  Strict-Transport-Security: max-age=15552000
+  # rights reserved against text and data mining, in the form programs read (see the terms)
+  tdm-reservation: 1

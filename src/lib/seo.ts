@@ -217,6 +217,11 @@ export function pageMeta(lang: Locale, path: string, { title, description }: { t
 
 export const topicMeta = (slug: string, lang: Locale) => pageMeta(lang, slug, topicSeo(topics.find((t) => t.slug === slug)!, lang));
 
+export const termsSeo = (lang: Locale) =>
+  lang === "bg"
+    ? { title: "Условия за ползване", description: "Какво можете да правите с графиките, прогнозите и данните в babavanga: свободно четене, цитиране и споделяне. Масово извличане само с разрешение." }
+    : { title: "Terms of use", description: "What you may do with babavanga's charts, forecasts and data: read, quote and share freely. Bulk extraction only with permission." };
+
 /** All pages, with the day their figures last changed where that is known. */
 export function sitemapPages(): { path: string; changed?: string }[] {
   const changed = (t: Topic) =>
@@ -239,6 +244,7 @@ export function sitemapPages(): { path: string; changed?: string }[] {
     { path: "tools" },
     ...TOOLS.map((t) => ({ path: `tools/${t.slug}` })),
     { path: "methodology" },
+    { path: "terms" },
   ];
 }
 
