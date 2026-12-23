@@ -9,18 +9,20 @@ export type District = { code: string; name: string; values: Record<string, numb
 type Sort = "change" | "size" | "name" | "share";
 
 /** Areas (districts, municipalities): value now and change since a chosen year, sortable and searchable. */
-/** Summary sentence; placeholders {base} {latest} {pct} {n} {m}. */
+/** Summary sentence; placeholders {base} {latest} {pct} {moved} {n} {m}. {moved} is "расте с 5,2%" or "намалява с 5,2%". */
 const DEFAULT_SUMMARY = {
   bg: "От {base} до {latest} населението на страната се е променило с {pct}. Намалява в {n} от {m} области.",
   en: "From {base} to {latest} the country's population changed by {pct}. It shrank in {n} of {m} districts.",
 };
 
-export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, share, searchable = false, initialLimit, national, valuePrefix = "", valueLabel, defaultSort = "change" }: {
+export function DistrictExplorer({ lang, districts, years, defaultBase, summary = DEFAULT_SUMMARY, summaryUp, share, searchable = false, initialLimit, national, valuePrefix = "", valueLabel, defaultSort = "change" }: {
   lang: Locale;
   districts: District[];
   years: string[];
   defaultBase: string;
   summary?: { bg: string; en: string };
+  /** said instead of `summary` when no area shrank */
+  summaryUp?: { bg: string; en: string };
   /** optional second figure per district, e.g. share of foreign visitors (%) in the latest year */
   share?: { label: string; values: Record<string, number>; suffix?: string; decimals?: number };
   /** show a search box (for long lists such as 265 municipalities) */
@@ -55,6 +57,8 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
   const nationalBase = national?.[base] ?? rows.reduce((s, r) => s + r.values[base], 0);
   const nationalNow = national?.[latest] ?? rows.reduce((s, r) => s + r.now, 0);
   const shrinking = rows.filter((r) => r.change < 0).length;
+  const pct = (nationalNow / nationalBase - 1) * 100, size = fmt(Math.abs(pct), lang, 1);
+  const moved = bg ? `${pct < 0 ? "намалява" : "расте"} с ${size}%` : `${pct < 0 ? "fell" : "rose"} by ${size}%`;
   const q = query.trim().toLocaleLowerCase(lang);
   const matched = q ? rows.filter((r) => r.name.toLocaleLowerCase(lang).includes(q)) : rows;
   const shown = initialLimit && !showAll && !q ? matched.slice(0, initialLimit) : matched;
@@ -93,10 +97,11 @@ export function DistrictExplorer({ lang, districts, years, defaultBase, summary 
         </div>
       </div>
       <p className="measure text-ink-muted" aria-live="polite">
-        {summary[lang]
+        {(shrinking === 0 && summaryUp ? summaryUp : summary)[lang]
           .replace("{base}", base)
           .replace("{latest}", latest)
           .replace("{pct}", fmtPct((nationalNow / nationalBase - 1) * 100, lang))
+          .replace("{moved}", moved)
           .replace("{n}", String(shrinking))
           .replace("{m}", String(rows.length))}
       </p>

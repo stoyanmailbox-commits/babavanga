@@ -65,7 +65,7 @@ async function monthly(): Promise<string[]> {
       ...base,
       id: "wage-month",
       title: { bg: "Средна брутна месечна заплата", en: "Average gross monthly wage" },
-      notes: { bg: "Наети по трудово и служебно правоотношение, преди данъци и осигуровки.", en: "Employees under labour contract, before tax and social contributions." },
+      notes: { bg: "Заплати на хората на трудов договор и на държавна служба, преди данъци и осигуровки.", en: "Pay of people on an employment contract or in the civil service, before tax and contributions." },
     },
     where(own, { Ownership: "Total" }),
     240,
@@ -133,8 +133,8 @@ async function bySex(): Promise<string[]> {
       kind: "rate",
       decimals: 1,
       notes: {
-        bg: "Разлика в средните годишни заплати, без поправка за професия, стаж или работно време.",
-        en: "Difference in average annual pay, not adjusted for occupation, experience or hours.",
+        bg: "Сравняваме средните заплати на всички мъже и всички жени. Не отчитаме, че професиите, стажът и работното им време може да са различни.",
+        en: "We compare the average pay of all men and all women. Their occupations, experience and hours may differ, and this is not taken into account.",
       },
       observations: gap,
     },
@@ -197,7 +197,7 @@ async function incomes(): Promise<string[]> {
     series(
       {
         id: "income-gini", title: { bg: "Неравенство (коефициент на Джини)", en: "Inequality (Gini coefficient)" }, unit: { bg: "0 = всички имат еднакъв доход, 100 = един има всичко", en: "0 = everyone has the same income, 100 = one person has it all" }, freq: "A", decimals: 1, kind: "rate", group: "income", source: src(259), noForecast: true,
-        notes: { bg: "Годината е тази на изследването; доходите са от предходната.", en: "The year is that of the survey; incomes are from the year before." },
+        notes: { bg: "Доходите са от годината преди изследването.", en: "The year is that of the survey; incomes are from the year before." },
       },
       where(gini, { NUTS: "Total for the country" }),
     ),

@@ -31,7 +31,7 @@ export function ForecastDrivers({ lang, slug, ids }: { lang: Locale; slug: strin
       <p className="measure mt-3 pb-4 text-lg text-ink-muted">{f.lead[lang]}</p>
       <div className="grid gap-10 border-t border-line py-10 lg:grid-cols-2 lg:gap-14">
         <div className="space-y-4">
-          <h3 className="t-h2">{bg ? "Силите зад числата" : "The forces behind the numbers"}</h3>
+          <h3 className="t-h2">{bg ? "Какво влияе" : "What has an effect"}</h3>
           <ul className="divide-y divide-line border-y border-line">
             {forces.map(({ s, c, why }) => (
               <li key={s.id} className="py-3">
@@ -47,13 +47,13 @@ export function ForecastDrivers({ lang, slug, ids }: { lang: Locale; slug: strin
           </ul>
           <p className="t-small measure text-ink-muted">
             {bg
-              ? "Измерена промяна за последната година. Това е обяснение, не част от сметката: кои показатели наистина участват, пише при самите прогнози."
-              : "Measured change over the past year. This is explanation, not part of the calculation: the forecasts themselves say which statistics really take part."}
+              ? "Процентите показват промяната за последната година. Даваме ги за обяснение. Ако някой от тези показатели участва и в самата сметка, пише при прогнозата."
+              : "The percentages show the change over the past year. They are here to explain. If one of them is also part of the calculation, the forecast says so."}
           </p>
         </div>
 
         <div className="space-y-4">
-          <h3 className="t-h2">{bg ? "На какво стъпва всяка прогноза" : "What each forecast rests on"}</h3>
+          <h3 className="t-h2">{bg ? "Какво очакваме" : "What we expect"}</h3>
           <ul className="divide-y divide-line border-y border-line">
             {all.map((s) => (
               <Basis key={s.id} s={s} lang={lang} />
@@ -62,10 +62,10 @@ export function ForecastDrivers({ lang, slug, ids }: { lang: Locale; slug: strin
           {own.length > 0 && (
             <p className="t-small measure text-ink-muted">
               {own.length === all.length
-                ? bg ? "Стъпват само на собствения си път. " : "These rest on their own path only. "
-                : bg ? "Прогнозите без бележка за други показатели стъпват само на собствения си път. " : "Forecasts without a note on other statistics rest on their own path only. "}
-              {own.some((s) => s.freq !== "A") && (bg ? "Другите показатели не са ги правили по-точни в миналото, затова не участват. " : "Other statistics did not make them more accurate in the past, so they are left out. ")}
-              {own.some((s) => s.freq === "A") && (bg ? "Годишните данни са твърде малко, за да се провери влиянието на други показатели." : "Yearly data are too few to test the pull of other statistics.")}
+                ? bg ? "Тези прогнози продължават досегашния ход на числата. " : "These forecasts continue the way the numbers have moved so far. "
+                : bg ? "Където не пише друго, прогнозата продължава досегашния ход на числата. " : "Unless it says otherwise, a forecast continues the way the numbers have moved so far. "}
+              {own.some((s) => s.freq !== "A") && (bg ? "Проверихме дали други показатели ги правят по-точни. В миналото не са помагали, затова не ги използваме. " : "We checked whether other statistics make them more accurate. In the past they did not help, so we leave them out. ")}
+              {own.some((s) => s.freq === "A") && (bg ? "Когато има само по едно число на година, данните са твърде малко за такава проверка." : "Where there is only one number a year, there is too little data for such a check.")}
             </p>
           )}
           {f.without && <p className="t-small measure text-ink-muted">{f.without[lang]}</p>}
@@ -93,7 +93,7 @@ function Basis({ s, lang }: { s: Forecasted; lang: Locale }) {
   const change = points || crossing ? end.p50 - last.value : (end.p50 / last.value - 1) * 100;
   const next = points || crossing ? `${change > 0 ? "+" : change < 0 ? "−" : ""}${fmt(Math.abs(change), lang, points ? 1 : d)}${points ? pp : ""}` : fmtPct(change, lang);
   const miss = b && (points ? `${fmt(b.mae ?? 0, lang, 1)}${pp}` : crossing ? fmt(b.mae ?? 0, lang, d) : `${fmt(b.mape, lang, 1)}%`);
-  const over = bg ? (years === 1 ? "за година" : `за ${years} години`) : years === 1 ? "in a year" : `in ${years} years`;
+  const over = bg ? (years === 1 ? "За последната година" : `За последните ${years} години`) : years === 1 ? "Over the past year" : `Over the past ${years} years`;
   return (
     <li className="space-y-2 py-4">
       <div className="flex items-baseline justify-between gap-4">
@@ -104,11 +104,11 @@ function Basis({ s, lang }: { s: Forecasted; lang: Locale }) {
         </span>
       </div>
       <p className="t-small text-ink-muted">
-        {past && (bg ? `Досега ${past.text} ${over}. ` : `So far ${past.text} ${over}. `)}
+        {past && `${over}: ${past.text}${past.text.endsWith(".") ? "" : "."} `}
         {bg
           ? `Очакваме ${fmt(end.p50, lang, d)} (${formatPeriod(end.period, lang)}), вероятно между ${fmt(end.p10, lang, d)} и ${fmt(end.p90, lang, d)}. `
           : `We expect ${fmt(end.p50, lang, d)} (${formatPeriod(end.period, lang)}), likely between ${fmt(end.p10, lang, d)} and ${fmt(end.p90, lang, d)}. `}
-        {miss && (bg ? `Типична грешка в миналото: ±${miss}` : `Typical past miss: ±${miss}`) + (miss.endsWith(".") ? "" : ".")}
+        {miss && (bg ? `При проверка с минали данни прогнозата греши средно с ${miss}` : `Tested on past data, the forecast is off by ${miss} on average`) + (miss.endsWith(".") ? "" : ".")}
       </p>
       <IndicatorNote s={s} lang={lang} />
     </li>

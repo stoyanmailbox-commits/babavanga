@@ -12,7 +12,7 @@ import { RetireTool } from "@/components/tools/RetireTool";
 import { SavingsTool } from "@/components/tools/SavingsTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
-import { fmt, formatPeriod } from "@/lib/format";
+import { fmt, formatPeriod, periodWords } from "@/lib/format";
 import { alternates, isLocale, locales, type Locale } from "@/lib/i18n";
 import { PAYROLL } from "@/lib/pay";
 import { getTable } from "@/lib/data";
@@ -56,6 +56,9 @@ export default async function ToolPage({ params }: PageProps<"/[lang]/tools/[too
   );
 }
 
+/** A question that opens a paragraph, so the notes can be skimmed. */
+const Q = ({ children }: { children: React.ReactNode }) => <b className="block text-ink">{children}</b>;
+
 const Ref = ({ set, children }: { set: string; children: React.ReactNode }) => (
   <a className="underline underline-offset-2" href={`https://ec.europa.eu/eurostat/databrowser/view/${set}/default/table`} target="_blank" rel="noreferrer">
     {children}
@@ -72,46 +75,62 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
     const bg = lang === "bg";
     const d = payData(lang);
     const e = europeData();
-    const behind = e.behind.map((b) => `${EU[b.code][lang]} (${formatPeriod(b.last, lang)})`).join(", ");
-    const check = d.check.rows.map((r) => `${r.label} €${fmt(r.estimate, lang)} (${bg ? "измерено" : "measured"} €${fmt(r.actual, lang)})`).join("; ");
+    const behind = e.behind.map((b) => `${EU[b.code][lang]} (${periodWords(b.last, lang)})`).join(", ");
+    const check = d.check.rows.map((r) => `${r.label} €${fmt(r.estimate, lang)} (${bg ? "в действителност" : "in reality"} €${fmt(r.actual, lang)})`).join("; ");
     return {
       body: <PayTool lang={lang} data={d} full />,
       method: bg ? (
         <>
           <p>
-            Това е оценка, не преброяване. Последното голямо изследване на заплатите е от октомври {d.surveyYear} г. и публикува само няколко точки: под колко получават най-ниско платените 10%, половината и 90% от работещите (<Ref set="earn_ses22_mdeci">Евростат / НСИ</Ref>). Преместваме ги до {formatPeriod(d.period, lang)} с ръста на средната заплата ({fmt(d.growthPct, lang)}%), държим най-ниските над минималната заплата и попълваме между тях с обичайната форма на разпределението. Над най-високите 10% оценката е най-груба.
+            <Q>Откъде са числата?</Q> От голямо изследване на заплатите от октомври {d.surveyYear} г. (<Ref set="earn_ses22_mdeci">Евростат / НСИ</Ref>), последното досега. От него знаем три неща: под каква сума получават 10, 50 и 90 от всеки 100 работещи. Останалите суми са наша сметка.
           </p>
           <p>
-            Проверка: същият метод, приложен към изследването от {d.check.from} г., дава за {d.check.to} г. {check}. Двете изследвания не са напълно съпоставими: това от {d.check.from} г. обхваща само фирми с поне 10 души.
-          </p>
-          <p>Изследването включва работещите на пълно и непълно време, без държавната администрация. Средните по образование са от него, осъвременени по същия начин. Средните по дейност и област са от месечната статистика на заплатите, средно за последните три месеца.</p>
-          <p>
-            „На ръка“ е за обикновен трудов договор, родени след 1959 г.: {fmt(PAYROLL.employee * 100, lang, 2)}% осигуровки до €{fmt(PAYROLL.cap, lang)} месечно и 10% данък, без облекчения (правила от {formatPeriod(PAYROLL.from, lang)}).
+            <Q>Как стигаме до днес?</Q> Оттогава средната заплата е нараснала с {fmt(d.growthPct, lang)}%. С толкова увеличаваме и сумите от изследването, до {periodWords(d.period, lang)} Внимаваме най-ниските да не паднат под минималната заплата.
           </p>
           <p>
-            За останалите държави от ЕС взимаме същото изследване от октомври {e.surveyYear} г. (<Ref set="earn_ses_monthly">Евростат</Ref>), само за пълен работен ден, защото на Запад много хора работят на непълен. Преместваме го до {formatPeriod(e.quarter, lang)} с ръста на заплатите за час (<Ref set="lc_lci_r2_q">Евростат</Ref>) и валутния курс.{behind && ` Последни данни с по-стара дата, продължени с ръста за целия ЕС: ${behind}.`} Известни са само три точки на държава, затова в двата края на редицата оценката е груба.
+            <Q>Колко е точно?</Q> Сумите са приблизителни. Най-несигурни са сумите за десетте най-високо платени от 100. Проверихме метода върху миналото: с данните от {d.check.from} г. опитахме да познаем {d.check.to} г. Ето какво сметнахме: {check}. Изследването от {d.check.from} г. обаче обхваща само фирми с поне 10 души, затова сравнението не е съвсем точно.
           </p>
           <p>
-            „На ръка“ навън е за човек без деца по данъците през {e.taxYear} г. (<Ref set="earn_nt_net">Евростат</Ref>). „Според цените“ превръща сумите с разликата в цените за домакинствата през {e.priceYear} г. (<Ref set="prc_ppp_ind_1">Евростат</Ref>). Тя е средна за страната: в големите градове, най-вече за наем, животът е по-скъп.
+            <Q>Кои хора са включени?</Q> Работещите на пълен и на непълен работен ден, без държавната администрация. Средните заплати по образование са от същото изследване, увеличени по същия начин. Средните по бранш и област са от месечната статистика на заплатите и са за последните три месеца.
+          </p>
+          <p>
+            <Q>Какво значи „на ръка“?</Q> Парите, които остават след осигуровки и данък. Смятаме за обикновен трудов договор и човек, роден след 1959 г.: {fmt(PAYROLL.employee * 100, lang, 2)}% осигуровки (само върху първите €{fmt(PAYROLL.cap, lang)} от заплатата) и после 10% данък. Не включваме данъчни облекчения, например за деца. Правилата са от {periodWords(PAYROLL.from, lang)}
+          </p>
+          <p>
+            <Q>Откъде са заплатите в другите държави?</Q> От същото изследване от {e.surveyYear} г. (<Ref set="earn_ses_monthly">Евростат</Ref>), но само за хора на пълен работен ден, защото на Запад много хора работят на непълен. Увеличаваме ги с ръста на заплатите във всяка държава до {periodWords(e.quarter, lang)} (<Ref set="lc_lci_r2_q">Евростат</Ref>). Където не плащат в евро, превръщаме по курса.{behind && ` За някои държави няма толкова нови данни и за последните месеци използваме средния ръст в ЕС: ${behind}.`} И тук най-ниските и най-високите заплати са най-несигурни.
+          </p>
+          <p>
+            <Q>А „на ръка“ в другите държави?</Q> За човек без деца, по данъците там през {e.taxYear} г. (<Ref set="earn_nt_net">Евростат</Ref>).
+          </p>
+          <p>
+            <Q>Какво значи „какво купуват“?</Q> Едни и същи покупки струват различно в различните държави. Затова превръщаме сумите по българските цени, с данни за цените от {e.priceYear} г. (<Ref set="prc_ppp_ind_1">Евростат</Ref>). Те са средни за цялата държава. В големите градове е по-скъпо, най-вече наемът.
           </p>
         </>
       ) : (
         <>
           <p>
-            This is an estimate, not a count. The last large pay survey is from October {d.surveyYear} and publishes only a few points: what the lowest-paid 10%, half, and 90% of workers earn less than (<Ref set="earn_ses22_mdeci">Eurostat / NSI</Ref>). We move them to {formatPeriod(d.period, lang)} with the growth of the average wage ({fmt(d.growthPct, lang)}%), keep the lowest above the minimum wage, and fill in between with the usual shape of pay. Above the top 10% the estimate is at its roughest.
+            <Q>Where do the numbers come from?</Q> From a large pay survey of October {d.surveyYear} (<Ref set="earn_ses22_mdeci">Eurostat / NSI</Ref>), the latest so far. It tells us three things: the amounts that 10, 50 and 90 of every 100 workers earn less than. The other amounts are our own calculation.
           </p>
           <p>
-            A check: the same method applied to the {d.check.from} survey gives, for {d.check.to}: {check}. The two surveys are not fully comparable: the {d.check.from} one covers only firms with at least 10 people.
-          </p>
-          <p>The survey includes full-time and part-time workers, without public administration. Averages by education come from it, updated the same way. Averages by sector and district come from monthly wage statistics, over the last three months.</p>
-          <p>
-            Take-home pay assumes a standard contract for someone born after 1959: {fmt(PAYROLL.employee * 100, lang, 2)}% contributions up to €{fmt(PAYROLL.cap, lang)} a month and 10% tax, no reliefs (rules from {formatPeriod(PAYROLL.from, lang)}).
+            <Q>How do we get to today?</Q> Since then the average wage has grown by {fmt(d.growthPct, lang)}%. We raise the survey&apos;s amounts by the same, up to {periodWords(d.period, lang)}, and make sure the lowest do not fall below the minimum wage.
           </p>
           <p>
-            For the other EU countries we take the same survey of October {e.surveyYear} (<Ref set="earn_ses_monthly">Eurostat</Ref>), full-time workers only, because in the West many people work part-time. We move it to {formatPeriod(e.quarter, lang)} with the growth of hourly wages (<Ref set="lc_lci_r2_q">Eurostat</Ref>) and the exchange rate.{behind && ` Latest figures of an older date, carried on with growth in the whole EU: ${behind}.`} Only three points per country are known, so at both ends of the line the estimate is rough.
+            <Q>How accurate is it?</Q> The amounts are approximate. The amounts for the ten best paid of 100 are the least certain. We tested the method on the past, using the {d.check.from} figures to guess {d.check.to}. This is what we worked out: {check}. The {d.check.from} survey covers only firms with at least 10 people, though, so the comparison is not quite exact.
           </p>
           <p>
-            Take-home pay abroad is for a single person without children under {e.taxYear} taxes (<Ref set="earn_nt_net">Eurostat</Ref>). “By what it buys” converts the sums with the difference in household prices in {e.priceYear} (<Ref set="prc_ppp_ind_1">Eurostat</Ref>). That is a country average: large cities, rents above all, cost more.
+            <Q>Who is included?</Q> Full-time and part-time workers, without public administration. Average wages by education come from the same survey, raised the same way. Averages by sector and district come from monthly wage statistics and cover the last three months.
+          </p>
+          <p>
+            <Q>What is take-home pay?</Q> The money left after contributions and tax. We assume a standard contract and someone born after 1959: {fmt(PAYROLL.employee * 100, lang, 2)}% contributions (only on the first €{fmt(PAYROLL.cap, lang)} of pay), then 10% tax. Tax reliefs, for children for example, are not included. The rules are from {periodWords(PAYROLL.from, lang)}.
+          </p>
+          <p>
+            <Q>Where does pay in other countries come from?</Q> From the same {e.surveyYear} survey (<Ref set="earn_ses_monthly">Eurostat</Ref>), but only for full-time workers, because in the West many people work part-time. We raise it with wage growth in each country up to {periodWords(e.quarter, lang)} (<Ref set="lc_lci_r2_q">Eurostat</Ref>). Where pay is not in euros, we convert it at the exchange rate.{behind && ` Some countries have no figures that recent, so for the last months we use average growth in the EU: ${behind}.`} Here too, the lowest and highest pay is the least certain.
+          </p>
+          <p>
+            <Q>And take-home pay in other countries?</Q> For a person without children, under that country&apos;s taxes in {e.taxYear} (<Ref set="earn_nt_net">Eurostat</Ref>).
+          </p>
+          <p>
+            <Q>What does “what it buys” mean?</Q> The same shopping costs different amounts in different countries. So we convert the sums to Bulgarian prices, using price data for {e.priceYear} (<Ref set="prc_ppp_ind_1">Eurostat</Ref>). They are averages for the whole country. Large cities cost more, rent above all.
           </p>
         </>
       ),

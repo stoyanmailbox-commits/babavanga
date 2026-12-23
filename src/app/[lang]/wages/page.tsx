@@ -7,7 +7,7 @@ import { topicBySlug } from "@/lib/topics";
 import { TopicHero } from "@/components/TopicHero";
 import { alternates, isLocale, ui, type Locale } from "@/lib/i18n";
 import { getSeries, getTable } from "@/lib/data";
-import { fmt, fmtPct, formatPeriod } from "@/lib/format";
+import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import { annualMean } from "@/lib/stats";
 import type { Obs } from "@/lib/forecast";
 import type { Table } from "@/lib/series";
@@ -85,7 +85,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
     return { rows, national, years, month, share: Object.fromEntries(rows.map((r) => [r.code, (r.values[now] / national[now]) * 100])) };
   };
   const sec = explorer(sectorT), dis = explorer(districtT);
-  const toMonth = formatPeriod(sec.month, lang);
+  const toMonth = periodWords(sec.month, lang);
+  const moved = (v: number, up: string, down: string) => `${v < 0 ? down : up} ${bg ? "с" : "by"} ${fmt(Math.abs(v), lang, 1)}%`;
 
   const annual = (id: string, name: string) => {
     const s = need(id);
@@ -120,8 +121,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         <TopicHero t={topicBySlug("wages")!} lang={lang}>
           <p className="measure">
             {bg
-              ? `Цените за същата година се промениха с ${fmtPct(priceYear, lang)}, така че с една средна заплата може да се купи с ${fmtPct(realYear, lang)} спрямо година по-рано.`
-              : `Prices over the same year changed by ${fmtPct(priceYear, lang)}, so what an average wage can buy changed by ${fmtPct(realYear, lang)}.`}
+              ? `За последната година цените ${moved(priceYear, "се вдигнаха", "паднаха")}. Затова със средната заплата днес се купува с ${fmt(Math.abs(realYear), lang, 1)}% ${realYear < 0 ? "по-малко" : "повече"}, отколкото преди година.`
+              : `Over the past year prices ${moved(priceYear, "rose", "fell")}. So today the average wage buys ${fmt(Math.abs(realYear), lang, 1)}% ${realYear < 0 ? "less" : "more"} than a year ago.`}
           </p>
           <NextYear s={wage} lang={lang} prefix="€" />
           <IndicatorNote s={wage} lang={lang} />
@@ -142,18 +143,18 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         title={bg ? "Заплатите и цените" : "Pay and prices"}
         lead={
           bg
-            ? `От 2015 до ${y1} г. средната заплата е изпреварила цените: с нея може да се купи с ${fmt(realSince, lang)}% повече.`
-            : `From 2015 to ${y1} the average wage outran prices: it buys ${fmt(realSince, lang)}% more.`
+            ? `От 2015 г. насам заплатите растат по-бързо от цените. През ${y1} г. със средната заплата се купува с ${fmt(realSince, lang)}% повече, отколкото през 2015 г.`
+            : `Since 2015 wages have grown faster than prices. In ${y1} the average wage buys ${fmt(realSince, lang)}% more than in 2015.`
         }
       >
         <CompareChart lang={lang} lines={lines} years={years} defaultBase="2015" />
         <p className="t-small mt-3 text-ink-muted">
-          {bg ? "Средногодишни стойности, базова година = 100. Източници: " : "Annual averages, base year = 100. Sources: "}
+          {bg ? "Всичко започва от 100 в годината, която изберете. Ако една линия стигне 150, значи оттогава е нараснала с 50%. Източници: " : "Everything starts at 100 in the year you choose. If a line reaches 150, it has grown by 50% since then. Sources: "}
           <Credit of={lines.map((l) => l.id)} lang={lang} />.
         </p>
       </Section>
 
-      <Section id="sectors" title={bg ? "Къде се плаща най-добре" : "Which sectors pay best"} lead={bg ? `Средна месечна заплата за 12-те месеца до ${toMonth}, по дейност на работодателя.` : `Average monthly wage over the 12 months to ${toMonth}, by the employer's sector.`}>
+      <Section id="sectors" title={bg ? "Къде се плаща най-добре" : "Which sectors pay best"} lead={bg ? `Средна месечна заплата преди данъци според това с какво се занимава фирмата, за 12-те месеца до ${toMonth} Процентът до нея я сравнява със средната за страната: 100% е колкото нея, 200% е два пъти повече.` : `Average monthly wage before tax by what the employer does, over the 12 months to ${toMonth}. The percentage next to it compares it with the national average: 100% is the same, 200% is twice as much.`}>
         <DistrictExplorer
           lang={lang}
           districts={sec.rows}
@@ -165,14 +166,18 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           valueLabel={bg ? "на месец" : "a month"}
           share={{ label: bg ? "от средната" : "of average", values: sec.share }}
           summary={{
-            bg: "От {base} до {latest} средната заплата в страната се е променила с {pct}. Намалява в {n} от {m} дейности.",
-            en: "From {base} to {latest} the average wage changed by {pct}. It fell in {n} of {m} sectors.",
+            bg: "От {base} до {latest} г. средната заплата в страната {moved}. Намалява в {n} от {m} дейности.",
+            en: "From {base} to {latest} the average wage in the country {moved}. It fell in {n} of {m} sectors.",
+          }}
+          summaryUp={{
+            bg: "От {base} до {latest} г. средната заплата в страната {moved}. Расте във всичките {m} дейности.",
+            en: "From {base} to {latest} the average wage in the country {moved}. It rose in all {m} sectors.",
           }}
         />
         <Src t={sectorT} lang={lang} />
       </Section>
 
-      <Section id="districts" title={bg ? "Заплатите по области" : "Wages by district"} lead={bg ? `Според мястото на работа, за 12-те месеца до ${toMonth}.` : `By place of work, over the 12 months to ${toMonth}.`}>
+      <Section id="districts" title={bg ? "Заплатите по области" : "Wages by district"} lead={bg ? `Средна месечна заплата преди данъци според това къде работят хората, а не къде живеят, за 12-те месеца до ${toMonth}` : `Average monthly wage before tax by where people work, not where they live, over the 12 months to ${toMonth}.`}>
         <DistrictExplorer
           lang={lang}
           districts={dis.rows}
@@ -185,8 +190,12 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           valueLabel={bg ? "на месец" : "a month"}
           share={{ label: bg ? "от средната" : "of average", values: dis.share }}
           summary={{
-            bg: "От {base} до {latest} средната заплата в страната се е променила с {pct}. Намалява в {n} от {m} области.",
-            en: "From {base} to {latest} the average wage changed by {pct}. It fell in {n} of {m} districts.",
+            bg: "От {base} до {latest} г. средната заплата в страната {moved}. Намалява в {n} от {m} области.",
+            en: "From {base} to {latest} the average wage in the country {moved}. It fell in {n} of {m} districts.",
+          }}
+          summaryUp={{
+            bg: "От {base} до {latest} г. средната заплата в страната {moved}. Расте във всичките {m} области.",
+            en: "From {base} to {latest} the average wage in the country {moved}. It rose in all {m} districts.",
           }}
         />
         <Src t={districtT} lang={lang} />
@@ -196,8 +205,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         <h2 className="t-h1">{bg ? "Държавно или частно" : "Public or private"}</h2>
         <p className="measure mb-8 mt-3 text-lg text-ink-muted">
           {bg
-            ? `През ${formatPeriod(pub.observations.at(-1)!.period, lang)} средната заплата в обществения сектор е €${fmt(pub.observations.at(-1)!.value, lang)}, а в частния €${fmt(priv.observations.at(-1)!.value, lang)}.`
-            : `In ${formatPeriod(pub.observations.at(-1)!.period, lang)} the average wage was €${fmt(pub.observations.at(-1)!.value, lang)} in the public sector and €${fmt(priv.observations.at(-1)!.value, lang)} in the private one.`}
+            ? `През ${periodWords(pub.observations.at(-1)!.period, lang)} средната заплата в обществения сектор е €${fmt(pub.observations.at(-1)!.value, lang)}, а в частния €${fmt(priv.observations.at(-1)!.value, lang)}.`
+            : `In ${periodWords(pub.observations.at(-1)!.period, lang)} the average wage was €${fmt(pub.observations.at(-1)!.value, lang)} in the public sector and €${fmt(priv.observations.at(-1)!.value, lang)} in the private one.`}
         </p>
         <SeriesPanel s={pub} lang={lang} window={96} />
         <SeriesPanel s={priv} lang={lang} window={96} />
@@ -207,22 +216,22 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         <h2 className="t-h1">{bg ? "Мъже и жени" : "Men and women"}</h2>
         <p className="measure mb-8 mt-3 text-lg text-ink-muted">
           {bg
-            ? `През ${men.period} г. мъжете са получили средно €${fmt(men.value, lang)} за годината, жените €${fmt(women.value, lang)}.`
-            : `In ${men.period} men were paid €${fmt(men.value, lang)} on average for the year, women €${fmt(women.value, lang)}.`}
+            ? `През ${men.period} г. мъжете са получили средно €${fmt(men.value, lang)} за цялата година, а жените €${fmt(women.value, lang)}. Това е с ${fmt((1 - women.value / men.value) * 100, lang)}% по-малко.`
+            : `In ${men.period} men were paid €${fmt(men.value, lang)} on average for the whole year, women €${fmt(women.value, lang)}. That is ${fmt((1 - women.value / men.value) * 100, lang)}% less.`}
         </p>
         <SeriesPanel
           s={need("wage-gap")}
           lang={lang}
           intro={
             bg
-              ? "За 2025 г. ползваме таблицата на НСИ по пол и дейност (2861). В дългата таблица (2584) редовете за 2025 г. изглеждат разменени: за обществен и частен сектор стоят стойностите на мъжете и жените."
-              : "For 2025 we use NSI's table by sex and sector (2861). In the long table (2584) the 2025 rows look swapped: the public and private sector lines hold the figures for men and women."
+              ? "Числото за 2025 г. е от друга таблица на НСИ (2861). В обичайната (2584) редовете за тази година изглеждат разменени по грешка."
+              : "The 2025 figure comes from another NSI table (2861). In the usual one (2584) the rows for that year look swapped by mistake."
           }
         />
         <div className="border-t border-line py-10">
           <h3 className="t-h2">{bg ? `По дейности, ${gapYear} г.` : `By sector, ${gapYear}`}</h3>
           <p className="measure mt-2 text-ink-muted">
-            {bg ? "С колко процента средната заплата на жените е под тази на мъжете. Минус значи, че жените получават повече." : "How far women's average pay is below men's. A minus means women are paid more."}
+            {bg ? `С колко процента по-малко получават жените средно. Например ${fmt(gaps[0].v, lang)}% значи, че срещу всеки €100 за мъжете жените получават €${fmt(100 - gaps[0].v, lang)}. При минус жените получават повече.` : `How much less women are paid on average. For example, ${fmt(gaps[0].v, lang)}% means that for every €100 paid to men, women get €${fmt(100 - gaps[0].v, lang)}. With a minus, women are paid more.`}
           </p>
           <ul className="mt-6 grid gap-x-12 gap-y-3 lg:grid-cols-2">
             {gaps.map((g) => (
@@ -243,21 +252,21 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         <h2 className="t-h1">{bg ? "С колко живее човек" : "What people live on"}</h2>
         <p className="measure mb-8 mt-3 text-lg text-ink-muted">
           {bg
-            ? "Заплатата е само част. Тук са всички доходи на домакинството, разделени на всеки негов член, с децата и пенсионерите."
-            : "Wages are only part of it. This is all household income, shared among every member, children and pensioners included."}
+            ? "Хората живеят не само от заплати. Тук събираме всички пари, които влизат в един дом, и ги делим поравно на всички в него, включително децата и пенсионерите."
+            : "People do not live on wages alone. Here we add up all the money coming into a home and divide it equally among everyone in it, children and pensioners included."}
         </p>
         <SeriesPanel s={need("income-quarter")} lang={lang} window={48} />
 
         <div className="grid gap-10 border-t border-line py-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h3 className="t-h2">{bg ? "От бедните до богатите" : "From poorest to richest"}</h3>
-            <p className="measure mb-5 mt-2 text-ink-muted">{bg ? "Населението, подредено по доход и разделено на десет равни части. Доход на човек за годината." : "The population lined up by income and cut into ten equal parts. Income per person for the year."}</p>
+            <p className="measure mb-5 mt-2 text-ink-muted">{bg ? "Всички хора, подредени по доход и разделени на десет равни групи. Сумата е доходът на един човек за цялата година." : "Everyone lined up by income and split into ten equal groups. The amount is one person's income for the whole year."}</p>
             <DecileBars lang={lang} years={dec.periods} rows={dec.rows.map((r) => ({ name: r.name[lang], values: r.values }))} />
             <Src t={dec} lang={lang} />
           </div>
           <div>
             <h3 className="t-h2">{bg ? "Откъде идват парите" : "Where the money comes from"}</h3>
-            <p className="measure mb-5 mt-2 text-ink-muted">{bg ? `Дял от общия доход през ${incYear} г., в скоби за 2015 г.` : `Share of total income in ${incYear}, with 2015 in brackets.`}</p>
+            <p className="measure mb-5 mt-2 text-ink-muted">{bg ? `Каква част от всички доходи идва от заплати, пенсии и друго през ${incYear} г. В скоби е колко е било през 2015 г.` : `How much of all income came from wages, pensions and so on in ${incYear}. The 2015 figure is in brackets.`}</p>
             <ul className="space-y-3">
               {sources.map((s) => (
                 <li key={s.name}>
@@ -276,7 +285,7 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
         <div className="border-t border-line py-10">
           <h3 className="t-h2">{bg ? "Какво купува един среден доход" : "What an average income buys"}</h3>
           <p className="measure mt-2 text-ink-muted">
-            {bg ? "Ако целият годишен доход на един човек отиде само за този продукт." : "If one person's whole yearly income went on this product alone."}
+            {bg ? "Колко би могъл да купи един човек, ако похарчи целия си доход за годината само за този продукт." : "How much one person could buy by spending a whole year's income on this product alone."}
           </p>
           <table className="mt-5 w-full max-w-3xl text-left text-sm">
             <thead className="text-ink-muted">
@@ -314,8 +323,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           <h3 className="t-h2">{bg ? "Доходите по области" : "Income by district"}</h3>
           <p className="measure mb-5 mt-2 text-ink-muted">
             {bg
-              ? "Медианен доход: половината хора имат повече, половината по-малко. Преизчислен е според размера на домакинството, затова не се сравнява пряко с дохода на човек по-горе."
-              : "Median income: half the people have more, half have less. It is adjusted for household size, so it does not compare directly with the income per person above."}
+              ? "Типичният доход: половината хора в областта имат повече, половината по-малко. Тук отчитаме и че хората в един дом си делят разходи като наем и ток. Затова тези суми не бива да се сравняват с дохода на човек по-горе."
+              : "The typical income: half the people in the district have more, half have less. Here we also take into account that people in one home share costs such as rent and power. So these amounts should not be compared with the income per person above."}
           </p>
           <DistrictExplorer
             lang={lang}
@@ -326,7 +335,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
             initialLimit={10}
             valuePrefix="€"
             valueLabel={bg ? "на година" : "a year"}
-            summary={{ bg: "От {base} до {latest} медианният доход намалява в {n} от {m} области.", en: "From {base} to {latest} median income fell in {n} of {m} districts." }}
+            summary={{ bg: "От {base} до {latest} г. типичният доход намалява в {n} от {m} области.", en: "From {base} to {latest} the typical income fell in {n} of {m} districts." }}
+            summaryUp={{ bg: "От {base} до {latest} г. типичният доход расте във всичките {m} области.", en: "From {base} to {latest} the typical income rose in all {m} districts." }}
           />
           <Src t={incD} lang={lang} />
         </div>
@@ -336,8 +346,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           lang={lang}
           intro={
             bg
-              ? `Най-богатите 20% разполагат с ${fmt(ratio.value, lang, 1)} пъти повече от най-бедните 20% (изследване от ${ratio.period} г.).`
-              : `The richest 20% have ${fmt(ratio.value, lang, 1)} times as much as the poorest 20% (${ratio.period} survey).`
+              ? `Колкото по-голямо е числото, толкова по-неравно са разпределени парите. Най-богатите 20 от 100 души имат ${fmt(ratio.value, lang, 1)} пъти повече от най-бедните 20 (изследване от ${ratio.period} г.).`
+              : `The higher the number, the more unevenly money is spread. The richest 20 of 100 people have ${fmt(ratio.value, lang, 1)} times as much as the poorest 20 (${ratio.period} survey).`
           }
         />
       </section>

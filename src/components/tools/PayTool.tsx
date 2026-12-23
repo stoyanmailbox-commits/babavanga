@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { fmt, formatPeriod } from "@/lib/format";
+import { fmt, periodWords } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { net, shareBelow, valueAt } from "@/lib/pay";
 import type { PayData, Payload } from "@/lib/tools";
-import { EU, EU_AVERAGE, seen } from "@/lib/europe";
+import { EU, EU_AVERAGE, inPlace, seen } from "@/lib/europe";
 import { Bars } from "../Bars";
 import { Flag } from "../Flag";
 import { EuropePicker, EuropeResult, type Picked } from "./PayEurope";
@@ -52,15 +52,15 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
       : amount < data.minWage * 0.995
         ? bg ? "Под минималната заплата за пълен работен ден. Вероятно работите на непълно време." : "Below the minimum wage for full-time work. You probably work part-time."
         : share < 0.1
-          ? bg ? "Вие сте сред десетте най-ниско платени от всеки сто работещи." : "You are among the ten lowest paid of every hundred workers."
+          ? bg ? "Вие сте сред 10-те най-ниско платени от 100 работещи." : "You are among the 10 lowest paid of 100 workers."
           : share >= 0.99
-            ? bg ? "Вие сте в най-високо платения 1% от работещите." : "You are in the best-paid 1% of workers."
-            : bg ? `Получавате повече от ${you} от всеки сто работещи.` : `You earn more than ${you} of every hundred workers.`;
+            ? bg ? "Получавате повече от 99 от 100 работещи." : "You earn more than 99 of 100 workers."
+            : bg ? `Получавате повече от ${you} от 100 работещи.` : `You earn more than ${you} of 100 workers.`;
 
   const presets = [
-    { v: data.minWage, name: bg ? "Минималната" : "Minimum" },
-    { v: median, name: bg ? "По средата" : "Middle" },
-    { v: data.average, name: bg ? "Средната" : "Average" },
+    { v: data.minWage, name: bg ? "Минимална" : "Minimum" },
+    { v: median, name: bg ? "Типична" : "Typical" },
+    { v: data.average, name: bg ? "Средна" : "Average" },
   ];
 
   return (
@@ -108,13 +108,27 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
         marks={[
           { at: 0, label: bg ? "най-ниско" : "lowest" },
-          { at: 0.5, label: bg ? "средата" : "middle", wide: true },
-          { at: avgAt, label: bg ? "средната заплата" : "average wage" },
+          { at: 0.5, label: bg ? "типична" : "typical", wide: true },
+          { at: avgAt, label: bg ? "средна" : "average" },
           { at: 1, label: bg ? "най-високо" : "highest" },
         ]}
         height={full ? 260 : 210}
         label={bg ? "Сто работещи, подредени по заплата от най-ниската към най-високата" : "A hundred workers lined up by pay, from lowest to highest"}
       />
+      <div className="measure t-small space-y-2 text-ink-muted">
+        <p>
+          {bg
+            ? "Всяка лента е един от 100 работещи в България, подредени от най-ниската към най-високата заплата. Вашата е под надписа „Вие“."
+            : "Each bar is one of 100 workers in Bulgaria, lined up from the lowest pay to the highest. Yours is under the word “You”."}
+          {picked === "ALL" && (bg ? " Всяка линия показва 100 работещи в друга държава, а синята е средното за ЕС." : " Each line shows 100 workers in another country, and the blue one is the EU average.")}
+          {picked && picked !== "ALL" && (bg ? ` Синята линия показва 100 работещи ${inPlace(picked, lang)}.` : ` The blue line shows 100 workers ${inPlace(picked, lang)}.`)}
+        </p>
+        <p>
+          {bg
+            ? `Типичната заплата (${eur(median)}) е точно по средата: половината хора получават повече, половината по-малко. Средната (${eur(data.average)}) е по-висока, защото малко хора с много големи заплати я вдигат.`
+            : `The typical wage (${eur(median)}) is exactly in the middle: half the people earn more, half earn less. The average (${eur(data.average)}) is higher because a few people with very large salaries pull it up.`}
+        </p>
+      </div>
 
       {picked && amount !== null && share !== null && <EuropeResult lang={lang} countries={data.europe} picked={picked} onPick={pick} onPoint={setActive} amount={amount} share={share} average={data.average} mode={mode} real={real} />}
 
@@ -123,10 +137,10 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
       ) : (
         <p className="t-small text-ink-muted">
           {bg
-            ? `Всяка лента е един от сто работещи. Оценка към ${formatPeriod(data.period, lang)} по последното изследване на заплатите. Сметката остава на вашето устройство. `
-            : `Each bar is one worker in a hundred. An estimate for ${formatPeriod(data.period, lang)} from the latest pay survey. Your pay never leaves your device. `}
+            ? `Сумите са приблизителни, за ${periodWords(data.period, lang)} Заплатата, която въвеждате, не се изпраща никъде. `
+            : `The figures are estimates for ${periodWords(data.period, lang)}. The pay you enter is not sent anywhere. `}
           <Link href={`/${lang}/tools/pay/`} className="font-semibold text-ink underline underline-offset-2">
-            {bg ? "Сравнете се по дейност, област и образование" : "Compare by sector, district and education"}
+            {bg ? "Сравнете се с хора от вашия бранш, област и образование" : "Compare with people in your sector, district and education"}
           </Link>
         </p>
       )}
@@ -160,10 +174,10 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
           {amount !== null && <span className="absolute -inset-y-1 w-1 rounded bg-ink transition-[left] duration-300" style={{ left: `calc(${((amount / max) * 100).toFixed(2)}% - 4px)` }} />}
         </div>
         <p className="flex justify-between gap-4 text-sm">
-          <span className="text-ink-muted">{bg ? "средно" : "average"} {eur(g.value)}</span>
+          <span className="text-ink-muted">{bg ? "средна заплата" : "average wage"} {eur(g.value)}</span>
           {p !== null && (
             <b className={p === 0 ? "" : p > 0 ? "text-good" : "text-bad"}>
-              {p === 0 ? (bg ? "колкото средното" : "same as average") : p > 0 ? (bg ? `вие сте с ${p}% над него` : `you are ${p}% above`) : bg ? `вие сте с ${-p}% под него` : `you are ${-p}% below`}
+              {p === 0 ? (bg ? "получавате колкото средната" : "you earn the average") : p > 0 ? (bg ? `получавате с ${p}% повече` : `you earn ${p}% more`) : bg ? `получавате с ${-p}% по-малко` : `you earn ${-p}% less`}
             </b>
           )}
         </p>
@@ -174,16 +188,17 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
     <div className="space-y-12">
       <div className="grid grid-cols-1 gap-12 border-t border-line pt-10 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-7">
-          <h2 className="t-h2">{bg ? "Спрямо хора като вас" : "Against people like you"}</h2>
-          {pick(bg ? "Дейност" : "Sector", data.sectors, sector, setSector)}
+          <h2 className="t-h2">{bg ? "Сравнете се с хора като вас" : "Compare with people like you"}</h2>
+          {pick(bg ? "Бранш" : "Sector", data.sectors, sector, setSector)}
           {pick(bg ? "Област" : "District", data.districts, district, setDistrict)}
           {pick(bg ? "Образование" : "Education", data.groups.education, edu, setEdu)}
           <p className="t-small text-ink-muted">
-            {bg ? "Лентата е средното за групата, чертата е вашата заплата. Малък брой много високи заплати вдигат средното, затова повечето хора са под него." : "The bar is the group's average, the mark is your pay. A few very high salaries pull averages up, so most people are below them."}
+            {bg ? "Лентата показва средната заплата в групата, а чертичката показва вашата. Ако сте малко под средната, това е обичайно: повечето хора са под нея." : "The bar shows the group's average wage, the small mark shows yours. Being a little below average is normal: most people are."}
           </p>
         </div>
         <div className="space-y-5">
-          <h2 className="t-h2">{bg ? "Стъпалата" : "The steps"}</h2>
+          <h2 className="t-h2">{bg ? "Колко трябва да получавате" : "How much you would need to earn"}</h2>
+          <p className="text-ink-muted">{bg ? "За да е заплатата ви по-висока от тази на:" : "For your pay to be higher than that of:"}</p>
           <table className="w-full text-left">
             <tbody>
               {[...steps].reverse().map((x) => {
@@ -191,10 +206,10 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
                 return (
                   <tr key={x.s} className="border-b border-line">
                     <th scope="row" className="py-2.5 pr-4 text-sm font-semibold">
-                      {bg ? `повече от ${Math.round(x.s * 100)} от 100 души` : `more than ${Math.round(x.s * 100)} in 100 people`}
+                      {bg ? `${Math.round(x.s * 100)} от 100 работещи` : `${Math.round(x.s * 100)} of 100 workers`}
                     </th>
                     <td className="py-2.5 text-right font-extrabold tabular-nums">{eur(x.v)}</td>
-                    <td className="w-28 py-2.5 text-right text-sm">{amount === null ? "" : passed ? <span className="text-good">{bg ? "минато" : "passed"}</span> : <span className="text-ink-muted">{bg ? "още" : "another"} €{more(x.v)}</span>}</td>
+                    <td className="w-28 py-2.5 text-right text-sm">{amount === null ? "" : passed ? <span className="text-good">{bg ? "вече сте там" : "you are there"}</span> : <span className="text-ink-muted">{bg ? "още" : "another"} €{more(x.v)}</span>}</td>
                   </tr>
                 );
               })}
@@ -202,7 +217,7 @@ function Details({ lang, data, amount, share, show }: { lang: Locale; data: PayD
           </table>
           {next && amount !== null && (
             <p className="measure">
-              {bg ? `До следващото стъпало ви делят €${more(next.v)} на месец.` : `The next step is €${more(next.v)} a month away.`}
+              {bg ? `С още €${more(next.v)} на месец ще получавате повече от ${Math.round(next.s * 100)} от 100 работещи.` : `With another €${more(next.v)} a month you would earn more than ${Math.round(next.s * 100)} of 100 workers.`}
             </p>
           )}
         </div>

@@ -14,7 +14,7 @@ export const TOOLS = [
   {
     slug: "pay",
     title: { bg: "Къде съм със заплатата си?", en: "Where does my pay put me?" },
-    lead: { bg: "Въведете заплатата си и вижте колко от сто работещи получават по-малко, у нас и в целия ЕС.", en: "Enter your pay and see how many workers in a hundred earn less, here and across the EU." },
+    lead: { bg: "Въведете заплатата си и вижте колко хора получават по-малко от вас, в България и в другите държави от ЕС.", en: "Enter your pay and see how many people earn less than you, in Bulgaria and in the other EU countries." },
     /** short label for the menu */
     short: { bg: "Заплатата ми", en: "My pay" },
   },
