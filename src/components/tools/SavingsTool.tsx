@@ -13,7 +13,7 @@ export function SavingsTool({ lang, cpi, account, deposit }: { lang: Locale; cpi
   const months = useMemo(() => cpi.map(([p]) => p).filter((p) => p >= deposit[0][0] && p >= account[0][0]), [cpi, deposit, account]);
   const last = months.at(-1)!;
   const years = [...new Set(months.map((p) => p.slice(0, 4)))].filter((y) => `${y}-01` < last && months.includes(`${y}-01`)).reverse();
-  const [text, setText] = useState("10000");
+  const [text, setText] = useState("5000") /* savings per person in banks five years ago: €32 bn among 6.9 million */;
   const [year, setYear] = useState(String(Number(last.slice(0, 4)) - 5));
   const [place, setPlace] = useState<"cash" | "account" | "deposit">("account");
   const from = `${year}-01`;

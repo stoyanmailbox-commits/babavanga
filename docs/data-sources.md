@@ -211,6 +211,7 @@ Economic sentiment (Bulgaria, EU), consumer and builders' confidence, 3-month Eu
   | `life-table-sex` | Years of life left at 60 to 80, by sex | For the retirement tool |
 
 - **Pay percentile** (`src/lib/pay.ts`): survey points moved forward with the average wage, lowest pay held above the minimum wage. Applied from 2018 to 2022 it gives 420 / 695 / 1,735 against 372 / 684 / 1,672 measured.
+- **Opening numbers of the tools:** pay is the middle worker's (`typical` in `payData`), a household's income is two of those after tax, and the old pay in the raise tool is the same worker three years earlier; these follow the data. Set by hand, review once a year: €900 a month of household spending (household budgets: €12,436 a year in 2025, 80% of it consumption), €25,000 saved for a home (gives a loan near €140,000, the 2026 average reported by loan brokers), €5,000 of savings (household deposits per person in 2021), 60% of take-home pay spent with VAT, 30 litres of fuel.
 - **Update by hand:** `LIMITS` in `src/lib/loan.ts` when the central bank changes its home-loan limits (80% / 45% from February 2027 is already in), and `src/lib/retire.ts` if article 68 changes.
 - **Update by hand:** `RULES` in `src/lib/pay.ts` (contributions, cap, tax): add a line with the month new rules start, and builds from that month on use it. The 2,400 € cap from January 2027 is already in. `src/lib/tax.ts` holds the VAT rate and fuel excise (363.02 € petrol, 330.29 € diesel per 1,000 l, August 2026). The next pay survey is for October 2026.
 

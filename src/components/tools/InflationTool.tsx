@@ -8,7 +8,10 @@ import { toneText } from "../tone";
 import { Slider } from "./Slider";
 
 const YEARS = [1, 3, 5];
-const START = 1000; // € a month in the basket the tool opens with
+/** € a month in the opening basket: what a household spent on consumption in 2025 (€833, NSI household budgets), at 2026 prices */
+const START = 900;
+/** Slider end for a group: room for several times the average, so the handle is not stuck at the left. Few pay rent, and those who do pay far more than the average. */
+const reach = (g: Group, typical: number) => (g.id === "rent" ? 1000 : Math.max(200, Math.ceil((typical * 4) / 100) * 100));
 
 /** Your own spending, priced as it was some years ago, against the average basket. */
 export function InflationTool({ lang, months, groups }: { lang: Locale; months: string[]; groups: Group[] }) {
@@ -59,7 +62,7 @@ export function InflationTool({ lang, months, groups }: { lang: Locale; months: 
                 <p className={`t-display ${toneText(Math.abs(mine) < 0.05 ? 0 : -mine)}`}>{fmtPct(mine, lang)}</p>
                 <p className="measure text-lg">
                   {untouched
-                    ? bg ? "Това е кошницата на средното домакинство. Преместете плъзгачите според вашите разходи." : "This is the average household's basket. Move the sliders to match your own spending."
+                    ? bg ? "Това е кошницата на средното домакинство. Преместете плъзгачите или напишете вашите суми." : "This is the average household's basket. Move the sliders or type your own amounts."
                     : Math.abs(diff) < 0.1
                       ? bg ? `Колкото при средната кошница (${fmtPct(average, lang)}).` : `The same as the average basket (${fmtPct(average, lang)}).`
                       : bg
@@ -97,13 +100,15 @@ export function InflationTool({ lang, months, groups }: { lang: Locale; months: 
           {groups.map((g, i) => (
             <Slider
               key={g.id}
+              lang={lang}
               label={g.name[lang]}
               note={fmtPct(change(g), lang, 0)}
               value={amounts[i]}
-              max={1000}
+              max={reach(g, typical[i])}
+              limit={20000}
               step={5}
               onChange={(v) => setAmounts(amounts.map((a, k) => (k === i ? v : a)))}
-              show={`€${fmt(amounts[i], lang)}`}
+              prefix="€"
             />
           ))}
         </div>

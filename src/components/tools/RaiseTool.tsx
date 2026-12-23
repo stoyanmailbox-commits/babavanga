@@ -12,13 +12,15 @@ const num = (t: string) => {
 };
 
 /** Old pay carried forward with prices, against what the reader earns now. */
-export function RaiseTool({ lang, cpi, wage }: { lang: Locale; cpi: [string, number][]; wage: [string, number][] }) {
+export function RaiseTool({ lang, cpi, wage, pay }: { lang: Locale; /** a typical pay today */ pay: number; cpi: [string, number][]; wage: [string, number][] }) {
   const bg = lang === "bg";
   const last = cpi.at(-1)![0];
   const years = [...new Set(cpi.map(([p]) => p.slice(0, 4)))].filter((y) => y >= "2005" && `${y}-01` < last).reverse();
-  const [oldPay, setOld] = useState("1000");
-  const [newPay, setNew] = useState("1300");
-  const [year, setYear] = useState(String(Number(last.slice(0, 4)) - 3));
+  const start = String(Number(last.slice(0, 4)) - 3);
+  // opens with a typical worker: today's middle pay, and what it was then if it moved with the average wage
+  const [oldPay, setOld] = useState(() => String(Math.round((pay * wage.find(([p]) => p === `${start}-01`)![1]) / wage.at(-1)![1] / 10) * 10));
+  const [newPay, setNew] = useState(String(pay));
+  const [year, setYear] = useState(start);
   const [month, setMonth] = useState("01");
   const from = `${year}-${month}` < last ? `${year}-${month}` : cpi.at(-2)![0];
   const a = num(oldPay), b = num(newPay);
