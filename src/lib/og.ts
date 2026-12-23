@@ -6,6 +6,9 @@ import { districtBySlug, districtName, districtPay } from "./districts";
 import { getTable } from "./data";
 import { fmt, fmtPct } from "./format";
 import type { Locale } from "./i18n";
+import { capChange } from "./caps";
+import { gdpYears, minWagesEurope } from "./economy";
+import { sectorPay } from "./sectors";
 import { minWageNext, minWageNow } from "./minwage";
 import { toolBySlug, wagesEurope } from "./tools";
 import { topicBySlug } from "./topics";
@@ -21,6 +24,22 @@ export function shareCard(lang: Locale, path: string): ShareCard {
   if (head === "minimum-wage") {
     const n = minWageNext(), w = n ?? minWageNow(), y = w.from.slice(0, 4);
     return { title: bg ? "Минимална заплата" : "Minimum wage in Bulgaria", big: eur(w.gross), label: bg ? `бруто на месец през ${y} г.` : `gross a month in ${y}` };
+  }
+  if (head === "insurance-cap") {
+    const { main } = capChange(), y = main.from.slice(0, 4);
+    return { title: bg ? "Максимален осигурителен доход" : "Social security cap in Bulgaria", big: eur(main.value), label: bg ? `на месец през ${y} г.` : `a month in ${y}` };
+  }
+  if (head === "wages-sectors") {
+    const { rows } = sectorPay(lang);
+    return { title: bg ? "Къде се плаща най-добре?" : "Which sectors pay best in Bulgaria?", big: `${eur(rows.at(-1)!.pay)} – ${eur(rows[0].pay)}`, label: bg ? "средна брутна заплата, от последния до първия сектор" : "average gross pay, from the lowest to the highest sector" };
+  }
+  if (head === "gdp") {
+    const n = gdpYears()[0];
+    return { title: bg ? "Колко е БВП на България?" : "What is Bulgaria's GDP?", big: `€${fmt(n.total / 1000, lang, 1)} ${bg ? "млрд." : "bn"}`, label: bg ? `за ${n.year} г.` : `in ${n.year}` };
+  }
+  if (head === "minimum-wage-europe") {
+    const all = minWagesEurope().rows;
+    return { title: bg ? "Минималните заплати в Европа" : "Minimum wages in Europe", big: `${eur(all.at(-1)!.v)} – ${eur(all[0].v)}`, label: bg ? "бруто на месец, от най-ниската до най-високата" : "gross a month, from the lowest to the highest" };
   }
   if (head === "wages-europe") {
     const all = wagesEurope().rows, top = all[0], home = all.find((r) => r.code === "BG")!;

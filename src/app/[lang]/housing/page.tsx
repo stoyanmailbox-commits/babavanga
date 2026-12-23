@@ -9,10 +9,11 @@ import { TopicHero } from "@/components/TopicHero";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { topicMeta } from "@/lib/seo";
 import { getGroup, getSeries, getModel, getOutlook, getPanel } from "@/lib/data";
+import { CITIES, fallVerdict } from "@/lib/cities";
 import { housingEpisodes } from "@/lib/panel";
 import { RateOutlook } from "@/components/RateOutlook";
 import { annualMean } from "@/lib/stats";
-import { fmt, fmtPct, formatPeriod } from "@/lib/format";
+import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import type { SeriesWithForecast } from "@/lib/series";
 import { ForecastChart } from "@/components/charts/ForecastChart";
 import { CompareChart } from "@/components/charts/CompareChart";
@@ -62,6 +63,8 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
   const cpi = need("hicp-total").observations;
   const inflationNow = (cpi.at(-1)!.value / cpi.at(-13)!.value - 1) * 100;
 
+  const below = Math.round((1 - (hpi.forecast?.probUp ?? 1)) * 100);
+
   // prices vs wages vs rents vs build costs, as calendar-year averages
   const lines = [
     { id: "hpi", name: bg ? "Цени на жилищата" : "House prices", obs: annualMean(hpi.observations, 4) },
@@ -94,6 +97,22 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
           <SourceLine s={hpi} lang={lang} />
         </div>
       </section>
+
+      {hpi.forecast && (
+        <section className="space-y-4 pb-4">
+          <h2 className="t-h1">{bg ? "Ще паднат ли цените на имотите?" : "Will house prices fall in Bulgaria?"}</h2>
+          <p className="measure text-lg">
+            <span className="forecast-dots mr-2" aria-hidden><i /><i /><i /></span>
+            <b>{fallVerdict(below, lang)}</b>{" "}
+            {bg
+              ? `В ${below} от 100 от нашите сметки цените през ${periodWords(end.period, lang)} са под сегашните. По средата е промяна от ${fmtPct(pct(end.p50), lang, 0)} спрямо ${periodWords(last.period, lang)} Когато проверихме метода върху миналото, той грешеше средно с ${fmt(hpi.forecast.backtest?.mape ?? 0, lang, 1)}%. Това е сметка върху минали данни, не съвет дали да купувате.`
+              : `In ${below} of 100 of our simulations, prices in ${periodWords(end.period, lang)} are below today's. The middle outcome is ${fmtPct(pct(end.p50), lang, 0)} from ${periodWords(last.period, lang)}. Tested on the past, the method was off by ${fmt(hpi.forecast.backtest?.mape ?? 0, lang, 1)}% on average. This is a calculation from past data, not advice on whether to buy.`}
+          </p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
+            {CITIES.map((c) => <Link key={c.slug} href={`/${lang}/housing/${c.slug}/`} className="font-bold underline underline-offset-2">{c.name[lang]}</Link>)}
+          </p>
+        </section>
+      )}
 
       <Section id="prices" title={bg ? "Цени" : "Prices"} lead={bg ? "Къде поскъпва най-бързо, и как се движат новото строителство и старите жилища." : "Where prices are rising fastest, and how new builds and existing homes compare."}>
         <CityBlock lang={lang} />
