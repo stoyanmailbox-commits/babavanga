@@ -868,6 +868,8 @@
    ]
   }
  },
+ "gdp-real": null,
+ "gdp-total": null,
  "health-beds": null,
  "health-d-cancer-0-14": null,
  "health-d-cancer-15-29": null,
