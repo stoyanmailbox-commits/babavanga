@@ -62,7 +62,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
 
   const presets = [
     { v: data.minWage, name: bg ? "Минимална" : "Minimum" },
-    { v: median, name: bg ? "Типична" : "Typical" },
+    { v: median, name: bg ? "Медианна" : "Median" },
     { v: data.average, name: bg ? "Средна" : "Average" },
   ];
 
@@ -115,7 +115,7 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         read={(i) => (i === you && amount !== null ? `${bg ? "Вие" : "You"}: ${eur(amount)}` : eur(values[i]))}
         marks={[
           { at: 0, label: bg ? "най-ниско" : "lowest" },
-          { at: 0.5, label: bg ? "типична" : "typical", wide: true },
+          { at: 0.5, label: bg ? "медианна" : "median", wide: true },
           { at: avgAt, label: bg ? "средна" : "average" },
           { at: 1, label: bg ? "най-високо" : "highest" },
         ]}
@@ -132,8 +132,8 @@ export function PayTool({ lang, data, full = false }: { lang: Locale; data: PayD
         </p>
         <p>
           {bg
-            ? `Типичната заплата (${eur(median)}) е точно по средата: половината хора получават повече, половината по-малко. Средната (${eur(data.average)}) е по-висока, защото малко хора с много големи заплати я вдигат.`
-            : `The typical wage (${eur(median)}) is exactly in the middle: half the people earn more, half earn less. The average (${eur(data.average)}) is higher because a few people with very large salaries pull it up.`}
+            ? `Медианната заплата (${eur(median)}) е точно по средата: половината хора получават повече, половината по-малко. Средната (${eur(data.average)}) е по-висока, защото малко хора с много големи заплати я вдигат.`
+            : `The median wage (${eur(median)}) is exactly in the middle: half the people earn more, half earn less. The average (${eur(data.average)}) is higher because a few people with very large salaries pull it up.`}
         </p>
       </div>
 

@@ -379,7 +379,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             Голям дом харчи повече, но не толкова пъти повече. Затова официалната статистика брои първия възрастен за 1, всеки следващ над 14 години за 0,5 и всяко дете за 0,3, и дели дохода на сбора. Сравняваме резултата с публикуваните граници на доходите (<Ref set="ilc_di01">Евростат / НСИ</Ref>).
           </p>
           <p>Границите са от изследването през {survey} г. и отразяват доходите през {incomes} г. Оттогава доходите растат, затова с днешни пари излизате малко по-нагоре, отколкото сте.</p>
-          <p>Броят се всички пари след данъци: заплати, пенсии, помощи, наеми. Линията на бедност е 60% от дохода по средата.</p>
+          <p>Броят се всички пари след данъци: заплати, пенсии, помощи, наеми. Линията на бедност е 60% от медианния доход, тоест от дохода на човека точно по средата.</p>
           <p>За другите държави числата са от същото изследване (<Ref set="ilc_di01">Евростат</Ref>). „Какво купуват“ превръща сумите по българските цени (<Ref set="prc_ppp_ind_1">Евростат</Ref>).</p>
         </>
       ) : (
@@ -388,7 +388,7 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             A bigger household spends more, but not proportionally more. So official statistics count the first adult as 1, everyone else over 14 as 0.5 and each child as 0.3, and divide income by the sum. We compare the result with the published income cut-offs (<Ref set="ilc_di01">Eurostat / NSI</Ref>).
           </p>
           <p>The cut-offs come from the {survey} survey and reflect incomes in {incomes}. Incomes have grown since, so in today&apos;s money you come out a little higher than you are.</p>
-          <p>Count all money after tax: wages, pensions, benefits, rents. The poverty line is 60% of the middle income.</p>
+          <p>Count all money after tax: wages, pensions, benefits, rents. The poverty line is 60% of the median income, that is, the income of the person exactly in the middle.</p>
           <p>Figures for other countries come from the same survey (<Ref set="ilc_di01">Eurostat</Ref>). “What it buys” converts amounts to Bulgarian prices (<Ref set="prc_ppp_ind_1">Eurostat</Ref>).</p>
         </>
       ),

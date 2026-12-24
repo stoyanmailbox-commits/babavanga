@@ -329,8 +329,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
           <h3 className="t-h2">{bg ? "Доходите по области" : "Income by district"}</h3>
           <p className="measure mb-5 mt-2 text-ink-muted">
             {bg
-              ? "Типичният доход: половината хора в областта имат повече, половината по-малко. Тук отчитаме и че хората в един дом си делят разходи като наем и ток. Затова тези суми не бива да се сравняват с дохода на човек по-горе."
-              : "The typical income: half the people in the district have more, half have less. Here we also take into account that people in one home share costs such as rent and power. So these amounts should not be compared with the income per person above."}
+              ? "Това е медианният доход: половината хора в областта имат повече, половината по-малко. Тук отчитаме и че хората в един дом си делят разходи като наем и ток. Затова тези суми не бива да се сравняват с дохода на човек по-горе."
+              : "This is the median income: half the people in the district have more, half have less. Here we also take into account that people in one home share costs such as rent and power. So these amounts should not be compared with the income per person above."}
           </p>
           <DistrictExplorer
             lang={lang}
@@ -341,8 +341,8 @@ export default async function Wages({ params }: PageProps<"/[lang]/wages">) {
             initialLimit={10}
             valuePrefix="€"
             valueLabel={bg ? "на година" : "a year"}
-            summary={{ bg: "От {base} до {latest} г. типичният доход намалява в {n} от {m} области.", en: "From {base} to {latest} the typical income fell in {n} of {m} districts." }}
-            summaryUp={{ bg: "От {base} до {latest} г. типичният доход расте във всичките {m} области.", en: "From {base} to {latest} the typical income rose in all {m} districts." }}
+            summary={{ bg: "От {base} до {latest} г. медианният доход намалява в {n} от {m} области.", en: "From {base} to {latest} the median income fell in {n} of {m} districts." }}
+            summaryUp={{ bg: "От {base} до {latest} г. медианният доход расте във всичките {m} области.", en: "From {base} to {latest} the median income rose in all {m} districts." }}
           />
           <Src t={incD} lang={lang} />
         </div>

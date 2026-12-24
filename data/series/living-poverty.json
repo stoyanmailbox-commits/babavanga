@@ -14,8 +14,8 @@
  "noIndicator": true,
  "kind": "rate",
  "notes": {
-  "bg": "Хората с доход под 60% от средния (медианния) за страната. Прагът се вдига заедно с доходите, затова числото мери неравенство, а не само недоимък.",
-  "en": "People with an income below 60% of the national median. The line rises with incomes, so this measures inequality, not only hardship."
+  "bg": "Хората с доход под 60% от медианния за страната (този точно по средата: половината хора имат повече, половината по-малко). Прагът се вдига заедно с доходите, затова числото мери неравенство, а не само недоимък.",
+  "en": "People with an income below 60% of the national median (the one exactly in the middle: half have more, half have less). The line rises with incomes, so this measures inequality, not only hardship."
  },
  "source": {
   "name": {

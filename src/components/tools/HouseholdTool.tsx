@@ -85,8 +85,8 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
           {income !== null && (
             <p className="measure text-lg">
               {bg
-                ? `Доходът ви се равнява на €${fmt(income / s, lang)} на месец за човек, който живее сам. По средата са €${fmt(median, lang)}.`
-                : `Your income equals €${fmt(income / s, lang)} a month for someone living alone. The middle is €${fmt(median, lang)}.`}
+                ? `Доходът ви се равнява на €${fmt(income / s, lang)} на месец за човек, който живее сам. Медианният доход е €${fmt(median, lang)}: половината хора живеят с повече, половината с по-малко.`
+                : `Your income equals €${fmt(income / s, lang)} a month for someone living alone. The median income is €${fmt(median, lang)}: half the people live on more, half on less.`}
               {income / s < line && (bg ? ` Това е под линията на бедност от €${fmt(line, lang)}.` : ` That is below the poverty line of €${fmt(line, lang)}.`)}
             </p>
           )}
@@ -110,7 +110,7 @@ export function HouseholdTool({ lang, points, income: typical, europe }: { lang:
         read={(i) => `${i === you ? (bg ? "Вие: " : "You: ") : ""}€${fmt(i === you && income !== null ? income / s : values[i], lang)}`}
         marks={[
           { at: shareBelow(points, line * 12), label: bg ? "линия на бедност" : "poverty line" },
-          { at: 0.5 - 1e-9, label: bg ? "средата" : "middle", wide: true },
+          { at: 0.5 - 1e-9, label: bg ? "медианен доход" : "median income", wide: true },
           { at: 1, label: bg ? "най-заможните" : "best off" },
         ]}
         height={picked ? 360 : 240}

@@ -34,15 +34,15 @@ export function DistrictRanking({ lang }: { lang: Locale }) {
       <h2 className="t-h1">{bg ? "Коя е най-богатата и най-бедната област?" : "Which district is richest, and which is poorest?"}</h2>
       <p className="measure mt-3 text-lg">
         {bg
-          ? `По доходи най-богата е ${top.name}, а най-бедна ${low.name}. Човекът по средата живее с ${eur(top.income)} на година в първата и с ${eur(low.income)} в последната.`
-          : `By income, ${top.name} is the richest and ${low.name} the poorest. The person in the middle lives on ${eur(top.income)} a year in the first and ${eur(low.income)} in the last.`}
+          ? `По доходи най-богата е ${top.name}, а най-бедна ${low.name}. Медианният доход е ${eur(top.income)} на година в първата и ${eur(low.income)} в последната.`
+          : `By income, ${top.name} is the richest and ${low.name} the poorest. Median income is ${eur(top.income)} a year in the first and ${eur(low.income)} in the last.`}
       </p>
       <Grid
-        head={bg ? ["Област", "Доход на година", "Средна заплата"] : ["District", "Income a year", "Average pay"]}
+        head={bg ? ["Област", "Медианен доход на година", "Средна заплата"] : ["District", "Median income a year", "Average pay"]}
         rows={rows.map((r) => ({ key: r.code, name: <Link href={`/${lang}/regions/${r.slug}/`} className="underline decoration-line underline-offset-2 hover:decoration-ink">{r.name}</Link>, cells: [eur(r.income), eur(r.pay.value)] }))}
       />
       <p className="t-small measure mt-3 text-ink-muted">
-        {bg ? `Доход: на човек в домакинството, ${year} г.; половината хора в областта живеят с повече, половината с по-малко. Заплата: бруто на месец, средно за трите месеца до ${periodWords(top.pay.to, lang)} Източник: ` : `Income: per person in the household, ${year}; half the district's people live on more, half on less. Pay: gross a month, average of the three months to ${periodWords(top.pay.to, lang)}. Source: `}
+        {bg ? `Медианен доход: на човек в домакинството, ${year} г.; половината хора в областта живеят с повече, половината с по-малко. Заплата: бруто на месец, средно за трите месеца до ${periodWords(top.pay.to, lang)} Източник: ` : `Median income: per person in the household, ${year}; half the district's people live on more, half on less. Pay: gross a month, average of the three months to ${periodWords(top.pay.to, lang)}. Source: `}
         <a className="underline underline-offset-2" href={t.source.url} target="_blank" rel="noreferrer">{t.source.name[lang]}</a>
       </p>
     </section>

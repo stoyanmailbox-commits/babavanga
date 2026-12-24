@@ -233,7 +233,7 @@ export function districtData(lang: Locale): DistrictData {
     metrics: [
       { id: "wage", name: bg ? "заплати" : "pay", detail: bg ? `средна брутна, три месеца до ${last}` : `average gross, three months to ${last}`, format: "eur", values: each((c) => mean(c, months)) },
       { id: "wage-growth", name: bg ? "ръст на заплатите" : "pay growth", detail: bg ? "за пет години, без да вадим инфлацията" : "over five years, before inflation", format: "change", values: each((c) => (mean(c, months) / mean(c, months.map((p) => back(p, 5))) - 1) * 100) },
-      { id: "income", name: bg ? "доходи" : "incomes", detail: bg ? `човекът по средата, за година, ${incomeYear}` : `the middle person, a year, ${incomeYear}`, format: "eur", values: each((c) => cell(incomes, c, incomeYear)) },
+      { id: "income", name: bg ? "доходи" : "incomes", detail: bg ? `медианен доход за година, ${incomeYear}` : `median income a year, ${incomeYear}`, format: "eur", values: each((c) => cell(incomes, c, incomeYear)) },
       { id: "gdp", name: bg ? "икономика" : "economy", detail: bg ? `БВП на човек, ${gdpYear}` : `GDP per person, ${gdpYear}`, format: "eur", values: each((c) => series("reg-gdp", c).at(-1)!.value) },
       {
         id: "people",

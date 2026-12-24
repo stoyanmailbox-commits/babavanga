@@ -52,6 +52,16 @@ export function scenarios(changes: number[], defs: ScenarioDef[]): Scenario[] {
   });
 }
 
+/** Each scenario's chance as "so many out of 100", by id. Rounded so that together they make exactly 100. */
+export function outOf100(all: Scenario[]): Record<string, number> {
+  const total = all.reduce((a, s) => a + s.p, 0) || 1;
+  const exact = all.map((s) => ({ id: s.id, v: (s.p / total) * 100 }));
+  const out = Object.fromEntries(exact.map((e) => [e.id, Math.floor(e.v)]));
+  const left = 100 - Object.values(out).reduce((a, b) => a + b, 0);
+  [...exact].sort((a, b) => (b.v % 1) - (a.v % 1)).slice(0, left).forEach((e) => out[e.id]++);
+  return out;
+}
+
 /** Continuous ranked probability score of a sorted sample. */
 export function crps(sorted: number[], actual: number): number {
   const n = sorted.length;

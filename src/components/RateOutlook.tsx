@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import type { Obs } from "@/lib/forecast";
-import type { Outlook } from "@/lib/outlook";
+import { outOf100, type Outlook } from "@/lib/outlook";
 import type { RatesPanel } from "@/lib/panel";
 import { fmt, formatPeriod } from "@/lib/format";
 import { Scenarios } from "./Scenarios";
@@ -25,9 +25,10 @@ export function RateOutlook({ lang, outlook, panel, rate }: { lang: Locale; outl
   const yearAgo = panel.policy.filter((p) => p.date <= `${Number(ecb.date.slice(0, 4)) - 1}${ecb.date.slice(4)}`).at(-1)!;
   const [hrLow, hrHigh] = [panel.mortgage.HR?.["2022-06"], panel.mortgage.HR?.["2024-06"]];
 
-  const up = outlook.scenarios.filter((s) => s.from !== undefined && s.from > 0).reduce((x, s) => x + s.p, 0);
-  const down = outlook.scenarios.filter((s) => s.to !== undefined && s.to < 0).reduce((x, s) => x + s.p, 0);
-  const pp = (v: number) => `${fmt(Math.abs(v), lang, 1)} ${bg ? "пр. пункта" : "percentage points"}`;
+  const chance = outOf100(outlook.scenarios);
+  const up = outlook.scenarios.filter((s) => s.from !== undefined && s.from > 0).reduce((x, s) => x + chance[s.id], 0);
+  const down = outlook.scenarios.filter((s) => s.to !== undefined && s.to < 0).reduce((x, s) => x + chance[s.id], 0);
+  const pp = (v: number) => `${fmt(Math.abs(v), lang, 1)} ${bg ? "процентни пункта" : "percentage points"}`;
   const home = Math.abs(then.bulgaria) < 0.1 ? (bg ? "а у нас почти не помръднаха" : "while in Bulgaria they barely moved") : `${bg ? "а у нас се" : "while in Bulgaria they"} ${then.bulgaria > 0 ? (bg ? "вдигнаха" : "rose") : bg ? "понижиха" : "fell"} ${bg ? "с" : "by"} ${pp(then.bulgaria)}`;
   const r = (v: number) => `${fmt(v, lang, 2)}%`;
   const member = (id: string) => outlook.members.find((m) => m.id === id);
@@ -42,13 +43,13 @@ export function RateOutlook({ lang, outlook, panel, rate }: { lang: Locale; outl
         <h3 className="t-h2">{bg ? "Защо още са ниски, а рискът е нагоре" : "Why they are still low, and why the risk is upward"}</h3>
         <p className="measure text-ink-muted">
           {bg
-            ? `Нов жилищен кредит в България струва средно ${r(now.value)}, а в типична държава от еврозоната ${r(level)} (${formatPeriod(now.period, lang)}). ЕЦБ вече вдигна лихвата по депозитите от ${r(yearAgo.rate)} на ${r(ecb.rate)} за година.`
-            : `A new housing loan costs ${r(now.value)} on average in Bulgaria and ${r(level)} in a typical euro-area country (${formatPeriod(now.period, lang)}). The ECB has already raised its deposit rate from ${r(yearAgo.rate)} to ${r(ecb.rate)} in a year.`}
+            ? `Нов жилищен кредит в България струва средно ${r(now.value)}, а в другите държави от еврозоната обикновено е около ${r(level)} (${formatPeriod(now.period, lang)}). Европейската централна банка (ЕЦБ) обаче вече вдигна своята лихва по депозитите от ${r(yearAgo.rate)} на ${r(ecb.rate)} за година.`
+            : `A new housing loan costs ${r(now.value)} on average in Bulgaria, and usually about ${r(level)} in the other euro-area countries (${formatPeriod(now.period, lang)}). But the European Central Bank (ECB) has already raised its deposit rate from ${r(yearAgo.rate)} to ${r(ecb.rate)} in a year.`}
         </p>
         <p className="measure text-ink-muted">
           {bg
-            ? `Българските лихви обаче не винаги следват ЕЦБ. От края на 2021 до края на 2023 г. тримесечният Euribor се вдигна с ${pp(then.euribor)}, лихвите по ипотеките в типична държава от еврозоната с ${pp(then.others)}, ${home}.`
-            : `Bulgarian rates have not always followed the ECB, though. From the end of 2021 to the end of 2023 three-month Euribor rose by ${pp(then.euribor)}, mortgage rates in a typical euro-area country by ${pp(then.others)}, ${home}.`}
+            ? `Когато ЕЦБ вдига лихвите, ипотеките обикновено поскъпват. У нас невинаги е така. От края на 2021 до края на 2023 г. Euribor, лихвата, по която банките си дават пари назаем, се вдигна с ${pp(then.euribor)}. Ипотеките в другите държави поскъпнаха обикновено с ${pp(then.others)}, ${home}.`
+            : `When the ECB raises rates, mortgages usually get dearer. In Bulgaria that is not always so. From the end of 2021 to the end of 2023 Euribor, the rate at which banks lend to each other, rose by ${pp(then.euribor)}. Mortgage rates in the other countries usually rose by ${pp(then.others)}, ${home}.`}
           {hrLow !== undefined && hrHigh !== undefined && (bg
             ? ` Хърватия, която прие еврото през 2023 г., показва другата възможност: там лихвите се вдигнаха със закъснение, от ${r(hrLow)} в средата на 2022 до ${r(hrHigh)} в средата на 2024 г.`
             : ` Croatia, which adopted the euro in 2023, shows the other possibility: rates there rose with a delay, from ${r(hrLow)} in mid-2022 to ${r(hrHigh)} in mid-2024.`)}
@@ -56,14 +57,14 @@ export function RateOutlook({ lang, outlook, panel, rate }: { lang: Locale; outl
         {trend && euro && (
           <p className="measure text-ink-muted">
             {bg
-              ? `Затова смесваме поравно два модела. Ако всичко върви както досега, след година лихвата е около ${r(now.value + trend.change)}. Ако започне да следва еврозоната, е около ${r(now.value + euro.change)}. Заедно те дават ${fmt(up * 100, lang)}% шанс за повишение и ${fmt(down * 100, lang)}% за спад.`
-              : `So we mix two models equally. If things go on as before, the rate a year from now is about ${r(now.value + trend.change)}. If it starts to follow the euro area, about ${r(now.value + euro.change)}. Together they give a ${fmt(up * 100, lang)}% chance of a rise and ${fmt(down * 100, lang)}% of a fall.`}
+              ? `Затова смятаме по два начина и ги смесваме поравно. Ако всичко върви както досега, след година лихвата е около ${r(now.value + trend.change)}. Ако тръгне след еврозоната, е около ${r(now.value + euro.change)}. Общо в ${up} от 100 сметки лихвата се вдига, а в ${down} от 100 пада.`
+              : `So we calculate in two ways and mix them equally. If things go on as before, the rate a year from now is about ${r(now.value + trend.change)}. If it starts to follow the euro area, about ${r(now.value + euro.change)}. Overall the rate rises in ${up} of 100 runs and falls in ${down} of 100.`}
           </p>
         )}
         <p className="t-small measure text-ink-muted">
           {bg
-            ? `В ${outlook.origins} проверки назад прогнозата е грешила средно с ${fmt(outlook.score.mae, lang, 2)} п.п., а простото „без промяна“ с ${fmt(outlook.naiveMae, lang, 2)} п.п. Източник: ЕЦБ (лихви, крива на доходност), Евростат (Euribor).`
-            : `In ${outlook.origins} past tests the forecast missed by ${fmt(outlook.score.mae, lang, 2)} pp on average; simply assuming "no change" missed by ${fmt(outlook.naiveMae, lang, 2)} pp. Source: ECB (rates, yield curve), Eurostat (Euribor).`}
+            ? `Проверихме прогнозата в ${outlook.origins} момента от миналото. Средно се е разминавала с ${fmt(outlook.score.mae, lang, 2)} процентни пункта, а простото „няма да се промени“ с ${fmt(outlook.naiveMae, lang, 2)}. Източник: ЕЦБ (лихви, крива на доходност), Евростат (Euribor).`
+            : `We tested the forecast at ${outlook.origins} moments in the past. On average it was off by ${fmt(outlook.score.mae, lang, 2)} percentage points; simply assuming "no change" was off by ${fmt(outlook.naiveMae, lang, 2)}. Source: ECB (rates, yield curve), Eurostat (Euribor).`}
         </p>
       </div>
     </article>
