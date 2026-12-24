@@ -14,8 +14,8 @@
  "noIndicator": true,
  "noForecast": true,
  "notes": {
-  "bg": "Типичната пенсия на хората на 65–74 г. спрямо типичното заплащане на хората на 50–59 г.",
-  "en": "The typical pension of people aged 65–74 against the typical pay of people aged 50–59."
+  "bg": "Медианната пенсия на хората на 65–74 г. спрямо медианната заплата на хората на 50–59 г. Медианна е сумата точно по средата: половината получават повече, половината по-малко.",
+  "en": "The median pension of people aged 65–74 against the median pay of people aged 50–59. The median is the amount exactly in the middle: half get more, half get less."
  },
  "source": {
   "name": {

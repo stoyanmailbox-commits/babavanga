@@ -12,6 +12,8 @@ import { getGroup, getSeries, getModel, getOutlook, getPanel } from "@/lib/data"
 import { CITIES, fallVerdict } from "@/lib/cities";
 import { housingEpisodes } from "@/lib/panel";
 import { RateOutlook } from "@/components/RateOutlook";
+import { outOf100 } from "@/lib/outlook";
+import { homeAfter } from "@/components/Scenarios";
 import { annualMean } from "@/lib/stats";
 import { fmt, fmtPct, formatPeriod, periodWords } from "@/lib/format";
 import type { SeriesWithForecast } from "@/lib/series";
@@ -60,6 +62,7 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
   const housingPanel = getPanel("housing"), ratesPanel = getPanel("rates");
   const likely = outlook?.scenarios.find((x) => x.id === outlook.likely);
   const falls = outlook?.scenarios.find((x) => x.id === "fall");
+  const chance = outlook ? outOf100(outlook.scenarios) : {};
   const cpi = need("hicp-total").observations;
   const inflationNow = (cpi.at(-1)!.value / cpi.at(-13)!.value - 1) * 100;
 
@@ -85,8 +88,8 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
               ? `Индекс на цените на жилищата за цялата страна. Към ${formatPeriod(end.period, lang)} моделите ни очакват ${fmtPct(pct(end.p50), lang, 0)} спрямо днес, вероятно между ${fmtPct(pct(end.p10), lang, 0)} и ${fmtPct(pct(end.p90), lang, 0)}. `
               : `National house price index. By ${formatPeriod(end.period, lang)} our models expect ${fmtPct(pct(end.p50), lang, 0)} from today, likely between ${fmtPct(pct(end.p10), lang, 0)} and ${fmtPct(pct(end.p90), lang, 0)}. `}
             {outlook && likely?.id === "slower" && falls && (bg
-              ? `Най-вероятно е цените да растат по-бавно от миналата година (${fmt(likely.p * 100, lang)}%). Шанс за спад над 2%: ${fmt(falls.p * 100, lang)}%. `
-              : `Most likely, prices rise more slowly than last year (${fmt(likely.p * 100, lang)}%). Chance of a fall of over 2%: ${fmt(falls.p * 100, lang)}%. `)}
+              ? `Най-вероятно е цените да растат по-бавно от миналата година (${chance[likely.id]} от 100 сметки). Спад с над 2% излиза в ${chance[falls.id]} от 100. `
+              : `Most likely, prices rise more slowly than last year (${chance[likely.id]} of 100 runs). A fall of over 2% comes up in ${chance[falls.id]} of 100. `)}
             <a href="#drivers" className="underline underline-offset-2">
               {bg ? "Как стигаме до това" : "How we get there"}
             </a>
@@ -163,11 +166,11 @@ export default async function Housing({ params }: PageProps<"/[lang]/housing">) 
       {model && outlook && (
         <Section
           id="drivers"
-          title={bg ? "Какво движи прогнозата" : "What drives the forecast"}
+          title={bg ? "Прогнозата с прости думи" : "The forecast in plain words"}
           lead={
             bg
-              ? "Прогнозата не просто продължава линията. Тя събира три различни погледа: досегашния път на цените, силите зад тях и това, което се е случвало на други европейски пазари в подобен момент."
-              : "The forecast does not just extend the line. It combines three different views: the path prices have been on, the forces behind them, and what happened in other European markets at a similar moment."
+              ? `Представете си жилище, което през ${periodWords(last.period, lang)} струва €${fmt(100000, lang)}. Според прогнозата през ${periodWords(outlook.period, lang)} то ще струва около ${homeAfter(outlook.change.p50, lang)}. В 8 от 10 случая цената ще е между ${homeAfter(outlook.change.p10, lang)} и ${homeAfter(outlook.change.p90, lang)}. Това е средно за страната. Едно отделно жилище може да поскъпне повече или по-малко.`
+              : `Picture a home that costs €${fmt(100000, lang)} in ${periodWords(last.period, lang)}. By ${periodWords(outlook.period, lang)} the forecast puts it at about ${homeAfter(outlook.change.p50, lang)}. In 8 cases out of 10 the price will be between ${homeAfter(outlook.change.p10, lang)} and ${homeAfter(outlook.change.p90, lang)}. This is the national average. Any one home may rise by more or less.`
           }
         >
           <ModelExplainer lang={lang} model={model} outlook={outlook} latest={last.value} episodes={housingPanel && housingEpisodes(housingPanel, 8, 10)} inflationNow={inflationNow} />

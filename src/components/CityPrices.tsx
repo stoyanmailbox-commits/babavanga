@@ -123,7 +123,7 @@ export function CityPrices({ lang, cities, cpi, labels }: { lang: Locale; cities
                 {bg ? `Прогноза за ${formatPeriod(end.period, lang)}: ` : `Forecast for ${formatPeriod(end.period, lang)}: `}
                 <b className="text-ink">{pct(end.p50)}</b>
                 {bg ? `, вероятно между ${pct(end.p10)} и ${pct(end.p90)}.` : `, likely between ${pct(end.p10)} and ${pct(end.p90)}.`}
-                {sel.d.forecast?.backtest && (bg ? ` Типична грешка в миналото: ±${fmt(sel.d.forecast.backtest.mape, lang, 1)}%.` : ` Typical past miss: ±${fmt(sel.d.forecast.backtest.mape, lang, 1)}%.`)}
+                {sel.d.forecast?.backtest && (bg ? ` В миналото прогнозата се е разминавала средно с ${fmt(sel.d.forecast.backtest.mape, lang, 1)}%.` : ` In the past the forecast was off by ${fmt(sel.d.forecast.backtest.mape, lang, 1)}% on average.`)}
               </>
             ) : null}
           </p>

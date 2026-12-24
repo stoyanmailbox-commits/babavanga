@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nextPeriod, type Obs } from "../src/lib/forecast";
-import { crps, houseScenarios, pool, RATE_SCENARIOS, scenarios, type Member } from "../src/lib/outlook";
+import { crps, houseScenarios, outOf100, pool, RATE_SCENARIOS, scenarios, type Member } from "../src/lib/outlook";
 import { housingEpisodes, housingPaths, ratePaths, weightedSample, type HousingPanel, type RatesPanel } from "../src/lib/panel";
 
 const run = (start: string, f: "M" | "Q", n: number, v: (i: number) => number): Obs[] => {
@@ -24,6 +24,18 @@ describe("scenarios", () => {
   });
   it("does not call growth 'slower than last year' when last year was flat", () => {
     expect(houseScenarios(1).map((x) => x.id)).toEqual(["fall", "still", "moderate", "strong"]);
+  });
+});
+
+describe("outOf100", () => {
+  const of = (...ps: number[]) => ps.map((p, i) => ({ id: `s${i}`, p, median: 0 }));
+  it("adds up to 100 where plain rounding would give 101", () => {
+    const ps = [0.156, 0.376, 0.335, 0.134];
+    expect(ps.reduce((a, p) => a + Math.round(p * 100), 0)).toBe(101);
+    expect(Object.values(outOf100(of(...ps)))).toEqual([16, 38, 33, 13]);
+  });
+  it("keeps certain and impossible scenarios as they are", () => {
+    expect(Object.values(outOf100(of(0, 1)))).toEqual([0, 100]);
   });
 });
 

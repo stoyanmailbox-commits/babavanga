@@ -82,7 +82,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
               <tr className="t-small border-b border-line align-bottom text-ink-muted">
                 <th scope="col" className="py-2 text-left font-normal">{bg ? "Година" : "Year"}</th>
                 <th scope="col" className={th}>{bg ? "Заплата, бруто на месец" : "Pay, gross a month"}</th>
-                <th scope="col" className={th}>{bg ? "Типичен доход за година" : "Typical income a year"}</th>
+                <th scope="col" className={th}>{bg ? "Медианен доход за година" : "Median income a year"}</th>
                 <th scope="col" className={th}>{bg ? "БВП на човек" : "GDP per person"}</th>
                 <th scope="col" className={th}>{bg ? "Население на 1 януари" : "Population on 1 January"}</th>
               </tr>
@@ -102,7 +102,7 @@ export default async function DistrictPage({ params }: PageProps<"/[lang]/region
         </div>
         <p className="t-small measure mt-3 text-ink-muted">
           {years[0].to && (bg ? `* Заплатата е средна за месеците до ${periodWords(years[0].to, lang)} ` : `* Pay is the average of the months to ${periodWords(years[0].to, lang)}. `)}
-          {bg ? "Типичният доход е на човека по средата, след като се отчете, че хората в един дом делят разходите си. " : "Typical income is that of the middle person, allowing for people in one home sharing costs. "}
+          {bg ? "Медианният доход е този точно по средата: половината хора в областта живеят с повече, половината с по-малко. Отчита се, че хората в един дом делят разходите си. " : "Median income is the one exactly in the middle: half the people in the district live on more, half on less. It allows for people in one home sharing costs. "}
           {bg ? "Източници: " : "Sources: "}
           {[wages, incomes].map((s) => <span key={s.url}><a className="underline underline-offset-2" href={s.url} target="_blank" rel="noreferrer">{s.name[lang]} ({s.dataset})</a>, </span>)}
           <Credit of={[`reg-gdp-${low}`, `pop-district-${low}`]} lang={lang} />

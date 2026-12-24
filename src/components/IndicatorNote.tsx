@@ -46,8 +46,8 @@ export function IndicatorNote({ s, lang }: { s: SeriesWithForecast; lang: Locale
         {b && (
           <p className="t-small text-ink-muted">
             {bg
-              ? `Това са връзки в данните, не доказани причини. С тях и с поправка за собствените си минали грешки прогнозата е грешала средно с ${miss(b.mae, b.mape)} вместо с ${miss(ind.trendMae, ind.trendMape)}.`
-              : `These are links in the data, not proven causes. With them, and a correction for its own past misses, the forecast has missed by ${miss(b.mae, b.mape)} on average instead of ${miss(ind.trendMae, ind.trendMape)}.`}
+              ? `Така прогнозата се е разминавала в миналото средно с ${miss(b.mae, b.mape)}, а без тази поправка с ${miss(ind.trendMae, ind.trendMape)}. Това, че числата се движат заедно, не доказва, че едното е причина за другото.`
+              : `This way the forecast has been off by ${miss(b.mae, b.mape)} on average in the past, and by ${miss(ind.trendMae, ind.trendMape)} without the adjustment. That numbers move together does not prove that one causes the other.`}
           </p>
         )}
       </div>

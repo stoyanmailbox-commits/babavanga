@@ -4,9 +4,8 @@ export function Disclaimer({ lang }: { lang: Locale }) {
   return lang === "bg" ? (
     <div className="measure space-y-3 text-sm text-ink-muted">
       <p>
-        <strong className="text-ink">Това не е пророчество.</strong> Прогнозите тук са статистическа екстраполация на миналите данни: две прости
-        математически модела, осреднени, с ленти на несигурност, получени чрез симулация. Те не знаят нищо за бъдещи закони, лихви, войни или
-        настроения на пазара.
+        <strong className="text-ink">Това не е пророчество.</strong> Прогнозите тук са сметка: гледаме как са се движили числата досега и какво обикновено
+        е следвало. Те не знаят нищо за бъдещи закони, кризи, войни или настроения на пазара. Затова до всяко число даваме и граници.
       </p>
       <p>
         Не са инвестиционен, финансов или правен съвет. Не взимайте решения за покупка, продажба или кредит само въз основа на тях. Името
@@ -20,8 +19,8 @@ export function Disclaimer({ lang }: { lang: Locale }) {
   ) : (
     <div className="measure space-y-3 text-sm text-ink-muted">
       <p>
-        <strong className="text-ink">This is not a prophecy.</strong> The forecasts here are statistical extrapolations of past data: two simple
-        models, averaged, with uncertainty bands from simulation. They know nothing about future laws, interest rates, wars or market mood.
+        <strong className="text-ink">This is not a prophecy.</strong> The forecasts here are a calculation: we look at how the numbers have moved so far and
+        what has usually followed. They know nothing about future laws, crises, wars or market mood. That is why every number comes with bounds.
       </p>
       <p>
         They are not investment, financial or legal advice. Do not decide to buy, sell or borrow on the strength of them alone. The name

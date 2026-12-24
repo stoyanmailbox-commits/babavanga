@@ -54,6 +54,11 @@ export function ForecastDrivers({ lang, slug, ids }: { lang: Locale; slug: strin
 
         <div className="space-y-4">
           <h3 className="t-h2">{bg ? "Какво очакваме" : "What we expect"}</h3>
+          <p className="measure text-ink-muted">
+            {bg
+              ? "Златното число показва каква промяна очакваме. „Вероятно между“ са границите: в 8 от 10 случая истинското число трябва да излезе между тях."
+              : "The gold number shows the change we expect. “Likely between” gives the bounds: in 8 cases out of 10 the true number should come out between them."}
+          </p>
           <ul className="divide-y divide-line border-y border-line">
             {all.map((s) => (
               <Basis key={s.id} s={s} lang={lang} />
@@ -87,6 +92,10 @@ function Basis({ s, lang }: { s: Forecasted; lang: Locale }) {
   const end = s.forecast.points.at(-1)!;
   const b = s.forecast.backtest;
   const d = s.decimals ?? 0;
+  const unit = s.unit[lang];
+  const amount = (v: number) => `${unit.startsWith("€") ? "€" : ""}${fmt(v, lang, d)}${unit.startsWith("%") ? "%" : ""}`;
+  // short units are said once, after the first number; indexes and long descriptions are left to the title
+  const word = !/^[€%]|\d/.test(unit) && unit.split(" ").length <= 2 ? ` ${unit}` : "";
   const past = changeText(s, years, lang);
   const points = s.kind === "rate", crossing = s.observations.some((o) => o.value <= 0);
   const pp = bg ? " п.п." : " pp";
@@ -106,9 +115,9 @@ function Basis({ s, lang }: { s: Forecasted; lang: Locale }) {
       <p className="t-small text-ink-muted">
         {past && `${over}: ${past.text}${past.text.endsWith(".") ? "" : "."} `}
         {bg
-          ? `Очакваме ${fmt(end.p50, lang, d)} (${formatPeriod(end.period, lang)}), вероятно между ${fmt(end.p10, lang, d)} и ${fmt(end.p90, lang, d)}. `
-          : `We expect ${fmt(end.p50, lang, d)} (${formatPeriod(end.period, lang)}), likely between ${fmt(end.p10, lang, d)} and ${fmt(end.p90, lang, d)}. `}
-        {miss && (bg ? `При проверка с минали данни прогнозата греши средно с ${miss}` : `Tested on past data, the forecast is off by ${miss} on average`) + (miss.endsWith(".") ? "" : ".")}
+          ? `Очакваме ${amount(end.p50)}${word} (${formatPeriod(end.period, lang)}), вероятно между ${amount(end.p10)} и ${amount(end.p90)}. `
+          : `We expect ${amount(end.p50)}${word} (${formatPeriod(end.period, lang)}), likely between ${amount(end.p10)} and ${amount(end.p90)}. `}
+        {miss && (bg ? `В миналото се е разминавала средно с ${miss}` : `In the past it was off by ${miss} on average`) + (miss.endsWith(".") ? "" : ".")}
       </p>
       <IndicatorNote s={s} lang={lang} />
     </li>

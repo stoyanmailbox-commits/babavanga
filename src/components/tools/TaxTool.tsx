@@ -134,7 +134,7 @@ export function TaxTool({ lang, data }: { lang: Locale; data: TaxData }) {
           dim="none"
           marks={[
             { at: 0, label: bg ? "най-ниско платените" : "lowest paid" },
-            { at: 0.5 - 1e-9, label: bg ? "средата" : "middle" },
+            { at: 0.5 - 1e-9, label: bg ? "медиана" : "median" },
             { at: 1, label: bg ? "най-високо" : "highest" },
           ]}
           height={200}
