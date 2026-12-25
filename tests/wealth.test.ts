@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { amount, parseDeclaration, sameName } from "../scripts/declarations/parse";
+import { amount, combine, owners, parseFiling, sameName } from "../scripts/declarations/parse";
+import { decares, estateValue, flatPrice, share, vehicleValue } from "../scripts/declarations/value";
 import { valueAt } from "../src/lib/pay";
 import { wealthData, wealthSources } from "../src/lib/tools";
-import { countBelow, monthsToCatch, squareWorth, wealthRank } from "../src/lib/wealth";
+import { countBelow, monthsToCatch, netWorth, squareWorth, wealthRank } from "../src/lib/wealth";
 
 const d = wealthData("bg");
 
@@ -27,14 +28,15 @@ describe("wealth by age", () => {
 
 describe("next to the politicians", () => {
   it("has a full parliament and no absurd sums", () => {
-    expect(d.groups.mp).toHaveLength(240);
-    expect(d.groups.mayor.length).toBeGreaterThan(280);
-    for (const g of Object.values(d.groups)) {
-      expect(g).toEqual([...g].sort((a, b) => a - b));
-      expect(g.at(-1)).toBeLessThan(1e7);
+    expect(d.groups.mp.all).toHaveLength(240);
+    expect(d.groups.mayor.all.length).toBeGreaterThan(280);
+    for (const g of Object.values(d.groups)) for (const v of [g.all, g.money]) {
+      expect(v).toEqual([...v].sort((a, b) => a - b));
+      expect(v.at(-1)).toBeLessThan(2e7);
     }
     for (const p of d.people) {
-      expect(p.own, p.name).toBeLessThanOrEqual(p.family);
+      expect(p.own.money, p.name).toBeLessThanOrEqual(p.familyMoney);
+      expect(Number.isFinite(netWorth(p.own)), p.name).toBe(true);
       expect(p.date, p.name).toMatch(/^2026-\d\d-\d\d$/);
       expect(p.url).toMatch(/^https:\/\/register\.accbg\.bg\/2026\/[\w-]+\.xml$/);
     }
@@ -60,9 +62,51 @@ describe("reading a declaration", () => {
     expect(sameName("Мария Иванова Стоева", "Иван Петров Стоев")).toBe(false);
     expect(sameName("Петър Иванов Стоев", "Иван Петров Стоев")).toBe(false);
   });
-  it("adds up money, converts lev and leaves debts out", () => {
-    const table = (n: string, rows: string[][]) => `<Table Num="${n}" Declared="True">${rows.map((r, i) => `<Row Num="${i + 1}">${["Ном.", "Размер на средствата", "Вид на валутата", "Равностойност в лв.", "Име: собствено"].map((h, k) => `<Cell Num="${k + 1}"${i ? "" : ` Description="${h}"`}${r[k] ? `>${r[k]}</Cell>` : " />"}`).join("")}</Row>`).join("")}</Table>`;
-    const xml = `<PublicPerson><ExportVersion>C1</ExportVersion><Personal><Name>Иван Петров Стоев</Name></Personal><DeclarationData><EntryDate>15.05.2026</EntryDate><DeclarationType>Annualy</DeclarationType></DeclarationData>${table("5", [["1", "195583", "BGN", "", "Иван Петров Стоев"], ["2", "BG00TEST00000000000000", "EUR", "195583", "Иван Петров Стоев"], ["3", "500", "EUR", "", "Мария Иванова Стоева"]])}${table("7", [["1", "9999", "EUR", "", "Иван Петров Стоев"]])}</PublicPerson>`;
-    expect(parseDeclaration(xml)).toMatchObject({ own: 200_000, family: 200_500, date: "2026-05-15" });
+  const HEADS: Record<string, string[]> = {
+    "1": ["Ном.", "Вид на имота", "Местонахождение", "Община", "Площ кв.м.", "Разгъната", "Година на придобиване", "Име: собствено", "ЕГН", "Идеална част", "Цена на придобиване /лева/"],
+    "2": ["Ном.", "Вид на имота", "Местонахождение", "Община", "Площ кв.м.", "Разгъната", "Име: собствено"],
+    "5": ["Ном.", "Размер на средствата", "Вид на валутата", "Равностойност в лв.", "Име: собствено"],
+    "7": ["Ном.", "Вид  на задължението", "Размер на задължението", "Вид на валутата", "Равностойност в лв.", "Име: собствено"],
+  };
+  const table = (n: string, rows: string[][]) => `<Table Num="${n}" Declared="True">${rows.map((r, i) => `<Row Num="${i + 1}">${HEADS[n].map((h, k) => `<Cell Num="${k + 1}"${i ? "" : ` Description="${h}"`}${r[k] ? `>${r[k]}</Cell>` : " />"}`).join("")}</Row>`).join("")}</Table>`;
+  const filing = (type: string, date: string, body: string) => parseFiling(`<PublicPerson><ExportVersion>C1</ExportVersion><Personal><Name>Иван Петров Стоев</Name></Personal><DeclarationData><EntryDate>${date}</EntryDate><DeclarationType>${type}</DeclarationType></DeclarationData>${body}</PublicPerson>`)!;
+  const flat = (area: string, who: string, part: string) => ["1", "апартамент", "Русе", "Русе", area, area, "2005", who, "", part, "0"];
+  const RUSE = flatPrice("Русе", "гр. Русе")!;
+
+  it("adds up money, converts lev, takes out loans and ignores card limits", () => {
+    const f = filing("Entry", "15.05.2026", table("5", [["1", "195583", "BGN", "", "Иван Петров Стоев"], ["2", "BG00TEST00000000000000", "EUR", "195583", "Иван Петров Стоев"], ["3", "500", "EUR", "", "Мария Иванова Стоева"]]) + table("7", [["1", "ипотечен кредит", "9999", "EUR", "", "Иван Петров Стоев"], ["2", "кредитна карта", "5000", "EUR", "", "Иван Петров Стоев"]]));
+    expect(combine([f])).toMatchObject({ own: { money: 200_000, debts: 9999 }, family: { money: 200_500 }, date: "2026-05-15" });
+  });
+  it("keeps what an older full filing lists, adds purchases and takes out sales", () => {
+    const full = filing("Entry", "10.12.2023", table("1", [flat("100", "Иван Петров Стоев", "1/1"), flat("60", "Иван Петров Стоев", "1/2")]));
+    const later = filing("Annualy", "10.05.2026", table("1", [flat("40", "Иван Петров Стоев", "1/1")]) + table("2", [["1", "апартамент", "Русе", "Русе", "100", "100", "Иван Петров Стоев"]]));
+    const d = combine([full, later]);
+    expect(d.own.home).toBe(Math.round((70 * RUSE) / 1000) * 1000);
+    expect(d.since).toBe("2023-12-10");
+    // the same list repeated is not counted twice
+    expect(combine([full, { ...full, type: "Annualy", date: "2025-05-01" }]).own.home).toBe(combine([full]).own.home);
+    expect(combine([later]).since).toBeNull();
+    // the forms up to 2017 list everything every year
+    expect(combine([{ ...full, type: "Annualy", whole: true, date: "2016-05-01" }]).since).toBe("2016-05-01");
+  });
+  it("splits a couple's joint property in half, however often it is filed", () => {
+    const once = combine([filing("Entry", "10.12.2025", table("1", [flat("100", "Мария Иванова Стоева", "СИО")]))]);
+    const twice = combine([filing("Entry", "10.12.2025", table("1", [flat("100", "Мария Иванова Стоева", "СИО"), flat("100", "Иван Петров Стоев", "СИО")]))]);
+    for (const d of [once, twice]) expect([d.own.home, d.family.home]).toEqual([RUSE * 50, RUSE * 100]);
+    expect(owners("Иван и Мария Стоеви", "Иван Петров Стоев")).toEqual({ mine: true, people: 2 });
+  });
+  it("reads shares and areas however they are typed", () => {
+    expect(["1/2", "1 / 4", "50%", "0,5%", "100", "1/3 от 1/4", "СИО", "", "1/2 - 1/2", "33.77/752"].map((s) => Number(share(s).toFixed(4)))).toEqual([0.5, 0.25, 0.5, 0.005, 1, 0.0833, 0.5, 1, 0.5, 0.0449]);
+    expect([decares("3,823"), decares("1939"), decares("802"), decares("802", true)]).toEqual([3.823, 1.939, 802, 0.802]);
+  });
+  it("values property by area and place, never below the price paid", () => {
+    const e = { kind: "апартамент", place: "гр. София", municipality: "София-град (Столична)", area: "100", built: "100", paid: 0, farm: false };
+    expect(estateValue(e)).toBe(flatPrice("Столична", "София")! * 100);
+    expect(estateValue({ ...e, paid: 400_000 })).toBe(400_000);
+    expect(estateValue({ ...e, paid: 40_000_000 })).toBe(estateValue(e));
+    expect(estateValue({ ...e, municipality: "ЧУЖБИНА", paid: 90_000 })).toBe(90_000);
+    expect(estateValue({ ...e, kind: "право на ползване" })).toBe(0);
+    expect(flatPrice("Видин", "с. Дунавци")).toBe(flatPrice("Видин", "Видин")! / 2);
+    expect(vehicleValue(10_000, 2024, 2026)).toBeCloseTo(7225);
   });
 });

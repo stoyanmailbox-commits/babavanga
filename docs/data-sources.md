@@ -307,7 +307,7 @@ Where NSI and Eurostat publish the same figure, the site shows NSI's. The list o
 | Cars, electric cars, housing and what people cannot afford, household size, leaving home, life satisfaction, working life, IT and high-tech jobs, patents, graduates per 1,000 | No matching table found in Infostat |
 | Crime, road safety, livestock, harvests | Not in Infostat in a matching form, or not checked yet |
 
-## Wealth by age and officials' declared money (added 2026-12-25)
+## Wealth by age and what officials declared (added 2026-12-25)
 
 **No survey of wealth by age exists for Bulgaria.** It is in neither the ECB's Household Finance and
 Consumption Survey (wave 2023) nor its Distributional Wealth Accounts. `data/wealth.json` holds the inputs of
@@ -322,9 +322,27 @@ an estimate (`src/lib/wealth.ts`), typed in by hand:
 When Bulgaria appears in the HFCS, replace the estimate with its own tables A3 and J3.
 
 **Officials**: `npm run declarations -- YEAR` reads the public register (register.accbg.bg, XML, published
-each August) into `data/declarations.json`. It downloads over a thousand small files, six at a time, and keeps them in a temporary folder.
-Only tables 4 (cash), 5 (bank accounts) and 8 (funds, crypto) are added up. Before committing a new year:
+each August) into `data/declarations.json`. It downloads several thousand small files, six people at a time, and keeps
+them in a temporary folder (`DECLARATIONS_CACHE` to choose one); the first run takes several minutes.
+
+- **Yearly filings list only changes** in property, vehicles and companies (about a quarter of mayors file any
+  property in a given year, against nine in ten on taking office). `combine` in `parse.ts` starts from the last full filing
+  (on taking or leaving office), adds later purchases and takes out tables 2, 3.5 and 11 (sales). Money, loans
+  given and debts (tables 4–8) are filed in full each year.
+- Until 2017 every filing listed everything, so those registers serve as the starting point for long-serving mayors.
+- Filings on taking and leaving office are in the registers ending in `y`, and in `2023y2` and `2019e` after local
+  elections. Add the new year's folder to `EARLIER` in `build.ts`. People with no full filing get `since: null` and a note on the page.
+- **Property** (`value.ts`): area × share × price per m² in the town, from `data/home-prices.json`, typed in by hand from
+  ImotiTrend, a market guide. NSI stopped publishing averages after 2014; those moved on with its price index give
+  Sofia €2,489 (guide 2,450), Varna 2,087 (1,750), Burgas 1,475 (1,520). Our own assumptions: other municipalities
+  half the district's price (resorts the full price), villages half again, houses 70%, garages and rights to build 40%, cellars and
+  sheds 30%, plots 5% per m². Fields are at NSI's national land price. Never below the price paid, unless
+  that is over ten times the estimate, which is a typing slip. Property abroad is at the price paid.
+- Vehicles lose 15% a year. Securities and companies are as filed, companies at registered capital. Credit cards and
+  overdrafts are left out of debts: the limit is filed, not the balance.
+
+Update `data/home-prices.json` with each new year. Before committing a new year:
 
 - update `OFFICES` in `scripts/declarations/build.ts` (who holds which office is not in the register);
-- read the printed list against the declarations: names and amounts are typed by hand and contain slips;
+- run with `LINES=1` and read what each named person's figures are made of, against the declarations: names and amounts are typed by hand and contain slips;
 - a mayor with nothing of their own but a sum for the family is usually a misspelt name.

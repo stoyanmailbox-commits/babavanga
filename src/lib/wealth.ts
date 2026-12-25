@@ -47,5 +47,18 @@ export const squareWorth = (largest: number) => STEPS.find((s) => largest / s <=
 /** Months of saving `monthly` until `mine` reaches `theirs`. */
 export const monthsToCatch = (mine: number, theirs: number, monthly: number) => (theirs <= mine ? 0 : monthly > 0 ? Math.ceil((theirs - mine) / monthly) : Infinity);
 
-export type Official = { group: "top" | "minister" | "leader" | "mayor"; name: string; role: string; date: string; own: number; family: number; twice?: boolean; url: string };
-export type WealthData = { ages: Points[]; medians: number[]; mean: number; year: string; /** the other estimate of the average, as a multiple of ours */ times: number; people: Official[]; groups: Record<"mp" | "mayor" | "mep", number[]>; register: { url: string; year: string } };
+/** €; property at today's prices */
+export type Holdings = { home: number; money: number; other: number; debts: number };
+export const netWorth = (h: Holdings) => h.home + h.money + h.other - h.debts;
+export type Official = {
+  group: "top" | "minister" | "leader" | "mayor"; name: string; role: string; date: string; url: string;
+  own: Holdings;
+  /** the household: everything less debts, and money alone */
+  family: number; familyMoney: number;
+  /** date of the last filing that lists everything; null when none was found */
+  since: string | null;
+  companies: number; twice?: boolean;
+};
+/** lowest first; `partial`: how many have no full filing in the register */
+export type Group = { all: number[]; money: number[]; partial: number };
+export type WealthData = { ages: Points[]; medians: number[]; mean: number; year: string; /** the other estimate of the average, as a multiple of ours */ times: number; people: Official[]; groups: Record<"mp" | "mayor" | "mep", Group>; register: { url: string; year: string } };

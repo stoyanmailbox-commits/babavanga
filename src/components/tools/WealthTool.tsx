@@ -4,7 +4,7 @@ import { fmt, fmtDate } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { shareBelow, valueAt } from "@/lib/pay";
 import { wealthCard } from "@/lib/share";
-import { countBelow, monthsToCatch, squareWorth, wealthRank, type Official, type WealthData } from "@/lib/wealth";
+import { countBelow, monthsToCatch, netWorth, squareWorth, wealthRank, type Holdings, type Official, type WealthData } from "@/lib/wealth";
 import { Bars } from "../Bars";
 import { Share } from "./Share";
 import { Slider } from "./Slider";
@@ -23,7 +23,7 @@ export function WealthTool({ lang, data }: { lang: Locale; data: WealthData }) {
     setOwn((o) => ({ ...o, [k]: v }));
     setTouched(true);
   };
-  const net = own.home + own.money + own.other - own.debts, has = own.home + own.money + own.other;
+  const net = netWorth(own), has = own.home + own.money + own.other;
   const points = data.ages[age], you = wealthRank(points, net), names = AGE_NAMES[lang];
   const ofAge = bg ? (age === 0 ? "души до 34 години" : age === 5 ? "души на 75 и повече години" : `души на ${names[age]} години`) : age === 0 ? "people under 35" : `people aged ${names[age]}`;
   const values = useMemo(() => Array.from({ length: 100 }, (_, i) => valueAt(points, (i + 0.5) / 100)), [points]);
@@ -45,7 +45,7 @@ export function WealthTool({ lang, data }: { lang: Locale; data: WealthData }) {
 
   return (
     <div className="space-y-16">
-      <section className="space-y-10">
+      <section id="mine" className="scroll-mt-24 space-y-10">
         <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
           <div className="space-y-6">
             <fieldset className="space-y-2">
@@ -126,38 +126,52 @@ export function WealthTool({ lang, data }: { lang: Locale; data: WealthData }) {
           </div>
         </div>
       </section>
-      <Officials lang={lang} data={data} mine={own.money} onMine={set("money")} />
+      <Officials lang={lang} data={data} mine={own} onMoney={set("money")} />
     </div>
   );
 }
 
 type Tab = "top" | "minister" | "leader" | "mayor" | "mp" | "mep" | "mayors";
 
-/** The reader's money next to what people in office have declared. */
-function Officials({ lang, data, mine, onMine }: { lang: Locale; data: WealthData; mine: number; onMine: (v: number) => void }) {
-  const bg = lang === "bg";
+type What = "all" | "money";
+const eurIn = (lang: Locale) => (v: number) => `${v < 0 ? "−" : ""}€${fmt(Math.abs(v), lang)}`;
+/** Totals with property in them are estimates, so they are shown to the nearest thousand. */
+const about = (v: number, what: What) => (what === "all" && Math.abs(v) >= 10_000 ? Math.round(v / 1000) * 1000 : v);
+
+/** What the reader owns next to what people in office have declared. */
+function Officials({ lang, data, mine, onMoney }: { lang: Locale; data: WealthData; mine: Holdings; onMoney: (v: number) => void }) {
+  const bg = lang === "bg", eur = eurIn(lang);
   const [tab, setTab] = useState<Tab>("top");
+  const [what, setWhat] = useState<What>("all");
   const [at, setAt] = useState<Partial<Record<Tab, number>>>({});
   const tabs: [Tab, string][] = bg
     ? [["top", "Президент и премиер"], ["minister", "Министри"], ["leader", "Партийни лидери"], ["mayor", "Кметове на големи градове"], ["mp", "Всички депутати"], ["mayors", "Всички кметове"], ["mep", "Евродепутати"]]
     : [["top", "President and PM"], ["minister", "Ministers"], ["leader", "Party leaders"], ["mayor", "Mayors of large towns"], ["mp", "All members of parliament"], ["mayors", "All mayors"], ["mep", "MEPs"]];
   const people = data.people.filter((p) => p.group === tab), i = at[tab] ?? 0;
   const crowd = tab === "mp" || tab === "mep" ? data.groups[tab] : tab === "mayors" ? data.groups.mayor : null;
+  const total = what === "all" ? netWorth(mine) : mine.money;
   return (
     <section className="space-y-8 border-t border-line pt-10">
       <div className="space-y-2">
         <h2 className="t-h1 text-balance">{bg ? "А спрямо политиците?" : "And next to the politicians?"}</h2>
         <p className="measure text-ink-muted">
           {bg
-            ? "Тук сравняваме само парите: по сметки, в брой, във фондове и крипто. Имотите в декларациите са по цената, на която са купени преди години, затова не ги броим."
-            : "Here we compare only money: accounts, cash, funds and crypto. Declarations list property at the price paid years ago, so we leave it out."}
+            ? "Броим всичко, което са декларирали на свое име: имоти, пари, коли, акции и дадени заеми, без дълговете. Имотите оценяваме по днешни цени, защото в декларациите стои цената от покупката, а често и нула."
+            : "We count everything they declared in their own name: property, money, cars, shares and loans given, less debts. We value property at today's prices, because declarations give the price once paid, and often zero."}
         </p>
       </div>
-      <div className="max-w-xl"><Slider lang={lang} label={bg ? "Вашите пари" : "Your money"} value={mine} max={100_000} limit={50_000_000} step={500} prefix="€" onChange={onMine} /></div>
+      <div className="grid max-w-3xl items-center gap-x-10 gap-y-4 sm:grid-cols-[auto_1fr]">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={bg ? "Какво да сравним" : "What to compare"}>
+          {([["all", bg ? "Всичко" : "Everything"], ["money", bg ? "Само парите" : "Money only"]] as const).map(([k, name]) => <button key={k} type="button" aria-pressed={k === what} onClick={() => setWhat(k)} className={chip(k === what)}>{name}</button>)}
+        </div>
+        {what === "money"
+          ? <Slider lang={lang} label={bg ? "Вашите пари" : "Your money"} value={mine.money} max={100_000} limit={50_000_000} step={500} prefix="€" onChange={onMoney} />
+          : <p>{bg ? "Вашето имущество без дълговете: " : "What you own, less debts: "}<b className="tabular-nums">{eur(total)}</b>. <a href="#mine" className="whitespace-nowrap underline underline-offset-2">{bg ? "Променете го" : "Change it"}</a></p>}
+      </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label={bg ? "С кого да ви сравним" : "Who to compare with"}>
         {tabs.map(([k, name]) => <button key={k} type="button" aria-pressed={k === tab} onClick={() => setTab(k)} className={chip(k === tab)}>{name}</button>)}
       </div>
-      {crowd ? <Crowd key={tab} lang={lang} kind={tab as "mp" | "mep" | "mayors"} amounts={crowd} mine={mine} /> : (
+      {crowd ? <Crowd key={tab + what} lang={lang} kind={tab as "mp" | "mep" | "mayors"} what={what} amounts={crowd[what]} partial={crowd.partial} mine={total} /> : (
         <div className="space-y-6">
           {people.length > 3 ? (
             <label className="flex max-w-xl flex-col gap-1.5">
@@ -169,56 +183,84 @@ function Officials({ lang, data, mine, onMine }: { lang: Locale; data: WealthDat
           ) : (
             <div className="flex flex-wrap gap-2">{people.map((p, k) => <button key={p.url} type="button" aria-pressed={k === i} onClick={() => setAt((a) => ({ ...a, [tab]: k }))} className={`rounded-xl border px-4 py-2.5 text-left transition-colors ${k === i ? "border-ink bg-surface" : "border-line hover:border-ink-muted"}`}><b className="block">{p.name}</b><span className="text-sm text-ink-muted">{p.role}</span></button>)}</div>
           )}
-          <Duel lang={lang} them={people[i]} mine={mine} />
+          <Duel lang={lang} them={people[i]} mine={mine} what={what} />
         </div>
       )}
       <p className="measure t-small text-ink-muted">
-        {bg ? `Сумите са от публичния регистър на декларациите за ${data.register.year} г. и са такива, каквито са ги вписали самите хора. ` : `The amounts come from the ${data.register.year} public register of declarations and are as filed by the people themselves. `}
+        {bg ? `Данните са от публичния регистър на декларациите до ${data.register.year} г. и са такива, каквито са ги вписали самите хора. Стойността на имотите е наша оценка по площ и място. ` : `The data come from the public register of declarations up to ${data.register.year} and are as filed by the people themselves. The value of property is our estimate from its area and place. `}
         <a href={data.register.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{bg ? "Към регистъра" : "Open the register"}</a>
       </p>
     </section>
   );
 }
 
+const KINDS = [
+  { k: "home", bg: "имоти", en: "property", c: "bg-ink" },
+  { k: "money", bg: "пари", en: "money", c: "bg-series-2" },
+  { k: "other", bg: "друго", en: "other", c: "bg-mist" },
+  { k: "debts", bg: "дългове", en: "debts", c: "bg-bad" },
+] as const;
+
 /** Two piles of squares, each square worth the same. */
-function Duel({ lang, them, mine }: { lang: Locale; them: Official; mine: number }) {
-  const bg = lang === "bg";
+function Duel({ lang, them, mine, what }: { lang: Locale; them: Official; mine: Holdings; what: What }) {
+  const bg = lang === "bg", eur = eurIn(lang), all = what === "all";
   const [monthly, setMonthly] = useState(200);
-  const eur = (v: number) => `€${fmt(v, lang)}`;
-  const worth = squareWorth(Math.max(mine, them.own));
-  const times = mine > 0 ? them.own / mine : Infinity, months = monthsToCatch(mine, them.own, monthly), years = months / 12;
+  const only = (h: Holdings): Holdings => (all ? h : { home: 0, money: h.money, other: 0, debts: 0 });
+  const you = only(mine), they = only(them.own), a = netWorth(you), b = about(netWorth(they), what);
+  const gross = (h: Holdings) => h.home + h.money + h.other;
+  const worth = squareWorth(Math.max(gross(you), gross(they), you.debts, they.debts));
+  const times = a > 0 ? b / a : Infinity, months = b > 0 ? monthsToCatch(a, b, monthly) : 0, years = months / 12;
+  const n = fmt(times, lang, times < 9.95 && Math.round(times * 10) % 10 ? 1 : 0), who = them.name;
   const verdict =
-    them.own === 0
-      ? bg ? `В декларацията на ${them.name} няма вписани пари.` : `${them.name} filed no money in the declaration.`
-      : mine === 0
-        ? bg ? `По декларация ${them.name} има ${eur(them.own)}, а вие засега нищо.` : `By declaration, ${them.name} has ${eur(them.own)}, and you have nothing yet.`
-        : times >= 1.95
-          ? bg ? `По декларация ${them.name} има ${fmt(times, lang, times < 10 ? 1 : 0)} пъти повече пари от вас.` : `By declaration, ${them.name} has ${fmt(times, lang, times < 10 ? 1 : 0)} times as much money as you.`
-          : times > 1.05
-            ? bg ? `По декларация ${them.name} има с ${fmt((times - 1) * 100, lang)}% повече пари от вас.` : `By declaration, ${them.name} has ${fmt((times - 1) * 100, lang)}% more money than you.`
-            : times >= 0.95
-              ? bg ? `По декларация с ${them.name} имате почти еднакво.` : `By declaration, you and ${them.name} have about the same.`
-              : bg ? `Имате повече пари от вписаните в декларацията на ${them.name}.` : `You have more money than ${them.name} declared.`;
-  const pile = (name: string, v: number, c: string) => {
-    const n = Math.floor(v / worth), rest = v / worth - n;
-    return (
-      <div className="space-y-3">
-        <p><b className="block">{name}</b><span className="t-h2 tabular-nums">{eur(v)}</span></p>
-        <div className="flex min-h-4 flex-wrap content-start gap-1" aria-hidden>
-          {Array.from({ length: n }, (_, k) => <span key={k} className={`hover-in size-3.5 rounded-[3px] ${c}`} />)}
-          {rest > 0.02 && <span className="size-3.5 overflow-hidden rounded-[3px] bg-surface-2"><span className={`block h-full ${c}`} style={{ width: `${rest * 100}%` }} /></span>}
+    b < 0
+      ? bg ? `В декларациите на ${who} дълговете са повече от имуществото.` : `${who} declared more debts than possessions.`
+      : b === 0
+        ? bg ? `В декларациите на ${who} не намерихме ${all ? "имущество" : "пари"} на свое име.` : `We found no ${all ? "possessions" : "money"} filed in ${who}'s own name.`
+        : a <= 0
+          ? bg ? `По декларация ${who} има ${all ? "около " : ""}${eur(b)}, а вие засега нищо.` : `By declaration, ${who} has ${all ? "about " : ""}${eur(b)}, and you have nothing yet.`
+          : times >= 1.95
+            ? bg ? `По декларация ${who} има ${all ? "около " : ""}${n} пъти повече${all ? "" : " пари"} от вас.` : `By declaration, ${who} has ${all ? "about " : ""}${n} times as much${all ? "" : " money"} as you.`
+            : times > 1.05
+              ? bg ? `По декларация ${who} има с ${all ? "около " : ""}${fmt((times - 1) * 100, lang)}% повече${all ? "" : " пари"} от вас.` : `By declaration, ${who} has ${all ? "about " : ""}${fmt((times - 1) * 100, lang)}% more${all ? "" : " money"} than you.`
+              : times >= 0.95
+                ? bg ? `По декларация с ${who} имате почти еднакво.` : `By declaration, you and ${who} have about the same.`
+                : bg ? `Имате повече${all ? "" : " пари"} от вписаното в декларациите на ${who}.` : `You have more${all ? "" : " money"} than ${who} declared.`;
+  const pile = (name: string, h: Holdings, total: number) => (
+    <div className="space-y-3">
+      <p><b className="block">{name}</b><span className="t-h2 tabular-nums">{eur(total)}</span></p>
+      {[KINDS.slice(0, 3), KINDS.slice(3)].map((kinds, row) => (row === 0 || h.debts > 0) && (
+        <div key={row} className="flex min-h-4 flex-wrap content-start gap-1" aria-hidden>
+          {kinds.flatMap(({ k, c }) => {
+            const full = Math.floor(h[k] / worth), rest = h[k] / worth - full;
+            return [
+              ...Array.from({ length: full }, (_, i) => <span key={k + i} className={`hover-in size-3.5 rounded-[3px] ${c}`} />),
+              ...(rest > 0.02 ? [<span key={k} className="size-3.5 overflow-hidden rounded-[3px] bg-surface-2"><span className={`block h-full ${c}`} style={{ width: `${rest * 100}%` }} /></span>] : []),
+            ];
+          })}
         </div>
-      </div>
-    );
-  };
+      ))}
+      {all && (
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+          {KINDS.filter(({ k }) => h[k] > 0).map(({ k, c, ...name }) => <li key={k} className="flex items-center gap-2"><span className={`size-2.5 rounded-full ${c}`} aria-hidden />{name[lang]} {eur(k === "debts" ? -h[k] : h[k])}</li>)}
+        </ul>
+      )}
+    </div>
+  );
+  const family = all ? about(them.family, what) : them.familyMoney;
+  const notes = [
+    bg ? `Едно квадратче е ${eur(worth)}.` : `One square is ${eur(worth)}.`,
+    family > b * 1.01 && family > 0 && (bg ? `Заедно със семейството са декларирани ${all ? "около " : ""}${eur(family)}.` : `With the family, ${all ? "about " : ""}${eur(family)} is declared.`),
+    all && !them.own.home && (bg ? "Няма намерени имоти на свое име." : "We found no property in their own name."),
+    all && !them.since && (bg ? "Не намерихме пълна декларация, а само годишните, в които се вписват промените. Затова може да липсват имоти и коли." : "We found no full declaration, only the yearly ones, which list changes. Property and cars may be missing."),
+    all && them.companies > 0 && (bg ? `Има дял и в ${them.companies} ${them.companies === 1 ? "фирма" : "фирми"}. Броим вписания капитал, а истинската стойност може да е много по-голяма.` : `Also owns a stake in ${them.companies} ${them.companies === 1 ? "company" : "companies"}. We count the registered capital; the true value may be much higher.`),
+    them.twice && (bg ? "В декларацията една и съща сума е вписана и в брой, и по сметка. Броим и двете." : "The same sum is filed both as cash and as a bank balance. We count both."),
+  ].filter(Boolean).join(" ");
   return (
     <div className="space-y-6 rounded-2xl bg-surface p-5 sm:p-8">
       <p className="t-h2 text-balance" aria-live="polite">{verdict}</p>
-      <div className="grid gap-8 sm:grid-cols-2">{pile(bg ? "Вие" : "You", mine, "bg-ink")}{pile(them.name, them.own, "bg-series-2")}</div>
+      <div className="grid gap-8 sm:grid-cols-2">{pile(bg ? "Вие" : "You", you, a)}{pile(who, they, b)}</div>
       <p className="t-small text-ink-muted">
-        {bg ? `Едно квадратче е ${eur(worth)}.` : `One square is ${eur(worth)}.`}
-        {them.family > them.own * 1.01 && (bg ? ` Заедно със семейството са декларирани ${eur(them.family)}.` : ` With the family, ${eur(them.family)} is declared.`)}
-        {them.twice && (bg ? " В декларацията една и съща сума е вписана и в брой, и по сметка. Броим и двете." : " The same sum is filed both as cash and as a bank balance. We count both.")}{" "}
+        {notes}{" "}
         <a href={them.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{bg ? `Декларация от ${fmtDate(them.date, lang)}` : `Declaration of ${fmtDate(them.date, lang)}`}</a>
       </p>
       {months > 0 && (
@@ -237,10 +279,10 @@ function Duel({ lang, them, mine }: { lang: Locale; them: Official; mine: number
   );
 }
 
-/** Everyone in one kind of office lined up by declared money, with the reader standing among them. */
-function Crowd({ lang, kind, amounts, mine }: { lang: Locale; kind: "mp" | "mep" | "mayors"; amounts: number[]; mine: number }) {
+/** Everyone in one kind of office lined up, with the reader standing among them. */
+function Crowd({ lang, kind, what, amounts, partial, mine }: { lang: Locale; kind: "mp" | "mep" | "mayors"; what: What; amounts: number[]; partial: number; mine: number }) {
   const bg = lang === "bg", n = amounts.length, below = countBelow(amounts, mine), none = countBelow(amounts, 1);
-  const eur = (v: number) => `€${fmt(v, lang)}`;
+  const all = what === "all", eur = (v: number) => eurIn(lang)(about(v, what));
   const who = { mp: bg ? "депутати" : "members of parliament", mep: bg ? "евродепутати" : "MEPs", mayors: bg ? "кметове" : "mayors" }[kind];
   // two hundred bars are too thin for a phone: every hundredth of the people gets one, and the reader another
   const bars = n > 100 ? Array.from({ length: 100 }, (_, i) => amounts[Math.floor(((i + 0.5) / 100) * n)]) : amounts;
@@ -250,19 +292,20 @@ function Crowd({ lang, kind, amounts, mine }: { lang: Locale; kind: "mp" | "mep"
   return (
     <div className="space-y-6">
       <p className="t-h2 text-balance" aria-live="polite">{below === 0
-        ? bg ? `Нито един от ${n} ${who} не е декларирал по-малко пари от вашите.` : `None of ${n} ${who} declared less money than you have.`
-        : bg ? `Имате повече пари от ${below} от ${n} ${who}.` : `You have more money than ${below} of ${n} ${who}.`}</p>
+        ? bg ? `Нито един от ${n} ${who} не е декларирал по-малко${all ? "" : " пари"} от вас.` : `None of ${n} ${who} declared less${all ? "" : " money"} than you have.`
+        : bg ? `Имате повече${all ? "" : " пари"} от ${below} от ${n} ${who}.` : `You have more${all ? "" : " money"} than ${below} of ${n} ${who}.`}</p>
       <Bars
-        values={line.map((v) => Math.min(v, top))}
+        values={line.map((v) => Math.max(0, Math.min(v, top)))}
         you={you}
         dim="none"
         read={(i) => (i === you ? `${bg ? "Вие" : "You"}: ${eur(mine)}` : eur(line[i]))}
         marks={[{ at: 0, label: bg ? "най-малко" : "least" }, { at: 1, label: bg ? "най-много" : "most" }]}
-        label={bg ? `${n} ${who}, подредени по декларирани пари, и вие сред тях` : `${n} ${who} lined up by declared money, with you among them`}
+        label={bg ? `${n} ${who}, подредени по ${all ? "декларирано имущество" : "декларирани пари"}, и вие сред тях` : `${n} ${who} lined up by declared ${all ? "wealth" : "money"}, with you among them`}
       />
       <p className="measure t-small text-ink-muted">
         {bg ? `Медианната сума е ${eur(amounts[n >> 1])}: половината имат повече, половината по-малко.` : `The median is ${eur(amounts[n >> 1])}: half have more, half have less.`}
-        {none > 0 && (bg ? ` ${none} не са вписали никакви пари на свое име.` : ` ${none} listed no money in their own name.`)}
+        {none > 0 && (bg ? all ? ` При ${none} няма вписано имущество на свое име или дълговете са повече.` : ` ${none} не са вписали никакви пари на свое име.` : all ? ` ${none} listed nothing in their own name, or more debts than possessions.` : ` ${none} listed no money in their own name.`)}
+        {all && partial > 0 && (bg ? ` За ${partial} от тях няма пълна декларация в регистъра и може да липсват имоти.` : ` The register has no full declaration for ${partial} of them, so property may be missing.`)}
         {cut && (bg ? ` Най-високите ленти вдясно са отрязани. Най-голямата сума е ${eur(amounts[n - 1])}.` : ` The tallest bars on the right are cut off. The largest sum is ${eur(amounts[n - 1])}.`)}
       </p>
     </div>

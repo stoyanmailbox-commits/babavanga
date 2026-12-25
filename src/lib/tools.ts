@@ -291,7 +291,7 @@ type WealthFile = { survey: { url: string; countries: Record<string, Peer> }; bu
 type Both = Record<Locale, string>;
 type DeclarationsFile = { year: string; source: string; people: (Omit<Official, "name" | "role"> & { name: Both; role: Both })[]; groups: WealthData["groups"] };
 
-/** Net worth by age (data/wealth.json) and officials' declared money (data/declarations.json, `npm run declarations`). */
+/** Net worth by age (data/wealth.json) and what officials declared (data/declarations.json, `npm run declarations`). */
 export function wealthData(lang: Locale): WealthData {
   const w = read<WealthFile>("wealth.json"), d = read<DeclarationsFile>("declarations.json");
   const { ages } = wealthPoints(Object.values(w.survey.countries), w.bulgaria.mean);
@@ -308,5 +308,5 @@ export function wealthData(lang: Locale): WealthData {
 }
 export function wealthSources() {
   const w = read<WealthFile>("wealth.json"), peers = Object.values(w.survey.countries);
-  return { survey: w.survey.url, average: w.bulgaria.url, other: w.other, off: checkWealth(peers) };
+  return { survey: w.survey.url, average: w.bulgaria.url, other: w.other, homes: read<{ source: { url: string } }>("home-prices.json").source.url, off: checkWealth(peers) };
 }

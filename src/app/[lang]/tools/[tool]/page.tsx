@@ -169,7 +169,13 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             <Q>Какво още да имам предвид?</Q> Изследването пита домакинства, а ние го прилагаме за отделен човек. Хората до 34 години в него вече живеят в свой дом, а младите при родителите си не се броят отделно. Затова при най-младите мястото ви вероятно е малко по-високо от показаното.
           </p>
           <p>
-            <Q>Откъде са парите на политиците?</Q> От {link(d.register.url, "публичния регистър")} на декларациите за имущество и интереси, публикуван през август {d.register.year} г. Събираме парите в брой, банковите сметки и вложенията във фондове и крипто, които човекът е вписал на свое име. Превръщаме левовете по 1,95583, а другите валути по курса от края на 2025 г. Акции, дялове във фирми, дадени заеми, имоти и дългове не влизат.
+            <Q>Откъде е имуществото на политиците?</Q> От {link(d.register.url, "публичния регистър")} на декларациите за имущество и интереси. Броим вписаното на името на човека: имоти, пари, коли, ценни книжа, дялове във фирми и дадени заеми, без дълговете. Годишната декларация показва само промените, затова тръгваме от последната пълна декларация, добавяме купеното след нея и махаме продаденото. Кредитните карти не броим за дълг, защото се вписва лимитът, а не колко е изхарчено.
+          </p>
+          <p>
+            <Q>Как оценявате имотите им?</Q> В декларациите стои цената от покупката, понякога отпреди 30 години, а при наследство често няма никаква. Затова умножаваме площта по днешната цена на квадратен метър в града ({link(s.homes, "ImotiTrend")}). За малките общини и селата намаляваме цената наполовина, а къщите, гаражите и дворовете смятаме по-евтино от апартаментите. Нивите са по средната цена на земята в страната. Ако човекът е платил повече, вземаме платеното. За имоти в чужбина знаем само платеното. Не знаем квартала и състоянието, затова истинската стойност на отделен имот може да е доста различна.
+          </p>
+          <p>
+            <Q>Какво още не се вижда?</Q> Дяловете във фирми са по вписания капитал, а една фирма може да струва много повече. Колите поевтиняват с 15% на година от покупката. За част от кметовете и няколко депутати няма пълна декларация в регистъра, затова може да им липсват имоти. Общите имоти на съпрузи делим наполовина.
           </p>
           <p>
             <Q>Кои политици са включени?</Q> Депутатите, кметовете и евродепутатите без подадена декларация за напускане. По име показваме само най-високите постове, партийните лидери и кметовете на областните градове. Липсват няколко министри, за които не намерихме подходяща декларация за имущество. Сумите са към датата на декларацията и може вече да са други.
@@ -188,7 +194,13 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
             <Q>What else should I keep in mind?</Q> The survey asks households, and we apply it to one person. Its people under 35 already have a home of their own; young people living with their parents are not counted separately. So for the youngest, your true place is probably a little higher than shown.
           </p>
           <p>
-            <Q>Where does the politicians&apos; money come from?</Q> From the {link(d.register.url, "public register")} of declarations of property and interests, published in August {d.register.year}. We add up the cash, bank accounts and holdings in funds and crypto each person filed in their own name. Lev are converted at 1.95583 and other currencies at the rate at the end of 2025. Shares, stakes in companies, loans given, property and debts are not included.
+            <Q>Where do the politicians&apos; possessions come from?</Q> From the {link(d.register.url, "public register")} of declarations of property and interests. We count what is filed in the person&apos;s own name: property, money, cars, securities, stakes in companies and loans given, less debts. The yearly declaration lists only changes, so we start from the last full one, add what was bought since and take out what was sold. Credit cards are not counted as debt, because people file the limit, not what they have spent.
+          </p>
+          <p>
+            <Q>How do you value their property?</Q> Declarations give the price once paid, sometimes 30 years ago, and for inheritances often none at all. So we multiply the area by today&apos;s price per square metre in the town ({link(s.homes, "ImotiTrend")}). For small municipalities and villages we halve the price, and houses, garages and yards count for less than flats. Fields are at the country&apos;s average land price. If the person paid more, we take what they paid. For property abroad we know only the price paid. We do not know the neighbourhood or the condition, so the true value of a single property may be quite different.
+          </p>
+          <p>
+            <Q>What does not show?</Q> Stakes in companies are at their registered capital, and a company may be worth far more. Cars lose 15% a year from the purchase. For some of the mayors and a few members of parliament the register has no full declaration, so property may be missing. We split a couple&apos;s joint property in half.
           </p>
           <p>
             <Q>Which politicians are included?</Q> Members of parliament, mayors and MEPs who have not filed a declaration on leaving. We name only the highest offices, party leaders and the mayors of district centres. A few ministers are missing because we found no suitable declaration of property. Amounts are as of the date of the declaration and may have changed.
