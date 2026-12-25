@@ -3,7 +3,7 @@
 Official statistics on Bulgaria, laid out clearly: 24 topics from housing to
 health, plus tools that show readers where they stand (pay percentile, taxes, raise against
 inflation, own inflation, savings, home loan, retirement date, district, household income,
-birth year). Measured figures lead; a forecast with
+birth year, wealth by age and next to politicians). Measured figures lead; a forecast with
 honest error bars supports them where one makes sense. The name is a wink at Баба Ванга.
 
 **Colour rule:** ink = measured data, gold = forecast only, green = a change for the
@@ -56,8 +56,9 @@ npm run build       # static site in out/
 | `src/components/` | UI and charts |
 | `src/lib/` | Forecasting, i18n, formatting, data loading |
 | `src/lib/topics.ts` | The topics: questions, headline figures, sections |
-| `src/lib/tools.ts`, `pay.ts`, `tax.ts`, `basket.ts`, `savings.ts`, `loan.ts`, `retire.ts` | Data and maths behind the tools |
+| `src/lib/tools.ts`, `pay.ts`, `tax.ts`, `basket.ts`, `savings.ts`, `loan.ts`, `retire.ts`, `wealth.ts` | Data and maths behind the tools |
 | `scripts/ingest/` | Source adapters and runner |
+| `scripts/declarations/` | Officials' declared money, run by hand once a year (`npm run declarations`) |
 | `scripts/brand/` | Icon generation from the logo geometry |
 | `brand/source/` | Original logo pack sources |
 | `data/` | Ingested series, forecasts, HTTP cache state |

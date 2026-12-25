@@ -1,0 +1,826 @@
+{
+ "year": "2026",
+ "source": "https://register.accbg.bg/",
+ "people": [
+  {
+   "group": "top",
+   "name": {
+    "bg": "Илияна Йотова",
+    "en": "Iliana Yotova"
+   },
+   "role": {
+    "bg": "президент",
+    "en": "president"
+   },
+   "date": "2026-05-13",
+   "own": 66678,
+   "family": 270936,
+   "url": "https://register.accbg.bg/2026/F9DA4275-FE6C-4C60-B9D0-3266143D33C1229168.xml"
+  },
+  {
+   "group": "top",
+   "name": {
+    "bg": "Румен Радев",
+    "en": "Rumen Radev"
+   },
+   "role": {
+    "bg": "министър-председател",
+    "en": "prime minister"
+   },
+   "date": "2026-05-21",
+   "own": 289022,
+   "family": 289022,
+   "url": "https://register.accbg.bg/2026/28B3B127-8A38-4068-9F2F-6B3271CC3217230855.xml"
+  },
+  {
+   "group": "top",
+   "name": {
+    "bg": "Михаела Доцова",
+    "en": "Mihaela Dotsova"
+   },
+   "role": {
+    "bg": "председател на Народното събрание",
+    "en": "speaker of parliament"
+   },
+   "date": "2026-05-14",
+   "own": 123389,
+   "family": 123389,
+   "url": "https://register.accbg.bg/2026/726A33E5-7878-4BE0-863F-1B4A50935E5A231118.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Гълъб Донев",
+    "en": "Galab Donev"
+   },
+   "role": {
+    "bg": "министър, финанси",
+    "en": "minister, finance"
+   },
+   "date": "2026-05-27",
+   "own": 145000,
+   "family": 195000,
+   "url": "https://register.accbg.bg/2026/457FD4EA-1B45-4B59-919F-41EE2AF6CF18238060.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Александър Пулев",
+    "en": "Aleksandar Pulev"
+   },
+   "role": {
+    "bg": "министър, икономика",
+    "en": "minister, economy"
+   },
+   "date": "2026-05-28",
+   "own": 11700,
+   "family": 11700,
+   "url": "https://register.accbg.bg/2026/A6535885-1C8B-4702-BEB6-AF43D9425C95232267.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Атанас Пеканов",
+    "en": "Atanas Pekanov"
+   },
+   "role": {
+    "bg": "вицепремиер, европейски средства",
+    "en": "deputy prime minister, EU funds"
+   },
+   "date": "2026-06-05",
+   "own": 114174,
+   "family": 114174,
+   "url": "https://register.accbg.bg/2026/EFC1067D-3EF6-4168-8529-E60EC1AFA955234403.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Иван Демерджиев",
+    "en": "Ivan Demerdzhiev"
+   },
+   "role": {
+    "bg": "министър, вътрешни работи",
+    "en": "minister, interior"
+   },
+   "date": "2026-05-29",
+   "own": 665892,
+   "family": 665892,
+   "url": "https://register.accbg.bg/2026/F7431F58-230F-48F4-8F7A-AB8FCA424301238393.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Димитър Стоянов",
+    "en": "Dimitar Stoyanov"
+   },
+   "role": {
+    "bg": "министър, отбрана",
+    "en": "minister, defence"
+   },
+   "date": "2026-05-21",
+   "own": 49635,
+   "family": 116110,
+   "url": "https://register.accbg.bg/2026/CBA0001A-F03B-422D-9C31-DABEAD4FF352238341.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Велислава Петрова-Чамова",
+    "en": "Velislava Petrova-Chamova"
+   },
+   "role": {
+    "bg": "министър, външни работи",
+    "en": "minister, foreign affairs"
+   },
+   "date": "2026-06-08",
+   "own": 99310,
+   "family": 358583,
+   "url": "https://register.accbg.bg/2026/A47DE346-F077-4068-B53C-ABE619AA31C5240912.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Николай Найденов",
+    "en": "Nikolay Naydenov"
+   },
+   "role": {
+    "bg": "министър, правосъдие",
+    "en": "minister, justice"
+   },
+   "date": "2026-06-07",
+   "own": 66790,
+   "family": 136315,
+   "url": "https://register.accbg.bg/2026/CC06D708-CE19-41F8-B845-85F7DF1243A5238073.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Георги Вълчев",
+    "en": "Georgi Valchev"
+   },
+   "role": {
+    "bg": "министър, образование",
+    "en": "minister, education"
+   },
+   "date": "2026-04-28",
+   "own": 156326,
+   "family": 178806,
+   "url": "https://register.accbg.bg/2026/A286B08F-BCB6-484E-A883-C47B8C2D0BE0235313.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Катя Ивкова",
+    "en": "Katya Ivkova"
+   },
+   "role": {
+    "bg": "министър, здравеопазване",
+    "en": "minister, health"
+   },
+   "date": "2026-05-21",
+   "own": 47858,
+   "family": 94489,
+   "url": "https://register.accbg.bg/2026/CA97F763-2A61-4CBC-88EB-89C0392C24A8238343.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Иван Василев",
+    "en": "Ivan Vasilev"
+   },
+   "role": {
+    "bg": "министър, дигитална трансформация",
+    "en": "minister, digital transformation"
+   },
+   "date": "2026-06-04",
+   "own": 42000,
+   "family": 42000,
+   "url": "https://register.accbg.bg/2026/AAC41AE0-75EC-43FE-B676-F1F3D34B53AB239822.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Иван Шишков",
+    "en": "Ivan Shishkov"
+   },
+   "role": {
+    "bg": "министър, регионално развитие",
+    "en": "minister, regional development"
+   },
+   "date": "2026-05-28",
+   "own": 256500,
+   "family": 470500,
+   "url": "https://register.accbg.bg/2026/DA84EE75-94A4-45EA-B6B5-6AEFF7FF3A7F232115.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Георги Пеев",
+    "en": "Georgi Peev"
+   },
+   "role": {
+    "bg": "министър, транспорт",
+    "en": "minister, transport"
+   },
+   "date": "2026-05-15",
+   "own": 398364,
+   "family": 556587,
+   "url": "https://register.accbg.bg/2026/ED464B60-672B-4104-9AC4-847731A191D9238083.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Пламен Абровски",
+    "en": "Plamen Abrovski"
+   },
+   "role": {
+    "bg": "министър, земеделие",
+    "en": "minister, agriculture"
+   },
+   "date": "2026-06-04",
+   "own": 20000,
+   "family": 20000,
+   "url": "https://register.accbg.bg/2026/DCEA314B-DC54-411C-AAAC-C7DFF3128D26238348.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Евтим Милошев",
+    "en": "Evtim Miloshev"
+   },
+   "role": {
+    "bg": "министър, култура",
+    "en": "minister, culture"
+   },
+   "date": "2026-06-05",
+   "own": 480219,
+   "family": 497410,
+   "url": "https://register.accbg.bg/2026/D80E6674-3123-41F2-BEB8-34D5E6F1E4A9238321.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Росица Карамфилова-Благова",
+    "en": "Rositsa Karamfilova-Blagova"
+   },
+   "role": {
+    "bg": "министър, околна среда",
+    "en": "minister, environment"
+   },
+   "date": "2026-05-15",
+   "own": 52500,
+   "family": 76500,
+   "url": "https://register.accbg.bg/2026/6097DB96-9B3A-4C4B-AAE9-4F6601A830FA231277.xml"
+  },
+  {
+   "group": "minister",
+   "name": {
+    "bg": "Енчо Керязов",
+    "en": "Encho Keryazov"
+   },
+   "role": {
+    "bg": "министър, спорт",
+    "en": "minister, sport"
+   },
+   "date": "2026-05-14",
+   "own": 103699,
+   "family": 103699,
+   "url": "https://register.accbg.bg/2026/9E0759AA-B4CC-4722-A828-66D1BF846B2B236543.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Бойко Борисов",
+    "en": "Boyko Borisov"
+   },
+   "role": {
+    "bg": "лидер, ГЕРБ",
+    "en": "leader, GERB"
+   },
+   "date": "2026-05-11",
+   "own": 574370,
+   "family": 574370,
+   "url": "https://register.accbg.bg/2026/EA3B4BF5-0FC3-49D4-8880-BAD883F40CB1240628.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Делян Пеевски",
+    "en": "Delyan Peevski"
+   },
+   "role": {
+    "bg": "лидер, ДПС",
+    "en": "leader, DPS"
+   },
+   "date": "2026-05-14",
+   "own": 904721,
+   "family": 904721,
+   "url": "https://register.accbg.bg/2026/0B5F88E9-F9D9-4D6A-96C5-DE597BCE76B6241314.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Асен Василев",
+    "en": "Asen Vasilev"
+   },
+   "role": {
+    "bg": "лидер, ПП",
+    "en": "leader, PP"
+   },
+   "date": "2026-05-13",
+   "own": 20810,
+   "family": 20810,
+   "url": "https://register.accbg.bg/2026/E53C0D5A-897C-45A6-9F43-06B1BDC6B306241181.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Божидар Божанов",
+    "en": "Bozhidar Bozhanov"
+   },
+   "role": {
+    "bg": "лидер, Да, България",
+    "en": "leader, Yes, Bulgaria"
+   },
+   "date": "2026-05-14",
+   "own": 0,
+   "family": 0,
+   "url": "https://register.accbg.bg/2026/74E1C875-3309-4F1A-AFAF-3940DE66C69A232021.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Ивайло Мирчев",
+    "en": "Ivaylo Mirchev"
+   },
+   "role": {
+    "bg": "лидер, Да, България",
+    "en": "leader, Yes, Bulgaria"
+   },
+   "date": "2026-05-15",
+   "own": 92033,
+   "family": 127312,
+   "url": "https://register.accbg.bg/2026/4325F091-20FD-4B72-958D-5CE644863DF0235410.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Атанас Атанасов",
+    "en": "Atanas Atanasov"
+   },
+   "role": {
+    "bg": "лидер, ДСБ",
+    "en": "leader, DSB"
+   },
+   "date": "2026-05-15",
+   "own": 419198,
+   "family": 419198,
+   "twice": true,
+   "url": "https://register.accbg.bg/2026/71DA5780-0B28-44FF-B8AC-D17600DF0DA0235426.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Костадин Костадинов",
+    "en": "Kostadin Kostadinov"
+   },
+   "role": {
+    "bg": "лидер, Възраждане",
+    "en": "leader, Vazrazhdane"
+   },
+   "date": "2026-04-24",
+   "own": 7364,
+   "family": 11818,
+   "url": "https://register.accbg.bg/2026/CEE7092D-F32E-405A-B381-FBE7CFB96221226864.xml"
+  },
+  {
+   "group": "leader",
+   "name": {
+    "bg": "Станислав Трифонов",
+    "en": "Slavi Trifonov"
+   },
+   "role": {
+    "bg": "лидер, ИТН",
+    "en": "leader, ITN"
+   },
+   "date": "2026-05-14",
+   "own": 4619804,
+   "family": 4619804,
+   "url": "https://register.accbg.bg/2026/AD2CDAE8-0B58-42B7-8783-58E5DE63A36A229413.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Васил Терзиев",
+    "en": "Vasil Terziev"
+   },
+   "role": {
+    "bg": "кмет, София",
+    "en": "mayor, Sofia"
+   },
+   "date": "2026-05-15",
+   "own": 180666,
+   "family": 180666,
+   "url": "https://register.accbg.bg/2026/DFE357DB-3B61-42BF-B376-6923F6395A66229589.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Методи Байкушев",
+    "en": "Metodi Baykushev"
+   },
+   "role": {
+    "bg": "кмет, Благоевград",
+    "en": "mayor, Blagoevgrad"
+   },
+   "date": "2026-05-15",
+   "own": 21000,
+   "family": 21000,
+   "url": "https://register.accbg.bg/2026/68877531-6346-4ACD-96BA-931B75D72DE8229500.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Димитър Николов",
+    "en": "Dimitar Nikolov"
+   },
+   "role": {
+    "bg": "кмет, Бургас",
+    "en": "mayor, Burgas"
+   },
+   "date": "2026-04-28",
+   "own": 35084,
+   "family": 234786,
+   "url": "https://register.accbg.bg/2026/958916A5-656D-44C0-843C-B803E72BBC11227322.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Благомир Коцев",
+    "en": "Blagomir Kotsev"
+   },
+   "role": {
+    "bg": "кмет, Варна",
+    "en": "mayor, Varna"
+   },
+   "date": "2026-05-15",
+   "own": 46429,
+   "family": 48985,
+   "url": "https://register.accbg.bg/2026/35FD4CA8-AE68-4A1E-AE6D-A69296C6C707233421.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Даниел Панов",
+    "en": "Daniel Panov"
+   },
+   "role": {
+    "bg": "кмет, Велико Търново",
+    "en": "mayor, Veliko Tarnovo"
+   },
+   "date": "2026-05-14",
+   "own": 122655,
+   "family": 122779,
+   "url": "https://register.accbg.bg/2026/D2FFBA55-017E-4FEE-B823-19BA5B59E904229342.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Цветан Ценков",
+    "en": "Tsvetan Tsenkov"
+   },
+   "role": {
+    "bg": "кмет, Видин",
+    "en": "mayor, Vidin"
+   },
+   "date": "2026-05-05",
+   "own": 0,
+   "family": 0,
+   "url": "https://register.accbg.bg/2026/98D97448-1CE5-49F6-8008-8274079BEB36232342.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Калин Каменов",
+    "en": "Kalin Kamenov"
+   },
+   "role": {
+    "bg": "кмет, Враца",
+    "en": "mayor, Vratsa"
+   },
+   "date": "2026-05-13",
+   "own": 108819,
+   "family": 175967,
+   "url": "https://register.accbg.bg/2026/54B6B96B-134C-42D4-9D93-56C7B9E7E2E6234992.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Таня Христова",
+    "en": "Tanya Hristova"
+   },
+   "role": {
+    "bg": "кмет, Габрово",
+    "en": "mayor, Gabrovo"
+   },
+   "date": "2026-05-15",
+   "own": 32023,
+   "family": 32023,
+   "twice": true,
+   "url": "https://register.accbg.bg/2026/4A9FA254-D392-4DDD-B3A6-0AD58EEFCA8C229514.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Йордан Йорданов",
+    "en": "Yordan Yordanov"
+   },
+   "role": {
+    "bg": "кмет, Добрич",
+    "en": "mayor, Dobrich"
+   },
+   "date": "2026-05-14",
+   "own": 43831,
+   "family": 43831,
+   "url": "https://register.accbg.bg/2026/9B3776D9-87F1-4D7A-9343-567DC4F51852231829.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Ерол Мюмюн",
+    "en": "Erol Myumyun"
+   },
+   "role": {
+    "bg": "кмет, Кърджали",
+    "en": "mayor, Kardzhali"
+   },
+   "date": "2026-05-18",
+   "own": 8314,
+   "family": 8314,
+   "url": "https://register.accbg.bg/2026/AE2B273B-91DB-4139-82B6-E3858AB58718239662.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Огнян Атанасов",
+    "en": "Ognyan Atanasov"
+   },
+   "role": {
+    "bg": "кмет, Кюстендил",
+    "en": "mayor, Kyustendil"
+   },
+   "date": "2026-05-13",
+   "own": 54191,
+   "family": 58792,
+   "url": "https://register.accbg.bg/2026/64FA767E-E86B-4E89-8CB5-9E14DFC88061233145.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Страцимир Петков",
+    "en": "Stratsimir Petkov"
+   },
+   "role": {
+    "bg": "кмет, Ловеч",
+    "en": "mayor, Lovech"
+   },
+   "date": "2026-04-30",
+   "own": 71401,
+   "family": 71401,
+   "url": "https://register.accbg.bg/2026/A116BF9F-9493-4599-90EB-73D997B9D8A9235964.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Златко Живков",
+    "en": "Zlatko Zhivkov"
+   },
+   "role": {
+    "bg": "кмет, Монтана",
+    "en": "mayor, Montana"
+   },
+   "date": "2026-05-05",
+   "own": 298878,
+   "family": 309288,
+   "url": "https://register.accbg.bg/2026/1CC9143D-6A7E-4ED4-9CD1-C16DF7FBFB4A233927.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Петър Куленски",
+    "en": "Petar Kulenski"
+   },
+   "role": {
+    "bg": "кмет, Пазарджик",
+    "en": "mayor, Pazardzhik"
+   },
+   "date": "2026-04-14",
+   "own": 11760,
+   "family": 29655,
+   "url": "https://register.accbg.bg/2026/BCD7134E-EBF6-4242-B2DB-93A2F25C1FDC225965.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Станислав Владимиров",
+    "en": "Stanislav Vladimirov"
+   },
+   "role": {
+    "bg": "кмет, Перник",
+    "en": "mayor, Pernik"
+   },
+   "date": "2026-05-13",
+   "own": 930,
+   "family": 930,
+   "url": "https://register.accbg.bg/2026/D465770B-784A-44D9-BBFD-F2AFFDE1DB20238210.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Валентин Христов",
+    "en": "Valentin Hristov"
+   },
+   "role": {
+    "bg": "кмет, Плевен",
+    "en": "mayor, Pleven"
+   },
+   "date": "2026-05-14",
+   "own": 7669,
+   "family": 48573,
+   "url": "https://register.accbg.bg/2026/5D5F5443-8153-4D44-93B6-76EBF7ABB2C6237441.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Костадин Димитров",
+    "en": "Kostadin Dimitrov"
+   },
+   "role": {
+    "bg": "кмет, Пловдив",
+    "en": "mayor, Plovdiv"
+   },
+   "date": "2026-05-12",
+   "own": 21935,
+   "family": 34436,
+   "url": "https://register.accbg.bg/2026/84A3406D-0817-4A5F-ADEF-990CF6790B27236550.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Добрин Добрев",
+    "en": "Dobrin Dobrev"
+   },
+   "role": {
+    "bg": "кмет, Разград",
+    "en": "mayor, Razgrad"
+   },
+   "date": "2026-05-11",
+   "own": 64642,
+   "family": 85341,
+   "url": "https://register.accbg.bg/2026/EB41FC21-6883-4B3E-B955-8FCAA58D50D2237480.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Пенчо Милков",
+    "en": "Pencho Milkov"
+   },
+   "role": {
+    "bg": "кмет, Русе",
+    "en": "mayor, Ruse"
+   },
+   "date": "2026-05-08",
+   "own": 31226,
+   "family": 48579,
+   "url": "https://register.accbg.bg/2026/F06DAD75-E0C1-4FAB-85D1-F92BDB241632228981.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Александър Сабанов",
+    "en": "Aleksandar Sabanov"
+   },
+   "role": {
+    "bg": "кмет, Силистра",
+    "en": "mayor, Silistra"
+   },
+   "date": "2026-04-17",
+   "own": 691663,
+   "family": 691663,
+   "url": "https://register.accbg.bg/2026/A9010D97-A3E6-41EE-8A0A-D355B5EABC75225790.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Стефан Радев",
+    "en": "Stefan Radev"
+   },
+   "role": {
+    "bg": "кмет, Сливен",
+    "en": "mayor, Sliven"
+   },
+   "date": "2026-05-14",
+   "own": 226451,
+   "family": 299426,
+   "url": "https://register.accbg.bg/2026/67502277-2FAB-498B-84A1-9EA314E780CA231509.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Николай Мелемов",
+    "en": "Nikolay Melemov"
+   },
+   "role": {
+    "bg": "кмет, Смолян",
+    "en": "mayor, Smolyan"
+   },
+   "date": "2026-05-14",
+   "own": 92976,
+   "family": 115985,
+   "url": "https://register.accbg.bg/2026/2F454DEE-79B2-4537-879B-744015764606238175.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Живко Тодоров",
+    "en": "Zhivko Todorov"
+   },
+   "role": {
+    "bg": "кмет, Стара Загора",
+    "en": "mayor, Stara Zagora"
+   },
+   "date": "2026-05-07",
+   "own": 0,
+   "family": 0,
+   "url": "https://register.accbg.bg/2026/52CA11F1-2F3E-4A4F-B4CE-2530924F2C36234278.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Дарин Димитров",
+    "en": "Darin Dimitrov"
+   },
+   "role": {
+    "bg": "кмет, Търговище",
+    "en": "mayor, Targovishte"
+   },
+   "date": "2026-05-05",
+   "own": 187009,
+   "family": 375625,
+   "url": "https://register.accbg.bg/2026/C0E79C8A-2109-4792-9C98-B43173471E2E232517.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Станислав Дечев",
+    "en": "Stanislav Dechev"
+   },
+   "role": {
+    "bg": "кмет, Хасково",
+    "en": "mayor, Haskovo"
+   },
+   "date": "2026-05-14",
+   "own": 42688,
+   "family": 65696,
+   "url": "https://register.accbg.bg/2026/0A817172-455B-4B76-8ECA-786E372C7D48234478.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Христо Христов",
+    "en": "Hristo Hristov"
+   },
+   "role": {
+    "bg": "кмет, Шумен",
+    "en": "mayor, Shumen"
+   },
+   "date": "2026-05-15",
+   "own": 34566,
+   "family": 36401,
+   "url": "https://register.accbg.bg/2026/A8F9331F-7D45-41E5-A01D-523CF68FA000239127.xml"
+  },
+  {
+   "group": "mayor",
+   "name": {
+    "bg": "Валентин Ревански",
+    "en": "Valentin Revanski"
+   },
+   "role": {
+    "bg": "кмет, Ямбол",
+    "en": "mayor, Yambol"
+   },
+   "date": "2026-05-14",
+   "own": 626723,
+   "family": 893516,
+   "url": "https://register.accbg.bg/2026/F81980AC-FCC7-46A4-A4D5-77529F46484A238954.xml"
+  }
+ ],
+ "groups": {
+  "mp": [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 680, 2000, 2548, 4444, 4602, 4751, 5528, 5608, 5624, 5994, 6000, 6267, 6950, 7000, 7292, 7364, 8000, 8719, 8916, 9751, 10000, 10000, 11700, 12000, 12000, 12118, 12190, 12213, 12825, 12880, 12985, 13549, 13815, 14145, 14177, 14856, 15000, 15046, 15380, 15499, 16396, 17080, 17537, 18000, 18599, 20000, 20657, 20810, 20930, 21037, 21100, 22000, 22541, 22900, 23000, 23017, 23151, 23445, 24925, 25000, 25100, 26321, 27290, 28620, 29096, 30000, 30000, 30678, 30678, 30800, 32280, 32725, 32750, 34040, 34257, 35500, 36053, 37000, 38071, 38347, 39525, 39767, 40000, 40000, 40000, 40470, 42000, 43815, 44000, 47395, 48013, 48157, 48319, 48880, 50107, 50149, 53484, 53624, 53840, 54819, 55000, 55085, 56342, 57463, 57700, 58465, 58795, 59580, 60321, 61355, 66045, 66063, 68513, 69420, 71000, 75000, 75671, 76000, 76211, 77205, 80670, 82658, 84958, 87772, 90778, 90930, 92033, 93100, 97000, 98563, 101375, 101430, 102804, 103699, 106504, 107600, 108880, 110216, 117420, 119770, 120714, 122676, 123389, 126876, 127789, 130000, 132487, 134823, 136137, 137623, 137770, 139835, 145000, 149333, 151501, 152008, 159068, 160314, 169149, 172055, 172267, 173000, 177852, 185581, 188202, 188899, 191000, 191880, 201204, 204879, 210945, 211092, 211658, 229409, 244935, 247426, 248852, 255930, 256500, 257297, 268087, 289554, 289599, 296570, 317512, 325046, 400638, 419198, 492700, 535137, 574370, 591053, 592818, 602000, 904721, 1882641, 2801819, 3275836
+  ],
+  "mayor": [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 930, 1251, 1489, 1534, 2355, 2774, 3956, 4000, 4329, 4627, 5113, 5113, 5190, 5442, 5673, 5766, 6212, 6458, 6620, 7158, 7363, 7466, 7669, 8001, 8027, 8070, 8314, 8610, 8686, 8692, 8945, 9149, 9791, 10000, 10226, 10226, 10226, 10797, 10826, 10905, 11000, 11194, 11514, 11760, 11760, 11806, 12084, 12094, 12348, 12374, 12782, 13159, 13500, 13784, 13805, 15132, 15339, 15339, 15365, 15750, 15776, 15898, 16281, 16758, 17380, 17694, 17869, 18177, 18512, 20000, 20425, 20452, 20452, 20452, 20706, 21000, 21004, 21400, 21935, 22731, 23641, 24423, 24544, 25086, 25216, 25234, 25432, 26796, 28360, 28844, 29442, 29567, 30981, 31189, 31226, 31291, 31973, 32023, 34487, 34566, 35064, 35084, 35342, 35706, 35790, 35790, 35814, 36302, 36410, 36506, 36738, 36889, 37214, 39101, 39625, 39638, 39653, 39885, 40000, 40000, 40903, 41522, 41999, 42688, 42730, 43118, 43812, 43831, 44022, 44327, 45017, 46016, 46429, 46476, 47848, 48848, 48957, 49545, 49679, 50632, 51571, 52055, 53098, 54191, 56380, 58382, 58941, 59972, 60332, 60818, 61313, 61440, 61964, 62399, 64642, 64934, 67235, 67477, 68065, 69980, 71300, 71401, 73911, 77550, 78030, 79125, 79197, 82026, 83015, 83100, 86920, 87649, 87769, 92976, 94078, 95594, 95765, 97836, 99526, 100999, 102004, 103281, 108366, 108819, 108894, 109928, 110277, 111719, 115399, 117243, 120177, 120716, 122016, 122655, 127460, 127548, 128391, 129940, 134950, 136582, 146357, 149554, 155293, 161057, 166475, 168913, 171343, 171707, 171789, 180666, 182426, 184969, 187009, 195306, 199318, 226451, 228093, 232688, 235991, 240609, 298878, 302991, 304269, 316996, 351865, 360451, 520364, 626723, 691663, 832308, 1015449
+  ],
+  "mep": [ 30028, 32676, 50000, 52401, 61100, 84350, 93132, 94196, 105199, 119045, 147885, 400495, 467575, 590636, 595000
+  ]
+ }
+}

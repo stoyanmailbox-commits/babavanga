@@ -13,6 +13,7 @@ import { PayTool } from "@/components/tools/PayTool";
 import { RaiseTool } from "@/components/tools/RaiseTool";
 import { RetireTool } from "@/components/tools/RetireTool";
 import { SavingsTool } from "@/components/tools/SavingsTool";
+import { WealthTool } from "@/components/tools/WealthTool";
 import { TaxTool } from "@/components/tools/TaxTool";
 import { ToolList } from "@/components/ToolList";
 import { TrailLd } from "@/components/JsonLd";
@@ -28,7 +29,7 @@ import { getSeries, getTable } from "@/lib/data";
 import { FUEL_EXCISE } from "@/lib/tax";
 import { pensionAbroad } from "@/lib/abroad";
 import { EU } from "@/lib/europe";
-import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, type ToolSlug } from "@/lib/tools";
+import { BUDGET, TOOLS, districtData, europeData, generationData, homeData, householdData, inflationData, payData, raiseData, retireData, savingsData, taxData, toolBySlug, wealthData, wealthSources, type ToolSlug } from "@/lib/tools";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -147,6 +148,52 @@ const CONTENT: Record<ToolSlug, (lang: Locale) => { body: React.ReactNode; metho
           <p>
             <Q>What does “what it buys” mean?</Q> The same shopping costs different amounts in different countries. So we convert the sums to Bulgarian prices, using price data for {e.priceYear} (<Ref set="prc_ppp_ind_1">Eurostat</Ref>). They are averages for the whole country. Large cities cost more, rent above all.
           </p>
+        </>
+      ),
+    };
+  },
+  wealth(lang) {
+    const bg = lang === "bg", d = wealthData(lang), s = wealthSources();
+    const link = (href: string, text: string) => <a className="underline underline-offset-2" href={href} target="_blank" rel="noreferrer">{text}</a>;
+    return {
+      body: <WealthTool lang={lang} data={d} />,
+      method: bg ? (
+        <>
+          <p>
+            <Q>Откъде са числата за връстниците ми?</Q> Никой не е изследвал имуществото по възраст в България, затова го сглобяваме от две неща. Първото е колко има средно един пълнолетен в България: €{fmt(d.mean, lang)} през {d.year} г. ({link(s.average, "World Inequality Database")}). Второто е как се променя имуществото с възрастта и колко се различават хората помежду си. Него взимаме от {link(s.survey, "изследването на Европейската централна банка")} за Хърватия, Литва, Унгария и Словакия. В тях, както в България, поне 85 от 100 домакинства живеят в собствено жилище.
+          </p>
+          <p>
+            <Q>Колко е точно?</Q> Приемайте го за ориентир. Проверихме метода върху четирите държави, все едно и за тях няма изследване: сметнатата медиана за всяка възраст се разминава с истинската средно с {fmt(s.off, lang)}%. По-голямата неяснота е колко имат българите общо. {link(s.other.url, s.other.name)} дава около два пъти повече, най-вече заради по-високата стойност на жилищата. Затова показваме и какво се получава с нея.
+          </p>
+          <p>
+            <Q>Какво още да имам предвид?</Q> Изследването пита домакинства, а ние го прилагаме за отделен човек. Хората до 34 години в него вече живеят в свой дом, а младите при родителите си не се броят отделно. Затова при най-младите мястото ви вероятно е малко по-високо от показаното.
+          </p>
+          <p>
+            <Q>Откъде са парите на политиците?</Q> От {link(d.register.url, "публичния регистър")} на декларациите за имущество и интереси, публикуван през август {d.register.year} г. Събираме парите в брой, банковите сметки и вложенията във фондове и крипто, които човекът е вписал на свое име. Превръщаме левовете по 1,95583, а другите валути по курса от края на 2025 г. Акции, дялове във фирми, дадени заеми, имоти и дългове не влизат.
+          </p>
+          <p>
+            <Q>Кои политици са включени?</Q> Депутатите, кметовете и евродепутатите без подадена декларация за напускане. По име показваме само най-високите постове, партийните лидери и кметовете на областните градове. Липсват няколко министри, за които не намерихме подходяща декларация за имущество. Сумите са към датата на декларацията и може вече да са други.
+          </p>
+          <p>Това, което въвеждате, остава във вашия браузър и не се изпраща никъде.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            <Q>Where do the figures for people my age come from?</Q> Nobody has surveyed wealth by age in Bulgaria, so we put it together from two things. The first is what an adult in Bulgaria owns on average: €{fmt(d.mean, lang)} in {d.year} ({link(s.average, "World Inequality Database")}). The second is how wealth changes with age and how far apart people are. That comes from {link(s.survey, "the European Central Bank's survey")} for Croatia, Lithuania, Hungary and Slovakia, where, as in Bulgaria, at least 85 of 100 households own their home.
+          </p>
+          <p>
+            <Q>How accurate is it?</Q> Treat it as a guide. We tried the method on the four countries as if they had no survey either: the median we work out for each age is off by {fmt(s.off, lang)}% on average. The larger doubt is how much Bulgarians own in total. {link(s.other.url, "The Bulgarian Wealth Index 2026")} puts it at about twice as much, mostly because it values homes higher. That is why we also show your place on that figure.
+          </p>
+          <p>
+            <Q>What else should I keep in mind?</Q> The survey asks households, and we apply it to one person. Its people under 35 already have a home of their own; young people living with their parents are not counted separately. So for the youngest, your true place is probably a little higher than shown.
+          </p>
+          <p>
+            <Q>Where does the politicians&apos; money come from?</Q> From the {link(d.register.url, "public register")} of declarations of property and interests, published in August {d.register.year}. We add up the cash, bank accounts and holdings in funds and crypto each person filed in their own name. Lev are converted at 1.95583 and other currencies at the rate at the end of 2025. Shares, stakes in companies, loans given, property and debts are not included.
+          </p>
+          <p>
+            <Q>Which politicians are included?</Q> Members of parliament, mayors and MEPs who have not filed a declaration on leaving. We name only the highest offices, party leaders and the mayors of district centres. A few ministers are missing because we found no suitable declaration of property. Amounts are as of the date of the declaration and may have changed.
+          </p>
+          <p>What you enter stays in your browser and is not sent anywhere.</p>
         </>
       ),
     };

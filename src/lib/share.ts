@@ -48,7 +48,7 @@ const cut = (first: string, second: string, share: number, lang: Locale): Visual
 
 /** Before the reader has entered anything of their own, the question is passed on instead of the example on screen. */
 export function inviteCard(lang: Locale, tool: ToolSlug): ResultCard {
-  const t = toolBySlug(tool)!, people = tool === "pay" || tool === "household", bg = lang === "bg";
+  const t = toolBySlug(tool)!, people = tool === "pay" || tool === "household" || tool === "wealth", bg = lang === "bg";
   return card(lang, tool, { big: people ? (bg ? "? от 100" : "? of 100") : "?", line: t.lead[lang], visual: people ? { kind: "people", below: null } : undefined, text: `${t.title[lang]} ${t.lead[lang]}` });
 }
 
@@ -72,6 +72,18 @@ export function householdCard(lang: Locale, below: number | null): ResultCard {
     line: bg ? "души в България живеят с по-нисък доход от моя дом" : "people in Bulgaria live on less than my household does",
     visual: { kind: "people", below },
     text: bg ? `Домът ми живее по-добре от ${below} от всеки 100 души в България. А вашият?` : `My household is better off than ${below} of every 100 people in Bulgaria. And yours?`,
+  });
+}
+
+/** `below`: people of 100 of the same age who own less. */
+export function wealthCard(lang: Locale, below: number | null): ResultCard {
+  if (below === null || below < 10) return inviteCard(lang, "wealth");
+  const bg = lang === "bg";
+  return card(lang, "wealth", {
+    big: bg ? `${below} от 100` : `${below} of 100`,
+    line: bg ? "мои връстници в България имат по-малко от мен" : "people my age in Bulgaria own less than I do",
+    visual: { kind: "people", below },
+    text: bg ? `Имам повече от ${below} от 100 свои връстници в България. А вие?` : `I own more than ${below} of 100 people my age in Bulgaria. And you?`,
   });
 }
 

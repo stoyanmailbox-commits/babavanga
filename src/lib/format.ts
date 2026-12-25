@@ -29,6 +29,9 @@ export function periodWords(p: string, lang: Locale): string {
 }
 
 /** Place in a ranking, for "място": 1-во, 2-ро, 3-то … 7-мо, 11-то, 21-во */
+/** "15.05.2026" and "15 May 2026" from a date like 2026-05-15 */
+export const fmtDate = (iso: string, lang: Locale) => (lang === "bg" ? iso.split("-").reverse().join(".") + " г." : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso)));
+
 export const ordinal = (r: number) => `${r}-${r % 100 > 10 && r % 100 < 20 ? "то" : ({ 1: "во", 2: "ро", 7: "мо", 8: "мо" } as Record<number, string>)[r % 10] ?? "то"}`;
 
 export const fmt = (v: number, lang: Locale, decimals = 0) =>

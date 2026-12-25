@@ -3,10 +3,11 @@ import { locales, type Locale } from "../src/lib/i18n";
 import { maxHome } from "../src/lib/loan";
 import { PAYROLL, shareBelow } from "../src/lib/pay";
 import { DISTRICTS } from "../src/lib/regions";
-import { districtCard, districtHash, generationCard, homeCard, householdCard, inflationCard, inviteCard, moneyCard, moneyHash, payCard, raiseCard, readDistrict, readMoney, retireCard, salaryCard, savingsCard, taxCard, type ResultCard } from "../src/lib/share";
+import { districtCard, districtHash, generationCard, homeCard, householdCard, inflationCard, inviteCard, moneyCard, moneyHash, payCard, raiseCard, readDistrict, readMoney, retireCard, salaryCard, savingsCard, taxCard, wealthCard, type ResultCard } from "../src/lib/share";
 import { balance, wrap } from "../src/lib/share-picture";
 import { taxes } from "../src/lib/tax";
-import { TOOLS, homeData, householdData, payData, type ToolSlug } from "../src/lib/tools";
+import { TOOLS, homeData, householdData, payData, wealthData, type ToolSlug } from "../src/lib/tools";
+import { wealthRank } from "../src/lib/wealth";
 
 /** Every word that leaves the page. */
 const words = (c: ResultCard) => [c.title, c.over, c.big, c.line, c.text, c.hash, JSON.stringify(c.visual, (k, v) => (k === "share" || k === "value" ? undefined : v))].join(" ");
@@ -18,6 +19,7 @@ const make = (lang: Locale): Record<ToolSlug, ResultCard> => {
   const home = maxHome({ income: INCOME, debts: 0, savings: SAVED, rate: 2.5, years: 30 }, homeData().limits.now);
   return {
     pay: payCard(lang, Math.floor(shareBelow(payData(lang).points, PAY) * 100)),
+    wealth: wealthCard(lang, wealthRank(wealthData(lang).ages[1], SAVED)),
     taxes: taxCard(lang, taxes(PAY, { taxed: 0.6, fuel: 30 }).rate),
     "net-salary": salaryCard(lang, PAYROLL),
     raise: raiseCard(lang, { real: 12.34, prices: 15.2, pay: 29.4, from: "2023-01" }),
