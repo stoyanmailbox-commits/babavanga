@@ -11,6 +11,7 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "ingest": "tsx scripts/ingest/run.ts",
+    "declarations": "tsx scripts/declarations/build.ts",
     "brand:icons": "node scripts/brand/build-icons.mjs"
   },
   "dependencies": {

@@ -5,9 +5,9 @@ export const AFTER_TOPIC: Record<string, { tools: ToolSlug[]; topics: string[] }
   housing: { tools: ["home", "savings"], topics: ["wages", "prices", "savings"] },
   prices: { tools: ["money-then", "inflation"], topics: ["wages", "energy", "living"] },
   wages: { tools: ["net-salary", "raise"], topics: ["prices", "labour", "pensions"] },
-  savings: { tools: ["savings", "home"], topics: ["prices", "housing", "wages"] },
+  savings: { tools: ["savings", "wealth"], topics: ["prices", "housing", "wages"] },
   pensions: { tools: ["retirement", "taxes"], topics: ["population", "wages", "living"] },
-  living: { tools: ["household", "inflation"], topics: ["wages", "prices", "regions"] },
+  living: { tools: ["household", "wealth"], topics: ["wages", "prices", "regions"] },
   finance: { tools: ["taxes", "retirement"], topics: ["pensions", "labour", "trade"] },
   population: { tools: ["generation", "district"], topics: ["family", "health", "regions"] },
   family: { tools: ["generation", "household"], topics: ["population", "housing", "education"] },
@@ -30,6 +30,7 @@ export const AFTER_TOPIC: Record<string, { tools: ToolSlug[]; topics: string[] }
 
 export const AFTER_TOOL: Record<ToolSlug, string[]> = {
   pay: ["wages", "labour", "regions"],
+  wealth: ["savings", "housing", "living"],
   taxes: ["finance", "wages", "pensions"],
   "net-salary": ["wages", "finance", "pensions"],
   raise: ["wages", "prices", "labour"],

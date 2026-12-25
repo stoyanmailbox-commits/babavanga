@@ -8,6 +8,12 @@ export const TOOLS = [
     short: { bg: "Заплатата ми", en: "My pay" },
   },
   {
+    slug: "wealth",
+    title: { bg: "Колко имам спрямо връстниците си?", en: "How does my wealth compare at my age?" },
+    lead: { bg: "Спестявания, жилище и дългове, събрани в едно число. Сравнете се с хората на вашата възраст, а после с президента, министрите, депутатите и кметовете.", en: "Savings, home and debts in one figure. Compare yourself with people your age, then with the president, ministers, members of parliament and mayors." },
+    short: { bg: "Имуществото ми", en: "My wealth" },
+  },
+  {
     slug: "taxes",
     title: { bg: "Колко ми взима държавата?", en: "How much does the state take?" },
     lead: { bg: "Осигуровки, данък върху дохода, ДДС и акциз, събрани в един процент. И за какво отиват.", en: "Contributions, income tax, VAT and excise added up into one percentage. And what they pay for." },

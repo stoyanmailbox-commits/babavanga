@@ -306,3 +306,25 @@ Where NSI and Eurostat publish the same figure, the site shows NSI's. The list o
 | Pensioners, pension spending | NSI's social protection tables (2744, 2772) have no line that matches |
 | Cars, electric cars, housing and what people cannot afford, household size, leaving home, life satisfaction, working life, IT and high-tech jobs, patents, graduates per 1,000 | No matching table found in Infostat |
 | Crime, road safety, livestock, harvests | Not in Infostat in a matching form, or not checked yet |
+
+## Wealth by age and officials' declared money (added 2026-12-25)
+
+**No survey of wealth by age exists for Bulgaria.** It is in neither the ECB's Household Finance and
+Consumption Survey (wave 2023) nor its Distributional Wealth Accounts. `data/wealth.json` holds the inputs of
+an estimate (`src/lib/wealth.ts`), typed in by hand:
+
+- Average per adult: World Inequality Database, €46,628 for 2025 (`ahweal992j`, BGN / 1.95583). UBS gives €47,798 for 2024.
+- Spread and age pattern: HFCS 2023 tables A3 and J3 for Croatia, Lithuania, Hungary and Slovakia, the
+  surveyed countries where at least 85% of households own their home. WID's own spread for Bulgaria is
+  not used: it is mostly imputed and its median (about €15,800) does not fit a country of home owners.
+- "Индекс Богатство на българите" 2026 puts total wealth about twice as high (€555 bn before debts). The page shows the reader's place on that figure too.
+
+When Bulgaria appears in the HFCS, replace the estimate with its own tables A3 and J3.
+
+**Officials**: `npm run declarations -- YEAR` reads the public register (register.accbg.bg, XML, published
+each August) into `data/declarations.json`. It downloads over a thousand small files, six at a time, and keeps them in a temporary folder.
+Only tables 4 (cash), 5 (bank accounts) and 8 (funds, crypto) are added up. Before committing a new year:
+
+- update `OFFICES` in `scripts/declarations/build.ts` (who holds which office is not in the register);
+- read the printed list against the declarations: names and amounts are typed by hand and contain slips;
+- a mayor with nothing of their own but a sum for the family is usually a misspelt name.

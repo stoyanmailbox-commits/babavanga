@@ -1,4 +1,6 @@
 // Build-time data for the calculators: small plain objects handed to client components.
+import fs from "node:fs";
+import path from "node:path";
 import { agesAbroad, factsAbroad, incomeAbroad, loansAbroad, pensionAbroad, pricesAbroad, raiseAbroad, savingsAbroad, taxAbroad, type CountryFacts, type TaxAbroad } from "./abroad";
 import { getSeries, getTable } from "./data";
 import { GROUPS, type Group } from "./basket";
@@ -11,6 +13,7 @@ import type { Locale } from "./i18n";
 import { DISTRICTS } from "./regions";
 import type { Sex } from "./retire";
 import type { Table } from "./series";
+import { checkWealth, wealthPoints, type Official, type Peer, type WealthData } from "./wealth";
 
 export { TOOLS, toolBySlug, type ToolSlug } from "./tool-list";
 
@@ -281,4 +284,29 @@ export function generationData() {
     left: life.rows.map((r) => r.values[lifeYear]),
     europe: agesAbroad(),
   };
+}
+
+const read = <T,>(file: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", file), "utf8"));
+type WealthFile = { survey: { url: string; countries: Record<string, Peer> }; bulgaria: { url: string; year: string; mean: number }; other: { name: string; url: string; times: number } };
+type Both = Record<Locale, string>;
+type DeclarationsFile = { year: string; source: string; people: (Omit<Official, "name" | "role"> & { name: Both; role: Both })[]; groups: WealthData["groups"] };
+
+/** Net worth by age (data/wealth.json) and officials' declared money (data/declarations.json, `npm run declarations`). */
+export function wealthData(lang: Locale): WealthData {
+  const w = read<WealthFile>("wealth.json"), d = read<DeclarationsFile>("declarations.json");
+  const { ages } = wealthPoints(Object.values(w.survey.countries), w.bulgaria.mean);
+  return {
+    ages,
+    medians: ages.map((a) => valueAt(a, 0.5)),
+    mean: w.bulgaria.mean,
+    year: w.bulgaria.year,
+    times: w.other.times,
+    people: d.people.map((p) => ({ ...p, name: p.name[lang], role: p.role[lang] })),
+    groups: d.groups,
+    register: { url: d.source, year: d.year },
+  };
+}
+export function wealthSources() {
+  const w = read<WealthFile>("wealth.json"), peers = Object.values(w.survey.countries);
+  return { survey: w.survey.url, average: w.bulgaria.url, other: w.other, off: checkWealth(peers) };
 }

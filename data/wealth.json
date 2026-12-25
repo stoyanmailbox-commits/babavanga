@@ -1,0 +1,25 @@
+{
+ "survey": {
+  "name": "Household Finance and Consumption Survey, wave 2023, tables A3 and J3 (October 2026)",
+  "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+  "unit": "thousand euro of net wealth per household",
+  "ages": ["16-34", "35-44", "45-54", "55-64", "65-74", "75+"],
+  "countries": {
+   "HR": { "mean": 183.3, "deciles": [15.1, 43.5, 65.5, 88.3, 117.0, 150.0, 192.1, 264.5, 398.3], "ageMedians": [82.0, 106.3, 126.1, 132.2, 117.6, 101.3] },
+   "LT": { "mean": 125.7, "deciles": [14.8, 31.2, 43.7, 60.0, 72.1, 86.3, 107.4, 145.3, 201.3], "ageMedians": [59.6, 95.1, 89.3, 71.9, 71.2, 63.7] },
+   "HU": { "mean": 133.4, "deciles": [5.1, 21.7, 39.6, 57.7, 76.1, 99.5, 130.2, 182.2, 289.2], "ageMedians": [36.3, 78.3, 93.4, 97.2, 77.9, 67.6] },
+   "SK": { "mean": 168.3, "deciles": [23.0, 59.4, 81.6, 102.5, 125.4, 151.5, 181.0, 219.6, 303.5], "ageMedians": [74.6, 109.5, 151.5, 148.5, 131.1, 126.2] }
+  }
+ },
+ "bulgaria": {
+  "name": "World Inequality Database, net personal wealth per adult (ahweal992j)",
+  "url": "https://wid.world/country/bulgaria/",
+  "year": "2025",
+  "mean": 46628
+ },
+ "other": {
+  "name": "Индекс „Богатство на българите“ 2026",
+  "url": "https://www.investor.bg/a/539-banki-i-zastrahovateli/431112-bogatstvoto-na-balgarite-e-narasnalo-do-555-mlrd-evro-prez-minalata-godina",
+  "times": 2
+ }
+}

@@ -65,6 +65,7 @@ const TOPIC_ABOUT: Record<string, L10n> = {
 
 const TOOL_TITLES: Record<ToolSlug, L10n> = {
   pay: { bg: "Голяма ли е заплатата ми? Сравнение с другите", en: "Is my salary good in Bulgaria? Compare with others" },
+  wealth: { bg: "Колко пари имат хората на моята възраст? Сравнение", en: "Net worth by age in Bulgaria: where do I stand?" },
   "net-salary": { bg: "Калкулатор заплата {y}: бруто и нето", en: "Bulgarian salary calculator {y}: gross to net" },
   taxes: { bg: "Калкулатор: данъци и осигуровки върху заплатата", en: "Bulgarian tax and social security calculator" },
   raise: { bg: "Увеличение на заплатата и инфлация: калкулатор", en: "Pay raise against inflation: calculator" },
@@ -81,6 +82,7 @@ const TOOL_TITLES: Record<ToolSlug, L10n> = {
 /** What each tool answers, in more words than its lead: search results show about 150 characters. */
 const TOOL_ABOUT: Record<ToolSlug, L10n> = {
   pay: { bg: "Въведете заплатата си, бруто или чисто (нето), и вижте колко от 100 работещи получават по-малко от вас: в България, по области и в другите държави от ЕС.", en: "Enter your pay, gross or take-home, and see how many of 100 workers earn less than you: in Bulgaria, by district and in the other EU countries." },
+  wealth: { bg: "Въведете спестяванията, имотите и дълговете си и вижте колко от 100 ваши връстници имат по-малко. Сравнете се и с президента, депутатите и кметовете.", en: "Enter your savings, property and debts to see how many of 100 people your age own less, and compare your money with the president, MPs and mayors." },
   "net-salary": { bg: "От бруто към нето и обратно, с осигуровките и данъка за {y} г. Колко остава за вас, колко струвате на работодателя и таблица с готови суми.", en: "From gross to net and back under the {y} rules. What you keep, what you cost the employer, and a table of ready amounts." },
   taxes: { bg: "Осигуровки, данък върху дохода, ДДС и акциз от вашата заплата, събрани в един процент. Вижте и за какво отиват и как е в другите държави от ЕС.", en: "Contributions, income tax, VAT and excise on your pay, added up into one percentage. See what they pay for and how other EU countries compare." },
   raise: { bg: "Въведете старата и новата си заплата и вижте дали увеличението изпреварва инфлацията и колко повече или по-малко купувате с нея днес.", en: "Enter your old and new pay to see whether the raise beat inflation, and how much more or less your pay buys today." },
