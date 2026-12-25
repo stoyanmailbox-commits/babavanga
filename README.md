@@ -58,7 +58,7 @@ npm run build       # static site in out/
 | `src/lib/topics.ts` | The topics: questions, headline figures, sections |
 | `src/lib/tools.ts`, `pay.ts`, `tax.ts`, `basket.ts`, `savings.ts`, `loan.ts`, `retire.ts`, `wealth.ts` | Data and maths behind the tools |
 | `scripts/ingest/` | Source adapters and runner |
-| `scripts/declarations/` | Officials' declared money, run by hand once a year (`npm run declarations`) |
+| `scripts/declarations/` | What officials declared, valued at today's prices, run by hand once a year (`npm run declarations`) |
 | `scripts/brand/` | Icon generation from the logo geometry |
 | `brand/source/` | Original logo pack sources |
 | `data/` | Ingested series, forecasts, HTTP cache state |
