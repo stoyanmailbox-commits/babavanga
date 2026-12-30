@@ -19,7 +19,7 @@
   "url": "https://data.ecb.europa.eu/data/datasets/BSI",
   "dataset": "BSI.M.BG.N.A.A22.A.1.U2.2250.Z01.E"
  },
- "fetchedAt": "2026-12-19T21:48:53.592Z",
+ "fetchedAt": "2026-12-30T15:17:17.093Z",
  "observations": [
   {
    "period": "2014-01",
@@ -636,6 +636,10 @@
   {
    "period": "2026-10",
    "value": 20034.38
+  },
+  {
+   "period": "2026-11",
+   "value": 20395.56
   }
  ]
 }
